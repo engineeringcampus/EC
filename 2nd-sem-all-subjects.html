@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+
+  /* Top Header Bar */
+  .top-bar {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #ffffff;
+    padding: 15px 14px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    border-bottom: 3px solid #EA580C;
+    box-shadow: 0 5px 14px rgba(15, 41, 74, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .bar-title { font-size: 15.5px; font-weight: 900; letter-spacing: 0.2px; line-height: 1.25; }
+  .bar-sub { font-size: 11px; color: #FACC15; font-weight: 700; margin-top: 3px; }
+  .nav-pill-btn {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #0F294A;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-pill-btn:active { transform: scale(0.95); background: #eff6ff; }
+
+  /* Screen Management */
+  .screen { display: none; flex-direction: column; gap: 11px; padding-bottom: 8px; }
+  .screen.active { display: flex; }
+
+  .sec-head {
+    font-size: 12px; font-weight: 900; text-transform: uppercase;
+    color: #0F294A; letter-spacing: 0.4px; margin: 4px 2px 0 2px;
+  }
+
+  /* Full-Width Cards List */
+  .cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  /* STEP 1: Subject Card with 16:9 Colorful Top */
+  .study-card {
+    background: #ffffff;
+    border: 1.5px solid #93C5FD;
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 5px 15px rgba(15, 41, 74, 0.08);
+    transition: transform 0.14s ease, border-color 0.14s ease;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+    width: 100%;
+  }
+  .study-card:active { transform: scale(0.97); border-color: #1E40AF; }
+
+  /* 16:9 Colorful Poster Banner Top */
+  .card-poster {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .bg-1 { background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); }
+  .bg-2 { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); }
+  .bg-3 { background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%); }
+  .bg-4 { background: linear-gradient(135deg, #5B21B6 0%, #8B5CF6 100%); }
+  .bg-5 { background: linear-gradient(135deg, #BE123C 0%, #F43F5E 100%); }
+  .bg-6 { background: linear-gradient(135deg, #15803D 0%, #22C55E 100%); }
+
+  .big-icon {
+    font-size: 72px;
+    line-height: 1;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.2));
+  }
+
+  /* Subject Title Box */
+  .card-title-box {
+    background: #ffffff;
+    padding: 13px 14px 9px 14px;
+    text-align: left;
+    flex: 1;
+  }
+  .card-title {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #0F294A;
+    line-height: 1.3;
+  }
+
+  /* Colorful View Button matching poster theme */
+  .card-btn-box {
+    padding: 0 14px 14px 14px;
+    background: #ffffff;
+  }
+  .view-btn {
+    width: 100%;
+    padding: 11px;
+    border-radius: 11px;
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 0.4px;
+    box-shadow: 0 4px 10px rgba(15, 41, 74, 0.15);
+  }
+  .vbtn-1 { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+  .vbtn-2 { background: linear-gradient(135deg, #0D9488, #0F766E); }
+  .vbtn-3 { background: linear-gradient(135deg, #D97706, #B45309); }
+  .vbtn-4 { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+  .vbtn-5 { background: linear-gradient(135deg, #E11D48, #BE123C); }
+  .vbtn-6 { background: linear-gradient(135deg, #16A34A, #15803D); }
+
+  /* Wide Official Syllabus Banner */
+  .syl-banner {
+    display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, #047857 0%, #10B981 100%);
+    color: #fff; padding: 16px 15px; border-radius: 16px; text-decoration: none;
+    box-shadow: 0 5px 12px rgba(4,120,87,0.2);
+    border-bottom: 3px solid rgba(0,0,0,0.18);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .syl-banner:active { transform: scale(0.98); }
+  .syl-icon-sq {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: rgba(255,255,255,0.22); border: 1.5px solid rgba(255,255,255,0.45);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex-shrink: 0;
+  }
+  .syl-text-main { font-size: 14.5px; font-weight: 900; line-height: 1.3; }
+
+  /* 4-Card Grid inside Subject */
+  .four-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .four-card {
+    background: #ffffff; border: 1.5px solid #93C5FD; border-radius: 18px;
+    padding: 18px 10px; text-align: center; text-decoration: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 144px; cursor: pointer;
+    box-shadow: 0 5px 12px rgba(15,41,74,0.07);
+    -webkit-tap-highlight-color: transparent; transition: transform 0.14s;
+  }
+  .four-card:active { transform: scale(0.96); background: #eff6ff; border-color: #1E40AF; }
+  .four-sq {
+    width: 60px; height: 60px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; margin-bottom: 10px; color: #fff;
+    box-shadow: 0 4px 10px rgba(15,41,74,0.15);
+  }
+  .fc-unit { background: linear-gradient(135deg, #2563EB, #1E40AF); }
+  .fc-pyq  { background: linear-gradient(135deg, #0D9488, #0F766E); }
+  .fc-imp  { background: linear-gradient(135deg, #D97706, #B45309); }
+  .fc-test { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+  .four-title { font-size: 13.5px; font-weight: 900; color: #0F294A; line-height: 1.25; }
+
+  /* FULL-WIDTH UNIT NAME ROWS */
+  .unit-row {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 15px;
+    padding: 16px 14px; display: flex; align-items: center; gap: 12px;
+    color: #0F294A; font-size: 14px; font-weight: 900; line-height: 1.35;
+    box-shadow: 0 3px 8px rgba(15,41,74,0.05); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .unit-row:active { transform: scale(0.98); background: #eff6ff; border-color: #1E40AF; }
+  .unit-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: #eff6ff; color: #1E40AF; font-size: 19px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* FULL-WIDTH HORIZONTAL CARDS */
+  .horiz-list { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+
+  /* Topic Card (With Watch Video & View PDF) */
+  .horiz-item {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px;
+    padding: 12px; box-shadow: 0 3px 8px rgba(15,41,74,0.06);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .horiz-top {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+  }
+  .mini-16-9 {
+    width: 96px; height: 54px; aspect-ratio: 16 / 9; border-radius: 11px;
+    flex-shrink: 0; overflow: hidden; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    color: #ffffff; font-size: 24px; font-weight: 900;
+    box-shadow: 0 2px 6px rgba(15,41,74,0.14);
+  }
+  .mini-16-9 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Direct Click Wide Card (For PYQ, Important Questions & Test Series) */
+  .direct-card {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px;
+    padding: 13px; box-shadow: 0 4px 10px rgba(15,41,74,0.06);
+    display: flex; align-items: center; gap: 13px;
+    text-decoration: none; color: #0F294A; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: transform 0.14s;
+  }
+  .direct-card:active { transform: scale(0.98); background: #eff6ff; border-color: #1E40AF; }
+  .poster-lg-box {
+    width: 116px; height: 66px; aspect-ratio: 16 / 9; border-radius: 12px;
+    flex-shrink: 0; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #ffffff; box-shadow: 0 3px 8px rgba(15,41,74,0.16);
+  }
+  .poster-lg-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster-lg-tag {
+    font-size: 9.5px; font-weight: 900; letter-spacing: 0.5px;
+    background: rgba(0,0,0,0.28); color: #FACC15; padding: 1px 7px;
+    border-radius: 6px; margin-top: 3px; text-transform: uppercase;
+  }
+
+  .bg-t1 { background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); }
+  .bg-t2 { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); }
+  .bg-t3 { background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%); }
+  .bg-t4 { background: linear-gradient(135deg, #5B21B6 0%, #8B5CF6 100%); }
+  .bg-t5 { background: linear-gradient(135deg, #BE123C 0%, #F43F5E 100%); }
+  .bg-t6 { background: linear-gradient(135deg, #15803D 0%, #22C55E 100%); }
+
+  .horiz-title {
+    font-size: 14px; font-weight: 800; color: #0F294A; line-height: 1.35; flex: 1;
+  }
+
+  .horiz-btns {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%;
+  }
+  .act-btn {
+    padding: 10px 8px; border-radius: 10px; font-size: 12.5px; font-weight: 900;
+    text-align: center; text-decoration: none; color: #ffffff;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    cursor: pointer; border: none; -webkit-tap-highlight-color: transparent;
+  }
+  .act-btn:active { transform: scale(0.97); }
+  .btn-yt  { background: linear-gradient(135deg, #DC2626, #B91C1C); }
+  .btn-pdf { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+
+  /* Coming Soon Popup Modal */
+  .cs-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 41, 74, 0.72); z-index: 99999;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .cs-box {
+    background: #ffffff; border-radius: 18px; padding: 20px 16px;
+    max-width: 340px; width: 100%; text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+  .cs-icon { font-size: 36px; margin-bottom: 8px; }
+  .cs-title { font-size: 16px; font-weight: 800; color: #0F294A; margin-bottom: 8px; }
+  .cs-msg { font-size: 12.5px; color: #475569; line-height: 1.55; margin-bottom: 16px; }
+  .cs-yt-btn {
+    display: block; width: 100%; background: #dc2626; color: #ffffff; text-decoration: none;
+    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 8px;
+    border: none; cursor: pointer;
+  }
+  .cs-close-btn {
+    width: 100%; background: #e2e8f0; color: #0F294A; border: none;
+    padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <!-- Dynamic Top Bar -->
+  <div class="top-bar">
+    <div>
+      <div class="bar-title" id="pageTitle">2nd Sem All Subjects</div>
+      <div class="bar-sub" id="pageSub">SBTE Bihar • Complete Study Kit</div>
+    </div>
+    <a href="./index.html" class="nav-pill-btn" id="homeLinkBtn">← Home</a>
+    <button type="button" class="nav-pill-btn" id="backBtn" style="display:none;" onclick="handleBack()">← Back</button>
+  </div>
+
+  <!-- SCREEN 1: MAIN SCREEN (16:9 Colorful Poster Subject Cards) -->
+  <div id="screen-main" class="screen active">
+    <div class="cards-list" id="subjectsContainer"></div>
+  </div>
+
+  <!-- SCREEN 2: SUBJECT SYLLABUS BANNER + 4 CARDS GRID -->
+  <div id="screen-subject-menu" class="screen">
+    <a id="subSyllabusBanner" class="syl-banner">
+      <div class="syl-icon-sq">📋</div>
+      <div class="syl-text-main" id="subSyllabusTitle">Applied Physics - A Syllabus</div>
+    </a>
+
+    <div class="four-grid">
+      <div class="four-card" onclick="openUnitsList()">
+        <div class="four-sq fc-unit">📚</div>
+        <div class="four-title">Unit-Wise Study Material</div>
+      </div>
+
+      <div class="four-card" onclick="openResourceList('pyq')">
+        <div class="four-sq fc-pyq">📄</div>
+        <div class="four-title">PYQ Papers</div>
+      </div>
+
+      <div class="four-card" onclick="openResourceList('imp')">
+        <div class="four-sq fc-imp">⭐</div>
+        <div class="four-title">Important Questions</div>
+      </div>
+
+      <div class="four-card" onclick="openResourceList('test')">
+        <div class="four-sq fc-test">📝</div>
+        <div class="four-title">Test Series</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: FULL-WIDTH UNIT LIST -->
+  <div id="screen-units" class="screen"></div>
+
+  <!-- SCREEN 4: FULL-WIDTH LIST FOR TOPICS / PYQ / IMPORTANT Q / TEST SERIES -->
+  <div id="screen-list" class="screen">
+    <div class="horiz-list" id="listContainer"></div>
+  </div>
+
+  <!-- Coming Soon Popup Modal -->
+  <div class="cs-overlay" id="csModal" onclick="if(event.target.id==='csModal') closeCS()">
+    <div class="cs-box">
+      <div class="cs-icon">⏳</div>
+      <div class="cs-title">Coming Soon!</div>
+      <div class="cs-msg">
+        Study material for this section is currently being prepared and will be updated soon.<br><br>
+        Please comment on any video on our <b>YouTube Channel</b> for the <b>Notes, PYQ, or Video Lectures</b> you need, and we will try to add them to the app as soon as possible!
+      </div>
+      <button type="button" class="cs-yt-btn" onclick="openYT()">▶️ Visit YouTube Channel</button>
+      <button type="button" class="cs-close-btn" onclick="closeCS()">Close</button>
+    </div>
+  </div>
+
+<script>
+  const subjectData = {
+    phys_a: {
+      name: "Applied Physics - A",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Unit and Measurements",
+          topics: [
+            { name: "1.1 Physical quantities, units & systems", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Accuracy, precision & measurement errors", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Dimensions, formula & homogeneity", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Applications of dimensional analysis", yt: "", pdf: "", poster: "" },
+            { name: "1.5 Ancient astronomical instruments (IKS)", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Circular and Rotational Motion",
+          topics: [
+            { name: "2.1 Circular motion & angular relations", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Centripetal/centrifugal force & banking", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Rotational motion, torque & momentum", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Moment of inertia & axes theorems", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Physical Properties of Matter and Heat",
+          topics: [
+            { name: "3.1 Elasticity, Hooke's law & stress-strain", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Surface tension & capillary action", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Viscosity, Reynolds no. & Stokes law", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Heat transfer & thermal expansion", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Simple Harmonic Motion and Wave Motion",
+          topics: [
+            { name: "4.1 Periodic & oscillatory motion", yt: "", pdf: "", poster: "" },
+            { name: "4.2 SHM basics, energy & bar pendulum", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Wave motion, superposition & beats", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Modern Physics",
+          topics: [
+            { name: "5.1 Photoelectric effect & Einstein's equation", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Lasers: principles, types & uses", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Optical fibers & numerical aperture", yt: "", pdf: "", poster: "" },
+            { name: "5.4 Nanomaterials & Bhasma (IKS)", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Applied Physics - A PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Applied Physics - A PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Applied Physics - A All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Unit and Measurements", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Circular and Rotational Motion", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Physical Properties of Matter and Heat", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Simple Harmonic Motion and Wave Motion", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Modern Physics", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Applied Physics - A All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Unit and Measurements", link: "", poster: "" },
+        { name: "Unit - 2.0: Circular and Rotational Motion", link: "", poster: "" },
+        { name: "Unit - 3.0: Physical Properties of Matter and Heat", link: "", poster: "" },
+        { name: "Unit - 4.0: Simple Harmonic Motion and Wave Motion", link: "", poster: "" },
+        { name: "Unit - 5.0: Modern Physics", link: "", poster: "" }
+      ]
+    },
+
+    chem_b: {
+      name: "Applied Chemistry - B",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Atomic Structure and Chemical Bonding and Solutions",
+          topics: [
+            { name: "1.1 Atomic models, quantum & orbitals", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Aufbau, Pauli, Hund & configuration", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Chemical bonds, dipole & H-bond", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Solutions, concentration & Kanad (IKS)", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Water",
+          topics: [
+            { name: "2.1 Water sources & hardness (EDTA)", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Water softening methods", yt: "", pdf: "", poster: "" },
+            { name: "2.3 BOD, COD, DO & drinking standards", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Engineering Materials",
+          topics: [
+            { name: "3.1 Ores, metallurgy & extraction", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Alloys & ancient metallurgy (IKS)", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Polymers & vulcanized rubber", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Solid State",
+          topics: [
+            { name: "4.1 Crystalline vs amorphous & unit cells", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Crystal defects, band & magnetic traits", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Bragg's law & Kjeldahl melting test", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Electrochemistry",
+          topics: [
+            { name: "5.1 Conductance, Kohlrausch & Faraday", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Galvanic cell, SHE, Nernst & batteries", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Corrosion types & prevention", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Applied Chemistry - B PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Applied Chemistry - B PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Applied Chemistry - B All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Atomic Structure and Chemical Bonding and Solutions", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Water", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Engineering Materials", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Solid State", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Electrochemistry", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Applied Chemistry - B All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Atomic Structure and Chemical Bonding and Solutions", link: "", poster: "" },
+        { name: "Unit - 2.0: Water", link: "", poster: "" },
+        { name: "Unit - 3.0: Engineering Materials", link: "", poster: "" },
+        { name: "Unit - 4.0: Solid State", link: "", poster: "" },
+        { name: "Unit - 5.0: Electrochemistry", link: "", poster: "" }
+      ]
+    },
+
+    math_a: {
+      name: "Applied Mathematics - A",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Integral Calculus and its Applications",
+          topics: [
+            { name: "1.1 Concept & definition of integration", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Standard integration rules & formulas", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Substitution, by parts & partial fraction", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Applications: area and volume", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Differential Equations",
+          topics: [
+            { name: "2.1 Order & degree of differential equations", yt: "", pdf: "", poster: "" },
+            { name: "2.2 First order & variable separable", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Homogeneous, linear & Bernoulli ODEs", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Second order homogeneous linear ODEs", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Numerical Solution of Nonlinear Equations",
+          topics: [
+            { name: "3.1 Algebraic & transcendental equations", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Iterative methods", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Newton-Raphson method", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Bakhshali square root method (IKS)", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Numerical Integration",
+          topics: [
+            { name: "4.1 Trapezoidal rule", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Simpson's 1/3rd rule", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Simpson's 3/8th rule", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Probability Distribution",
+          topics: [
+            { name: "5.1 Discrete & continuous distributions", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Binomial distribution", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Poisson distribution", yt: "", pdf: "", poster: "" },
+            { name: "5.4 Normal distribution", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Applied Mathematics - A PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Applied Mathematics - A PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Applied Mathematics - A All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Integral Calculus and its Applications", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Differential Equations", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Numerical Solution of Nonlinear Equations", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Numerical Integration", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Probability Distribution", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Applied Mathematics - A All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Integral Calculus and its Applications", link: "", poster: "" },
+        { name: "Unit - 2.0: Differential Equations", link: "", poster: "" },
+        { name: "Unit - 3.0: Numerical Solution of Nonlinear Equations", link: "", poster: "" },
+        { name: "Unit - 4.0: Numerical Integration", link: "", poster: "" },
+        { name: "Unit - 5.0: Probability Distribution", link: "", poster: "" }
+      ]
+    },
+
+    math_b: {
+      name: "Applied Mathematics - B",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Integral Calculus and its Applications",
+          topics: [
+            { name: "1.1 Concept of integration", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Standard integration rules & formulas", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Substitution, by parts & partial fraction", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Applications: area and volume", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Number Theory",
+          topics: [
+            { name: "2.1 Euclid's algorithm, GCD & LCM", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Primes & fundamental arithmetic theorem", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Congruences & modular arithmetic", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Chinese remainder theorem", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Numerical Solution of Nonlinear Equations",
+          topics: [
+            { name: "3.1 Algebraic & transcendental equations", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Iterative methods", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Newton-Raphson method", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Bakhshali square root method (IKS)", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Linear Algebra",
+          topics: [
+            { name: "4.1 Rank of a matrix", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Cayley-Hamilton theorem", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Eigenvalues & eigenvectors", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Linearly independent/dependent vectors", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Linear Programming",
+          topics: [
+            { name: "5.1 Mathematical formulation of LPP", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Graphical method for LPP", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Simplex method", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Applied Mathematics - B PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Applied Mathematics - B PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Applied Mathematics - B All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Integral Calculus and its Applications", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Number Theory", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Numerical Solution of Nonlinear Equations", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Linear Algebra", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Linear Programming", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Applied Mathematics - B All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Integral Calculus and its Applications", link: "", poster: "" },
+        { name: "Unit - 2.0: Number Theory", link: "", poster: "" },
+        { name: "Unit - 3.0: Numerical Solution of Nonlinear Equations", link: "", poster: "" },
+        { name: "Unit - 4.0: Linear Algebra", link: "", poster: "" },
+        { name: "Unit - 5.0: Linear Programming", link: "", poster: "" }
+      ]
+    },
+
+    math_c: {
+      name: "Applied Mathematics - C",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Integral Calculus and its Applications",
+          topics: [
+            { name: "1.1 Concept & definition of integration", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Standard integration rules & formulas", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Substitution, by parts & partial fraction", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Applications: area and volume", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Differential Equations",
+          topics: [
+            { name: "2.1 Order & degree of differential equations", yt: "", pdf: "", poster: "" },
+            { name: "2.2 First order & variable separable", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Homogeneous, linear & Bernoulli ODEs", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Second order homogeneous linear ODEs", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Numerical Solution of Nonlinear Equations",
+          topics: [
+            { name: "3.1 Algebraic & transcendental equations", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Iterative methods", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Newton-Raphson method", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Bakhshali square root method (IKS)", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Complex Numbers and Laplace Transform",
+          topics: [
+            { name: "4.1 Complex numbers & algebra", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Laplace transform of standard functions", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Laplace properties & shifting", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Inverse Laplace by partial fractions", yt: "", pdf: "", poster: "" },
+            { name: "4.5 Laplace in differential equations", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Fourier Series and Fourier Transform",
+          topics: [
+            { name: "5.1 Periodic & non-periodic functions", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Fourier series", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Fourier transforms", yt: "", pdf: "", poster: "" },
+            { name: "5.4 Fourier transform of simple functions", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Applied Mathematics - C PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Applied Mathematics - C PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Applied Mathematics - C All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Integral Calculus and its Applications", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Differential Equations", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Numerical Solution of Nonlinear Equations", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Complex Numbers and Laplace Transform", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Fourier Series and Fourier Transform", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Applied Mathematics - C All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Integral Calculus and its Applications", link: "", poster: "" },
+        { name: "Unit - 2.0: Differential Equations", link: "", poster: "" },
+        { name: "Unit - 3.0: Numerical Solution of Nonlinear Equations", link: "", poster: "" },
+        { name: "Unit - 4.0: Complex Numbers and Laplace Transform", link: "", poster: "" },
+        { name: "Unit - 5.0: Fourier Series and Fourier Transform", link: "", poster: "" }
+      ]
+    },
+
+    comm: {
+      name: "Communication Skills (English)",
+      sylPdf: "",
+      units: [
+        {
+          title: "Part - A • Unit - 1.0: Communication",
+          topics: [
+            { name: "1.1 Role, elements & stages", yt: "", pdf: "", poster: "" },
+            { name: "1.2 7 Cs, barriers & IKS case studies", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Part - A • Unit - 2.0: Types of Communication",
+          topics: [
+            { name: "2.1 Formal, informal, verbal & non-verbal", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Interpersonal, group & Geeta cases", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Part - A • Unit - 3.0: Reading Comprehension",
+          topics: [
+            { name: "3.1 Prose lessons (1 to 4)", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Poetry lessons (5 to 8)", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Part - A • Unit - 4.0: Vocabulary and Grammar",
+          topics: [
+            { name: "4.1 Word formation, synonyms & jargons", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Parts of speech, tense, voice & tags", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Part - A • Unit - 5.0: Professional Writing",
+          topics: [
+            { name: "5.1 Precis, letters & applications", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Emails, notices, memos & reports", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Part - B • Unit - 1.0: सम्प्रेषण सिद्धान्त एवं व्यवहार",
+          topics: [
+            { name: "1.1 सम्प्रेषण परिचय, प्रक्रिया व प्रकार", yt: "", pdf: "", poster: "" },
+            { name: "1.2 सिद्धांत, व्यवधान व गीता संवाद", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Part - B • Unit - 2.0: व्यावसायिक उत्कृष्टता हेतु व्यवहार कौशल",
+          topics: [
+            { name: "2.1 व्यवहार कौशल, जीवन कौशल व संवाद", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Part - B • Unit - 3.0: पाठ-बोध: शब्दावली परिवर्धन एवं व्याकरण",
+          topics: [
+            { name: "3.1 गद्य व पद्य पाठ सारांश/भावार्थ", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Part - B • Unit - 4.0: शब्दावली एवं व्याकरण",
+          topics: [
+            { name: "4.1 सामान्य/प्रशासनिक शब्दावली व व्याकरण", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Part - B • Unit - 5.0: लेखन कौशल",
+          topics: [
+            { name: "5.1 सार-लेखन, पत्र व प्रारूप लेखन", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Communication Skills (English) PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Communication Skills (English) PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Communication Skills (English) All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Part - A • Unit - 1.0: Communication", pdf: "", poster: "" },
+        { name: "Part - A • Unit - 2.0: Types of Communication", pdf: "", poster: "" },
+        { name: "Part - A • Unit - 3.0: Reading Comprehension", pdf: "", poster: "" },
+        { name: "Part - A • Unit - 4.0: Vocabulary and Grammar", pdf: "", poster: "" },
+        { name: "Part - A • Unit - 5.0: Professional Writing", pdf: "", poster: "" },
+        { name: "Part - B • Unit - 1.0: सम्प्रेषण सिद्धान्त एवं व्यवहार", pdf: "", poster: "" },
+        { name: "Part - B • Unit - 2.0: व्यावसायिक उत्कृष्टता हेतु व्यवहार कौशल", pdf: "", poster: "" },
+        { name: "Part - B • Unit - 3.0: पाठ-बोध: शब्दावली परिवर्धन एवं व्याकरण", pdf: "", poster: "" },
+        { name: "Part - B • Unit - 4.0: शब्दावली एवं व्याकरण", pdf: "", poster: "" },
+        { name: "Part - B • Unit - 5.0: लेखन कौशल", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Communication Skills (English) All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Part - A • Unit - 1.0: Communication", link: "", poster: "" },
+        { name: "Part - A • Unit - 2.0: Types of Communication", link: "", poster: "" },
+        { name: "Part - A • Unit - 3.0: Reading Comprehension", link: "", poster: "" },
+        { name: "Part - A • Unit - 4.0: Vocabulary and Grammar", link: "", poster: "" },
+        { name: "Part - A • Unit - 5.0: Professional Writing", link: "", poster: "" },
+        { name: "Part - B • Unit - 1.0: सम्प्रेषण सिद्धान्त एवं व्यवहार", link: "", poster: "" },
+        { name: "Part - B • Unit - 2.0: व्यावसायिक उत्कृष्टता हेतु व्यवहार कौशल", link: "", poster: "" },
+        { name: "Part - B • Unit - 3.0: पाठ-बोध: शब्दावली परिवर्धन एवं व्याकरण", link: "", poster: "" },
+        { name: "Part - B • Unit - 4.0: शब्दावली एवं व्याकरण", link: "", poster: "" },
+        { name: "Part - B • Unit - 5.0: लेखन कौशल", link: "", poster: "" }
+      ]
+    },
+
+    mech_en: {
+      name: "Engg. Mechanics",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Mechanics and Force System",
+          topics: [
+            { name: "1.1 Mechanics, statics & dynamics", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Space, time, mass & rigid body", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Scalars, vectors & SI units", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Force effects, transmissibility & systems", yt: "", pdf: "", poster: "" },
+            { name: "1.5 Resolution, moment & Varignon's theorem", yt: "", pdf: "", poster: "" },
+            { name: "1.6 Analytical composition of forces", yt: "", pdf: "", poster: "" },
+            { name: "1.7 Graphic statics & graphical resultant", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Static Equilibrium",
+          topics: [
+            { name: "2.1 Equilibrium, equilibrant & FBD", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Analytical equilibrium conditions", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Lami's theorem", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Beams, supports & loads", yt: "", pdf: "", poster: "" },
+            { name: "2.5 Cantilever & overhang beam reactions", yt: "", pdf: "", poster: "" },
+            { name: "2.6 Simply supported beam reactions", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Friction",
+          topics: [
+            { name: "3.1 Laws of friction & angle of repose", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Equilibrium on horizontal plane", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Equilibrium on inclined plane", yt: "", pdf: "", poster: "" },
+            { name: "3.4 FBD of ladder in friction", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Centroid, Centre of Gravity and Moment of Inertia",
+          topics: [
+            { name: "4.1 Centroid & centre of gravity basics", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Centroid of plane figures", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Centroid of composite & perforated sections", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Centre of gravity of simple solids", yt: "", pdf: "", poster: "" },
+            { name: "4.5 Centre of gravity of composite solids", yt: "", pdf: "", poster: "" },
+            { name: "4.6 Moment of inertia & standard sections", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Simple Lifting Machine",
+          topics: [
+            { name: "5.1 Lifting machine, load, effort & MA", yt: "", pdf: "", poster: "" },
+            { name: "5.2 VR, efficiency & reversibility", yt: "", pdf: "", poster: "" },
+            { name: "5.3 VR of winch, jack & pulley blocks", yt: "", pdf: "", poster: "" },
+            { name: "5.4 Load vs effort, MA & efficiency graphs", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Engg. Mechanics PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Engg. Mechanics PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Engg. Mechanics All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Mechanics and Force System", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Static Equilibrium", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Friction", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Centroid, Centre of Gravity and Moment of Inertia", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Simple Lifting Machine", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Engg. Mechanics All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Mechanics and Force System", link: "", poster: "" },
+        { name: "Unit - 2.0: Static Equilibrium", link: "", poster: "" },
+        { name: "Unit - 3.0: Friction", link: "", poster: "" },
+        { name: "Unit - 4.0: Centroid, Centre of Gravity and Moment of Inertia", link: "", poster: "" },
+        { name: "Unit - 5.0: Simple Lifting Machine", link: "", poster: "" }
+      ]
+    },
+
+    feee: {
+      name: "Fundamentals of Electrical and Electronic Engg.",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Basic Electrical Parameters and Concepts",
+          topics: [
+            { name: "1.1 Charge, current, AC/DC & sources", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Potential, EMF & voltage sources", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Resistors & series/parallel networks", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Current effects, power & energy", yt: "", pdf: "", poster: "" },
+            { name: "1.5 Capacitors & stored energy", yt: "", pdf: "", poster: "" },
+            { name: "1.6 Inductors, reactance & applications", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Fundamentals of D.C. and A.C. Circuits",
+          topics: [
+            { name: "2.1 AC vs DC power & waveforms", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Ohm's law, KCL & KVL", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Circuit elements & classifications", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Node, branch, loop & mesh", yt: "", pdf: "", poster: "" },
+            { name: "2.5 AC terms: RMS, avg, form & PF", yt: "", pdf: "", poster: "" },
+            { name: "2.6 Phasors & polar-rectangular form", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Magnetic Circuits and Electromagnetic Induction",
+          topics: [
+            { name: "3.1 Flux, MMF, field & reluctance", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Leakage flux & leakage factor", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Hysteresis & hysteresis loop", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Magnetization (B-H) curve", yt: "", pdf: "", poster: "" },
+            { name: "3.5 Electric vs magnetic analogy", yt: "", pdf: "", poster: "" },
+            { name: "3.6 Static & dynamic induced EMF", yt: "", pdf: "", poster: "" },
+            { name: "3.7 Faraday's laws of induction", yt: "", pdf: "", poster: "" },
+            { name: "3.8 Lenz, Fleming & Ampere's laws", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Basic Electronic Components",
+          topics: [
+            { name: "4.1 Semiconductors & energy bands", yt: "", pdf: "", poster: "" },
+            { name: "4.2 PN junction diode & biasing", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Bipolar Junction Transistor (BJT)", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Field Effect Transistor (FET)", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Overview of Digital Electronics",
+          topics: [
+            { name: "5.1 Number systems & conversions", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Boolean algebra & De Morgan's law", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Logic gates & Boolean expressions", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Fundamentals of Electrical & Electronic Engg. PYQ 1", pdf: "", poster: "" },
+        { name: "Fundamentals of Electrical & Electronic Engg. PYQ 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Fundamentals of Electrical & Electronic Engg. All Imp Q", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Basic Electrical Parameters and Concepts", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Fundamentals of D.C. and A.C. Circuits", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Magnetic Circuits and Electromagnetic Induction", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Basic Electronic Components", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Overview of Digital Electronics", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Fundamentals of Electrical & Electronic Engg. Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Basic Electrical Parameters and Concepts", link: "", poster: "" },
+        { name: "Unit - 2.0: Fundamentals of D.C. and A.C. Circuits", link: "", poster: "" },
+        { name: "Unit - 3.0: Magnetic Circuits and Electromagnetic Induction", link: "", poster: "" },
+        { name: "Unit - 4.0: Basic Electronic Components", link: "", poster: "" },
+        { name: "Unit - 5.0: Overview of Digital Electronics", link: "", poster: "" }
+      ]
+    },
+
+    ai: {
+      name: "Introduction to Artificial Intelligence",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Introduction to IT Systems and Digital Technologies",
+          topics: [
+            { name: "1.1 Digital systems, internet & search", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Hardware, OS, cloud & security", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Fundamentals of Artificial Intelligence",
+          topics: [
+            { name: "2.1 AI intro, ML, ANN & deep learning", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Data types, patterns & AI limits", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Core AI Applications - Computer Vision & NLP",
+          topics: [
+            { name: "3.1 Computer vision, pixels & detection", yt: "", pdf: "", poster: "" },
+            { name: "3.2 OCR & NLP tokenization", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Conversational AI and Generative Systems",
+          topics: [
+            { name: "4.1 Chatbots, LLMs & prompt engineering", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Generative design, risks & ethics", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Programming Logic & Computational Thinking using Python",
+          topics: [
+            { name: "5.1 Flowcharts, variables, operators & I/O", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Conditions, loops & Python lists", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Introduction to Artificial Intelligence PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Introduction to Artificial Intelligence PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Introduction to Artificial Intelligence All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Introduction to IT Systems and Digital Technologies", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Fundamentals of Artificial Intelligence", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Core AI Applications - Computer Vision & NLP", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Conversational AI and Generative Systems", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Programming Logic & Computational Thinking using Python", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Introduction to Artificial Intelligence All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Introduction to IT Systems and Digital Technologies", link: "", poster: "" },
+        { name: "Unit - 2.0: Fundamentals of Artificial Intelligence", link: "", poster: "" },
+        { name: "Unit - 3.0: Core AI Applications - Computer Vision & NLP", link: "", poster: "" },
+        { name: "Unit - 4.0: Conversational AI and Generative Systems", link: "", poster: "" },
+        { name: "Unit - 5.0: Programming Logic & Computational Thinking using Python", link: "", poster: "" }
+      ]
+    },
+
+    c_prog: {
+      name: "Programming with C",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Program Logic Development",
+          topics: [
+            { name: "1.1 Algorithms & pseudo-code", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Algorithmic problems", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Flowcharts & symbols", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Basics of C Programming",
+          topics: [
+            { name: "2.1 C intro & program structure", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Data types, operators & casting", yt: "", pdf: "", poster: "" },
+            { name: "2.3 printf(), scanf() & comments", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Decision Making and Branching",
+          topics: [
+            { name: "3.1 if, if-else, ladder & switch", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Loops, goto, break & continue", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Array and Structure",
+          topics: [
+            { name: "4.1 1D & 2D arrays", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Character arrays & strings", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Structures, typedef & enum", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Concept and Need of Functions",
+          topics: [
+            { name: "5.1 Library functions", yt: "", pdf: "", poster: "" },
+            { name: "5.2 User-defined functions & passing", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Recursive functions", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 6.0: Pointers",
+          topics: [
+            { name: "6.1 Pointer basics & arithmetic", yt: "", pdf: "", poster: "" },
+            { name: "6.2 Pointers with arrays, funcs & structs", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Programming with C PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Programming with C PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Programming with C All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Program Logic Development", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Basics of C Programming", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Decision Making and Branching", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Array and Structure", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Concept and Need of Functions", pdf: "", poster: "" },
+        { name: "Unit - 6.0: Pointers", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Programming with C All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Program Logic Development", link: "", poster: "" },
+        { name: "Unit - 2.0: Basics of C Programming", link: "", poster: "" },
+        { name: "Unit - 3.0: Decision Making and Branching", link: "", poster: "" },
+        { name: "Unit - 4.0: Array and Structure", link: "", poster: "" },
+        { name: "Unit - 5.0: Concept and Need of Functions", link: "", poster: "" },
+        { name: "Unit - 6.0: Pointers", link: "", poster: "" }
+      ]
+    },
+
+    web_tech: {
+      name: "Web Technology",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Fundamentals of World Wide Web (www) and HTML",
+          topics: [
+            { name: "1.1 HTML structure, head, body & meta", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Block-level HTML tags", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Text-level tags & special chars", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Ordered, unordered & nested lists", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: URL, Image, Table and Frame in HTML",
+          topics: [
+            { name: "2.1 URLs & anchor tag linking", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Images, colors & backgrounds", yt: "", pdf: "", poster: "" },
+            { name: "2.3 HTML tables & attributes", yt: "", pdf: "", poster: "" },
+            { name: "2.4 HTML frames & frameset", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Cascading Style Sheets",
+          topics: [
+            { name: "3.1 CSS types, linking & selectors", yt: "", pdf: "", poster: "" },
+            { name: "3.2 CSS properties, gradients & layout", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Basic JavaScript",
+          topics: [
+            { name: "4.1 JS basics, operators & pop-ups", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Conditions, loops & JS arrays", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Java Script Function, Objects and Events",
+          topics: [
+            { name: "5.1 JS functions & built-in objects", yt: "", pdf: "", poster: "" },
+            { name: "5.2 JS events & error handling", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Web Technology PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Web Technology PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Web Technology All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Fundamentals of World Wide Web (www) and HTML", pdf: "", poster: "" },
+        { name: "Unit - 2.0: URL, Image, Table and Frame in HTML", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Cascading Style Sheets", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Basic JavaScript", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Java Script Function, Objects and Events", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Web Technology All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Fundamentals of World Wide Web (www) and HTML", link: "", poster: "" },
+        { name: "Unit - 2.0: URL, Image, Table and Frame in HTML", link: "", poster: "" },
+        { name: "Unit - 3.0: Cascading Style Sheets", link: "", poster: "" },
+        { name: "Unit - 4.0: Basic JavaScript", link: "", poster: "" },
+        { name: "Unit - 5.0: Java Script Function, Objects and Events", link: "", poster: "" }
+      ]
+    },
+
+    ecm: {
+      name: "Electric Circuits and Machines",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Basics of Electrical Circuits",
+          topics: [
+            { name: "1.1 R, L & C basics", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Ohm's law", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Network element types", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Lumped/distributed & circuit states", yt: "", pdf: "", poster: "" },
+            { name: "1.5 Star-delta & source transform", yt: "", pdf: "", poster: "" },
+            { name: "1.6 KVL & KCL", yt: "", pdf: "", poster: "" },
+            { name: "1.7 Mesh & nodal analysis", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Network Theorems",
+          topics: [
+            { name: "2.1 Superposition theorem", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Thevenin's theorem", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Norton's theorem", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Maximum power transfer theorem", yt: "", pdf: "", poster: "" },
+            { name: "2.5 Reciprocity theorem", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: AC Circuit and Transient Analysis",
+          topics: [
+            { name: "3.1 1st & 2nd order RLC equations", yt: "", pdf: "", poster: "" },
+            { name: "3.2 AC analysis & RLC resonance", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Transient & steady-state response", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Two Port Network",
+          topics: [
+            { name: "4.1 Terminals & ports", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Z, Y, ABCD & h parameters", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Reciprocity & symmetry conditions", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Graph theory & incidence matrix", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Basics of Electrical Machines",
+          topics: [
+            { name: "5.1 1-ph & 3-ph transformers", yt: "", pdf: "", poster: "" },
+            { name: "5.2 EMF & voltage/current ratios", yt: "", pdf: "", poster: "" },
+            { name: "5.3 3-ph transformer applications", yt: "", pdf: "", poster: "" },
+            { name: "5.4 DC motors & types", yt: "", pdf: "", poster: "" },
+            { name: "5.5 1-ph & 3-ph induction motors", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Electric Circuits and Machines PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Electric Circuits and Machines PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Electric Circuits and Machines All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Basics of Electrical Circuits", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Network Theorems", pdf: "", poster: "" },
+        { name: "Unit - 3.0: AC Circuit and Transient Analysis", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Two Port Network", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Basics of Electrical Machines", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Electric Circuits and Machines All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Basics of Electrical Circuits", link: "", poster: "" },
+        { name: "Unit - 2.0: Network Theorems", link: "", poster: "" },
+        { name: "Unit - 3.0: AC Circuit and Transient Analysis", link: "", poster: "" },
+        { name: "Unit - 4.0: Two Port Network", link: "", poster: "" },
+        { name: "Unit - 5.0: Basics of Electrical Machines", link: "", poster: "" }
+      ]
+    },
+
+    basic_elx: {
+      name: "Basic Electronics Engg.",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Semiconductor Physics",
+          topics: [
+            { name: "1.1 Materials & energy bands", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Intrinsic, extrinsic, N & P types", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Temperature effect on SC", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Mobility, drift & conductivity", yt: "", pdf: "", poster: "" },
+            { name: "1.5 E-waste & environmental impact", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Semiconductor Diodes",
+          topics: [
+            { name: "2.1 PN junction diode, bias & V-I", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Zener diode & voltage regulator", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Applications of Diode",
+          topics: [
+            { name: "3.1 Half-wave rectifier", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Full-wave & bridge rectifiers", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Rectifiers with C, LC & CLC filters", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Clipper & clamper circuits", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Special Types of Diodes",
+          topics: [
+            { name: "4.1 LED, laser, varactor, tunnel & PIN", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Photodiode, Schottky & solar diode", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Bipolar Junction Transistor",
+          topics: [
+            { name: "5.1 BJT construction, symbol & types", yt: "", pdf: "", poster: "" },
+            { name: "5.2 BJT modes & NPN/PNP working", yt: "", pdf: "", poster: "" },
+            { name: "5.3 CE, CB & CC traits and gain", yt: "", pdf: "", poster: "" },
+            { name: "5.4 Current gain relations", yt: "", pdf: "", poster: "" },
+            { name: "5.5 CE, CB & CC comparison", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Basic Electronics Engg. PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Basic Electronics Engg. PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Basic Electronics Engg. All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Semiconductor Physics", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Semiconductor Diodes", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Applications of Diode", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Special Types of Diodes", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Bipolar Junction Transistor", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Basic Electronics Engg. All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Semiconductor Physics", link: "", poster: "" },
+        { name: "Unit - 2.0: Semiconductor Diodes", link: "", poster: "" },
+        { name: "Unit - 3.0: Applications of Diode", link: "", poster: "" },
+        { name: "Unit - 4.0: Special Types of Diodes", link: "", poster: "" },
+        { name: "Unit - 5.0: Bipolar Junction Transistor", link: "", poster: "" }
+      ]
+    }
+  };
+
+  const subjectCardsList = [
+    { key: "phys_a", name: "Applied Physics - A", icon: "⚛️" },
+    { key: "chem_b", name: "Applied Chemistry - B", icon: "🧪" },
+    { key: "math_a", name: "Applied Mathematics - A", icon: "📐" },
+    { key: "math_b", name: "Applied Mathematics - B", icon: "🔢" },
+    { key: "math_c", name: "Applied Mathematics - C", icon: "📊" },
+    { key: "comm", name: "Communication Skills (English)", icon: "🗣️" },
+    { key: "mech_en", name: "Engg. Mechanics", icon: "🏗️" },
+    { key: "feee", name: "Fundamentals of Electrical and Electronic Engg.", icon: "🔌" },
+    { key: "ai", name: "Introduction to Artificial Intelligence", icon: "🤖" },
+    { key: "c_prog", name: "Programming with C", icon: "💻" },
+    { key: "web_tech", name: "Web Technology", icon: "🌐" },
+    { key: "ecm", name: "Electric Circuits and Machines", icon: "⚡" },
+    { key: "basic_elx", name: "Basic Electronics Engg.", icon: "🎛️" }
+  ];
+
+  let currentSubKey = "";
+  let historyStack = [
+    { id: 'screen-main', title: '2nd Sem All Subjects', sub: 'SBTE Bihar • Complete Study Kit' }
+  ];
+
+  function renderSubjects() {
+    const container = document.getElementById('subjectsContainer');
+    let html = '';
+    subjectCardsList.forEach((sub, idx) => {
+      const colorNum = (idx % 6) + 1;
+      html += `
+        <div class="study-card" onclick="openSubject('${sub.key}')">
+          <div class="card-poster bg-${colorNum}">
+            <div class="big-icon">${sub.icon}</div>
+          </div>
+          <div class="card-title-box">
+            <div class="card-title">${sub.name}</div>
+          </div>
+          <div class="card-btn-box">
+            <div class="view-btn vbtn-${colorNum}">View</div>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+
+  function showScreen(screenId, title, sub, pushHistory = true) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+    document.getElementById('pageTitle').innerText = title;
+    document.getElementById('pageSub').innerText = sub;
+
+    if (pushHistory) {
+      historyStack.push({ id: screenId, title: title, sub: sub });
+    }
+
+    const homeBtn = document.getElementById('homeLinkBtn');
+    const backBtn = document.getElementById('backBtn');
+    if (historyStack.length > 1) {
+      homeBtn.style.display = 'none';
+      backBtn.style.display = 'inline-flex';
+    } else {
+      homeBtn.style.display = 'inline-flex';
+      backBtn.style.display = 'none';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleBack() {
+    if (historyStack.length > 1) {
+      historyStack.pop();
+      const prev = historyStack[historyStack.length - 1];
+      showScreen(prev.id, prev.title, prev.sub, false);
+    }
+  }
+
+  function openSubject(subKey) {
+    currentSubKey = subKey;
+    const sub = subjectData[subKey];
+
+    const sylBanner = document.getElementById('subSyllabusBanner');
+    document.getElementById('subSyllabusTitle').innerText = sub.name + ' Syllabus';
+    if (sub.sylPdf) {
+      sylBanner.href = sub.sylPdf;
+      sylBanner.target = '_blank';
+      sylBanner.rel = 'noopener noreferrer';
+      sylBanner.onclick = null;
+    } else {
+      sylBanner.removeAttribute('href');
+      sylBanner.onclick = showCS;
+    }
+
+    showScreen('screen-subject-menu', sub.name, 'Select Study Section');
+  }
+
+  function openUnitsList() {
+    const sub = subjectData[currentSubKey];
+    let html = '';
+    sub.units.forEach((u, index) => {
+      html += `
+        <div class="unit-row" onclick="openTopicList(${index})">
+          <div class="unit-badge">📖</div>
+          <div>${u.title}</div>
+        </div>
+      `;
+    });
+    document.getElementById('screen-units').innerHTML = html;
+    showScreen('screen-units', sub.name, 'Select Unit');
+  }
+
+  function openTopicList(unitIndex) {
+    const sub = subjectData[currentSubKey];
+    const unit = sub.units[unitIndex];
+    const colors = ['bg-t1', 'bg-t2', 'bg-t3', 'bg-t4', 'bg-t5', 'bg-t6'];
+    let html = '';
+
+    unit.topics.forEach((item, idx) => {
+      const bgClass = colors[idx % colors.length];
+      const thumbContent = item.poster ? `<img src="${item.poster}" alt="${item.name}">` : `🎬`;
+      const ytAction = item.yt ? `href="${item.yt}" target="_blank" rel="noopener noreferrer"` : `onclick="showCS()"`;
+      const pdfAction = item.pdf ? `href="${item.pdf}" target="_blank" rel="noopener noreferrer"` : `onclick="showCS()"`;
+
+      html += `
+        <div class="horiz-item">
+          <div class="horiz-top">
+            <div class="mini-16-9 ${bgClass}">${thumbContent}</div>
+            <div class="horiz-title">${item.name}</div>
+          </div>
+          <div class="horiz-btns">
+            <a ${ytAction} class="act-btn btn-yt">▶️ Watch Video</a>
+            <a ${pdfAction} class="act-btn btn-pdf">📄 View PDF</a>
+          </div>
+        </div>
+      `;
+    });
+
+    document.getElementById('listContainer').innerHTML = html;
+    showScreen('screen-list', unit.title, 'Video Lectures & PDF Notes');
+  }
+
+  function buildDirectCard(item, idx, badgeText, iconChar, linkField, openNewTab) {
+    const colors = ['bg-t1', 'bg-t2', 'bg-t3', 'bg-t4', 'bg-t5', 'bg-t6'];
+    const bgClass = colors[idx % colors.length];
+    const url = item[linkField];
+
+    const posterContent = item.poster
+      ? `<img src="${item.poster}" alt="${item.name}">`
+      : `<div style="font-size:28px; line-height:1;">${iconChar}</div><div class="poster-lg-tag">${badgeText}</div>`;
+
+    const actionAttr = url
+      ? (openNewTab ? `href="${url}" target="_blank" rel="noopener noreferrer"` : `href="${url}" target="_blank" rel="noopener noreferrer"`)
+      : `onclick="showCS()"`;
+
+    return `
+      <a ${actionAttr} class="direct-card">
+        <div class="poster-lg-box ${bgClass}">${posterContent}</div>
+        <div class="horiz-title">${item.name}</div>
+      </a>
+    `;
+  }
+
+  function openResourceList(type) {
+    const sub = subjectData[currentSubKey];
+    let html = '';
+
+    if (type === 'pyq') {
+      sub.pyq.forEach((item, idx) => {
+        html += buildDirectCard(item, idx, 'PDF', '📄', 'pdf', false);
+      });
+      document.getElementById('listContainer').innerHTML = html;
+      showScreen('screen-list', sub.name, 'Previous Year Questions (PYQ)');
+
+    } else if (type === 'imp') {
+      html += `<div class="sec-head">⭐ All Units Important Questions</div>`;
+      sub.impFull.forEach((item, idx) => {
+        html += buildDirectCard(item, idx, 'PDF', '📄', 'pdf', false);
+      });
+
+      html += `<div class="sec-head">📚 Unit-Wise Important Questions</div>`;
+      sub.impUnits.forEach((item, idx) => {
+        html += buildDirectCard(item, idx + 1, 'PDF', '📄', 'pdf', false);
+      });
+
+      document.getElementById('listContainer').innerHTML = html;
+      showScreen('screen-list', sub.name, 'Important Questions');
+
+    } else if (type === 'test') {
+      html += `<div class="sec-head">🏆 All Units Test Series</div>`;
+      sub.testFull.forEach((item, idx) => {
+        html += buildDirectCard(item, idx, 'TEST', '📝', 'link', true);
+      });
+
+      html += `<div class="sec-head">📖 Unit-Wise Test Series</div>`;
+      sub.testUnits.forEach((item, idx) => {
+        html += buildDirectCard(item, idx + 1, 'TEST', '📝', 'link', true);
+      });
+
+      document.getElementById('listContainer').innerHTML = html;
+      showScreen('screen-list', sub.name, 'Test Series');
+    }
+  }
+
+  function openYT() {
+    window.open('https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM', '_blank', 'noopener,noreferrer');
+  }
+
+  function showCS() {
+    document.getElementById('csModal').style.display = 'flex';
+  }
+
+  function closeCS() {
+    document.getElementById('csModal').style.display = 'none';
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+
+  renderSubjects();
+</script>
+</body>
+</html>
