@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+
+  /* Top Header */
+  .ts-header {
+    background: linear-gradient(135deg, #0F294A 0%, #1E3A8A 100%);
+    color: #ffffff;
+    padding: 16px 18px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 3px solid #F59E0B;
+    box-shadow: 0 10px 22px rgba(15, 41, 74, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  }
+  .ts-title { font-size: 16.5px; font-weight: 900; line-height: 1.25; text-transform: uppercase; letter-spacing: 0.4px; }
+  .ts-sub { font-size: 11.5px; color: #FACC15; font-weight: 700; margin-top: 3px; }
+  .ts-home-btn {
+    background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
+    color: #0F294A;
+    text-decoration: none;
+    padding: 9px 14px;
+    border-radius: 13px;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 5px 12px rgba(217, 119, 6, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.55), inset 0 -2px 0 rgba(120, 53, 15, 0.35);
+    transition: transform 0.14s ease;
+  }
+  .ts-home-btn:active { transform: translateY(2px) scale(0.96); }
+
+  /* 2-Column Grid */
+  .ts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    width: 100%;
+    background: transparent !important;
+  }
+
+  /* Clean 3D Card (No Corner Circles) */
+  .ts-card {
+    position: relative;
+    border-radius: 22px;
+    padding: 16px 15px 15px 15px;
+    height: 158px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #ffffff;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1.5px solid rgba(255, 255, 255, 0.48);
+    box-shadow:
+      0 12px 24px rgba(15, 41, 74, 0.24),
+      0 4px 0 rgba(0, 0, 0, 0.16),
+      inset 0 2px 3px rgba(255, 255, 255, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ts-card:active {
+    transform: translateY(3px) scale(0.97);
+    box-shadow:
+      0 5px 12px rgba(15, 41, 74, 0.22),
+      0 1px 0 rgba(0, 0, 0, 0.18),
+      inset 0 2px 4px rgba(0, 0, 0, 0.12);
+  }
+
+  /* 1. Red | 2. Blue | 3. Green | 4. Orange | 5. Pink | 6. Sky Blue */
+  .ts-c1 {
+    background: linear-gradient(145deg, #EF4444 0%, #DC2626 55%, #991B1B 100%);
+  }
+  .ts-c2 {
+    background: linear-gradient(145deg, #3B82F6 0%, #2563EB 55%, #1E40AF 100%);
+  }
+  .ts-c3 {
+    background: linear-gradient(145deg, #10B981 0%, #059669 55%, #065F46 100%);
+  }
+  .ts-c4 {
+    background: linear-gradient(145deg, #F97316 0%, #EA580C 55%, #9A3412 100%);
+  }
+  .ts-c5 {
+    background: linear-gradient(145deg, #EC4899 0%, #DB2777 55%, #9D174D 100%);
+  }
+  .ts-c6 {
+    background: linear-gradient(145deg, #38BDF8 0%, #0284C7 55%, #0369A1 100%);
+  }
+
+  .ts-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ts-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+    border-radius: 12px;
+    padding: 5px 12px;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  }
+  .ts-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #FEF08A;
+    margin-top: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+
+  .ts-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ts-mode {
+    font-size: 10.5px;
+    font-weight: 800;
+    background: rgba(15, 23, 42, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 9px;
+    border-radius: 9px;
+    letter-spacing: 0.3px;
+  }
+
+  .ts-n1 { color: #991B1B; }
+  .ts-n2 { color: #1E40AF; }
+  .ts-n3 { color: #065F46; }
+  .ts-n4 { color: #9A3412; }
+  .ts-n5 { color: #9D174D; }
+  .ts-n6 { color: #0369A1; }
+
+  .ts-num {
+    width: 54px;
+    height: 54px;
+    border-radius: 17px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 900;
+    flex-shrink: 0;
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.28),
+      0 3px 0 rgba(15, 23, 42, 0.16),
+      inset 0 2px 3px rgba(255, 255, 255, 0.95);
+  }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <div class="ts-header">
+    <div>
+      <div class="ts-title">SBTE Bihar Test Series</div>
+      <div class="ts-sub">Unit-Wise &amp; Full Mock Tests (All Semesters)</div>
+    </div>
+    <a href="./index.html" class="ts-home-btn">🏠 Home</a>
+  </div>
+
+  <div class="ts-grid">
+    <a href="./1st-semester-test-series.html" class="ts-card ts-c1">
+      <div class="ts-top">
+        <div class="ts-pill">1st Sem</div>
+        <div class="ts-label">Test Series</div>
+      </div>
+      <div class="ts-bottom">
+        <span class="ts-mode">MCQ Mock</span>
+        <div class="ts-num ts-n1">01</div>
+      </div>
+    </a>
+
+    <a href="./2nd-semester-test-series.html" class="ts-card ts-c2">
+      <div class="ts-top">
+        <div class="ts-pill">2nd Sem</div>
+        <div class="ts-label">Test Series</div>
+      </div>
+      <div class="ts-bottom">
+        <span class="ts-mode">MCQ Mock</span>
+        <div class="ts-num ts-n2">02</div>
+      </div>
+    </a>
+
+    <a href="./3rd-semester-test-series.html" class="ts-card ts-c3">
+      <div class="ts-top">
+        <div class="ts-pill">3rd Sem</div>
+        <div class="ts-label">Test Series</div>
+      </div>
+      <div class="ts-bottom">
+        <span class="ts-mode">MCQ Mock</span>
+        <div class="ts-num ts-n3">03</div>
+      </div>
+    </a>
+
+    <a href="./4th-semester-test-series.html" class="ts-card ts-c4">
+      <div class="ts-top">
+        <div class="ts-pill">4th Sem</div>
+        <div class="ts-label">Test Series</div>
+      </div>
+      <div class="ts-bottom">
+        <span class="ts-mode">MCQ Mock</span>
+        <div class="ts-num ts-n4">04</div>
+      </div>
+    </a>
+
+    <a href="./5th-semester-test-series.html" class="ts-card ts-c5">
+      <div class="ts-top">
+        <div class="ts-pill">5th Sem</div>
+        <div class="ts-label">Test Series</div>
+      </div>
+      <div class="ts-bottom">
+        <span class="ts-mode">MCQ Mock</span>
+        <div class="ts-num ts-n5">05</div>
+      </div>
+    </a>
+
+    <a href="./6th-semester-test-series.html" class="ts-card ts-c6">
+      <div class="ts-top">
+        <div class="ts-pill">6th Sem</div>
+        <div class="ts-label">Test Series</div>
+      </div>
+      <div class="ts-bottom">
+        <span class="ts-mode">MCQ Mock</span>
+        <div class="ts-num ts-n6">06</div>
+      </div>
+    </a>
+  </div>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
