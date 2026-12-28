@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+
+  /* Top Header Bar */
+  .top-bar {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #fff;
+    padding: 15px 14px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 3px solid #EA580C;
+    box-shadow: 0 5px 14px rgba(15, 41, 74, 0.2);
+  }
+  .bar-title { font-size: 15.5px; font-weight: 900; letter-spacing: 0.2px; line-height: 1.25; }
+  .bar-sub { font-size: 10.5px; color: #FACC15; font-weight: 700; margin-top: 3px; line-height: 1.3; }
+  .nav-pill-btn {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #0F294A;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-pill-btn:active { transform: scale(0.95); background: #eff6ff; }
+
+  /* 2-Column Wide Grid for Branches and Special Exam Cards */
+  .branch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  /* Special Section Header / Divider */
+  .special-section-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: #0F294A;
+    background: #E2E8F0;
+    padding: 9px 14px;
+    border-radius: 12px;
+    margin: 14px 0 10px 0;
+    border-left: 5px solid #1E40AF;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .b-card {
+    position: relative;
+    border-radius: 18px;
+    padding: 15px 12px 13px 14px;
+    min-height: 154px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 7px 15px rgba(15, 41, 74, 0.18), inset 0 1px 1px rgba(255,255,255,0.35);
+    border-bottom: 4px solid rgba(0, 0, 0, 0.24);
+    transition: transform 0.14s ease;
+    -webkit-tap-highlight-color: transparent;
+    text-decoration: none;
+  }
+  .b-card:active { transform: translateY(2px) scale(0.97); }
+  .b-card::before {
+    content: "";
+    position: absolute;
+    top: -32px;
+    left: -25px;
+    width: 155px;
+    height: 125px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.08);
+    pointer-events: none;
+  }
+
+  /* Vibrant 3D Gradients */
+  .bg-civil { background: linear-gradient(135deg, #B45309 0%, #F97316 100%); }
+  .bg-mech  { background: linear-gradient(135deg, #0369A1 0%, #06B6D4 100%); }
+  .bg-elec  { background: linear-gradient(135deg, #047857 0%, #10B981 100%); }
+  .bg-cse   { background: linear-gradient(135deg, #B91C1C 0%, #F87171 100%); }
+  .bg-ece   { background: linear-gradient(135deg, #5B21B6 0%, #8B5CF6 100%); }
+  .bg-auto  { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); }
+  .bg-spec1 { background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%); }
+  .bg-spec2 { background: linear-gradient(135deg, #BE123C 0%, #E11D48 100%); }
+
+  .b-title {
+    position: relative;
+    z-index: 2;
+    font-size: 13.5px;
+    font-weight: 900;
+    line-height: 1.25;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  }
+  .b-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+  .b-arrow { font-size: 21px; font-weight: 900; color: #ffffff; line-height: 1; padding-bottom: 2px; }
+  .b-icon-circle {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.22), inset 0 -3px 5px rgba(0, 0, 0, 0.09);
+    flex-shrink: 0;
+  }
+
+  /* STEP 2: Full-Width Poster Style Semester Cards */
+  #semView { display: none; }
+  .sem-banner {
+    border-radius: 16px;
+    padding: 15px 14px;
+    color: #ffffff;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 5px 14px rgba(15, 41, 74, 0.18);
+  }
+
+  .sem-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .poster-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    display: block;
+    box-shadow: 0 6px 16px rgba(15, 41, 74, 0.1);
+    transition: transform 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+  .poster-card:active { transform: scale(0.98); }
+
+  .poster-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    overflow: hidden;
+  }
+  .poster-media img.poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+  }
+  .pm-1 { background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); }
+  .pm-2 { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); }
+  .pm-3 { background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%); }
+  .pm-4 { background: linear-gradient(135deg, #5B21B6 0%, #8B5CF6 100%); }
+  .pm-5 { background: linear-gradient(135deg, #BE123C 0%, #F43F5E 100%); }
+  .pm-6 { background: linear-gradient(135deg, #15803D 0%, #22C55E 100%); }
+
+  .pm-icon-wrap {
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 2.5px solid rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 54px;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+  .pm-badge {
+    background: rgba(0, 0, 0, 0.3);
+    color: #FACC15;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  .poster-white-body {
+    background: #ffffff;
+    padding: 14px 16px 10px 16px;
+    text-align: left;
+  }
+  .poster-course-title {
+    font-size: 16.5px;
+    font-weight: 900;
+    color: #0F294A;
+    line-height: 1.3;
+  }
+
+  .poster-footer {
+    padding: 0 14px 14px 14px;
+    background: #ffffff;
+  }
+  .view-course-btn {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 15.5px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.4px;
+    box-shadow: 0 4px 10px rgba(15, 41, 74, 0.16);
+  }
+  .vc-1 { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+  .vc-2 { background: linear-gradient(135deg, #0D9488, #0F766E); }
+  .vc-3 { background: linear-gradient(135deg, #D97706, #B45309); }
+  .vc-4 { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+  .vc-5 { background: linear-gradient(135deg, #E11D48, #BE123C); }
+  .vc-6 { background: linear-gradient(135deg, #16A34A, #15803D); }
+
+  /* Coming Soon Popup Modal */
+  .cs-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 41, 74, 0.72); z-index: 99999;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .cs-box {
+    background: #ffffff; border-radius: 18px; padding: 20px 16px;
+    max-width: 340px; width: 100%; text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+  .cs-icon { font-size: 36px; margin-bottom: 8px; }
+  .cs-title { font-size: 16px; font-weight: 800; color: #0F294A; margin-bottom: 8px; }
+  .cs-msg { font-size: 12.5px; color: #475569; line-height: 1.55; margin-bottom: 16px; }
+  .cs-yt-btn {
+    display: block; width: 100%; background: #dc2626; color: #ffffff; text-decoration: none;
+    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 8px;
+    border: none; cursor: pointer;
+  }
+  .cs-close-btn {
+    width: 100%; background: #e2e8f0; color: #0F294A; border: none;
+    padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <!-- Main Header -->
+  <div class="top-bar">
+    <div>
+      <div class="bar-title">SBTE Bihar Diploma Courses</div>
+      <div class="bar-sub" id="headerSub">Complete Study Kit • Notes, PYQ, VVI &amp; Mock Tests</div>
+    </div>
+    <a href="./index.html" class="nav-pill-btn">← Home</a>
+  </div>
+
+  <!-- STEP 1: BRANCH SELECTION VIEW -->
+  <div id="branchView">
+    <div class="branch-grid">
+
+      <!-- 1. Civil Engineering -->
+      <div class="b-card bg-civil" onclick="openSemesters('civil')">
+        <div class="b-title">Civil<br>Engineering</div>
+        <div class="b-bottom">
+          <div class="b-arrow">➔</div>
+          <div class="b-icon-circle">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+              <path d="M24 23c-6.6 0-12 5.4-12 12 0 1.7.4 3.3 1 4.8l-2.8 2.8 3.8 3.8 2.8-2.8c1.5.6 3.1 1 4.8 1h4.8c1.7 0 3.3-.4 4.8-1l2.8 2.8 3.8-3.8-2.8-2.8c.6-1.5 1-3.1 1-4.8 0-6.6-5.4-12-12-12z" fill="#2563EB"/>
+              <circle cx="24" cy="35" r="5.2" fill="#FFFFFF"/>
+              <path d="M9 22.5C9 14.2 15.7 7.5 24 7.5s15 6.7 15 15v2.5H9v-2.5z" fill="#FACC15"/>
+              <path d="M20.5 7.8h7V24h-7V7.8z" fill="#F59E0B"/>
+              <rect x="5.5" y="23.5" width="37" height="4.2" rx="2.1" fill="#EA580C"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Mechanical Engineering -->
+      <div class="b-card bg-mech" onclick="openSemesters('mech')">
+        <div class="b-title">Mechanical<br>Engineering</div>
+        <div class="b-bottom">
+          <div class="b-arrow">➔</div>
+          <div class="b-icon-circle">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+              <path d="M28 5h-8l-1 5c-1.6.5-3.1 1.2-4.4 2.2l-4.8-2-4 6.9 3.9 3.2c-.2 1-.4 2-.4 3.1s.2 2.1.4 3.1l-3.9 3.2 4 6.9 4.8-2c1.3 1 2.8 1.7 4.4 2.2l1 5h8l1-5c1.6-.5 3.1-1.2 4.4-2.2l4.8 2 4-6.9-3.9-3.2c.2-1 .4-2 .4-3.1s-.2-2.1-.4-3.1l3.9-3.2-4-6.9-4.8 2c-1.3-1-2.8-1.7-4.4-2.2L28 5z" fill="#1E293B"/>
+              <circle cx="24" cy="24" r="11.5" fill="#FFFFFF"/>
+              <circle cx="24" cy="24" r="8.8" fill="#FACC15"/>
+              <path d="M20.2 19v10M24 19v10M27.8 19v10" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="20.2" cy="22" r="1.8" fill="#0F172A"/>
+              <circle cx="24" cy="26" r="1.8" fill="#0F172A"/>
+              <circle cx="27.8" cy="21.5" r="1.8" fill="#0F172A"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Electrical Engineering -->
+      <div class="b-card bg-elec" onclick="openSemesters('elec')">
+        <div class="b-title">Electrical<br>Engineering</div>
+        <div class="b-bottom">
+          <div class="b-arrow">➔</div>
+          <div class="b-icon-circle">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+              <path d="M14 25v-8l-4-4M19 25V11M24 25V9M29 25V11M34 25v-8l4-4" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="10" cy="13" r="2.3" fill="#F59E0B"/>
+              <circle cx="19" cy="11" r="2.3" fill="#F59E0B"/>
+              <circle cx="24" cy="9" r="2.3" fill="#F59E0B"/>
+              <circle cx="29" cy="11" r="2.3" fill="#F59E0B"/>
+              <circle cx="38" cy="13" r="2.3" fill="#F59E0B"/>
+              <rect x="8" y="25" width="29" height="16" rx="3.2" fill="#16A34A"/>
+              <rect x="37" y="29.5" width="4" height="7" rx="1.5" fill="#64748B"/>
+              <polygon points="24.5,27 18.5,33.5 23,33.5 21.5,39 27.5,32.5 23,32.5" fill="#FACC15"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Computer Science & Engineering -->
+      <div class="b-card bg-cse" onclick="openSemesters('cse')">
+        <div class="b-title">Computer Science<br>&amp; Engineering</div>
+        <div class="b-bottom">
+          <div class="b-arrow">➔</div>
+          <div class="b-icon-circle">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+              <path d="M19 36h10l2 5H17l2-5z" fill="#475569"/>
+              <rect x="13" y="40" width="22" height="3" rx="1.5" fill="#1E293B"/>
+              <rect x="5" y="8" width="38" height="28" rx="3.8" fill="#1D4ED8"/>
+              <rect x="8" y="11" width="32" height="20" rx="2" fill="#EFF6FF"/>
+              <rect x="8" y="11" width="32" height="5" fill="#0284C7"/>
+              <circle cx="11" cy="13.5" r="1.1" fill="#EF4444"/>
+              <circle cx="14" cy="13.5" r="1.1" fill="#FACC15"/>
+              <circle cx="17" cy="13.5" r="1.1" fill="#22C55E"/>
+              <path d="M15 21l-3 3 3 3M21 21l3 3-3 3" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="31" cy="24" r="5.5" fill="#F59E0B"/>
+              <circle cx="31" cy="24" r="2.3" fill="#FFFFFF"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Electronics Engineering -->
+      <div class="b-card bg-ece" onclick="openSemesters('ece')">
+        <div class="b-title">Electronics<br>Engineering</div>
+        <div class="b-bottom">
+          <div class="b-arrow">➔</div>
+          <div class="b-icon-circle">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+              <path d="M16 13V8M21 13V8M26 13V8M16 35v5M21 35v5M26 35v5M13 19H8M13 24H8M13 29H8M30 19h6l4-4M30 24h9M30 29h6l4 4" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="41" cy="14" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/>
+              <circle cx="41" cy="24" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/>
+              <circle cx="41" cy="34" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/>
+              <rect x="13" y="13" width="17" height="22" rx="3" fill="#7C3AED" stroke="#1E293B" stroke-width="2.2"/>
+              <circle cx="21.5" cy="24" r="5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Automobile Engineering -->
+      <div class="b-card bg-auto" onclick="openSemesters('auto')">
+        <div class="b-title">Automobile<br>Engineering</div>
+        <div class="b-bottom">
+          <div class="b-arrow">➔</div>
+          <div class="b-icon-circle">
+            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+              <circle cx="33" cy="16" r="9" fill="#3B82F6"/>
+              <circle cx="33" cy="16" r="3.8" fill="#FFFFFF"/>
+              <path d="M8 25l4.5-9h19l4.5 9v9h-4v-3H12v3H8v-9z" fill="#0F766E"/>
+              <path d="M14.5 18h15l2.8 5.5H11.7L14.5 18z" fill="#CCFBF1"/>
+              <rect x="9.5" y="26.5" width="3.5" height="2.2" rx="1" fill="#FACC15"/>
+              <rect x="31" y="26.5" width="3.5" height="2.2" rx="1" fill="#FACC15"/>
+              <circle cx="15" cy="34" r="4.8" fill="#0F172A"/>
+              <circle cx="15" cy="34" r="2" fill="#FACC15"/>
+              <circle cx="31" cy="34" r="4.8" fill="#0F172A"/>
+              <circle cx="31" cy="34" r="2" fill="#FACC15"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SBTE Bihar 1st & 2nd Sem All Subject Header -->
+    <div class="special-section-title">SBTE Bihar 1st &amp; 2nd Sem All Subject</div>
+
+    <!-- Two Special Exam Cards Placed in 2-Column Grid -->
+    <div class="branch-grid">
+      <!-- First Sem All Subject -->
+      <div class="b-card bg-spec1" onclick="showCS('📚', 'First Sem All Subject')">
+        <div class="b-title">First Sem All Subject</div>
+        <div class="b-bottom">
+          <div class="b-arrow">➔</div>
+          <div class="b-icon-circle" style="background: rgba(255,255,255,0.2); box-shadow: none;">
+            <span style="font-size: 28px;">📚</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Sem All Subject -->
+      <div class="b-card bg-spec2" onclick="showCS('📖', 'Second Sem All Subject')">
+        <div class="b-title">Second Sem All Subject</div>
+        <div class="b-bottom">
+          <div class="b-arrow">➔</div>
+          <div class="b-icon-circle" style="background: rgba(255,255,255,0.2); box-shadow: none;">
+            <span style="font-size: 28px;">📖</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STEP 2: 16:9 POSTER STYLE SEMESTER CARDS -->
+  <div id="semView">
+    <div id="semBanner" class="sem-banner bg-civil">
+      <div>
+        <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:#FEF08A;">Selected Branch</div>
+        <div id="selectedBranchTitle" style="font-size:15.5px; font-weight:900; margin-top:2px;">Civil Engineering</div>
+      </div>
+      <button type="button" onclick="backToBranches()" class="nav-pill-btn">← Branches</button>
+    </div>
+
+    <div class="sem-list" id="semCardsContainer"></div>
+  </div>
+
+  <!-- Coming Soon Popup Modal -->
+  <div class="cs-overlay" id="csModal" onclick="if(event.target.id==='csModal') closeCS()">
+    <div class="cs-box">
+      <div class="cs-icon" id="csIcon">⏳</div>
+      <div class="cs-title" id="csTitle">Coming Soon!</div>
+      <div class="cs-msg">
+        Study material for this section is currently being prepared and will be updated soon.<br><br>
+        Please comment on any video on our <b>YouTube Channel</b> for the <b>Notes, PYQ, or Video Lectures</b> you need, and we will try to add them to the app as soon as possible!
+      </div>
+      <button type="button" class="cs-yt-btn" onclick="openYT()">▶️ Visit YouTube Channel</button>
+      <button type="button" class="cs-close-btn" onclick="closeCS()">Close</button>
+    </div>
+  </div>
+
+<script>
+  const branchConfigs = {
+    civil: {
+      name: "Civil Engineering",
+      shortName: "Civil Engg.",
+      colorClass: "bg-civil",
+      semesters: [
+        {
+          sem: "1st Sem",
+          icon: "📐",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/Picsart_26-12-19_11-31-20-138.png",
+          link: "./civil-1st-sem.html"
+        },
+        {
+          sem: "2nd Sem",
+          icon: "🧱",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a2a8820a97d1939b9a612573.png",
+          link: "./civil-2nd-sem.html"
+        },
+        {
+          sem: "3rd Sem",
+          icon: "🧭",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_000000003e6c820a991265c815acefe8.png",
+          link: "./civil-3rd-sem.html"
+        },
+        {
+          sem: "4th Sem",
+          icon: "🌉",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000f2908210849f566c661c01c3.png",
+          link: "./civil-4th-sem.html"
+        },
+        {
+          sem: "5th Sem",
+          icon: "🏗️",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000ab44820a87638034f4cdc4c4.png",
+          link: "./civil-5th-sem.html"
+        },
+        {
+          sem: "6th Sem",
+          icon: "🏛️",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a1e88210b4f4c49be1c996c2.png",
+          link: "./civil-6th-sem.html"
+        }
+      ]
+    },
+    mech: {
+      name: "Mechanical Engineering",
+      shortName: "Mech. Engg.",
+      colorClass: "bg-mech",
+      semesters: [
+        {
+          sem: "1st Sem",
+          icon: "📏",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d3f0820aa18336b4a4415560.png",
+          link: ""
+        },
+        {
+          sem: "2nd Sem",
+          icon: "🔩",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000e384820a96bef08a0bd62ffa.png",
+          link: ""
+        },
+        { sem: "3rd Sem", icon: "⚙️", link: "" },
+        { sem: "4th Sem", icon: "🔥", link: "" },
+        { sem: "5th Sem", icon: "🛠️", link: "" },
+        { sem: "6th Sem", icon: "🏭", link: "" }
+      ]
+    },
+    elec: {
+      name: "Electrical Engineering",
+      shortName: "Electrical Engg.",
+      colorClass: "bg-elec",
+      semesters: [
+        {
+          sem: "1st Sem",
+          icon: "🔋",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000002fc820a8a3528ffda587eb4.png",
+          link: ""
+        },
+        {
+          sem: "2nd Sem",
+          icon: "💡",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000096c882109120577732408c93.png",
+          link: ""
+        },
+        { sem: "3rd Sem", icon: "⚡", link: "" },
+        { sem: "4th Sem", icon: "🧲", link: "" },
+        { sem: "5th Sem", icon: "🔌", link: "" },
+        { sem: "6th Sem", icon: "🗼", link: "" }
+      ]
+    },
+    ece: {
+      name: "Electronics Engineering",
+      shortName: "Electronics Engg.",
+      colorClass: "bg-ece",
+      semesters: [
+        {
+          sem: "1st Sem",
+          icon: "🔬",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d4688210a43b45ff7d8ae2c0.png",
+          link: ""
+        },
+        {
+          sem: "2nd Sem",
+          icon: "🎛️",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000080448210bb269aed35193655.png",
+          link: ""
+        },
+        { sem: "3rd Sem", icon: "📟", link: "" },
+        { sem: "4th Sem", icon: "📡", link: "" },
+        { sem: "5th Sem", icon: "📻", link: "" },
+        { sem: "6th Sem", icon: "🛰️", link: "" }
+      ]
+    },
+    cse: {
+      name: "Computer Science & Engineering",
+      shortName: "Computer Science & Engg.",
+      colorClass: "bg-cse",
+      semesters: [
+        {
+          sem: "1st Sem",
+          icon: "🖥️",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000dca4820aac500c8d0ec5130b.png",
+          link: ""
+        },
+        {
+          sem: "2nd Sem",
+          icon: "⌨️",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000130c8210a11bb0142b6b0f38.png",
+          link: ""
+        },
+        { sem: "3rd Sem", icon: "💻", link: "" },
+        { sem: "4th Sem", icon: "🗄️", link: "" },
+        { sem: "5th Sem", icon: "🌐", link: "" },
+        { sem: "6th Sem", icon: "🤖", link: "" }
+      ]
+    },
+    auto: {
+      name: "Automobile Engineering",
+      shortName: "Automobile Engg.",
+      colorClass: "bg-auto",
+      semesters: [
+        {
+          sem: "1st Sem",
+          icon: "🔧",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a4e8820abd18bb703daf94e0.png",
+          link: ""
+        },
+        {
+          sem: "2nd Sem",
+          icon: "🛞",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000422c82108e88e3aa7f5cc13d.png",
+          link: ""
+        },
+        { sem: "3rd Sem", icon: "⛽", link: "" },
+        { sem: "4th Sem", icon: "🚘", link: "" },
+        { sem: "5th Sem", icon: "🏎️", link: "" },
+        { sem: "6th Sem", icon: "🏁", link: "" }
+      ]
+    }
+  };
+
+  function openSemesters(branchKey) {
+    const data = branchConfigs[branchKey];
+    if (!data) return;
+
+    document.getElementById('branchView').style.display = 'none';
+    document.getElementById('semView').style.display = 'block';
+    document.getElementById('selectedBranchTitle').innerText = data.name;
+    document.getElementById('headerSub').innerText = data.shortName + ' • Select Semester';
+    document.getElementById('semBanner').className = 'sem-banner ' + data.colorClass;
+
+    let cardsHtml = '';
+    data.semesters.forEach((item, index) => {
+      const idx = index + 1;
+      const mediaContent = item.img
+        ? `<img class="poster-img" src="${item.img}" alt="${data.shortName} - ${item.sem}">`
+        : `<div class="pm-icon-wrap">${item.icon}</div><div class="pm-badge">SBTE Bihar • ${item.sem}</div>`;
+
+      const safeTitle = (data.shortName + " - " + item.sem).replace(/'/g, "\\'");
+      const cardAttr = item.link
+        ? `href="${item.link}"`
+        : `onclick="showCS('${item.icon}', '${safeTitle}')"`;
+
+      cardsHtml += `
+        <a ${cardAttr} class="poster-card">
+          <div class="poster-media pm-${idx}">
+            ${mediaContent}
+          </div>
+          <div class="poster-white-body">
+            <div class="poster-course-title">${data.shortName} - ${item.sem}</div>
+          </div>
+          <div class="poster-footer">
+            <div class="view-course-btn vc-${idx}">View Courses</div>
+          </div>
+        </a>
+      `;
+    });
+
+    document.getElementById('semCardsContainer').innerHTML = cardsHtml;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function backToBranches() {
+    document.getElementById('semView').style.display = 'none';
+    document.getElementById('branchView').style.display = 'block';
+    document.getElementById('headerSub').innerText = 'Complete Study Kit • Notes, PYQ, VVI & Mock Tests';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openYT() {
+    window.open('https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM', '_blank', 'noopener,noreferrer');
+  }
+
+  function showCS(icon, title) {
+    document.getElementById('csIcon').innerText = icon || '⏳';
+    document.getElementById('csTitle').innerText = title ? (title + ' — Coming Soon!') : 'Coming Soon!';
+    document.getElementById('csModal').style.display = 'flex';
+  }
+
+  function closeCS() {
+    document.getElementById('csModal').style.display = 'none';
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
