@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+
+  /* Top App Header */
+  .top-bar {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #fff; padding: 15px 14px; border-radius: 16px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 3px solid #EA580C;
+    box-shadow: 0 5px 14px rgba(15,41,74,0.2);
+  }
+  .bar-title { font-size: 15.5px; font-weight: 900; line-height: 1.25; }
+  .bar-sub { font-size: 11px; color: #FACC15; font-weight: 700; margin-top: 3px; }
+  .back-btn {
+    background: #ffffff; color: #0F294A; border: 1.5px solid #cbd5e1;
+    padding: 8px 13px; border-radius: 12px; font-size: 12px; font-weight: 900;
+    cursor: pointer; text-decoration: none; flex-shrink: 0; margin-left: 8px;
+    display: inline-flex; align-items: center; gap: 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .back-btn:active { transform: scale(0.95); background: #eff6ff; }
+
+  /* Screen Management */
+  .screen { display: none; flex-direction: column; gap: 11px; padding-bottom: 8px; }
+  .screen.active { display: flex; }
+
+  .sec-head {
+    font-size: 12px; font-weight: 900; text-transform: uppercase;
+    color: #0F294A; letter-spacing: 0.4px; margin: 4px 2px 0 2px;
+  }
+
+  /* Wide Official Syllabus Banner */
+  .syl-banner {
+    display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, #047857 0%, #10B981 100%);
+    color: #fff; padding: 16px 15px; border-radius: 16px; text-decoration: none;
+    box-shadow: 0 5px 12px rgba(4,120,87,0.2);
+    border-bottom: 3px solid rgba(0,0,0,0.18);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .syl-banner:active { transform: scale(0.98); }
+  .syl-icon-sq {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: rgba(255,255,255,0.22); border: 1.5px solid rgba(255,255,255,0.45);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex-shrink: 0;
+  }
+  .syl-text-main { font-size: 14.5px; font-weight: 900; line-height: 1.3; }
+
+  /* GRID 1: Subject Cards (2-Column Grid with Large Square Icons) */
+  .sub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .sub-card {
+    background: #ffffff; border: 1.5px solid #93C5FD; border-radius: 18px;
+    padding: 16px 10px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; text-decoration: none; color: #0F294A;
+    min-height: 148px; box-shadow: 0 4px 10px rgba(15,41,74,0.06); cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: transform 0.14s;
+  }
+  .sub-card:active { transform: scale(0.96); background: #eff6ff; border-color: #1E40AF; }
+  .sub-sq-icon {
+    width: 64px; height: 64px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; margin-bottom: 10px; color: #fff;
+    box-shadow: 0 4px 10px rgba(15,41,74,0.16);
+  }
+  .sb-1 { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+  .sb-2 { background: linear-gradient(135deg, #0D9488, #0F766E); }
+  .sb-3 { background: linear-gradient(135deg, #D97706, #B45309); }
+  .sb-4 { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+  .sb-5 { background: linear-gradient(135deg, #BE123C, #9F1239); }
+  .sub-only-name { font-size: 13.5px; font-weight: 900; color: #0F294A; line-height: 1.3; }
+
+  /* GRID 2: 4-Card Grid inside Subject */
+  .four-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .four-card {
+    background: #ffffff; border: 1.5px solid #93C5FD; border-radius: 18px;
+    padding: 18px 10px; text-align: center; text-decoration: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 144px; cursor: pointer;
+    box-shadow: 0 5px 12px rgba(15,41,74,0.07);
+    -webkit-tap-highlight-color: transparent; transition: transform 0.14s;
+  }
+  .four-card:active { transform: scale(0.96); background: #eff6ff; border-color: #1E40AF; }
+  .four-sq {
+    width: 60px; height: 60px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; margin-bottom: 10px; color: #fff;
+    box-shadow: 0 4px 10px rgba(15,41,74,0.15);
+  }
+  .fc-unit { background: linear-gradient(135deg, #2563EB, #1E40AF); }
+  .fc-pyq  { background: linear-gradient(135deg, #0D9488, #0F766E); }
+  .fc-imp  { background: linear-gradient(135deg, #D97706, #B45309); }
+  .fc-test { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+  .four-title { font-size: 13.5px; font-weight: 900; color: #0F294A; line-height: 1.25; }
+
+  /* FULL-WIDTH UNIT NAME ROWS */
+  .unit-row {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 15px;
+    padding: 16px 14px; display: flex; align-items: center; gap: 12px;
+    color: #0F294A; font-size: 14px; font-weight: 900; line-height: 1.35;
+    box-shadow: 0 3px 8px rgba(15,41,74,0.05); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .unit-row:active { transform: scale(0.98); background: #eff6ff; border-color: #1E40AF; }
+  .unit-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: #eff6ff; color: #1E40AF; font-size: 19px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* FULL-WIDTH HORIZONTAL CARDS */
+  .horiz-list { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+
+  /* Topic Card (With Watch Video & View PDF) */
+  .horiz-item {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px;
+    padding: 12px; box-shadow: 0 3px 8px rgba(15,41,74,0.06);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .horiz-top {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+  }
+  .mini-16-9 {
+    width: 96px; height: 54px; aspect-ratio: 16 / 9; border-radius: 11px;
+    flex-shrink: 0; overflow: hidden; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    color: #ffffff; font-size: 24px; font-weight: 900;
+    box-shadow: 0 2px 6px rgba(15,41,74,0.14);
+  }
+  .mini-16-9 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Direct Click Wide Card (For PYQ, Important Questions & Test Series) */
+  .direct-card {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px;
+    padding: 13px; box-shadow: 0 4px 10px rgba(15,41,74,0.06);
+    display: flex; align-items: center; gap: 13px;
+    text-decoration: none; color: #0F294A; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: transform 0.14s;
+  }
+  .direct-card:active { transform: scale(0.98); background: #eff6ff; border-color: #1E40AF; }
+  .poster-lg-box {
+    width: 116px; height: 66px; aspect-ratio: 16 / 9; border-radius: 12px;
+    flex-shrink: 0; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #ffffff; box-shadow: 0 3px 8px rgba(15,41,74,0.16);
+  }
+  .poster-lg-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster-lg-tag {
+    font-size: 9.5px; font-weight: 900; letter-spacing: 0.5px;
+    background: rgba(0,0,0,0.28); color: #FACC15; padding: 1px 7px;
+    border-radius: 6px; margin-top: 3px; text-transform: uppercase;
+  }
+
+  .bg-t1 { background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); }
+  .bg-t2 { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); }
+  .bg-t3 { background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%); }
+  .bg-t4 { background: linear-gradient(135deg, #5B21B6 0%, #8B5CF6 100%); }
+  .bg-t5 { background: linear-gradient(135deg, #BE123C 0%, #F43F5E 100%); }
+  .bg-t6 { background: linear-gradient(135deg, #15803D 0%, #22C55E 100%); }
+
+  .horiz-title {
+    font-size: 14px; font-weight: 800; color: #0F294A; line-height: 1.35; flex: 1;
+  }
+
+  .horiz-btns {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%;
+  }
+  .act-btn {
+    padding: 10px 8px; border-radius: 10px; font-size: 12.5px; font-weight: 900;
+    text-align: center; text-decoration: none; color: #ffffff;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    cursor: pointer; border: none; -webkit-tap-highlight-color: transparent;
+  }
+  .act-btn:active { transform: scale(0.97); }
+  .btn-yt  { background: linear-gradient(135deg, #DC2626, #B91C1C); }
+  .btn-pdf { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+
+  /* Coming Soon Popup Modal */
+  .cs-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 41, 74, 0.72); z-index: 99999;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .cs-box {
+    background: #ffffff; border-radius: 18px; padding: 20px 16px;
+    max-width: 340px; width: 100%; text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+  .cs-icon { font-size: 36px; margin-bottom: 8px; }
+  .cs-title { font-size: 16px; font-weight: 800; color: #0F294A; margin-bottom: 8px; }
+  .cs-msg { font-size: 12.5px; color: #475569; line-height: 1.55; margin-bottom: 16px; }
+  .cs-yt-btn {
+    display: block; width: 100%; background: #dc2626; color: #ffffff; text-decoration: none;
+    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 8px;
+    border: none; cursor: pointer;
+  }
+  .cs-close-btn {
+    width: 100%; background: #e2e8f0; color: #0F294A; border: none;
+    padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <!-- Dynamic Top Bar -->
+  <div class="top-bar">
+    <div>
+      <div class="bar-title" id="pageTitle">Civil Engineering • 4th Semester</div>
+      <div class="bar-sub" id="pageSub">SBTE Bihar • Complete Study Kit</div>
+    </div>
+    <a href="./index.html" class="back-btn" id="coursesLinkBtn">← Home</a>
+    <button type="button" class="back-btn" id="backBtn" style="display:none;" onclick="handleBack()">← Back</button>
+  </div>
+
+  <!-- SCREEN 1: MAIN SCREEN -->
+  <div id="screen-main" class="screen active">
+    <a class="syl-banner" onclick="showCS()">
+      <div class="syl-icon-sq">📋</div>
+      <div class="syl-text-main">Civil Engineering 4th Semester Official Syllabus</div>
+    </a>
+
+    <div class="sec-head">📚 Select Your Subject</div>
+
+    <div class="sub-grid">
+      <div class="sub-card" onclick="openSubject('adv_survey')">
+        <div class="sub-sq-icon sb-1">📡</div>
+        <div class="sub-only-name">Advance Surveying</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('tos')">
+        <div class="sub-sq-icon sb-2">🏗️</div>
+        <div class="sub-only-name">Theory of Structure</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('bpd')">
+        <div class="sub-sq-icon sb-3">📐</div>
+        <div class="sub-only-name">Building Planning and Drawing with Auto CAD</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('soil')">
+        <div class="sub-sq-icon sb-4">🪨</div>
+        <div class="sub-only-name">Soil Mechanics &amp; Foundation</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('trans')">
+        <div class="sub-sq-icon sb-5">🚆</div>
+        <div class="sub-only-name">Transportation Engg.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: SUBJECT SYLLABUS BANNER + 4 CARDS GRID -->
+  <div id="screen-subject-menu" class="screen">
+    <a id="subSyllabusBanner" class="syl-banner">
+      <div class="syl-icon-sq">📋</div>
+      <div class="syl-text-main" id="subSyllabusTitle">Advance Surveying Syllabus</div>
+    </a>
+
+    <div class="four-grid">
+      <div class="four-card" onclick="openUnitsList()">
+        <div class="four-sq fc-unit">📚</div>
+        <div class="four-title">Unit-Wise Study Material</div>
+      </div>
+
+      <div class="four-card" onclick="openResourceList('pyq')">
+        <div class="four-sq fc-pyq">📄</div>
+        <div class="four-title">PYQ Papers</div>
+      </div>
+
+      <div class="four-card" onclick="openResourceList('imp')">
+        <div class="four-sq fc-imp">⭐</div>
+        <div class="four-title">Important Questions</div>
+      </div>
+
+      <div class="four-card" onclick="openResourceList('test')">
+        <div class="four-sq fc-test">📝</div>
+        <div class="four-title">Test Series</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: FULL-WIDTH UNIT LIST -->
+  <div id="screen-units" class="screen"></div>
+
+  <!-- SCREEN 4: FULL-WIDTH LIST FOR TOPICS / PYQ / IMPORTANT Q / TEST SERIES -->
+  <div id="screen-list" class="screen">
+    <div class="horiz-list" id="listContainer"></div>
+  </div>
+
+  <!-- Coming Soon Popup Modal -->
+  <div class="cs-overlay" id="csModal" onclick="if(event.target.id==='csModal') closeCS()">
+    <div class="cs-box">
+      <div class="cs-icon">⏳</div>
+      <div class="cs-title">Coming Soon!</div>
+      <div class="cs-msg">
+        Study material for this section is currently being prepared and will be updated soon.<br><br>
+        Please comment on any video on our <b>YouTube Channel</b> for the <b>Notes, PYQ, or Video Lectures</b> you need, and we will try to add them to the app as soon as possible!
+      </div>
+      <button type="button" class="cs-yt-btn" onclick="openYT()">▶️ Visit YouTube Channel</button>
+      <button type="button" class="cs-close-btn" onclick="closeCS()">Close</button>
+    </div>
+  </div>
+
+<script>
+  const subjectData = {
+    adv_survey: {
+      name: "Advance Surveying",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Plane Table Surveying",
+          topics: [
+            { name: "1.1 Principle of plane table survey", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Equipment & accessories", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Setting & orientation methods", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Plane table survey methods", yt: "", pdf: "", poster: "" },
+            { name: "1.5 Merits & demerits", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Theodolite Surveying",
+          topics: [
+            { name: "2.1 Theodolite types, parts & terms", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Temporary adjustment of transit", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Horizontal angle measurement", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Vertical angle measurement", yt: "", pdf: "", poster: "" },
+            { name: "2.5 Traverse balancing & Gale's table", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Tacheometric Surveying and Curve Setting",
+          topics: [
+            { name: "3.1 Tacheometry & anallatic lens", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Horizontal distance formula", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Constants, stadia & limitations", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Road & railway curve types", yt: "", pdf: "", poster: "" },
+            { name: "3.5 Simple circular curve setting", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Advance Surveying Equipment's",
+          topics: [
+            { name: "4.1 EDM principle, parts & uses", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Electronic digital theodolite", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Total station & measurements", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Traversing, profile & contouring", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Remote Sensing, GPS and GIS",
+          topics: [
+            { name: "5.1 Remote sensing & civil uses", yt: "", pdf: "", poster: "" },
+            { name: "5.2 GPS instruments & working", yt: "", pdf: "", poster: "" },
+            { name: "5.3 GIS overview, parts & software", yt: "", pdf: "", poster: "" },
+            { name: "5.4 Drone surveying basics", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Advance Surveying PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Advance Surveying PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Advance Surveying All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Plane Table Surveying", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Theodolite Surveying", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Tacheometric Surveying and Curve Setting", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Advance Surveying Equipment's", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Remote Sensing, GPS and GIS", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Advance Surveying All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Plane Table Surveying", link: "", poster: "" },
+        { name: "Unit - 2.0: Theodolite Surveying", link: "", poster: "" },
+        { name: "Unit - 3.0: Tacheometric Surveying and Curve Setting", link: "", poster: "" },
+        { name: "Unit - 4.0: Advance Surveying Equipment's", link: "", poster: "" },
+        { name: "Unit - 5.0: Remote Sensing, GPS and GIS", link: "", poster: "" }
+      ]
+    },
+
+    tos: {
+      name: "Theory of Structure",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1: Direct and Bending Stresses",
+          topics: [
+            { name: "1.1 Axial & eccentric loads, stresses", yt: "", pdf: "", poster: "" },
+            { name: "1.2 No tension condition & core", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Wind pressure on columns & chimneys", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2: Slope and Deflection",
+          topics: [
+            { name: "2.1 Slope, deflection & curvature", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Double integration, Macaulay & moment area", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3: Fixed Beam",
+          topics: [
+            { name: "3.1 Fixity, continuity & superposition", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Fixed end moments (point & UDL)", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4: Continuous beam",
+          topics: [
+            { name: "4.1 Clapeyron's theorem of three moments", yt: "", pdf: "", poster: "" },
+            { name: "4.2 SFD & BMD for fixed/continuous beams", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5: Moment Distribution Method",
+          topics: [
+            { name: "5.1 MDM & sign convention", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Carry over, stiffness & distribution factor", yt: "", pdf: "", poster: "" },
+            { name: "5.3 MDM analysis & SFD/BMD", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 6: Columns",
+          topics: [
+            { name: "6.1 Column types, slenderness & terms", yt: "", pdf: "", poster: "" },
+            { name: "6.2 Euler's & Rankine's theories", yt: "", pdf: "", poster: "" },
+            { name: "6.3 Design of long & short columns", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Theory of Structure PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Theory of Structure PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Theory of Structure All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1: Direct and Bending Stresses", pdf: "", poster: "" },
+        { name: "Unit - 2: Slope and Deflection", pdf: "", poster: "" },
+        { name: "Unit - 3: Fixed Beam", pdf: "", poster: "" },
+        { name: "Unit - 4: Continuous beam", pdf: "", poster: "" },
+        { name: "Unit - 5: Moment Distribution Method", pdf: "", poster: "" },
+        { name: "Unit - 6: Columns", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Theory of Structure All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1: Direct and Bending Stresses", link: "", poster: "" },
+        { name: "Unit - 2: Slope and Deflection", link: "", poster: "" },
+        { name: "Unit - 3: Fixed Beam", link: "", poster: "" },
+        { name: "Unit - 4: Continuous beam", link: "", poster: "" },
+        { name: "Unit - 5: Moment Distribution Method", link: "", poster: "" },
+        { name: "Unit - 6: Columns", link: "", poster: "" }
+      ]
+    },
+
+    bpd: {
+      name: "Building Planning and Drawing with Auto CAD",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Conventions and Symbols",
+          topics: [
+            { name: "1.1 IS 962 symbols for materials", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Doors, windows, sanitary & electrical", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Types of lines, lettering & numerals", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Scales & drawing sheet sizes", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Planning of Building",
+          topics: [
+            { name: "2.1 Principles of building planning", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Space norms as per IS 962", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Building rules & bye-laws", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Plot, plinth, carpet area & FAR", yt: "", pdf: "", poster: "" },
+            { name: "2.5 Line plans: residential buildings", yt: "", pdf: "", poster: "" },
+            { name: "2.6 Line plans: public buildings", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Drawing of Load Bearing Structure",
+          topics: [
+            { name: "3.1 Single-storey 2BHK with staircase", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Data drawing & staircase design", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Working & foundation drawings", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Drawing of Framed Structure",
+          topics: [
+            { name: "4.1 Two-storeyed (G+1) 2BHK framed", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Data drawing & area statement", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Working drawing of framed structure", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Foundation plan of framed structure", yt: "", pdf: "", poster: "" },
+            { name: "4.5 RCC footing, column, beam & slab", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Perspective Drawing",
+          topics: [
+            { name: "5.1 Perspective terms & principles", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Two-point perspective drawing", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 6.0: Drawing with CAD",
+          topics: [
+            { name: "6.1 CAD software overview", yt: "", pdf: "", poster: "" },
+            { name: "6.2 CAD screen & coordinate systems", yt: "", pdf: "", poster: "" },
+            { name: "6.3 CAD draw commands", yt: "", pdf: "", poster: "" },
+            { name: "6.4 CAD modify commands", yt: "", pdf: "", poster: "" },
+            { name: "6.5 Entity properties", yt: "", pdf: "", poster: "" },
+            { name: "6.6 Layer command", yt: "", pdf: "", poster: "" },
+            { name: "6.7 Dimension commands", yt: "", pdf: "", poster: "" },
+            { name: "6.8 3D drawing: extrude & presspull", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Building Planning & Drawing PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Building Planning & Drawing PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Building Planning & Drawing All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Conventions and Symbols", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Planning of Building", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Drawing of Load Bearing Structure", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Drawing of Framed Structure", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Perspective Drawing", pdf: "", poster: "" },
+        { name: "Unit - 6.0: Drawing with CAD", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Building Planning & Drawing All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Conventions and Symbols", link: "", poster: "" },
+        { name: "Unit - 2.0: Planning of Building", link: "", poster: "" },
+        { name: "Unit - 3.0: Drawing of Load Bearing Structure", link: "", poster: "" },
+        { name: "Unit - 4.0: Drawing of Framed Structure", link: "", poster: "" },
+        { name: "Unit - 5.0: Perspective Drawing", link: "", poster: "" },
+        { name: "Unit - 6.0: Drawing with CAD", link: "", poster: "" }
+      ]
+    },
+
+    soil: {
+      name: "Soil Mechanics & Foundation",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Overview of Soil Mechanics",
+          topics: [
+            { name: "1.1 Soil, soil & rock mechanics", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Soil types, formation & deposition", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Rock types & soil vs rock", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Soil as construction material", yt: "", pdf: "", poster: "" },
+            { name: "1.5 Field applications of soil engg.", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Physical and Index Properties of Soil",
+          topics: [
+            { name: "2.1 Three-phase soil system", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Water content & oven drying test", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Void ratio, porosity & saturation", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Unit weights of soil mass", yt: "", pdf: "", poster: "" },
+            { name: "2.5 Core cutter & sand replacement", yt: "", pdf: "", poster: "" },
+            { name: "2.6 Specific gravity & pycnometer", yt: "", pdf: "", poster: "" },
+            { name: "2.7 Atterberg consistency limits", yt: "", pdf: "", poster: "" },
+            { name: "2.8 Liquid, plastic & shrinkage tests", yt: "", pdf: "", poster: "" },
+            { name: "2.9 Sieve analysis & grain curve", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Permeability of Soil",
+          topics: [
+            { name: "3.1 Permeability & affecting factors", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Darcy's law & permeability values", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Constant & falling head tests", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Seepage, phreatic line & flow", yt: "", pdf: "", poster: "" },
+            { name: "3.5 Flow net & its applications", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Compaction, Consolidation and Shear Strength",
+          topics: [
+            { name: "4.1 Compaction & consolidation basics", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Proctor test, OMC & MDD", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Field compaction methods", yt: "", pdf: "", poster: "" },
+            { name: "4.6 California Bearing Ratio (CBR) test", yt: "", pdf: "", poster: "" },
+            { name: "4.7 Shear failure in soil", yt: "", pdf: "", poster: "" },
+            { name: "4.8 Concept of shear strength", yt: "", pdf: "", poster: "" },
+            { name: "4.9 Cohesion & internal friction", yt: "", pdf: "", poster: "" },
+            { name: "4.10 Mohr-Coulomb failure theory", yt: "", pdf: "", poster: "" },
+            { name: "4.11 Shear strength lab tests", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Stabilization and Bearing Capacity of Soil",
+          topics: [
+            { name: "5.1 Soil stabilization & need", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Soil stabilization methods", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Bearing capacity definitions", yt: "", pdf: "", poster: "" },
+            { name: "5.4 Terzaghi's bearing capacity analysis", yt: "", pdf: "", poster: "" },
+            { name: "5.5 Water table effect on bearing", yt: "", pdf: "", poster: "" },
+            { name: "5.6 Plate load & SPT field tests", yt: "", pdf: "", poster: "" },
+            { name: "5.7 Earth pressure & Rankine's theory", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Soil Mechanics & Foundation PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Soil Mechanics & Foundation PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Soil Mechanics & Foundation All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Overview of Soil Mechanics", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Physical and Index Properties of Soil", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Permeability of Soil", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Compaction, Consolidation and Shear Strength", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Stabilization and Bearing Capacity of Soil", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Soil Mechanics & Foundation All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Overview of Soil Mechanics", link: "", poster: "" },
+        { name: "Unit - 2.0: Physical and Index Properties of Soil", link: "", poster: "" },
+        { name: "Unit - 3.0: Permeability of Soil", link: "", poster: "" },
+        { name: "Unit - 4.0: Compaction, Consolidation and Shear Strength", link: "", poster: "" },
+        { name: "Unit - 5.0: Stabilization and Bearing Capacity of Soil", link: "", poster: "" }
+      ]
+    },
+
+    trans: {
+      name: "Transportation Engg.",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Overview of Highway Engineering",
+          topics: [
+            { name: "1.1 Transportation & Indian roads", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Transport modes, road vs rail", yt: "", pdf: "", poster: "" },
+            { name: "1.3 IRC road classification", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Factors affecting road alignment", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Geometric Design of Highway",
+          topics: [
+            { name: "2.1 Need of geometric design", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Topography & physical features", yt: "", pdf: "", poster: "" },
+            { name: "2.3 IRC geometric design guidelines", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Camber, kerbs, ROW & speed", yt: "", pdf: "", poster: "" },
+            { name: "2.5 Cross-section in cutting & fill", yt: "", pdf: "", poster: "" },
+            { name: "2.6 Sight distance & factors", yt: "", pdf: "", poster: "" },
+            { name: "2.7 Super elevation & calculation", yt: "", pdf: "", poster: "" },
+            { name: "2.8 Gradient & its types", yt: "", pdf: "", poster: "" },
+            { name: "2.9 Horizontal & vertical curves", yt: "", pdf: "", poster: "" },
+            { name: "2.10 Extra widening on curves", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Highway Material and Construction Technique",
+          topics: [
+            { name: "3.1 Soil sub-grade & GI method", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Aggregates & laboratory tests", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Bitumen types, properties & tests", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Cement & concrete properties", yt: "", pdf: "", poster: "" },
+            { name: "3.5 Pavement types & components", yt: "", pdf: "", poster: "" },
+            { name: "3.6 Flexible pavement construction", yt: "", pdf: "", poster: "" },
+            { name: "3.7 Rigid pavement construction", yt: "", pdf: "", poster: "" },
+            { name: "3.8 Joints in rigid pavement", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Basics of Railway Engineering",
+          topics: [
+            { name: "4.1 Indian Railways & zones", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Ideal permanent way", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Track components & fastenings", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Rail gauges & unigauge", yt: "", pdf: "", poster: "" },
+            { name: "4.5 Rail joints: types & needs", yt: "", pdf: "", poster: "" },
+            { name: "4.6 Creep of rail & prevention", yt: "", pdf: "", poster: "" },
+            { name: "4.7 Railway alignment factors", yt: "", pdf: "", poster: "" },
+            { name: "4.8 Track cross-sections", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Track Geometrics, Construction and Maintenance",
+          topics: [
+            { name: "5.1 Track geometrics & cant", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Points, crossings & turnouts", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Railway stations & selection", yt: "", pdf: "", poster: "" },
+            { name: "5.4 Station yards & marshalling", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Transportation Engg. PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Transportation Engg. PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Transportation Engg. All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Overview of Highway Engineering", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Geometric Design of Highway", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Highway Material and Construction Technique", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Basics of Railway Engineering", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Track Geometrics, Construction and Maintenance", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Transportation Engg. All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Overview of Highway Engineering", link: "", poster: "" },
+        { name: "Unit - 2.0: Geometric Design of Highway", link: "", poster: "" },
+        { name: "Unit - 3.0: Highway Material and Construction Technique", link: "", poster: "" },
+        { name: "Unit - 4.0: Basics of Railway Engineering", link: "", poster: "" },
+        { name: "Unit - 5.0: Track Geometrics, Construction and Maintenance", link: "", poster: "" }
+      ]
+    }
+  };
+
+  let currentSubKey = "";
+  let historyStack = [
+    { id: 'screen-main', title: 'Civil Engineering • 4th Semester', sub: 'SBTE Bihar • Complete Study Kit' }
+  ];
+
+  function showScreen(screenId, title, sub, pushHistory = true) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+    document.getElementById('pageTitle').innerText = title;
+    document.getElementById('pageSub').innerText = sub;
+
+    if (pushHistory) {
+      historyStack.push({ id: screenId, title: title, sub: sub });
+    }
+
+    const coursesBtn = document.getElementById('coursesLinkBtn');
+    const backBtn = document.getElementById('backBtn');
+    if (historyStack.length > 1) {
+      coursesBtn.style.display = 'none';
+      backBtn.style.display = 'inline-flex';
+    } else {
+      coursesBtn.style.display = 'inline-flex';
+      backBtn.style.display = 'none';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleBack() {
+    if (historyStack.length > 1) {
+      historyStack.pop();
+      const prev = historyStack[historyStack.length - 1];
+      showScreen(prev.id, prev.title, prev.sub, false);
+    }
+  }
+
+  function openSubject(subKey) {
+    currentSubKey = subKey;
+    const sub = subjectData[subKey];
+
+    const sylBanner = document.getElementById('subSyllabusBanner');
+    document.getElementById('subSyllabusTitle').innerText = sub.name + ' Syllabus';
+    if (sub.sylPdf) {
+      sylBanner.href = sub.sylPdf;
+      sylBanner.target = '_blank';
+      sylBanner.rel = 'noopener noreferrer';
+      sylBanner.onclick = null;
+    } else {
+      sylBanner.removeAttribute('href');
+      sylBanner.onclick = showCS;
+    }
+
+    showScreen('screen-subject-menu', sub.name, 'Select Study Section');
+  }
+
+  function openUnitsList() {
+    const sub = subjectData[currentSubKey];
+    let html = '';
+    sub.units.forEach((u, index) => {
+      html += `
+        <div class="unit-row" onclick="openTopicList(${index})">
+          <div class="unit-badge">📖</div>
+          <div>${u.title}</div>
+        </div>
+      `;
+    });
+    document.getElementById('screen-units').innerHTML = html;
+    showScreen('screen-units', sub.name, 'Select Unit');
+  }
+
+  function openTopicList(unitIndex) {
+    const sub = subjectData[currentSubKey];
+    const unit = sub.units[unitIndex];
+    const colors = ['bg-t1', 'bg-t2', 'bg-t3', 'bg-t4', 'bg-t5', 'bg-t6'];
+    let html = '';
+
+    unit.topics.forEach((item, idx) => {
+      const bgClass = colors[idx % colors.length];
+      const thumbContent = item.poster ? `<img src="${item.poster}" alt="${item.name}">` : `🎬`;
+      const ytAction = item.yt ? `href="${item.yt}" target="_blank" rel="noopener noreferrer"` : `onclick="showCS()"`;
+      const pdfAction = item.pdf ? `href="${item.pdf}" target="_blank" rel="noopener noreferrer"` : `onclick="showCS()"`;
+
+      html += `
+        <div class="horiz-item">
+          <div class="horiz-top">
+            <div class="mini-16-9 ${bgClass}">${thumbContent}</div>
+            <div class="horiz-title">${item.name}</div>
+          </div>
+          <div class="horiz-btns">
+            <a ${ytAction} class="act-btn btn-yt">▶️ Watch Video</a>
+            <a ${pdfAction} class="act-btn btn-pdf">📄 View PDF</a>
+          </div>
+        </div>
+      `;
+    });
+
+    document.getElementById('listContainer').innerHTML = html;
+    showScreen('screen-list', unit.title, 'Video Lectures & PDF Notes');
+  }
+
+  function buildDirectCard(item, idx, badgeText, iconChar, linkField, openNewTab) {
+    const colors = ['bg-t1', 'bg-t2', 'bg-t3', 'bg-t4', 'bg-t5', 'bg-t6'];
+    const bgClass = colors[idx % colors.length];
+    const url = item[linkField];
+
+    const posterContent = item.poster
+      ? `<img src="${item.poster}" alt="${item.name}">`
+      : `<div style="font-size:28px; line-height:1;">${iconChar}</div><div class="poster-lg-tag">${badgeText}</div>`;
+
+    const actionAttr = url
+      ? (openNewTab ? `href="${url}" target="_blank" rel="noopener noreferrer"` : `href="${url}" target="_blank" rel="noopener noreferrer"`)
+      : `onclick="showCS()"`;
+
+    return `
+      <a ${actionAttr} class="direct-card">
+        <div class="poster-lg-box ${bgClass}">${posterContent}</div>
+        <div class="horiz-title">${item.name}</div>
+      </a>
+    `;
+  }
+
+  function openResourceList(type) {
+    const sub = subjectData[currentSubKey];
+    let html = '';
+
+    if (type === 'pyq') {
+      sub.pyq.forEach((item, idx) => {
+        html += buildDirectCard(item, idx, 'PDF', '📄', 'pdf', false);
+      });
+      document.getElementById('listContainer').innerHTML = html;
+      showScreen('screen-list', sub.name, 'Previous Year Questions (PYQ)');
+
+    } else if (type === 'imp') {
+      html += `<div class="sec-head">⭐ All Units Important Questions</div>`;
+      sub.impFull.forEach((item, idx) => {
+        html += buildDirectCard(item, idx, 'PDF', '📄', 'pdf', false);
+      });
+
+      html += `<div class="sec-head">📚 Unit-Wise Important Questions</div>`;
+      sub.impUnits.forEach((item, idx) => {
+        html += buildDirectCard(item, idx + 1, 'PDF', '📄', 'pdf', false);
+      });
+
+      document.getElementById('listContainer').innerHTML = html;
+      showScreen('screen-list', sub.name, 'Important Questions');
+
+    } else if (type === 'test') {
+      html += `<div class="sec-head">🏆 All Units Test Series</div>`;
+      sub.testFull.forEach((item, idx) => {
+        html += buildDirectCard(item, idx, 'TEST', '📝', 'link', true);
+      });
+
+      html += `<div class="sec-head">📖 Unit-Wise Test Series</div>`;
+      sub.testUnits.forEach((item, idx) => {
+        html += buildDirectCard(item, idx + 1, 'TEST', '📝', 'link', true);
+      });
+
+      document.getElementById('listContainer').innerHTML = html;
+      showScreen('screen-list', sub.name, 'Test Series');
+    }
+  }
+
+  function openYT() {
+    window.open('https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM', '_blank', 'noopener,noreferrer');
+  }
+
+  function showCS() {
+    document.getElementById('csModal').style.display = 'flex';
+  }
+
+  function closeCS() {
+    document.getElementById('csModal').style.display = 'none';
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
