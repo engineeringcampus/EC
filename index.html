@@ -212,14 +212,9 @@
   }
   .cs-title { font-size: 16.5px; font-weight: 800; color: #0F294A; margin-bottom: 8px; }
   .cs-msg { font-size: 12.5px; color: #475569; line-height: 1.55; margin-bottom: 16px; }
-  .cs-yt-btn {
-    display: block; width: 100%; background: #FF0000; color: #ffffff;
-    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 8px;
-    border: none; cursor: pointer;
-  }
   .cs-close-btn {
-    width: 100%; background: #e2e8f0; color: #0F294A; border: none;
-    padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    width: 100%; background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%); color: #ffffff; border: none;
+    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
   }
 </style>
 </head>
@@ -254,31 +249,31 @@
 
   <!-- 4. All 13 Large App-Style Cards -->
   <div class="grid">
-    <a href="https://sites.google.com/view/engineeringcampus/polytechnic-entrance" class="card">
+    <a href="./polytechnic-entrance.html" class="card">
       <div class="icon">🎓</div><div class="title">Polytechnic<br>Entrance</div>
     </a>
 
-    <a href="https://sites.google.com/view/engineeringcampus/diploma-courses" class="card">
+    <div class="card" onclick="showCS('📚', 'Diploma Courses', 'This section will be updated soon.')">
       <div class="icon">📚</div><div class="title">Diploma<br>Courses</div>
-    </a>
+    </div>
 
-    <a href="https://sites.google.com/view/engineeringcampus/test-series" class="card">
+    <div class="card" onclick="showCS('📝', 'Test Series', 'This section will be updated soon.')">
       <div class="icon">📝</div><div class="title">Test<br>Series</div>
-    </a>
+    </div>
 
-    <a href="https://sites.google.com/view/engineeringcampus/ebooks" class="card">
+    <a href="./ebooks.html" class="card">
       <div class="icon">📖</div><div class="title">E-Books</div>
     </a>
 
-    <a href="https://sites.google.com/view/engineeringcampus/pyq-papers" class="card">
+    <div class="card" onclick="showCS('📄', 'PYQ Papers', 'This section will be updated soon.')">
       <div class="icon">📄</div><div class="title">PYQ<br>Papers</div>
-    </a>
+    </div>
 
-    <a href="https://sites.google.com/view/engineeringcampus/all-government-polytechnic-colleges" class="card">
+    <a href="./Polytechnic-colleges.html" class="card">
       <div class="icon">🏛️</div><div class="title">Polytechnic<br>Colleges</div>
     </a>
 
-    <a href="https://sites.google.com/view/engineeringcampus/notice" id="noticeBoardCard" class="card" onclick="handleNoticeCardClick()">
+    <a href="./notices.html" id="noticeBoardCard" class="card" onclick="handleNoticeCardClick()">
       <div class="icon">
         <span id="nbRedDot" class="nb-red-dot"></span>
         <span>🔔</span>
@@ -286,15 +281,15 @@
       <div class="title">Notice<br>Board</div>
     </a>
 
-    <a href="https://sites.google.com/view/engineeringcampus/official-website" class="card">
+    <a href="./official-websites.html" class="card">
       <div class="icon">🌐</div><div class="title">Official<br>Websites</div>
     </a>
 
-    <a href="https://sites.google.com/view/engineeringcampus/raj-digital-seva-kendra" class="card">
+    <a href="./raj-digital-seva-kendra.html" class="card">
       <div class="icon csc-bg">🖥️</div><div class="title">Raj Digital<br>Seva Kendra</div><div class="sub-tag">Online Services &amp; Form Fill-Up</div>
     </a>
 
-    <a href="https://sites.google.com/view/engineeringcampus/government-job-updates" id="govJobCard" class="card" onclick="handleGovJobCardClick()">
+    <a href="./government-job-updates.html" id="govJobCard" class="card" onclick="handleGovJobCardClick()">
       <div class="icon job-bg">
         <span id="jobRedDot" class="nb-red-dot"></span>
         <span>💼</span>
@@ -302,11 +297,11 @@
       <div class="title">Government<br>Job Updates</div>
     </a>
 
-    <a href="https://sites.google.com/view/engineeringcampus/connect-with-us" class="card">
+    <a href="./connect-with-us.html" class="card">
       <div class="icon con-bg">🤝</div><div class="title">Connect<br>With Us</div>
     </a>
 
-    <a href="https://sites.google.com/view/engineeringcampus/help-support" class="card">
+    <a href="./help-support.html" class="card">
       <div class="icon">🎧</div><div class="title">Help &amp;<br>Support</div>
     </a>
 
@@ -328,7 +323,7 @@
         <span>Home</span>
       </div>
 
-      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="box-nav-item">
+      <div class="box-nav-item" onclick="showCS('🤖', 'AI Solver', 'This feature will be available soon.')">
         <div class="box-nav-svg">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
             <rect x="1" y="1" width="22" height="22" rx="7" fill="#7C3AED"/>
@@ -337,9 +332,9 @@
           </svg>
         </div>
         <span>AI Solver</span>
-      </a>
+      </div>
 
-      <div class="box-nav-item" onclick="showCS('📡', 'Live Classes', 'Interactive live doubt sessions and exam marathon classes for Bihar Polytechnic students are coming soon! Subscribe to our YouTube Channel and comment which subject live class you want first.')">
+      <div class="box-nav-item" onclick="showCS('📡', 'Live Classes', 'This feature is coming soon.')">
         <div class="box-nav-svg">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
             <rect x="1" y="1" width="22" height="22" rx="7" fill="#EF4444"/>
@@ -353,7 +348,7 @@
         <span>Live Classes</span>
       </div>
 
-      <a href="https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM" target="_blank" rel="noopener noreferrer" class="box-nav-item">
+      <a href="./connect-with-us.html" class="box-nav-item">
         <div class="box-nav-svg">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
             <rect x="1" y="3" width="22" height="18" rx="5.5" fill="#FF0000"/>
@@ -363,7 +358,7 @@
         <span>YouTube</span>
       </a>
 
-      <a href="https://whatsapp.com/channel/0029Vb7v3gu5q08cBnGgwW3Z" target="_blank" rel="noopener noreferrer" class="box-nav-item">
+      <a href="./connect-with-us.html" class="box-nav-item">
         <div class="box-nav-svg">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
             <rect x="1" y="1" width="22" height="22" rx="7" fill="#22C55E"/>
@@ -380,11 +375,8 @@
     <div class="cs-box">
       <div class="cs-icon" id="csIcon">⏳</div>
       <div class="cs-badge">Coming Soon</div>
-      <div class="cs-title" id="csTitle">Section Under Preparation</div>
-      <div class="cs-msg" id="csMsg">
-        This section is currently being prepared and will be updated soon.
-      </div>
-      <button type="button" class="cs-yt-btn" onclick="openYT()">▶️ Visit YouTube Channel &amp; Comment</button>
+      <div class="cs-title" id="csTitle">Coming Soon</div>
+      <div class="cs-msg" id="csMsg">This section will be updated soon.</div>
       <button type="button" class="cs-close-btn" onclick="closeCS()">Close</button>
     </div>
   </div>
@@ -414,10 +406,6 @@
     if (diff > 40) showSlide(idx + 1);
     if (diff < -40) showSlide(idx - 1);
   });
-
-  function openYT() {
-    window.open('https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM', '_blank', 'noopener,noreferrer');
-  }
 
   function showCS(icon, title, msg) {
     document.getElementById('csIcon').innerText = icon;
