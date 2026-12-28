@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #0F294A;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  .top-bar {
+    background: linear-gradient(145deg, #1E40AF 0%, #0F294A 65%, #172554 100%);
+    color: #ffffff;
+    padding: 14px 14px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 4px solid #EA580C;
+    box-shadow: 0 8px 18px rgba(15, 41, 74, 0.22);
+  }
+  .bar-title { font-size: 17px; font-weight: 900; line-height: 1.25; }
+  .bar-sub { font-size: 12px; color: #FACC15; font-weight: 700; margin-top: 2px; }
+
+  .home-btn {
+    background: #ffffff;
+    color: #0F294A;
+    text-decoration: none;
+    padding: 8px 13px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+    border: 1.5px solid #cbd5e1;
+    flex-shrink: 0;
+  }
+
+  .single-box {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 4px 12px rgba(15, 41, 74, 0.06);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .notice-item {
+    padding: 14px 0;
+    border-top: 1.5px solid #e2e8f0;
+  }
+  .notice-item:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  /* Left Logo Without Any Box */
+  .notice-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .notice-logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    flex-shrink: 0;
+  }
+  .notice-heading {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #0F294A;
+    line-height: 1.3;
+  }
+
+  .notice-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0F294A;
+    line-height: 1.55;
+    margin-bottom: 10px;
+    white-space: pre-line;
+  }
+
+  /* 16:9 Box: White Background + ~25% Logo Watermark Fully Fitted Without Cropping */
+  .notice-photo-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .notice-bg-watermark-logo {
+    position: relative;
+    z-index: 1;
+    max-width: 82%;
+    max-height: 82%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.25;
+    display: block;
+  }
+  .notice-photo-img {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .notice-dt-blue {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1D4ED8;
+    margin-bottom: 10px;
+  }
+
+  .pdf-full-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 12px 14px;
+    border-radius: 11px;
+    border: none;
+    background: linear-gradient(135deg, #1E40AF, #1D4ED8);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 900;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .empty-box {
+    text-align: center;
+    padding: 20px 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  /* In-App Viewer Modal (For PDF & Photo) */
+  .viewer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    z-index: 99999;
+    flex-direction: column;
+  }
+  .viewer-backdrop.open { display: flex; }
+  .viewer-bar {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #ffffff;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .viewer-title {
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .viewer-close-btn {
+    background: #ffffff;
+    color: #0F294A;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .viewer-frame {
+    width: 100%;
+    flex: 1;
+    border: none;
+    background: #f8fafc;
+  }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <div class="top-bar">
+    <div>
+      <div class="bar-title">Notice Board</div>
+      <div class="bar-sub">Engineering Campus • Latest Notices</div>
+    </div>
+    <a href="./index.html" class="home-btn">← Home</a>
+  </div>
+
+  <div class="single-box">
+    <div id="noticePageList">
+      <div class="empty-box">Loading notices...</div>
+    </div>
+  </div>
+
+  <!-- In-App Viewer for PDF & Full Photo -->
+  <div id="inAppViewer" class="viewer-backdrop">
+    <div class="viewer-bar">
+      <div id="viewerTitle" class="viewer-title">Document Viewer</div>
+      <button type="button" class="viewer-close-btn" onclick="closeInAppViewer()">← Back</button>
+    </div>
+    <iframe id="viewerFrame" class="viewer-frame" src=""></iframe>
+  </div>
+
+<script>
+  const NOTICE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz6ZSsaGfZtGMIvFR-qzZvABOoUmHKixrF4-Bl2JJzPKjXmOOnolccP90QNY3AzZn0XBw/exec";
+  const NOTICE_LOGO_URL = "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/78f831422932839b641f901d784fa7538b3e21dd/file_00000000eaa471fdbc971d9038773ad3.png";
+  const SEEN_NOTICE_COUNT_KEY = "ec_seen_notice_count";
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function extractDriveId(rawUrl) {
+    const u = String(rawUrl || "").trim();
+    if (!u) return "";
+    const m = u.match(/\/d\/([a-zA-Z0-9_-]+)/) || u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    return (m && m[1]) ? m[1] : "";
+  }
+
+  function resolvePhotoPreview(rawUrl) {
+    const u = String(rawUrl || "").trim();
+    if (!u) return "";
+    const id = extractDriveId(u);
+    if (id) {
+      return "https://drive.google.com/thumbnail?id=" + id + "&sz=w1200";
+    }
+    return u;
+  }
+
+  function resolveEmbedPreviewUrl(rawUrl) {
+    const u = String(rawUrl || "").trim();
+    if (!u) return "";
+    const id = extractDriveId(u);
+    if (id) {
+      return "https://drive.google.com/file/d/" + id + "/preview";
+    }
+    return u;
+  }
+
+  function openInAppViewer(url, title) {
+    if (!url) return;
+    document.getElementById("viewerTitle").innerText = title || "Viewer";
+    document.getElementById("viewerFrame").src = url;
+    document.getElementById("inAppViewer").classList.add("open");
+  }
+
+  function closeInAppViewer() {
+    document.getElementById("viewerFrame").src = "";
+    document.getElementById("inAppViewer").classList.remove("open");
+  }
+
+  function renderNoticePage(notices) {
+    const wrap = document.getElementById("noticePageList");
+    if (!notices || !notices.length) {
+      wrap.innerHTML = `<div class="empty-box">No notices available right now.</div>`;
+      return;
+    }
+
+    const orderedNotices = notices.slice().reverse();
+
+    wrap.innerHTML = orderedNotices.map((n, idx) => {
+      const heading = escapeHtml(n.Title || "Notice");
+      const msg = escapeHtml(n.Message || "");
+      const rawPhoto = String(n.PhotoLink || n.ImageLink || "").trim();
+      const photoPreview = resolvePhotoPreview(rawPhoto);
+      const photoEmbedUrl = resolveEmbedPreviewUrl(rawPhoto);
+      const dt = escapeHtml(n.DateTime || n.Timestamp || "");
+      const rawPdf = String(n.PdfLink || n.FileLink || "").trim();
+      const pdfEmbedUrl = resolveEmbedPreviewUrl(rawPdf);
+
+      return `
+        <div class="notice-item">
+          <div class="notice-head">
+            <img src="${escapeHtml(NOTICE_LOGO_URL)}" alt="Engineering Campus Logo" class="notice-logo" onerror="this.style.display='none'">
+            <div class="notice-heading">${heading}</div>
+          </div>
+
+          ${msg ? `<div class="notice-text">${msg}</div>` : ``}
+
+          ${photoPreview ? `
+            <div class="notice-photo-box" title="Tap to view photo" onclick="openInAppViewer('${escapeHtml(photoEmbedUrl)}', 'Notice Photo')">
+              <img src="${escapeHtml(NOTICE_LOGO_URL)}" alt="Engineering Campus Logo Watermark" class="notice-bg-watermark-logo" onerror="this.style.display='none'">
+              <img src="${escapeHtml(photoPreview)}" alt="Notice Photo" class="notice-photo-img" onerror="this.style.display='none'">
+            </div>
+          ` : ``}
+
+          ${dt ? `<div class="notice-dt-blue">${dt}</div>` : ``}
+
+          ${rawPdf ? `<button type="button" class="pdf-full-btn" onclick="openInAppViewer('${escapeHtml(pdfEmbedUrl)}', 'Notice PDF')">Open PDF</button>` : ``}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function loadNoticePage() {
+    const wrap = document.getElementById("noticePageList");
+    const cbName = "ecNoticePageCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    const script = document.createElement("script");
+
+    const timer = setTimeout(() => {
+      cleanup();
+      wrap.innerHTML = `<div class="empty-box">Unable to load notices right now. Please refresh and try again.</div>`;
+    }, 7000);
+
+    function cleanup() {
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) {}
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+
+    window[cbName] = function(res) {
+      cleanup();
+      const list = (res && res.notices) || [];
+      const total = typeof (res && res.count) === "number" ? res.count : list.length;
+      localStorage.setItem(SEEN_NOTICE_COUNT_KEY, String(total));
+      renderNoticePage(list);
+    };
+
+    script.src = `${NOTICE_WEB_APP_URL}?action=get_notices&callback=${encodeURIComponent(cbName)}`;
+    document.body.appendChild(script);
+  }
+
+  loadNoticePage();
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
