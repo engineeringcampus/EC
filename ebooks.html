@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+
+  /* Page Header */
+  .page-header {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #fff;
+    padding: 16px 14px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(15,41,74,0.2);
+    border-bottom: 3px solid #EA580C;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .page-header h1 { font-size: 16.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase; letter-spacing: 0.3px; text-align: left; }
+  .page-header p { font-size: 11px; color: #FACC15; margin: 0; font-weight: 700; text-align: left; }
+  .back-link {
+    background: #ffffff;
+    color: #0F294A;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 900;
+    border: 1.5px solid #cbd5e1;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Search Box */
+  .search-box { margin-bottom: 12px; width: 100%; }
+  .search-input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 13.5px;
+    outline: none;
+    background: #fff;
+    color: #0F294A;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(15,41,74,0.04);
+  }
+  .search-input:focus { border-color: #1E40AF; }
+
+  /* E-Book Grid Layout (Full Width) */
+  .ebook-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  /* E-Book Card */
+  .ebook-card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 14px rgba(15,41,74,0.08);
+    -webkit-tap-highlight-color: transparent;
+    width: 100%;
+  }
+
+  /* 16:9 Poster Area with Big Icon */
+  .ebook-poster-16-9 {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    overflow: hidden;
+  }
+  .bg-b1 { background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); }
+  .bg-b2 { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); }
+  .bg-b3 { background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%); }
+  .bg-b4 { background: linear-gradient(135deg, #5B21B6 0%, #8B5CF6 100%); }
+
+  /* Poster Icon */
+  .poster-icon {
+    font-size: 75px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  }
+
+  /* E-Book Body (Title) */
+  .ebook-body {
+    padding: 13px 14px 10px 14px;
+    font-size: 15px;
+    font-weight: 900;
+    color: #0F294A;
+    line-height: 1.32;
+    background: #ffffff;
+  }
+
+  /* Coming Soon Button Row */
+  .ebook-btn-row {
+    padding: 0 14px 14px 14px;
+    background: #ffffff;
+  }
+  .eb-btn-cs {
+    width: 100%;
+    padding: 11px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 900;
+    text-align: center;
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1.5px solid #cbd5e1;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <div class="page-header">
+    <div>
+      <h1>📚 SBTE Bihar Digital E-Books</h1>
+      <p>Engineering Core Subjects &amp; Study Material</p>
+    </div>
+    <a href="./index.html" class="back-link">← Home</a>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search e-books..." onkeyup="filterEbooks()">
+  </div>
+
+  <div class="ebook-container" id="ebookList"></div>
+
+<script>
+  const ebooksData = [
+    { id: 1, name: "Basic Engineering Mathematics", icon: "📐", bg: "bg-b1" },
+    { id: 2, name: "Applied Chemistry - A", icon: "🧪", bg: "bg-b2" },
+    { id: 3, name: "Applied Chemistry - B", icon: "⚗️", bg: "bg-b3" },
+    { id: 4, name: "Applied Physics - A", icon: "🔭", bg: "bg-b4" },
+    { id: 5, name: "Applied Physics - B", icon: "⚛️", bg: "bg-b1" },
+    { id: 6, name: "Introduction to Artificial Intelligence", icon: "🤖", bg: "bg-b2" },
+    { id: 7, name: "Communication Skills (English)", icon: "🗣️", bg: "bg-b3" },
+    { id: 8, name: "Engineering Mechanics", icon: "🏗️", bg: "bg-b4" },
+    { id: 9, name: "Engineering Drawing", icon: "📏", bg: "bg-b1" },
+    { id: 10, name: "Applied Mathematics - A", icon: "➕", bg: "bg-b2" },
+    { id: 11, name: "Basic Surveying", icon: "🧭", bg: "bg-b3" },
+    { id: 12, name: "Concrete Technology", icon: "🧱", bg: "bg-b4" },
+    { id: 13, name: "Strength of Material for Civil Engineering", icon: "🌉", bg: "bg-b1" },
+    { id: 14, name: "Building Construction and Material", icon: "🏢", bg: "bg-b2" },
+    { id: 15, name: "Water Resource Engineering", icon: "💧", bg: "bg-b3" },
+    { id: 16, name: "Advanced Surveying", icon: "🗺️", bg: "bg-b4" },
+    { id: 17, name: "Theory of Structure", icon: "🏛️", bg: "bg-b1" },
+    { id: 18, name: "Building Planning and Drawing with AutoCAD", icon: "📐", bg: "bg-b2" },
+    { id: 19, name: "Soil Mechanics and Foundation", icon: "⛰️", bg: "bg-b3" },
+    { id: 20, name: "Transportation Engineering", icon: "🛣️", bg: "bg-b4" }
+  ];
+
+  function renderEbooks(data) {
+    const listEl = document.getElementById('ebookList');
+    if (!data.length) {
+      listEl.innerHTML = '<div style="text-align:center;padding:24px;color:#64748b;font-weight:800;">No e-book found.</div>';
+      return;
+    }
+
+    listEl.innerHTML = data.map(ebook => {
+      return `
+        <div class="ebook-card">
+          <div class="ebook-poster-16-9 ${ebook.bg}">
+            <div class="poster-icon">${ebook.icon}</div>
+          </div>
+          <div class="ebook-body">${ebook.name}</div>
+          <div class="ebook-btn-row">
+            <div class="eb-btn-cs">⏳ Coming Soon</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function filterEbooks() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = ebooksData.filter(e => e.name.toLowerCase().includes(q));
+    renderEbooks(filtered);
+  }
+
+  renderEbooks(ebooksData);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
