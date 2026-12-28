@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 84px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  /* 1. App Top Header Bar */
+  .app-header {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    text-align: left;
+    box-shadow: 0 6px 14px rgba(15, 41, 74, 0.2);
+    border-bottom: 2.5px solid rgba(250, 204, 21, 0.55);
+  }
+  .app-title { font-size: 18px; font-weight: 800; margin: 0 0 8px 0; color: #ffffff; letter-spacing: 0.2px; }
+  .founder-badge {
+    display: inline-block;
+    background: rgba(250, 204, 21, 0.16);
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    color: #FACC15;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+
+  /* 2. Scrolling Notice Ticker */
+  .ticker {
+    background: #0F294A; color: #FACC15; padding: 8px 12px; border-radius: 11px;
+    font-size: 12px; font-weight: 600; margin-bottom: 10px; overflow: hidden; white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(15, 41, 74, 0.14);
+  }
+  .ticker span { display: inline-block; animation: scroll 28s linear infinite; }
+  @keyframes scroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+  /* 3. 16:9 6-Slide Poster Carousel */
+  .slider-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: 0 5px 14px rgba(15, 41, 74, 0.14);
+    background: #0F294A;
+    border: 1.5px solid rgba(30, 64, 175, 0.25);
+  }
+  .slides {
+    display: flex;
+    width: 600%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+  }
+  .slide {
+    width: 16.6666%;
+    height: 100%;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    display: block;
+  }
+  .dots {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 10;
+  }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(255,255,255,0.55);
+    transition: 0.3s;
+  }
+  .dot.active { background: #FACC15; width: 18px; border-radius: 4px; }
+
+  /* 4. App-Style Cards with Updated Soft Royal Blue Border */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 10px; background: transparent !important; }
+  .card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1.5px solid #93C5FD;
+    border-radius: 15px;
+    padding: 13px 5px; text-align: center; text-decoration: none; color: #0F294A;
+    box-shadow: 0 3px 8px rgba(30, 64, 175, 0.08);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card:active {
+    transform: scale(0.95);
+    background: #eff6ff;
+    border-color: #1E40AF;
+    box-shadow: 0 2px 6px rgba(30, 64, 175, 0.18);
+  }
+  .icon {
+    position: relative;
+    width: 44px; height: 44px; border-radius: 13px; background: #eff6ff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 23px; margin-bottom: 6px;
+    box-shadow: inset 0 0 0 1px rgba(30, 64, 175, 0.1);
+  }
+  .nb-red-dot {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #DC2626;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(220, 38, 38, 0.5);
+    display: none;
+    z-index: 5;
+  }
+  .title { font-size: 11.5px; font-weight: 800; line-height: 1.25; color: #0F294A; }
+  .sub-tag { font-size: 9px; font-weight: 700; color: #b45309; margin-top: 2.5px; }
+  .csc-bg { background: #fef3c7; }
+  .job-bg { background: #dcfce7; }
+  .con-bg { background: #f3e8ff; }
+  .att-bg { background: #e0f2fe; }
+
+  /* 5. Fixed Floating Rounded Box Navigation Bar */
+  .box-nav-wrap {
+    position: fixed;
+    bottom: 6px;
+    left: 0;
+    width: 100%;
+    padding: 0 8px;
+    z-index: 9999;
+    background: transparent !important;
+    pointer-events: none;
+  }
+  .box-nav {
+    pointer-events: auto;
+    background: linear-gradient(135deg, #0F294A 0%, #1E3A8A 100%);
+    border: 2px solid #3B82F6;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 9px 4px;
+    box-shadow: 0 6px 20px rgba(15, 41, 74, 0.35);
+  }
+  .box-nav-item {
+    text-decoration: none;
+    color: #E2E8F0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 9.5px;
+    font-weight: 800;
+    gap: 4px;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+    line-height: 1.1;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease;
+  }
+  .box-nav-item:active {
+    transform: scale(0.92);
+  }
+  .box-nav-item.active {
+    color: #FACC15;
+  }
+  .box-nav-svg {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 6. Dynamic Coming Soon Popup Modal */
+  .cs-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 41, 74, 0.72); z-index: 99999;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .cs-box {
+    background: #ffffff; border-radius: 18px; padding: 20px 16px;
+    max-width: 345px; width: 100%; text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+  .cs-icon { font-size: 38px; margin-bottom: 6px; }
+  .cs-badge {
+    display: inline-block; background: #fef3c7; color: #92400e;
+    font-size: 10.5px; font-weight: 800; padding: 3px 10px;
+    border-radius: 12px; margin-bottom: 6px; text-transform: uppercase;
+  }
+  .cs-title { font-size: 16.5px; font-weight: 800; color: #0F294A; margin-bottom: 8px; }
+  .cs-msg { font-size: 12.5px; color: #475569; line-height: 1.55; margin-bottom: 16px; }
+  .cs-yt-btn {
+    display: block; width: 100%; background: #FF0000; color: #ffffff;
+    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 8px;
+    border: none; cursor: pointer;
+  }
+  .cs-close-btn {
+    width: 100%; background: #e2e8f0; color: #0F294A; border: none;
+    padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <!-- 1. App Style Header -->
+  <div class="app-header">
+    <div class="app-title">Welcome to Engineering Campus 👋</div>
+    <div class="founder-badge">By - Rishu Raj</div>
+  </div>
+
+  <!-- 2. Latest Update Ticker -->
+  <div class="ticker">
+    <span>👋 Hello Future Engineer, Welcome to your learning dashboard! • Complete study hub for Bihar Polytechnic &amp; SBTE Bihar students — 📚 Free PDF Notes • 📄 Previous Year Questions (PYQ) • ⭐ VVI Important Questions • 📝 Online Test Series • 📖 E-Books • 🖥️ Raj Digital Seva Kendra (Online Services &amp; Form Fill-Up) • 📋 Diploma Attendance • 💼 Latest Government Job Updates • 🤖 AI Doubt Solver — Everything in one place!</span>
+  </div>
+
+  <!-- 3. 16:9 6-Slide Poster Carousel -->
+  <div class="slider-box" id="sliderBox">
+    <div class="slides" id="slideTrack">
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000082ac82088bad03a37e742516.png" alt="Poster 1"></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_000000004e508208827d0af4a10a254d.png" alt="Poster 2"></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/Picsart_26-11-23_07-34-15-035.png" alt="Poster 3"></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000046608208be2e8f2f811315c0.png" alt="Poster 4"></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000011308208bd8562d9181246bf.png" alt="Poster 5"></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000062708208ad4b4126ff0d0fbc.png" alt="Poster 6"></div>
+    </div>
+    <div class="dots">
+      <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+  </div>
+
+  <!-- 4. All 13 Large App-Style Cards -->
+  <div class="grid">
+    <a href="https://sites.google.com/view/engineeringcampus/polytechnic-entrance" class="card">
+      <div class="icon">🎓</div><div class="title">Polytechnic<br>Entrance</div>
+    </a>
+
+    <a href="https://sites.google.com/view/engineeringcampus/diploma-courses" class="card">
+      <div class="icon">📚</div><div class="title">Diploma<br>Courses</div>
+    </a>
+
+    <a href="https://sites.google.com/view/engineeringcampus/test-series" class="card">
+      <div class="icon">📝</div><div class="title">Test<br>Series</div>
+    </a>
+
+    <a href="https://sites.google.com/view/engineeringcampus/ebooks" class="card">
+      <div class="icon">📖</div><div class="title">E-Books</div>
+    </a>
+
+    <a href="https://sites.google.com/view/engineeringcampus/pyq-papers" class="card">
+      <div class="icon">📄</div><div class="title">PYQ<br>Papers</div>
+    </a>
+
+    <a href="https://sites.google.com/view/engineeringcampus/all-government-polytechnic-colleges" class="card">
+      <div class="icon">🏛️</div><div class="title">Polytechnic<br>Colleges</div>
+    </a>
+
+    <a href="https://sites.google.com/view/engineeringcampus/notice" id="noticeBoardCard" class="card" onclick="handleNoticeCardClick()">
+      <div class="icon">
+        <span id="nbRedDot" class="nb-red-dot"></span>
+        <span>🔔</span>
+      </div>
+      <div class="title">Notice<br>Board</div>
+    </a>
+
+    <a href="https://sites.google.com/view/engineeringcampus/official-website" class="card">
+      <div class="icon">🌐</div><div class="title">Official<br>Websites</div>
+    </a>
+
+    <a href="https://sites.google.com/view/engineeringcampus/raj-digital-seva-kendra" class="card">
+      <div class="icon csc-bg">🖥️</div><div class="title">Raj Digital<br>Seva Kendra</div><div class="sub-tag">Online Services &amp; Form Fill-Up</div>
+    </a>
+
+    <a href="https://sites.google.com/view/engineeringcampus/government-job-updates" id="govJobCard" class="card" onclick="handleGovJobCardClick()">
+      <div class="icon job-bg">
+        <span id="jobRedDot" class="nb-red-dot"></span>
+        <span>💼</span>
+      </div>
+      <div class="title">Government<br>Job Updates</div>
+    </a>
+
+    <a href="https://sites.google.com/view/engineeringcampus/connect-with-us" class="card">
+      <div class="icon con-bg">🤝</div><div class="title">Connect<br>With Us</div>
+    </a>
+
+    <a href="https://sites.google.com/view/engineeringcampus/help-support" class="card">
+      <div class="icon">🎧</div><div class="title">Help &amp;<br>Support</div>
+    </a>
+
+    <a href="https://engineeringcampus.github.io/Diploma-Attendance-/" class="card">
+      <div class="icon att-bg">📋</div><div class="title">Diploma<br>Attendance</div><div class="sub-tag">Attendance &amp; Marks</div>
+    </a>
+  </div>
+
+  <!-- 5. Fixed Floating Rounded Box Navigation Bar -->
+  <div class="box-nav-wrap">
+    <div class="box-nav">
+      <div class="box-nav-item active" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <div class="box-nav-svg">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <rect x="1" y="1" width="22" height="22" rx="7" fill="#F59E0B"/>
+            <path d="M12 5L5 11H7.5V18H11V14H13V18H16.5V11H19L12 5Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <span>Home</span>
+      </div>
+
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="box-nav-item">
+        <div class="box-nav-svg">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <rect x="1" y="1" width="22" height="22" rx="7" fill="#7C3AED"/>
+            <path d="M12 5L13.8 10.2L19 12L13.8 13.8L12 19L10.2 13.8L5 12L10.2 10.2L12 5Z" fill="#FACC15"/>
+            <circle cx="17.8" cy="6.2" r="1.4" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <span>AI Solver</span>
+      </a>
+
+      <div class="box-nav-item" onclick="showCS('📡', 'Live Classes', 'Interactive live doubt sessions and exam marathon classes for Bihar Polytechnic students are coming soon! Subscribe to our YouTube Channel and comment which subject live class you want first.')">
+        <div class="box-nav-svg">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <rect x="1" y="1" width="22" height="22" rx="7" fill="#EF4444"/>
+            <circle cx="12" cy="12" r="2.6" fill="#FACC15"/>
+            <path d="M8.5 8.5a5 5 0 0 0 0 7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M5.8 5.8a8.8 8.8 0 0 0 0 12.4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18.2 5.8a8.8 8.8 0 0 1 0 12.4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>Live Classes</span>
+      </div>
+
+      <a href="https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM" target="_blank" rel="noopener noreferrer" class="box-nav-item">
+        <div class="box-nav-svg">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <rect x="1" y="3" width="22" height="18" rx="5.5" fill="#FF0000"/>
+            <polygon points="9.8,8 16.5,12 9.8,16" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <span>YouTube</span>
+      </a>
+
+      <a href="https://whatsapp.com/channel/0029Vb7v3gu5q08cBnGgwW3Z" target="_blank" rel="noopener noreferrer" class="box-nav-item">
+        <div class="box-nav-svg">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <rect x="1" y="1" width="22" height="22" rx="7" fill="#22C55E"/>
+            <path d="M12 4.5C7.9 4.5 4.5 7.8 4.5 11.9c0 1.3.3 2.6 1 3.7L4.4 19.5l4-1c1.1.6 2.3.9 3.6.9 4.1 0 7.5-3.3 7.5-7.5S16.1 4.5 12 4.5zm4.3 10.6c-.2.5-1 1-1.5 1.1-.4.1-.9.1-1.5-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.7-1.9.9-2.1.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .5.4.2.5.7 1.7.7 1.8.1.1.1.3 0 .4-.1.2-.1.3-.3.4-.1.1-.3.3-.4.4-.1.1-.3.3-.1.5.1.2.6 1 1.3 1.6.9.8 1.7 1.1 1.9 1.2.2.1.4.1.5-.1.1-.2.6-.7.8-.9.2-.2.3-.2.5-.1.2.1 1.4.7 1.6.8.2.1.4.2.5.3.1.2.1.7-.1 1.2z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 6. Dynamic Coming Soon Popup Modal -->
+  <div class="cs-overlay" id="csModal" onclick="if(event.target.id==='csModal') closeCS()">
+    <div class="cs-box">
+      <div class="cs-icon" id="csIcon">⏳</div>
+      <div class="cs-badge">Coming Soon</div>
+      <div class="cs-title" id="csTitle">Section Under Preparation</div>
+      <div class="cs-msg" id="csMsg">
+        This section is currently being prepared and will be updated soon.
+      </div>
+      <button type="button" class="cs-yt-btn" onclick="openYT()">▶️ Visit YouTube Channel &amp; Comment</button>
+      <button type="button" class="cs-close-btn" onclick="closeCS()">Close</button>
+    </div>
+  </div>
+
+<script>
+  var idx = 0;
+  var track = document.getElementById('slideTrack');
+  var dots = document.querySelectorAll('.dot');
+  var total = 6;
+
+  function showSlide(n) {
+    idx = (n + total) % total;
+    track.style.transform = 'translateX(-' + (idx * 16.6666) + '%)';
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === idx);
+    }
+  }
+
+  setInterval(function() {
+    showSlide(idx + 1);
+  }, 3000);
+
+  var startX = 0;
+  track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; });
+  track.addEventListener('touchend', function(e) {
+    var diff = startX - e.changedTouches[0].clientX;
+    if (diff > 40) showSlide(idx + 1);
+    if (diff < -40) showSlide(idx - 1);
+  });
+
+  function openYT() {
+    window.open('https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM', '_blank', 'noopener,noreferrer');
+  }
+
+  function showCS(icon, title, msg) {
+    document.getElementById('csIcon').innerText = icon;
+    document.getElementById('csTitle').innerText = title;
+    document.getElementById('csMsg').innerText = msg;
+    document.getElementById('csModal').style.display = 'flex';
+  }
+
+  function closeCS() {
+    document.getElementById('csModal').style.display = 'none';
+  }
+
+  /* Notice Board Red Dot Only (On Bell Icon) */
+  var NOTICE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz6ZSsaGfZtGMIvFR-qzZvABOoUmHKixrF4-Bl2JJzPKjXmOOnolccP90QNY3AzZn0XBw/exec";
+  var SEEN_NOTICE_COUNT_KEY = "ec_seen_notice_count";
+  var latestNoticeCount = 0;
+
+  function updateNoticeRedDot(totalCount) {
+    latestNoticeCount = Number(totalCount || 0);
+    var dot = document.getElementById("nbRedDot");
+    if (!dot) return;
+
+    var seenCount = Number(localStorage.getItem(SEEN_NOTICE_COUNT_KEY) || "0");
+    var hasUnread = latestNoticeCount > seenCount;
+    dot.style.display = hasUnread ? "block" : "none";
+  }
+
+  function handleNoticeCardClick() {
+    localStorage.setItem(SEEN_NOTICE_COUNT_KEY, String(latestNoticeCount));
+    updateNoticeRedDot(latestNoticeCount);
+  }
+
+  function checkUnreadNotices() {
+    var cbName = "ecHomeNoticeCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    var script = document.createElement("script");
+    var timer = setTimeout(cleanup, 6500);
+
+    function cleanup() {
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) {}
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+
+    window[cbName] = function(res) {
+      cleanup();
+      var list = (res && res.notices) || [];
+      var total = typeof (res && res.count) === "number" ? res.count : list.length;
+      updateNoticeRedDot(total);
+    };
+
+    script.src = NOTICE_WEB_APP_URL + "?action=get_notices&callback=" + encodeURIComponent(cbName);
+    document.body.appendChild(script);
+  }
+
+  checkUnreadNotices();
+
+  /* Government Job Updates Red Dot Only (On Briefcase Icon) */
+  var SEEN_JOBS_COUNT_KEY = "ec_seen_jobs_count";
+  var latestJobsCount = 0;
+
+  function updateJobRedDot(totalCount) {
+    latestJobsCount = Number(totalCount || 0);
+    var dot = document.getElementById("jobRedDot");
+    if (!dot) return;
+
+    var seenCount = Number(localStorage.getItem(SEEN_JOBS_COUNT_KEY) || "0");
+    dot.style.display = latestJobsCount > seenCount ? "block" : "none";
+  }
+
+  function handleGovJobCardClick() {
+    localStorage.setItem(SEEN_JOBS_COUNT_KEY, String(latestJobsCount));
+    updateJobRedDot(latestJobsCount);
+  }
+
+  function checkUnreadJobs() {
+    var cbName = "ecHomeJobCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    var script = document.createElement("script");
+    var timer = setTimeout(cleanup, 6500);
+
+    function cleanup() {
+      clearTimeout(timer);
+      try { delete window[cbName]; } catch (e) {}
+      if (script.parentNode) script.parentNode.removeChild(script);
+    }
+
+    window[cbName] = function(res) {
+      cleanup();
+      var list = (res && res.jobs) || [];
+      var total = typeof (res && res.count) === "number" ? res.count : list.length;
+      updateJobRedDot(total);
+    };
+
+    script.src = NOTICE_WEB_APP_URL + "?action=get_jobs&callback=" + encodeURIComponent(cbName);
+    document.body.appendChild(script);
+  }
+
+  checkUnreadJobs();
+
+  /* Register PWA Service Worker */
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
