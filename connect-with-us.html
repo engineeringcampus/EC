@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+
+  /* Page Header Banner */
+  .page-header {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #ffffff;
+    padding: 18px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 22px rgba(15, 41, 74, 0.2);
+    border-bottom: 3px solid #EA580C;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .page-header h1 { font-size: 17.5px; font-weight: 900; margin: 0 0 4px 0; letter-spacing: 0.4px; text-transform: uppercase; text-align: left; }
+  .page-header p { font-size: 11.5px; color: #DBEAFE; margin: 0; font-weight: 700; text-align: left; line-height: 1.35; }
+  .back-link {
+    background: #ffffff;
+    color: #0F294A;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 900;
+    border: 1.5px solid #cbd5e1;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Social Cards Container */
+  .social-container {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  /* Individual Social Card */
+  .social-card {
+    background: #ffffff;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 18px;
+    padding: 16px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(15, 41, 74, 0.06);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .social-card:active {
+    transform: scale(0.98);
+    border-color: #1E40AF;
+    background: #F8FAFC;
+  }
+
+  .s-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .s-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.06);
+  }
+
+  .web-icon-bg { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+  .yt-icon-bg { background: #FEE2E2; color: #FF0000; border: 1px solid #FECACA; }
+  .wa-icon-bg { background: #DCFCE7; color: #25D366; border: 1px solid #BBF7D0; }
+
+  .s-info {
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .s-info h3 {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: #0F294A;
+    margin: 0 0 3px 0;
+    line-height: 1.3;
+  }
+
+  .s-info p {
+    font-size: 11.5px;
+    color: #475569;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .s-btn {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 9px 14px;
+    border-radius: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(15,41,74,0.15);
+  }
+  .web-btn { background: #1E40AF; box-shadow: 0 3px 8px rgba(30,64,175,0.28); }
+  .yt-btn { background: #FF0000; box-shadow: 0 3px 8px rgba(255,0,0,0.28); }
+  .wa-btn { background: #16A34A; box-shadow: 0 3px 8px rgba(22,163,74,0.28); }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>🤝 Connect With Us</h1>
+      <p>Join our official platform &amp; community channels for daily updates</p>
+    </div>
+    <a href="./index.html" class="back-link">← Home</a>
+  </div>
+
+  <!-- Social Links Container -->
+  <div class="social-container">
+
+    <!-- Official Website Card -->
+    <a href="https://sites.google.com/view/engineeringcampus?usp=sharing" target="_blank" rel="noopener noreferrer" class="social-card">
+      <div class="s-left">
+        <div class="s-icon web-icon-bg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </div>
+        <div class="s-info">
+          <h3>Official Website</h3>
+          <p>Engineering Campus Study Portal</p>
+        </div>
+      </div>
+      <div class="s-btn web-btn">Visit ↗</div>
+    </a>
+
+    <!-- YouTube Channel Card -->
+    <a href="https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM" target="_blank" rel="noopener noreferrer" class="social-card">
+      <div class="s-left">
+        <div class="s-icon yt-icon-bg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.376.55 9.376.55s7.505 0 9.377-.55a3.016 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </div>
+        <div class="s-info">
+          <h3>YouTube Channel</h3>
+          <p>Watch video lectures &amp; PYQ solutions</p>
+        </div>
+      </div>
+      <div class="s-btn yt-btn">Subscribe ↗</div>
+    </a>
+
+    <!-- WhatsApp Channel Card -->
+    <a href="https://whatsapp.com/channel/0029Vb7v3gu5q08cBnGgwW3Z" target="_blank" rel="noopener noreferrer" class="social-card">
+      <div class="s-left">
+        <div class="s-icon wa-icon-bg">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m0 1.83c2.19 0 4.25.85 5.8 2.4 1.55 1.55 2.4 3.61 2.4 5.8 0 4.53-3.69 8.22-8.22 8.22-1.42 0-2.8-.37-4.01-1.07l-.29-.17-3.03.8.81-2.95-.19-.31A8.16 8.16 0 0 1 3.82 12c0-4.53 3.69-8.22 8.22-8.22m4.52 10.42c-.25-.13-1.47-.73-1.7-.82-.23-.09-.4-.13-.57.13-.17.25-.66.82-.81.99-.15.17-.3.19-.55.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.39.11-.52.11-.11.25-.3.37-.45.12-.15.16-.25.24-.42.08-.17.04-.32-.02-.45-.06-.13-.57-1.38-.78-1.89-.2-.49-.4-.42-.57-.43l-.49-.01c-.17 0-.45.06-.69.32-.24.25-.92.9-.92 2.2 0 1.3 0.94 2.56 1.07 2.74.13.18 1.85 2.82 4.48 3.95.63.27 1.12.43 1.3.5.5.2 1 .1 1.4.1.4-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/>
+          </svg>
+        </div>
+        <div class="s-info">
+          <h3>WhatsApp Channel</h3>
+          <p>Get instant PDF notes &amp; exam alerts</p>
+        </div>
+      </div>
+      <div class="s-btn wa-btn">Follow ↗</div>
+    </a>
+
+  </div>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
