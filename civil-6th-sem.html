@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+
+  /* Top App Header */
+  .top-bar {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #fff; padding: 15px 14px; border-radius: 16px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 3px solid #EA580C;
+    box-shadow: 0 5px 14px rgba(15,41,74,0.2);
+  }
+  .bar-title { font-size: 15.5px; font-weight: 900; line-height: 1.25; }
+  .bar-sub { font-size: 11px; color: #FACC15; font-weight: 700; margin-top: 3px; }
+  .back-btn {
+    background: #ffffff; color: #0F294A; border: 1.5px solid #cbd5e1;
+    padding: 8px 13px; border-radius: 12px; font-size: 12px; font-weight: 900;
+    cursor: pointer; text-decoration: none; flex-shrink: 0; margin-left: 8px;
+    display: inline-flex; align-items: center; gap: 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .back-btn:active { transform: scale(0.95); background: #eff6ff; }
+
+  /* Screen Management */
+  .screen { display: none; flex-direction: column; gap: 11px; padding-bottom: 8px; }
+  .screen.active { display: flex; }
+
+  .sec-head {
+    font-size: 12px; font-weight: 900; text-transform: uppercase;
+    color: #0F294A; letter-spacing: 0.4px; margin: 4px 2px 0 2px;
+  }
+
+  /* Wide Official Syllabus Banner */
+  .syl-banner {
+    display: flex; align-items: center; gap: 14px;
+    background: linear-gradient(135deg, #047857 0%, #10B981 100%);
+    color: #fff; padding: 16px 15px; border-radius: 16px; text-decoration: none;
+    box-shadow: 0 5px 12px rgba(4,120,87,0.2);
+    border-bottom: 3px solid rgba(0,0,0,0.18);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .syl-banner:active { transform: scale(0.98); }
+  .syl-icon-sq {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: rgba(255,255,255,0.22); border: 1.5px solid rgba(255,255,255,0.45);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex-shrink: 0;
+  }
+  .syl-text-main { font-size: 14.5px; font-weight: 900; line-height: 1.3; }
+
+  /* GRID 1: Subject Cards (2-Column Grid with Large Square Icons) */
+  .sub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .sub-card {
+    background: #ffffff; border: 1.5px solid #93C5FD; border-radius: 18px;
+    padding: 16px 10px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; text-decoration: none; color: #0F294A;
+    min-height: 148px; box-shadow: 0 4px 10px rgba(15,41,74,0.06); cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: transform 0.14s;
+  }
+  .sub-card:active { transform: scale(0.96); background: #eff6ff; border-color: #1E40AF; }
+  .sub-sq-icon {
+    width: 64px; height: 64px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; margin-bottom: 10px; color: #fff;
+    box-shadow: 0 4px 10px rgba(15,41,74,0.16);
+  }
+  .sb-1 { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+  .sb-2 { background: linear-gradient(135deg, #0D9488, #0F766E); }
+  .sb-3 { background: linear-gradient(135deg, #D97706, #B45309); }
+  .sb-4 { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+  .sb-5 { background: linear-gradient(135deg, #BE123C, #9F1239); }
+  .sb-6 { background: linear-gradient(135deg, #0369A1, #0284C7); }
+  .sub-only-name { font-size: 13.5px; font-weight: 900; color: #0F294A; line-height: 1.3; }
+
+  /* GRID 2: 4-Card Grid inside Subject */
+  .four-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .four-card {
+    background: #ffffff; border: 1.5px solid #93C5FD; border-radius: 18px;
+    padding: 18px 10px; text-align: center; text-decoration: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 144px; cursor: pointer;
+    box-shadow: 0 5px 12px rgba(15,41,74,0.07);
+    -webkit-tap-highlight-color: transparent; transition: transform 0.14s;
+  }
+  .four-card:active { transform: scale(0.96); background: #eff6ff; border-color: #1E40AF; }
+  .four-sq {
+    width: 60px; height: 60px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; margin-bottom: 10px; color: #fff;
+    box-shadow: 0 4px 10px rgba(15,41,74,0.15);
+  }
+  .fc-unit { background: linear-gradient(135deg, #2563EB, #1E40AF); }
+  .fc-pyq  { background: linear-gradient(135deg, #0D9488, #0F766E); }
+  .fc-imp  { background: linear-gradient(135deg, #D97706, #B45309); }
+  .fc-test { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
+  .four-title { font-size: 13.5px; font-weight: 900; color: #0F294A; line-height: 1.25; }
+
+  /* FULL-WIDTH UNIT NAME ROWS */
+  .unit-row {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 15px;
+    padding: 16px 14px; display: flex; align-items: center; gap: 12px;
+    color: #0F294A; font-size: 14px; font-weight: 900; line-height: 1.35;
+    box-shadow: 0 3px 8px rgba(15,41,74,0.05); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .unit-row:active { transform: scale(0.98); background: #eff6ff; border-color: #1E40AF; }
+  .unit-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: #eff6ff; color: #1E40AF; font-size: 19px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  /* FULL-WIDTH HORIZONTAL CARDS */
+  .horiz-list { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+
+  /* Topic Card (With Watch Video & View PDF) */
+  .horiz-item {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px;
+    padding: 12px; box-shadow: 0 3px 8px rgba(15,41,74,0.06);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .horiz-top {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+  }
+  .mini-16-9 {
+    width: 96px; height: 54px; aspect-ratio: 16 / 9; border-radius: 11px;
+    flex-shrink: 0; overflow: hidden; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    color: #ffffff; font-size: 24px; font-weight: 900;
+    box-shadow: 0 2px 6px rgba(15,41,74,0.14);
+  }
+  .mini-16-9 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Direct Click Wide Card (For PYQ, Important Questions & Test Series) */
+  .direct-card {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px;
+    padding: 13px; box-shadow: 0 4px 10px rgba(15,41,74,0.06);
+    display: flex; align-items: center; gap: 13px;
+    text-decoration: none; color: #0F294A; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; transition: transform 0.14s;
+  }
+  .direct-card:active { transform: scale(0.98); background: #eff6ff; border-color: #1E40AF; }
+  .poster-lg-box {
+    width: 116px; height: 66px; aspect-ratio: 16 / 9; border-radius: 12px;
+    flex-shrink: 0; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #ffffff; box-shadow: 0 3px 8px rgba(15,41,74,0.16);
+  }
+  .poster-lg-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .poster-lg-tag {
+    font-size: 9.5px; font-weight: 900; letter-spacing: 0.5px;
+    background: rgba(0,0,0,0.28); color: #FACC15; padding: 1px 7px;
+    border-radius: 6px; margin-top: 3px; text-transform: uppercase;
+  }
+
+  .bg-t1 { background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); }
+  .bg-t2 { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); }
+  .bg-t3 { background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%); }
+  .bg-t4 { background: linear-gradient(135deg, #5B21B6 0%, #8B5CF6 100%); }
+  .bg-t5 { background: linear-gradient(135deg, #BE123C 0%, #F43F5E 100%); }
+  .bg-t6 { background: linear-gradient(135deg, #15803D 0%, #22C55E 100%); }
+
+  .horiz-title {
+    font-size: 14px; font-weight: 800; color: #0F294A; line-height: 1.35; flex: 1;
+  }
+
+  .horiz-btns {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%;
+  }
+  .act-btn {
+    padding: 10px 8px; border-radius: 10px; font-size: 12.5px; font-weight: 900;
+    text-align: center; text-decoration: none; color: #ffffff;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    cursor: pointer; border: none; -webkit-tap-highlight-color: transparent;
+  }
+  .act-btn:active { transform: scale(0.97); }
+  .btn-yt  { background: linear-gradient(135deg, #DC2626, #B91C1C); }
+  .btn-pdf { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+
+  /* Coming Soon Popup Modal */
+  .cs-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 41, 74, 0.72); z-index: 99999;
+    align-items: center; justify-content: center; padding: 16px;
+  }
+  .cs-box {
+    background: #ffffff; border-radius: 18px; padding: 20px 16px;
+    max-width: 340px; width: 100%; text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+  .cs-icon { font-size: 36px; margin-bottom: 8px; }
+  .cs-title { font-size: 16px; font-weight: 800; color: #0F294A; margin-bottom: 8px; }
+  .cs-msg { font-size: 12.5px; color: #475569; line-height: 1.55; margin-bottom: 16px; }
+  .cs-yt-btn {
+    display: block; width: 100%; background: #dc2626; color: #ffffff; text-decoration: none;
+    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 8px;
+    border: none; cursor: pointer;
+  }
+  .cs-close-btn {
+    width: 100%; background: #e2e8f0; color: #0F294A; border: none;
+    padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <!-- Dynamic Top Bar -->
+  <div class="top-bar">
+    <div>
+      <div class="bar-title" id="pageTitle">Civil Engineering • 6th Semester</div>
+      <div class="bar-sub" id="pageSub">SBTE Bihar • Complete Study Kit</div>
+    </div>
+    <a href="./index.html" class="back-btn" id="coursesLinkBtn">← Home</a>
+    <button type="button" class="back-btn" id="backBtn" style="display:none;" onclick="handleBack()">← Back</button>
+  </div>
+
+  <!-- SCREEN 1: MAIN SCREEN -->
+  <div id="screen-main" class="screen active">
+    <a class="syl-banner" onclick="showCS()">
+      <div class="syl-icon-sq">📋</div>
+      <div class="syl-text-main">Civil Engineering 6th Semester Official Syllabus</div>
+    </a>
+
+    <div class="sec-head">📚 Select Your Subject</div>
+
+    <div class="sub-grid">
+      <div class="sub-card" onclick="openSubject('env')">
+        <div class="sub-sq-icon sb-1">🌿</div>
+        <div class="sub-only-name">Environmental Engg.</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('steel')">
+        <div class="sub-sq-icon sb-2">🔩</div>
+        <div class="sub-only-name">Steel Structure</div>
+      </div>
+
+      <div class="sub-card" onclick="openProgrammeElectiveList()">
+        <div class="sub-sq-icon sb-3">📘</div>
+        <div class="sub-only-name">Programme Electives</div>
+      </div>
+
+      <div class="sub-card" onclick="openOpenElectiveList()">
+        <div class="sub-sq-icon sb-4">🌐</div>
+        <div class="sub-only-name">Open Elective</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 1B: PROGRAMME ELECTIVES SCREEN -->
+  <div id="screen-programme-elective" class="screen">
+    <div class="sec-head">📘 Programme Electives</div>
+    <div class="sub-grid">
+      <div class="sub-card" onclick="openSubject('psc_precast')">
+        <div class="sub-sq-icon sb-1">🏗️</div>
+        <div class="sub-only-name">Pre-Stress and Precast Concrete</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('traffic_pavement')">
+        <div class="sub-sq-icon sb-2">🛣️</div>
+        <div class="sub-only-name">Traffic Engineering and Pavement Design</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('green_building')">
+        <div class="sub-sq-icon sb-3">🌱</div>
+        <div class="sub-only-name">Green Building and Sustainability</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('water_wastewater')">
+        <div class="sub-sq-icon sb-4">💧</div>
+        <div class="sub-only-name">Water and Waste Water Management</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 1C: OPEN ELECTIVE SUBJECTS SCREEN -->
+  <div id="screen-open-elective" class="screen">
+    <div class="sec-head">🌐 Open Elective Subjects</div>
+    <div class="sub-grid">
+      <div class="sub-card" onclick="openSubject('ai_adv')">
+        <div class="sub-sq-icon sb-1">🤖</div>
+        <div class="sub-only-name">Artificial Intelligence (Advanced)</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('iot_adv')">
+        <div class="sub-sq-icon sb-2">📡</div>
+        <div class="sub-only-name">Internet of Things (Advanced)</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('drone_adv')">
+        <div class="sub-sq-icon sb-3">🛸</div>
+        <div class="sub-only-name">Drone Technology (Advanced)</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('print3d_adv')">
+        <div class="sub-sq-icon sb-4">🖨️</div>
+        <div class="sub-only-name">3D Printing and Design (Advanced)</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('auto_adv')">
+        <div class="sub-sq-icon sb-5">🏭</div>
+        <div class="sub-only-name">Industrial Automation (Advanced)</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('ev_adv')">
+        <div class="sub-sq-icon sb-6">🔋</div>
+        <div class="sub-only-name">Electric Vehicle (Advanced)</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('robotics_adv')">
+        <div class="sub-sq-icon sb-1">🦾</div>
+        <div class="sub-only-name">Robotics (Advanced)</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('trans_adv')">
+        <div class="sub-sq-icon sb-2">⚡</div>
+        <div class="sub-only-name">Transformer Manufacturing and Repairing (Advanced)</div>
+      </div>
+
+      <div class="sub-card" onclick="openSubject('of5g_adv')">
+        <div class="sub-sq-icon sb-3">📶</div>
+        <div class="sub-only-name">Optical Fiber and 5G Communication (Advance)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: SUBJECT SYLLABUS BANNER + 4 CARDS GRID -->
+  <div id="screen-subject-menu" class="screen">
+    <a id="subSyllabusBanner" class="syl-banner">
+      <div class="syl-icon-sq">📋</div>
+      <div class="syl-text-main" id="subSyllabusTitle">Environmental Engg. Syllabus</div>
+    </a>
+
+    <div class="four-grid">
+      <div class="four-card" onclick="openUnitsList()">
+        <div class="four-sq fc-unit">📚</div>
+        <div class="four-title">Unit-Wise Study Material</div>
+      </div>
+
+      <div class="four-card" onclick="openResourceList('pyq')">
+        <div class="four-sq fc-pyq">📄</div>
+        <div class="four-title">PYQ Papers</div>
+      </div>
+
+      <div class="four-card" onclick="openResourceList('imp')">
+        <div class="four-sq fc-imp">⭐</div>
+        <div class="four-title">Important Questions</div>
+      </div>
+
+      <div class="four-card" onclick="openResourceList('test')">
+        <div class="four-sq fc-test">📝</div>
+        <div class="four-title">Test Series</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: FULL-WIDTH UNIT LIST -->
+  <div id="screen-units" class="screen"></div>
+
+  <!-- SCREEN 4: FULL-WIDTH LIST FOR TOPICS / PYQ / IMPORTANT Q / TEST SERIES -->
+  <div id="screen-list" class="screen">
+    <div class="horiz-list" id="listContainer"></div>
+  </div>
+
+  <!-- Coming Soon Popup Modal -->
+  <div class="cs-overlay" id="csModal" onclick="if(event.target.id==='csModal') closeCS()">
+    <div class="cs-box">
+      <div class="cs-icon">⏳</div>
+      <div class="cs-title">Coming Soon!</div>
+      <div class="cs-msg">
+        Study material for this section is currently being prepared and will be updated soon.<br><br>
+        Please comment on any video on our <b>YouTube Channel</b> for the <b>Notes, PYQ, or Video Lectures</b> you need, and we will try to add them to the app as soon as possible!
+      </div>
+      <button type="button" class="cs-yt-btn" onclick="openYT()">▶️ Visit YouTube Channel</button>
+      <button type="button" class="cs-close-btn" onclick="closeCS()">Close</button>
+    </div>
+  </div>
+
+<script>
+  const subjectData = {
+    env: {
+      name: "Environmental Engg.",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Sources, Demand and Water Quality Assessment",
+          topics: [
+            { name: "1.1 Water sources & intake structures", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Water demand & variations", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Population forecasting methods", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Physical & chemical water tests", yt: "", pdf: "", poster: "" },
+            { name: "1.5 Biological tests & IS 10500:2012", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Purification of Water",
+          topics: [
+            { name: "2.1 Screening, sedimentation & coagulation", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Slow, rapid & pressure filters", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Disinfection & chlorination doses", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Water treatment plant flow diagram", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Distribution and Conveyance of Water",
+          topics: [
+            { name: "3.1 Conveyance, pipe materials & plumbing", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Valves, fittings & pipe joints", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Distribution methods & networks", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Hardy-Cross & equivalent pipe", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Domestic Sewages and Sewerage System",
+          topics: [
+            { name: "4.1 Building sanitation & sewage types", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Soil, sullage & vent pipes", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Sanitary fittings, traps & plumbing", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Sewerage types, velocity & laying", yt: "", pdf: "", poster: "" },
+            { name: "4.5 Manholes, inlets & sewer upkeep", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Sewage Treatment and Waste Management",
+          topics: [
+            { name: "5.1 BOD, COD, norms & STP flow", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Screening, grit, settling & trickling", yt: "", pdf: "", poster: "" },
+            { name: "5.3 ASP, septic tank & sludge treatment", yt: "", pdf: "", poster: "" },
+            { name: "5.4 Solid waste: composting & landfill", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Environmental Engg. PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Environmental Engg. PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Environmental Engg. All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Sources, Demand and Water Quality Assessment", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Purification of Water", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Distribution and Conveyance of Water", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Domestic Sewages and Sewerage System", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Sewage Treatment and Waste Management", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Environmental Engg. All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Sources, Demand and Water Quality Assessment", link: "", poster: "" },
+        { name: "Unit - 2.0: Purification of Water", link: "", poster: "" },
+        { name: "Unit - 3.0: Distribution and Conveyance of Water", link: "", poster: "" },
+        { name: "Unit - 4.0: Domestic Sewages and Sewerage System", link: "", poster: "" },
+        { name: "Unit - 5.0: Sewage Treatment and Waste Management", link: "", poster: "" }
+      ]
+    },
+
+    steel: {
+      name: "Steel Structure",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Basics of Steel Structure",
+          topics: [
+            { name: "1.1 Steel structures: types & merits", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Steel sections & grades", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Steel table & IS 808 / SP:6", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Design loads as per IS 875", yt: "", pdf: "", poster: "" },
+            { name: "1.5 WSM vs LSM & safety factors", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Design of Connections (Limit State Method)",
+          topics: [
+            { name: "2.1 Riveted, bolted & welded joints", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Bolted joint types & failures", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Bolted connection design (IS 800)", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Butt & fillet weld assumptions", yt: "", pdf: "", poster: "" },
+            { name: "2.5 Butt weld design", yt: "", pdf: "", poster: "" },
+            { name: "2.6 Fillet weld design", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Design of Tension Member (Limit State Method)",
+          topics: [
+            { name: "3.1 Tension sections & net area", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Failure modes & design strength", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Single & double angle design", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Gusset plate, lug angle & splice", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Design of Compression Member (Limit State Method)",
+          topics: [
+            { name: "4.1 Compression sections & slenderness", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Column design (angles, channels, I)", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Built-up sections, lacing & battening", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Design of Steel Beams (Limit State Method)",
+          topics: [
+            { name: "5.1 Beam sections & section classes", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Bending & shear strength (IS 800)", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Laterally supported/unsupported beams", yt: "", pdf: "", poster: "" },
+            { name: "5.4 Roof truss & girders overview", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Steel Structure PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Steel Structure PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Steel Structure All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Basics of Steel Structure", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Design of Connections (Limit State Method)", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Design of Tension Member (Limit State Method)", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Design of Compression Member (Limit State Method)", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Design of Steel Beams (Limit State Method)", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Steel Structure All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Basics of Steel Structure", link: "", poster: "" },
+        { name: "Unit - 2.0: Design of Connections (Limit State Method)", link: "", poster: "" },
+        { name: "Unit - 3.0: Design of Tension Member (Limit State Method)", link: "", poster: "" },
+        { name: "Unit - 4.0: Design of Compression Member (Limit State Method)", link: "", poster: "" },
+        { name: "Unit - 5.0: Design of Steel Beams (Limit State Method)", link: "", poster: "" }
+      ]
+    },
+
+    psc_precast: {
+      name: "Pre-Stress and Precast Concrete",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Introduction to Pre-stressed Concrete (PSC)",
+          topics: [
+            { name: "1.1 PSC principles & basic terms", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Applications, merits & demerits", yt: "", pdf: "", poster: "" },
+            { name: "1.3 High-grade materials & admixtures", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Pre-stressing steel types & uses", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Methods and Systems of Pre-Stressing",
+          topics: [
+            { name: "2.1 Pre-tensioning & post-tensioning", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Pre-tensioning systems", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Post-tensioning systems", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Losses of pre-stress & problems", yt: "", pdf: "", poster: "" },
+            { name: "2.5 BIS loss percentage rules", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Design and Analysis of PSC Rectangular Beam",
+          topics: [
+            { name: "3.1 PSC beam analysis assumptions", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Cable profiles & stress effect", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Mid-span stress numericals", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Precast Concrete Elements",
+          topics: [
+            { name: "4.1 Precast concrete merits & demerits", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Non-structural precast elements", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Structural precast elements", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Precast testing as per BIS", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Prefabricated Building Structure",
+          topics: [
+            { name: "5.1 Precast building components", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Wall panels, floor & specs", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Prefab systems & design factors", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Pre-Stress and Precast Concrete PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Pre-Stress and Precast Concrete PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Pre-Stress and Precast Concrete All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Introduction to Pre-stressed Concrete (PSC)", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Methods and Systems of Pre-Stressing", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Design and Analysis of PSC Rectangular Beam", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Precast Concrete Elements", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Prefabricated Building Structure", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Pre-Stress and Precast Concrete All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Introduction to Pre-stressed Concrete (PSC)", link: "", poster: "" },
+        { name: "Unit - 2.0: Methods and Systems of Pre-Stressing", link: "", poster: "" },
+        { name: "Unit - 3.0: Design and Analysis of PSC Rectangular Beam", link: "", poster: "" },
+        { name: "Unit - 4.0: Precast Concrete Elements", link: "", poster: "" },
+        { name: "Unit - 5.0: Prefabricated Building Structure", link: "", poster: "" }
+      ]
+    },
+
+    traffic_pavement: {
+      name: "Traffic Engineering and Pavement Design",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Fundamentals of Traffic Engineering",
+          topics: [
+            { name: "1.1 Traffic engg. intro & scope", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Speed, volume & density relation", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Road user characteristics", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Vehicular characteristics", yt: "", pdf: "", poster: "" },
+            { name: "1.5 Reaction time & PIEV theory", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Traffic Studies",
+          topics: [
+            { name: "2.1 Types & purpose of traffic studies", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Traffic volume count methods", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Origin & destination (O-D) study", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Spot speed studies", yt: "", pdf: "", poster: "" },
+            { name: "2.5 Traffic survey data sources", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Traffic Signs and Pavement Markings",
+          topics: [
+            { name: "3.1 Traffic control devices", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Importance of traffic signs", yt: "", pdf: "", poster: "" },
+            { name: "3.3 IRC classification of signs", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Types of pavement markings", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Pavement and its Components",
+          topics: [
+            { name: "4.1 Pavement objectives & rules", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Flexible vs rigid pavements", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Pavement layers & functions", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Construction & maintenance", yt: "", pdf: "", poster: "" },
+            { name: "4.5 Structural evaluation of pavements", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Introduction to Pavement Design",
+          topics: [
+            { name: "5.1 Pavement design factors", yt: "", pdf: "", poster: "" },
+            { name: "5.2 ESWL & flexible design terms", yt: "", pdf: "", poster: "" },
+            { name: "5.3 Rigid pavement stresses", yt: "", pdf: "", poster: "" },
+            { name: "5.4 Joints in rigid pavement", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Traffic Engineering & Pavement Design PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Traffic Engineering & Pavement Design PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Traffic Engineering & Pavement Design All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Fundamentals of Traffic Engineering", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Traffic Studies", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Traffic Signs and Pavement Markings", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Pavement and its Components", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Introduction to Pavement Design", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Traffic Engineering & Pavement Design All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Fundamentals of Traffic Engineering", link: "", poster: "" },
+        { name: "Unit - 2.0: Traffic Studies", link: "", poster: "" },
+        { name: "Unit - 3.0: Traffic Signs and Pavement Markings", link: "", poster: "" },
+        { name: "Unit - 4.0: Pavement and its Components", link: "", poster: "" },
+        { name: "Unit - 5.0: Introduction to Pavement Design", link: "", poster: "" }
+      ]
+    },
+
+    green_building: {
+      name: "Green Building and Sustainability",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Introduction to Green Building and Sustainability",
+          topics: [
+            { name: "1.1 Green building & sustainability", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Design goals & benefits", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Green features & design steps", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Cost-Effective Construction Materials",
+          topics: [
+            { name: "2.1 Blocks, lime & eco materials", yt: "", pdf: "", poster: "" },
+            { name: "2.2 FRP, bamboo & natural fibers", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Recycling brick, concrete, steel, plastic", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Design Aspects for Green Building",
+          topics: [
+            { name: "3.1 Energy reduction & efficiency", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Onsite sources & sinks", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Renewable energy & captive power", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: HVAC System",
+          topics: [
+            { name: "4.1 HVAC design & energy modeling", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Components of HVAC system", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Rating System for Green Buildings",
+          topics: [
+            { name: "5.1 Green rating systems overview", yt: "", pdf: "", poster: "" },
+            { name: "5.2 IGBC rating system", yt: "", pdf: "", poster: "" },
+            { name: "5.3 LEED rating system", yt: "", pdf: "", poster: "" },
+            { name: "5.4 GRIHA rating system", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Green Building and Sustainability PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Green Building and Sustainability PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Green Building and Sustainability All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Introduction to Green Building and Sustainability", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Cost-Effective Construction Materials", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Design Aspects for Green Building", pdf: "", poster: "" },
+        { name: "Unit - 4.0: HVAC System", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Rating System for Green Buildings", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Green Building and Sustainability All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Introduction to Green Building and Sustainability", link: "", poster: "" },
+        { name: "Unit - 2.0: Cost-Effective Construction Materials", link: "", poster: "" },
+        { name: "Unit - 3.0: Design Aspects for Green Building", link: "", poster: "" },
+        { name: "Unit - 4.0: HVAC System", link: "", poster: "" },
+        { name: "Unit - 5.0: Rating System for Green Buildings", link: "", poster: "" }
+      ]
+    },
+
+    water_wastewater: {
+      name: "Water and Waste Water Management",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Introduction to Water and Waste Water",
+          topics: [
+            { name: "1.1 Surface & groundwater traits", yt: "", pdf: "", poster: "" },
+            { name: "1.2 BIS/WHO standards & WQI", yt: "", pdf: "", poster: "" },
+            { name: "1.3 Pollution sources & diseases", yt: "", pdf: "", poster: "" },
+            { name: "1.4 Need for water & wastewater treatment", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Water Management and Treatment",
+          topics: [
+            { name: "2.1 Water cycle & human impact", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Water conservation methods", yt: "", pdf: "", poster: "" },
+            { name: "2.3 Water treatment processes", yt: "", pdf: "", poster: "" },
+            { name: "2.4 Rainwater harvesting & ponding", yt: "", pdf: "", poster: "" },
+            { name: "2.5 Groundwater recharge", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Domestic Waste Water",
+          topics: [
+            { name: "3.1 Domestic wastewater traits", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Sewerage system selection", yt: "", pdf: "", poster: "" },
+            { name: "3.3 Wastewater treatment units", yt: "", pdf: "", poster: "" },
+            { name: "3.4 Disinfection & softening", yt: "", pdf: "", poster: "" },
+            { name: "3.5 Recycling of treated wastewater", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Industrial Waste Water",
+          topics: [
+            { name: "4.1 Industrial wastewater sources", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Physical treatment methods", yt: "", pdf: "", poster: "" },
+            { name: "4.3 Aerobic & anaerobic treatment", yt: "", pdf: "", poster: "" },
+            { name: "4.4 Land & dilution disposal", yt: "", pdf: "", poster: "" },
+            { name: "4.5 Stream self-purification", yt: "", pdf: "", poster: "" },
+            { name: "4.6 Treated effluent reuse", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Advanced Water and Waste Water Treatment",
+          topics: [
+            { name: "5.1 RO, membrane & electrodialysis", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Phytorid, SBR & adsorption", yt: "", pdf: "", poster: "" },
+            { name: "5.3 IoT smart water monitoring", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Water and Waste Water Management PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Water and Waste Water Management PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Water and Waste Water Management All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Introduction to Water and Waste Water", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Water Management and Treatment", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Domestic Waste Water", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Industrial Waste Water", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Advanced Water and Waste Water Treatment", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Water and Waste Water Management All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Introduction to Water and Waste Water", link: "", poster: "" },
+        { name: "Unit - 2.0: Water Management and Treatment", link: "", poster: "" },
+        { name: "Unit - 3.0: Domestic Waste Water", link: "", poster: "" },
+        { name: "Unit - 4.0: Industrial Waste Water", link: "", poster: "" },
+        { name: "Unit - 5.0: Advanced Water and Waste Water Treatment", link: "", poster: "" }
+      ]
+    },
+
+    ai_adv: {
+      name: "Artificial Intelligence (Advanced)",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Introduction to Machine Learning",
+          topics: [
+            { name: "1.1 ML concepts, datasets & division", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Supervised and Unsupervised Learning",
+          topics: [
+            { name: "2.1 KNN, linear/logistic regression & SVM", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Clustering & K-means / EM", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Introduction to Neural Networks",
+          topics: [
+            { name: "3.1 Biological vs artificial neural net", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Neural Networks Models and Learning Methods",
+          topics: [
+            { name: "4.1 McCulloch-Pitts, perceptron & Adaline", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Backpropagation, ART & BAM", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Tensor Flow",
+          topics: [
+            { name: "5.1 Tensors, TensorBoard & manipulation", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Training loops & TF playground", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Artificial Intelligence (Advanced) PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Artificial Intelligence (Advanced) PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Artificial Intelligence (Advanced) All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Introduction to Machine Learning", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Supervised and Unsupervised Learning", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Introduction to Neural Networks", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Neural Networks Models and Learning Methods", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Tensor Flow", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Artificial Intelligence (Advanced) All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Introduction to Machine Learning", link: "", poster: "" },
+        { name: "Unit - 2.0: Supervised and Unsupervised Learning", link: "", poster: "" },
+        { name: "Unit - 3.0: Introduction to Neural Networks", link: "", poster: "" },
+        { name: "Unit - 4.0: Neural Networks Models and Learning Methods", link: "", poster: "" },
+        { name: "Unit - 5.0: Tensor Flow", link: "", poster: "" }
+      ]
+    },
+
+    iot_adv: {
+      name: "Internet of Things (Advanced)",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Python Basics",
+          topics: [
+            { name: "1.1 Python setup, variables & print", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Tuples, dicts, arrays & conditions", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Python Advance",
+          topics: [
+            { name: "2.1 Loops, break/continue & OOP", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Strings, functions & lambda", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Cloud Features",
+          topics: [
+            { name: "3.1 IoT cloud types & SaaS/PaaS/IaaS", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Arduino & Raspberry Pi basics", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: IoT Networking and Application",
+          topics: [
+            { name: "4.1 Wired/wireless, M2M & LPWAN/LoRa", yt: "", pdf: "", poster: "" },
+            { name: "4.2 NB-IoT, RFID & barcodes", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: IoT App Development",
+          topics: [
+            { name: "5.1 Framework, build, deploy & test", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Maintenance & improvement", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Internet of Things (Advanced) PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Internet of Things (Advanced) PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Internet of Things (Advanced) All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Python Basics", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Python Advance", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Cloud Features", pdf: "", poster: "" },
+        { name: "Unit - 4.0: IoT Networking and Application", pdf: "", poster: "" },
+        { name: "Unit - 5.0: IoT App Development", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Internet of Things (Advanced) All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Python Basics", link: "", poster: "" },
+        { name: "Unit - 2.0: Python Advance", link: "", poster: "" },
+        { name: "Unit - 3.0: Cloud Features", link: "", poster: "" },
+        { name: "Unit - 4.0: IoT Networking and Application", link: "", poster: "" },
+        { name: "Unit - 5.0: IoT App Development", link: "", poster: "" }
+      ]
+    },
+
+    drone_adv: {
+      name: "Drone Technology (Advanced)",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Engineering mechanics for Drone Technology",
+          topics: [
+            { name: "1.1 Drone FBD, forces & CG/centroid", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Flight forces, dynamics & gyro", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Drone Frame and Components",
+          topics: [
+            { name: "2.1 Frame sizing, smart & green materials", yt: "", pdf: "", poster: "" },
+            { name: "2.2 GPS, sensors, RF & thermal camera", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Advance flight controller Board (FCB)",
+          topics: [
+            { name: "3.1 FCB specs, ports & software", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Telemetry, calibration & GPS/ESC", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Maintenance and Assembling of Drone",
+          topics: [
+            { name: "4.1 Drone maintenance & inspection", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Electrical tests & drone assembly", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Advance Drone Application",
+          topics: [
+            { name: "5.1 AI, IoT, vision & phone control", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Military & precision agriculture", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Drone Technology (Advanced) PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Drone Technology (Advanced) PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Drone Technology (Advanced) All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Engineering mechanics for Drone Technology", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Drone Frame and Components", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Advance flight controller Board (FCB)", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Maintenance and Assembling of Drone", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Advance Drone Application", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Drone Technology (Advanced) All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Engineering mechanics for Drone Technology", link: "", poster: "" },
+        { name: "Unit - 2.0: Drone Frame and Components", link: "", poster: "" },
+        { name: "Unit - 3.0: Advance flight controller Board (FCB)", link: "", poster: "" },
+        { name: "Unit - 4.0: Maintenance and Assembling of Drone", link: "", poster: "" },
+        { name: "Unit - 5.0: Advance Drone Application", link: "", poster: "" }
+      ]
+    },
+
+    print3d_adv: {
+      name: "3D Printing and Design (Advanced)",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: 3D Printing Materials",
+          topics: [
+            { name: "1.1 Raw material forms & AM processes", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Polymers, metals, ceramics & powder", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Solid based 3D Printing Processes",
+          topics: [
+            { name: "2.1 FDM & LOM working principles", yt: "", pdf: "", poster: "" },
+            { name: "2.2 FDM cost & time estimation", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Liquid based 3D Printing Processes",
+          topics: [
+            { name: "3.1 Photopolymerization & SLA printer", yt: "", pdf: "", poster: "" },
+            { name: "3.2 SLA materials, scanning, curing & cost", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Powder based 3D Printing Processes",
+          topics: [
+            { name: "4.1 Powder fusion, SLS & net shape", yt: "", pdf: "", poster: "" },
+            { name: "4.2 EBM, binder jetting & SLS cost", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Post Processing and Quality",
+          topics: [
+            { name: "5.1 Cleaning, fixing, finishing & coating", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Inspection, testing & defects", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "3D Printing and Design (Advanced) PYQ Paper 1", pdf: "", poster: "" },
+        { name: "3D Printing and Design (Advanced) PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "3D Printing and Design (Advanced) All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: 3D Printing Materials", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Solid based 3D Printing Processes", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Liquid based 3D Printing Processes", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Powder based 3D Printing Processes", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Post Processing and Quality", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "3D Printing and Design (Advanced) All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: 3D Printing Materials", link: "", poster: "" },
+        { name: "Unit - 2.0: Solid based 3D Printing Processes", link: "", poster: "" },
+        { name: "Unit - 3.0: Liquid based 3D Printing Processes", link: "", poster: "" },
+        { name: "Unit - 4.0: Powder based 3D Printing Processes", link: "", poster: "" },
+        { name: "Unit - 5.0: Post Processing and Quality", link: "", poster: "" }
+      ]
+    },
+
+    auto_adv: {
+      name: "Industrial Automation (Advanced)",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Industrial automation communication and Interfacing",
+          topics: [
+            { name: "1.1 Analog/digital, networking & RS232/422/485", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Ethernet, Fieldbus, MODBUS, HART & I/O", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: PLC Programming",
+          topics: [
+            { name: "2.1 I/O addressing, ladder & scan cycle", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Math, logic, timers & counters", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Installation and maintenance of PLC systems",
+          topics: [
+            { name: "3.1 Enclosure, grounding, noise & faults", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Troubleshooting, maintenance & safety", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: SCADA and DCS",
+          topics: [
+            { name: "4.1 SCADA/DCS intro, architecture & OPC", yt: "", pdf: "", poster: "" },
+            { name: "4.2 HMI screens, tags & maintenance", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Applications of Industrial Automation",
+          topics: [
+            { name: "5.1 Automation components & planning", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Auto, health, defense & agriculture uses", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Industrial Automation (Advanced) PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Industrial Automation (Advanced) PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Industrial Automation (Advanced) All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Industrial automation communication and Interfacing", pdf: "", poster: "" },
+        { name: "Unit - 2.0: PLC Programming", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Installation and maintenance of PLC systems", pdf: "", poster: "" },
+        { name: "Unit - 4.0: SCADA and DCS", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Applications of Industrial Automation", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Industrial Automation (Advanced) All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Industrial automation communication and Interfacing", link: "", poster: "" },
+        { name: "Unit - 2.0: PLC Programming", link: "", poster: "" },
+        { name: "Unit - 3.0: Installation and maintenance of PLC systems", link: "", poster: "" },
+        { name: "Unit - 4.0: SCADA and DCS", link: "", poster: "" },
+        { name: "Unit - 5.0: Applications of Industrial Automation", link: "", poster: "" }
+      ]
+    },
+
+    ev_adv: {
+      name: "Electric Vehicle (Advanced)",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Vehicle Dynamics",
+          topics: [
+            { name: "1.1 Driving resistances & aerodynamic drag", yt: "", pdf: "", poster: "" },
+            { name: "1.2 EV dynamics & motor control", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Elements of Automobile",
+          topics: [
+            { name: "2.1 Suspension, brakes, transaxle & NVH", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Motors, HVAC, wiring & charging setup", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: EV Power Transmission System",
+          topics: [
+            { name: "3.1 Transmission, powertrain & battery params", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Battery pack care, gears & disposal", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Vehicle Control Unit (VCU)",
+          topics: [
+            { name: "4.1 ECU parts, CAN & VCU diagnostics", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Dynamometers & thermal chambers", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: EV Charging Technologies",
+          topics: [
+            { name: "5.1 Charging types, G2V, V2G & bi-directional", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Energy management & wireless charging", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Electric Vehicle (Advanced) PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Electric Vehicle (Advanced) PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Electric Vehicle (Advanced) All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Vehicle Dynamics", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Elements of Automobile", pdf: "", poster: "" },
+        { name: "Unit - 3.0: EV Power Transmission System", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Vehicle Control Unit (VCU)", pdf: "", poster: "" },
+        { name: "Unit - 5.0: EV Charging Technologies", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Electric Vehicle (Advanced) All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Vehicle Dynamics", link: "", poster: "" },
+        { name: "Unit - 2.0: Elements of Automobile", link: "", poster: "" },
+        { name: "Unit - 3.0: EV Power Transmission System", link: "", poster: "" },
+        { name: "Unit - 4.0: Vehicle Control Unit (VCU)", link: "", poster: "" },
+        { name: "Unit - 5.0: EV Charging Technologies", link: "", poster: "" }
+      ]
+    },
+
+    robotics_adv: {
+      name: "Robotics (Advanced)",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Robot Kinematics, Dynamics and Industrial Applications",
+          topics: [
+            { name: "1.1 Robot scope, dynamics & 2-DOF kinematics", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Robot safety & welding/painting/assembly", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Robot Drives, Control and Material Handling",
+          topics: [
+            { name: "2.1 Motion control, sensors & drives", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Grippers, AGV/ASRS, barcode & RFID", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Robot Cell Design and Application",
+          topics: [
+            { name: "3.1 Work cell design, layouts & safety", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Cycle time & robotic cell applications", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Robot Programming and Economics of Robotization",
+          topics: [
+            { name: "4.1 Programming, motion & AI in robots", yt: "", pdf: "", poster: "" },
+            { name: "4.2 Robot selection, cost analysis & testing", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Applications in Non-manufacturing Environments",
+          topics: [
+            { name: "5.1 Health, construction, mining & space uses", yt: "", pdf: "", poster: "" },
+            { name: "5.2 Micro, nano, soft & humanoid robots", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Robotics (Advanced) PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Robotics (Advanced) PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Robotics (Advanced) All Units Important Questions", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Robot Kinematics, Dynamics and Industrial Applications", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Robot Drives, Control and Material Handling", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Robot Cell Design and Application", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Robot Programming and Economics of Robotization", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Applications in Non-manufacturing Environments", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Robotics (Advanced) All Units Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Robot Kinematics, Dynamics and Industrial Applications", link: "", poster: "" },
+        { name: "Unit - 2.0: Robot Drives, Control and Material Handling", link: "", poster: "" },
+        { name: "Unit - 3.0: Robot Cell Design and Application", link: "", poster: "" },
+        { name: "Unit - 4.0: Robot Programming and Economics of Robotization", link: "", poster: "" },
+        { name: "Unit - 5.0: Applications in Non-manufacturing Environments", link: "", poster: "" }
+      ]
+    },
+
+    trans_adv: {
+      name: "Transformer Manufacturing and Repairing (Advanced)",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: Transformer Materials",
+          topics: [
+            { name: "1.1 Insulation, copper & CRGO steel", yt: "", pdf: "", poster: "" },
+            { name: "1.2 Magnetic materials & future trends", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Transformer Design",
+          topics: [
+            { name: "2.1 Design basics, turns & core diameter", yt: "", pdf: "", poster: "" },
+            { name: "2.2 Windings, conductors & transposition", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Transformer Design – Using CAD",
+          topics: [
+            { name: "3.1 CAD specs, programming & convergence", yt: "", pdf: "", poster: "" },
+            { name: "3.2 Design output, validation & software", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Transformer Condition Monitoring",
+          topics: [
+            { name: "4.1 Insulating oil functions & ageing", yt: "", pdf: "", poster: "" },
+            { name: "4.2 BDV, DGA & oil monitoring tests", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Transformer Design - Practical Applications",
+          topics: [
+            { name: "5.1 100 kVA & 630 kVA transformer design", yt: "", pdf: "", poster: "" },
+            { name: "5.2 5 MVA, 33/11 kV transformer design", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Transformer Manufacturing & Repairing (Adv.) PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Transformer Manufacturing & Repairing (Adv.) PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Transformer Manufacturing & Repairing (Adv.) All Units Imp Q", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: Transformer Materials", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Transformer Design", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Transformer Design – Using CAD", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Transformer Condition Monitoring", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Transformer Design - Practical Applications", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Transformer Manufacturing & Repairing (Adv.) Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: Transformer Materials", link: "", poster: "" },
+        { name: "Unit - 2.0: Transformer Design", link: "", poster: "" },
+        { name: "Unit - 3.0: Transformer Design – Using CAD", link: "", poster: "" },
+        { name: "Unit - 4.0: Transformer Condition Monitoring", link: "", poster: "" },
+        { name: "Unit - 5.0: Transformer Design - Practical Applications", link: "", poster: "" }
+      ]
+    },
+
+    of5g_adv: {
+      name: "Optical Fiber and 5G Communication (Advance)",
+      sylPdf: "",
+      units: [
+        {
+          title: "Unit - 1.0: 5G Radio Access Technology",
+          topics: [
+            { name: "1.6 5G spectrum, channel & interface", yt: "", pdf: "", poster: "" },
+            { name: "1.7 Physical layer, RAT, slicing & handoff", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 2.0: Study of GSM Architecture",
+          topics: [
+            { name: "2.7 GSM/LTE architecture & nodes", yt: "", pdf: "", poster: "" },
+            { name: "2.8 Base station (BS) subsystem working", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 3.0: Channel and channel behavior",
+          topics: [
+            { name: "3.6 Propagation, path loss & fading", yt: "", pdf: "", poster: "" },
+            { name: "3.7 Wireless channel, noise & AWGN", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 4.0: Mitigation Techniques",
+          topics: [
+            { name: "4.6 TX/RX diversity & MIMO", yt: "", pdf: "", poster: "" },
+            { name: "4.7 Equalization & ISI mitigation", yt: "", pdf: "", poster: "" }
+          ]
+        },
+        {
+          title: "Unit - 5.0: Advanced Optical Fiber & Emerging Tech",
+          topics: [
+            { name: "5.4 Dispersion, SMF, SONET/SDH & WDM", yt: "", pdf: "", poster: "" },
+            { name: "5.5 OFDM, V2X, LEO, FSO & quantum", yt: "", pdf: "", poster: "" }
+          ]
+        }
+      ],
+      pyq: [
+        { name: "Optical Fiber and 5G Communication (Adv.) PYQ Paper 1", pdf: "", poster: "" },
+        { name: "Optical Fiber and 5G Communication (Adv.) PYQ Paper 2", pdf: "", poster: "" }
+      ],
+      impFull: [
+        { name: "Optical Fiber and 5G Communication (Adv.) All Units Imp Q", pdf: "", poster: "" }
+      ],
+      impUnits: [
+        { name: "Unit - 1.0: 5G Radio Access Technology", pdf: "", poster: "" },
+        { name: "Unit - 2.0: Study of GSM Architecture", pdf: "", poster: "" },
+        { name: "Unit - 3.0: Channel and channel behavior", pdf: "", poster: "" },
+        { name: "Unit - 4.0: Mitigation Techniques", pdf: "", poster: "" },
+        { name: "Unit - 5.0: Advanced Optical Fiber & Emerging Tech", pdf: "", poster: "" }
+      ],
+      testFull: [
+        { name: "Optical Fiber and 5G Communication (Adv.) Test Series", link: "", poster: "" }
+      ],
+      testUnits: [
+        { name: "Unit - 1.0: 5G Radio Access Technology", link: "", poster: "" },
+        { name: "Unit - 2.0: Study of GSM Architecture", link: "", poster: "" },
+        { name: "Unit - 3.0: Channel and channel behavior", link: "", poster: "" },
+        { name: "Unit - 4.0: Mitigation Techniques", link: "", poster: "" },
+        { name: "Unit - 5.0: Advanced Optical Fiber & Emerging Tech", link: "", poster: "" }
+      ]
+    }
+  };
+
+  let currentSubKey = "";
+  let historyStack = [
+    { id: 'screen-main', title: 'Civil Engineering • 6th Semester', sub: 'SBTE Bihar • Complete Study Kit' }
+  ];
+
+  function showScreen(screenId, title, sub, pushHistory = true) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+    document.getElementById('pageTitle').innerText = title;
+    document.getElementById('pageSub').innerText = sub;
+
+    if (pushHistory) {
+      historyStack.push({ id: screenId, title: title, sub: sub });
+    }
+
+    const coursesBtn = document.getElementById('coursesLinkBtn');
+    const backBtn = document.getElementById('backBtn');
+    if (historyStack.length > 1) {
+      coursesBtn.style.display = 'none';
+      backBtn.style.display = 'inline-flex';
+    } else {
+      coursesBtn.style.display = 'inline-flex';
+      backBtn.style.display = 'none';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleBack() {
+    if (historyStack.length > 1) {
+      historyStack.pop();
+      const prev = historyStack[historyStack.length - 1];
+      showScreen(prev.id, prev.title, prev.sub, false);
+    }
+  }
+
+  function openProgrammeElectiveList() {
+    showScreen('screen-programme-elective', 'Programme Electives', 'Select Programme Elective Subject');
+  }
+
+  function openOpenElectiveList() {
+    showScreen('screen-open-elective', 'Open Elective', 'Select Open Elective Subject');
+  }
+
+  function openSubject(subKey) {
+    currentSubKey = subKey;
+    const sub = subjectData[subKey];
+
+    const sylBanner = document.getElementById('subSyllabusBanner');
+    document.getElementById('subSyllabusTitle').innerText = sub.name + ' Syllabus';
+    if (sub.sylPdf) {
+      sylBanner.href = sub.sylPdf;
+      sylBanner.target = '_blank';
+      sylBanner.rel = 'noopener noreferrer';
+      sylBanner.onclick = null;
+    } else {
+      sylBanner.removeAttribute('href');
+      sylBanner.onclick = showCS;
+    }
+
+    showScreen('screen-subject-menu', sub.name, 'Select Study Section');
+  }
+
+  function openUnitsList() {
+    const sub = subjectData[currentSubKey];
+    let html = '';
+    sub.units.forEach((u, index) => {
+      html += `
+        <div class="unit-row" onclick="openTopicList(${index})">
+          <div class="unit-badge">📖</div>
+          <div>${u.title}</div>
+        </div>
+      `;
+    });
+    document.getElementById('screen-units').innerHTML = html;
+    showScreen('screen-units', sub.name, 'Select Unit');
+  }
+
+  function openTopicList(unitIndex) {
+    const sub = subjectData[currentSubKey];
+    const unit = sub.units[unitIndex];
+    const colors = ['bg-t1', 'bg-t2', 'bg-t3', 'bg-t4', 'bg-t5', 'bg-t6'];
+    let html = '';
+
+    unit.topics.forEach((item, idx) => {
+      const bgClass = colors[idx % colors.length];
+      const thumbContent = item.poster ? `<img src="${item.poster}" alt="${item.name}">` : `🎬`;
+      const ytAction = item.yt ? `href="${item.yt}" target="_blank" rel="noopener noreferrer"` : `onclick="showCS()"`;
+      const pdfAction = item.pdf ? `href="${item.pdf}" target="_blank" rel="noopener noreferrer"` : `onclick="showCS()"`;
+
+      html += `
+        <div class="horiz-item">
+          <div class="horiz-top">
+            <div class="mini-16-9 ${bgClass}">${thumbContent}</div>
+            <div class="horiz-title">${item.name}</div>
+          </div>
+          <div class="horiz-btns">
+            <a ${ytAction} class="act-btn btn-yt">▶️ Watch Video</a>
+            <a ${pdfAction} class="act-btn btn-pdf">📄 View PDF</a>
+          </div>
+        </div>
+      `;
+    });
+
+    document.getElementById('listContainer').innerHTML = html;
+    showScreen('screen-list', unit.title, 'Video Lectures & PDF Notes');
+  }
+
+  function buildDirectCard(item, idx, badgeText, iconChar, linkField, openNewTab) {
+    const colors = ['bg-t1', 'bg-t2', 'bg-t3', 'bg-t4', 'bg-t5', 'bg-t6'];
+    const bgClass = colors[idx % colors.length];
+    const url = item[linkField];
+
+    const posterContent = item.poster
+      ? `<img src="${item.poster}" alt="${item.name}">`
+      : `<div style="font-size:28px; line-height:1;">${iconChar}</div><div class="poster-lg-tag">${badgeText}</div>`;
+
+    const actionAttr = url
+      ? (openNewTab ? `href="${url}" target="_blank" rel="noopener noreferrer"` : `href="${url}" target="_blank" rel="noopener noreferrer"`)
+      : `onclick="showCS()"`;
+
+    return `
+      <a ${actionAttr} class="direct-card">
+        <div class="poster-lg-box ${bgClass}">${posterContent}</div>
+        <div class="horiz-title">${item.name}</div>
+      </a>
+    `;
+  }
+
+  function openResourceList(type) {
+    const sub = subjectData[currentSubKey];
+    let html = '';
+
+    if (type === 'pyq') {
+      sub.pyq.forEach((item, idx) => {
+        html += buildDirectCard(item, idx, 'PDF', '📄', 'pdf', false);
+      });
+      document.getElementById('listContainer').innerHTML = html;
+      showScreen('screen-list', sub.name, 'Previous Year Questions (PYQ)');
+
+    } else if (type === 'imp') {
+      html += `<div class="sec-head">⭐ All Units Important Questions</div>`;
+      sub.impFull.forEach((item, idx) => {
+        html += buildDirectCard(item, idx, 'PDF', '📄', 'pdf', false);
+      });
+
+      html += `<div class="sec-head">📚 Unit-Wise Important Questions</div>`;
+      sub.impUnits.forEach((item, idx) => {
+        html += buildDirectCard(item, idx + 1, 'PDF', '📄', 'pdf', false);
+      });
+
+      document.getElementById('listContainer').innerHTML = html;
+      showScreen('screen-list', sub.name, 'Important Questions');
+
+    } else if (type === 'test') {
+      html += `<div class="sec-head">🏆 All Units Test Series</div>`;
+      sub.testFull.forEach((item, idx) => {
+        html += buildDirectCard(item, idx, 'TEST', '📝', 'link', true);
+      });
+
+      html += `<div class="sec-head">📖 Unit-Wise Test Series</div>`;
+      sub.testUnits.forEach((item, idx) => {
+        html += buildDirectCard(item, idx + 1, 'TEST', '📝', 'link', true);
+      });
+
+      document.getElementById('listContainer').innerHTML = html;
+      showScreen('screen-list', sub.name, 'Test Series');
+    }
+  }
+
+  function openYT() {
+    window.open('https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM', '_blank', 'noopener,noreferrer');
+  }
+
+  function showCS() {
+    document.getElementById('csModal').style.display = 'flex';
+  }
+
+  function closeCS() {
+    document.getElementById('csModal').style.display = 'none';
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
