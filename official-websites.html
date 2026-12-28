@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+
+  /* App Style Header Banner */
+  .page-header {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #ffffff;
+    padding: 16px 14px;
+    border-radius: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 22px rgba(15, 41, 74, 0.2);
+    border-bottom: 3px solid #EA580C;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .page-header h1 { font-size: 16.5px; font-weight: 900; margin: 0 0 3px 0; text-transform: uppercase; letter-spacing: 0.3px; }
+  .page-header p { font-size: 11px; color: #DBEAFE; margin: 0; font-weight: 700; line-height: 1.35; }
+  .back-link {
+    background: #ffffff;
+    color: #0F294A;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 900;
+    border: 1.5px solid #cbd5e1;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Category Section Title */
+  .sec-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: #0F294A;
+    background: #E2E8F0;
+    padding: 9px 14px;
+    border-radius: 12px;
+    margin: 18px 0 10px 0;
+    border-left: 5px solid #1E40AF;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  /* App Card Design */
+  .portal-card {
+    background: #ffffff;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(15, 41, 74, 0.06);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .portal-card:active {
+    transform: scale(0.98);
+    border-color: #1E40AF;
+    background: #F8FAFC;
+  }
+  .p-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; }
+  .p-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: #EFF6FF; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0; box-shadow: 0 3px 6px rgba(0,0,0,0.06);
+  }
+  .p-info { flex: 1; }
+  .p-name { font-size: 14px; font-weight: 900; color: #0F294A; margin: 0 0 3px 0; line-height: 1.3; }
+  .p-desc { font-size: 11.5px; color: #475569; line-height: 1.4; margin: 0; font-weight: 600; }
+
+  /* App Button Style */
+  .click-btn {
+    background: #1E40AF;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 9px 13px;
+    border-radius: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(30, 64, 175, 0.28);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .click-btn:active { transform: scale(0.94); background: #0F294A; }
+  .btn-green { background: #16A34A; box-shadow: 0 3px 8px rgba(22, 163, 74, 0.28); }
+  .btn-amber { background: #D97706; box-shadow: 0 3px 8px rgba(217, 119, 6, 0.28); }
+  .btn-purple { background: #7C3AED; box-shadow: 0 3px 8px rgba(124, 58, 237, 0.28); }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <div class="page-header">
+    <div>
+      <h1>🌐 Official Websites &amp; Portals</h1>
+      <p>Direct access to Bihar Polytechnic Entrance, SBTE Bihar &amp; Student Support Portals</p>
+    </div>
+    <a href="./index.html" class="back-link">← Home</a>
+  </div>
+
+  <!-- SECTION 1: Entrance & Admission -->
+  <div class="sec-title">🎯 Polytechnic Entrance &amp; Admission</div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">🎓</div>
+      <div class="p-info">
+        <div class="p-name">BCECE Board</div>
+        <div class="p-desc">Polytechnic Entrance (DCECE) Form Fill-up, Admit Card, Result, Online Counselling &amp; Document Verification.</div>
+      </div>
+    </div>
+    <a href="https://bceceboard.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+  <!-- SECTION 2: SBTE Bihar Diploma Portals -->
+  <div class="sec-title">🏛️ SBTE Bihar Official Portals (Diploma)</div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">🏛️</div>
+      <div class="p-info">
+        <div class="p-name">SBTE Bihar Official Website</div>
+        <div class="p-desc">Main official portal for SBTE Bihar notices, exam routines, guidelines &amp; board announcements.</div>
+      </div>
+    </div>
+    <a href="https://sbte.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">📊</div>
+      <div class="p-info">
+        <div class="p-name">SBTE Semester Result Portal</div>
+        <div class="p-desc">Official portal to check semester examination results (1st to 6th Semester marksheets).</div>
+      </div>
+    </div>
+    <a href="https://sbteonline.bihar.gov.in/outer/result" target="_blank" rel="noopener noreferrer" class="click-btn btn-purple">Open ↗</a>
+  </div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">🔐</div>
+      <div class="p-info">
+        <div class="p-name">SBTE EMS (Student Login)</div>
+        <div class="p-desc">Semester Registration, Exam Form Fill-up, Admit Card Download &amp; Examination Services.</div>
+      </div>
+    </div>
+    <a href="https://sbteonline.bihar.gov.in/login" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">💻</div>
+      <div class="p-info">
+        <div class="p-name">SBTE LMS Portal</div>
+        <div class="p-desc">Learning Management System for online video lectures, digital study material &amp; assignments.</div>
+      </div>
+    </div>
+    <a href="https://sbtelms.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">📘</div>
+      <div class="p-info">
+        <div class="p-name">SBTE Official Curriculum</div>
+        <div class="p-desc">Download official branch-wise and semester-wise Diploma syllabus &amp; subject structure.</div>
+      </div>
+    </div>
+    <a href="https://sbte.bihar.gov.in/curriculum" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">📄</div>
+      <div class="p-info">
+        <div class="p-name">SBTE PYQ Papers</div>
+        <div class="p-desc">Official Previous Year Question Papers repository for all Diploma branches and semesters.</div>
+      </div>
+    </div>
+    <a href="https://sbte.bihar.gov.in/previous-year-questions" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">📅</div>
+      <div class="p-info">
+        <div class="p-name">SBTE Academic Calendar</div>
+        <div class="p-desc">Official semester schedule, class commencement dates, internal exams &amp; holiday list.</div>
+      </div>
+    </div>
+    <a href="https://sbte.bihar.gov.in/academic-calendar" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">🤝</div>
+      <div class="p-info">
+        <div class="p-name">SBTE Alumni Portal</div>
+        <div class="p-desc">Official registration &amp; networking portal for Bihar Polytechnic pass-out students.</div>
+      </div>
+    </div>
+    <a href="https://alumni.sbtebihar.in/" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+  <!-- SECTION 3: Student Support & Grievances -->
+  <div class="sec-title">🛡️ Student Support &amp; Grievance Redressal</div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">☎️</div>
+      <div class="p-info">
+        <div class="p-name">Vidyarthi Sahyog Portal</div>
+        <div class="p-desc">Grievance portal for educational institutions. Lodge complaints regarding hostel food, security, or facilities. (Toll Free: 1100)</div>
+      </div>
+    </div>
+    <a href="https://vidyarthisahyog.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="click-btn btn-green">Open ↗</a>
+  </div>
+
+  <!-- SECTION 4: Official App & Channel -->
+  <div class="sec-title">📱 Official App &amp; WhatsApp Channel</div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">📲</div>
+      <div class="p-info">
+        <div class="p-name">SBTE Bihar Official App</div>
+        <div class="p-desc">Download the official Android application of SBTE Bihar from Google Play Store.</div>
+      </div>
+    </div>
+    <a href="https://play.google.com/store/apps/details?id=com.sbte.bihar" target="_blank" rel="noopener noreferrer" class="click-btn btn-amber">Open ↗</a>
+  </div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">💬</div>
+      <div class="p-info">
+        <div class="p-name">SBTE Bihar Official WhatsApp</div>
+        <div class="p-desc">Follow the official WhatsApp Channel of State Board of Technical Education, Bihar, Patna.</div>
+      </div>
+    </div>
+    <a href="https://whatsapp.com/channel/0029Vb652QOA2pLEXPzVHX2o" target="_blank" rel="noopener noreferrer" class="click-btn btn-green">Open ↗</a>
+  </div>
+
+  <!-- SECTION 5: Digital Certificates & Skill Learning -->
+  <div class="sec-title">🏅 Digital Certificates &amp; Skill Courses</div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">🪪</div>
+      <div class="p-info">
+        <div class="p-name">DigiLocker (SBTE Bihar)</div>
+        <div class="p-desc">Fetch &amp; download verified digital Diploma Marksheet, Provisional &amp; Passing Certificate.</div>
+      </div>
+    </div>
+    <a href="https://www.digilocker.gov.in/web/dashboard/issuers/000607" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">🌐</div>
+      <div class="p-info">
+        <div class="p-name">CISCO NetAcad</div>
+        <div class="p-desc">Free global certification courses in Networking, Cybersecurity, Python &amp; IT essentials.</div>
+      </div>
+    </div>
+    <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">🖥️</div>
+      <div class="p-info">
+        <div class="p-name">Spoken Tutorial (IIT Bombay)</div>
+        <div class="p-desc">Free software &amp; coding training workshops with official IIT Bombay certificates.</div>
+      </div>
+    </div>
+    <a href="https://spoken-tutorial.org/" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+  <div class="portal-card">
+    <div class="p-left">
+      <div class="p-icon">📚</div>
+      <div class="p-info">
+        <div class="p-name">Coursera</div>
+        <div class="p-desc">Online engineering, technical &amp; career skill courses from top universities &amp; companies.</div>
+      </div>
+    </div>
+    <a href="https://www.coursera.org/en-IN" target="_blank" rel="noopener noreferrer" class="click-btn">Open ↗</a>
+  </div>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
