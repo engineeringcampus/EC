@@ -1,0 +1,21 @@
+{
+  "name": "Engineering Campus",
+  "short_name": "Engineering Campus",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-1254.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    }
+  ]
+}
