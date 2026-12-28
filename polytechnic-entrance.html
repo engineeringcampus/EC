@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+
+  /* Header Bar */
+  .top-bar {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #ffffff;
+    padding: 14px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 3px solid #EA580C;
+    box-shadow: 0 6px 14px rgba(15, 41, 74, 0.18);
+  }
+  .bar-title { font-size: 16px; font-weight: 900; line-height: 1.25; }
+  .bar-sub { font-size: 11px; color: #FACC15; font-weight: 700; margin-top: 2px; }
+  .back-link {
+    background: #ffffff;
+    color: #0F294A;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 900;
+    border: 1.5px solid #cbd5e1;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Main Coming Soon Card */
+  .hero-card {
+    background: #ffffff;
+    border: 1.5px solid #93C5FD;
+    border-radius: 18px;
+    padding: 28px 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.08);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .hero-icon { font-size: 46px; margin-bottom: 8px; }
+  .hero-title { font-size: 18px; font-weight: 900; color: #0F294A; margin-bottom: 6px; }
+  .hero-desc { font-size: 13px; color: #475569; margin-bottom: 18px; }
+  .open-popup-btn {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(30, 64, 175, 0.22);
+  }
+
+  /* Minimal Popup Modal */
+  .cs-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 41, 74, 0.68);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .cs-backdrop.open { display: flex; }
+  .cs-modal {
+    background: #ffffff;
+    border: 2px solid #1E40AF;
+    border-radius: 20px;
+    padding: 22px 16px;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 14px 32px rgba(15, 41, 74, 0.35);
+    animation: popIn 0.16s ease-out;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.94); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .cs-icon { font-size: 40px; margin-bottom: 6px; }
+  .cs-title { font-size: 17px; font-weight: 900; color: #0F294A; margin-bottom: 6px; }
+  .cs-text { font-size: 13px; color: #475569; margin-bottom: 16px; }
+  .cs-close-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <div class="top-bar">
+    <div>
+      <div class="bar-title">Polytechnic Entrance</div>
+      <div class="bar-sub">Coming Soon</div>
+    </div>
+    <a href="./index.html" class="back-link">← Home</a>
+  </div>
+
+  <div class="hero-card">
+    <div class="hero-badge">Coming Soon</div>
+    <div class="hero-icon">🎓</div>
+    <div class="hero-title">Polytechnic Entrance</div>
+    <div class="hero-desc">This section will be updated soon.</div>
+    <button type="button" class="open-popup-btn" onclick="openComingSoon()">
+      Check Status
+    </button>
+  </div>
+
+  <!-- Minimal Coming Soon Popup -->
+  <div id="comingSoonModal" class="cs-backdrop" onclick="if (event.target.id === 'comingSoonModal') closeComingSoon()">
+    <div class="cs-modal">
+      <div class="cs-icon">⏳</div>
+      <div class="cs-title">Coming Soon</div>
+      <div class="cs-text">This section is under preparation.</div>
+      <button type="button" class="cs-close-btn" onclick="closeComingSoon()">Close</button>
+    </div>
+  </div>
+
+<script>
+  function openComingSoon() {
+    document.getElementById("comingSoonModal").classList.add("open");
+  }
+
+  function closeComingSoon() {
+    document.getElementById("comingSoonModal").classList.remove("open");
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
