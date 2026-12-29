@@ -39,15 +39,16 @@ export function renderWelcomeScreen(container, { onContinue }) {
     </div>
 
     <div class="welcome-bottom">
-      <div>
-        <h1 class="welcome-heading">Welcome to Engineering Campus</h1>
-        <p class="welcome-desc">
-          Explore study resources, prepare for exams, access diploma attendance, stay updated with career opportunities and enjoy essential student services in one place.
-        </p>
-      </div>
-
-      <div class="welcome-action-right">
-        ${createPrimaryButton({ label: "Continue", id: "welcomeContinueBtn", compact: true })}
+      <div class="welcome-copy-row">
+        <div class="welcome-copy-col">
+          <h1 class="welcome-heading">Welcome to Engineering Campus</h1>
+          <p class="welcome-desc">
+            Explore study resources, prepare for exams, access diploma attendance, stay updated with career opportunities and enjoy essential student services in one place.
+          </p>
+        </div>
+        <div class="welcome-side-btn-wrap">
+          ${createPrimaryButton({ label: "Continue", id: "welcomeContinueBtn", compact: true })}
+        </div>
       </div>
     </div>
   `;
@@ -72,8 +73,6 @@ export function renderSignInScreen(container, { onSignIn, onGoSignUp, onForgotPa
 
     <div class="auth-form-section">
       <h2 class="auth-title">Sign in</h2>
-
-      <div id="signinFeedback" class="auth-feedback"></div>
 
       <form id="signinForm" novalidate>
         ${createInputField({
@@ -100,6 +99,8 @@ export function renderSignInScreen(container, { onSignIn, onGoSignUp, onForgotPa
           </label>
           <button type="button" id="forgotPasswordBtn" class="forgot-link-btn">Forgot Password</button>
         </div>
+
+        <div id="signinFeedback" class="auth-feedback"></div>
 
         ${createPrimaryButton({ label: "Sign in", id: "signinSubmitBtn", type: "submit" })}
       </form>
@@ -161,8 +162,6 @@ export function renderSignUpScreen(container, { onSignUp, onGoSignIn }) {
     <div class="auth-form-section">
       <h2 class="auth-title">Sign up</h2>
 
-      <div id="signupFeedback" class="auth-feedback"></div>
-
       <form id="signupForm" novalidate>
         ${createInputField({
           id: "signupName",
@@ -205,6 +204,8 @@ export function renderSignUpScreen(container, { onSignUp, onGoSignIn }) {
           iconSvg: ICONS.lock,
           withToggle: true
         })}
+
+        <div id="signupFeedback" class="auth-feedback"></div>
 
         ${createPrimaryButton({ label: "Sign up", id: "signupSubmitBtn", type: "submit" })}
       </form>
