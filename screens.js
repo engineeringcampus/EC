@@ -1,66 +1,5 @@
 import { createBrandLogo, createPrimaryButton, createInputField, ICONS } from "./components.js";
 
-export function renderSplashScreen(container) {
-  container.className = "screen splash-screen";
-  container.innerHTML = `
-    <div class="splash-top-waves">
-      <svg viewBox="0 0 430 122" width="100%" height="100%" preserveAspectRatio="none">
-        <path d="M0,0 L430,0 L430,74 Q325,112 215,68 T0,84 Z" fill="#071F59"/>
-        <path d="M0,56 Q115,104 235,58 T430,66 L430,92 Q315,118 205,78 T0,98 Z" fill="#0647B8"/>
-        <path d="M0,74 Q140,36 275,78 T430,52 L430,72 Q290,102 150,68 T0,90 Z" fill="#087BEE"/>
-        <path d="M0,86 Q155,50 300,86 T430,64 L430,80 Q285,105 140,78 T0,98 Z" fill="#00BDF2"/>
-        <path d="M0,96 Q165,64 310,96 T430,78 L430,92 Q295,114 150,88 T0,106 Z" fill="#FFD000"/>
-      </svg>
-      <div style="position:absolute;top:14px;right:16px;filter:drop-shadow(0 0 8px rgba(255,208,0,0.88));">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 5.5C2 4.7 2.7 4 3.5 4H9c1.7 0 3 1.3 3 3v12c0-1.1-.9-2-2-2H3.5c-.8 0-1.5-.7-1.5-1.5v-10z"/>
-          <path d="M22 5.5c0-.8-.7-1.5-1.5-1.5H15c-1.7 0-3 1.3-3 3v12c0-1.1.9-2 2-2h6.5c.8 0 1.5-.7 1.5-1.5v-10z"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="splash-center">
-      ${createBrandLogo({ size: 174, glow: true })}
-      <div class="splash-title-prefix">Everything You Need for</div>
-      <div class="splash-journey-box">Your Polytechnic Journey</div>
-      <div class="splash-tagline">Learn, Prepare and Move Towards Success</div>
-    </div>
-
-    <div class="splash-bottom-section">
-      <svg class="splash-bottom-waves-bg" viewBox="0 0 430 175" preserveAspectRatio="none">
-        <path d="M0,26 Q115,0 230,28 T430,18 L430,175 L0,175 Z" fill="#FFD000"/>
-        <path d="M0,38 Q125,10 245,40 T430,28 L430,175 L0,175 Z" fill="#00BDF2"/>
-        <path d="M0,50 Q135,20 260,52 T430,38 L430,175 L0,175 Z" fill="#087BEE"/>
-        <path d="M0,62 Q145,32 275,64 T430,48 L430,175 L0,175 Z" fill="#0647B8"/>
-        <path d="M0,74 Q160,44 290,74 T430,58 L430,175 L0,175 Z" fill="#071F59"/>
-      </svg>
-
-      <div class="splash-bottom-content">
-        <div class="splash-branches">
-          <div class="splash-branch-item">
-            <span>⚡</span>
-            <span>Electrical</span>
-          </div>
-          <div class="splash-branch-item">
-            <span>🏗️</span>
-            <span>Civil</span>
-          </div>
-          <div class="splash-branch-item">
-            <span>⚙️</span>
-            <span>Mechanical</span>
-          </div>
-          <div class="splash-branch-item">
-            <span>💻</span>
-            <span>Computer</span>
-          </div>
-        </div>
-
-        <div class="splash-hub-box">Your Complete Polytechnic Hub</div>
-      </div>
-    </div>
-  `;
-}
-
 export function renderWelcomeScreen(container, { onContinue }) {
   container.className = "screen welcome-screen";
   container.innerHTML = `
@@ -68,34 +7,48 @@ export function renderWelcomeScreen(container, { onContinue }) {
       <div class="welcome-top-accent"></div>
 
       <svg class="welcome-decor-svg" viewBox="0 0 430 480" preserveAspectRatio="none">
-        <!-- Gear Icon -->
-        <circle cx="72" cy="86" r="24" stroke="#FFFFFF" stroke-width="3" fill="none"/>
-        <circle cx="72" cy="86" r="9" stroke="#FFD000" stroke-width="2.5" fill="none"/>
-        <!-- Bulb / Electrical Icon -->
-        <circle cx="358" cy="88" r="22" stroke="#00BDF2" stroke-width="3" fill="none"/>
-        <path d="M350 112 H366" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-        <!-- Drafting Scale / Ruler Icon -->
-        <rect x="44" y="340" width="96" height="22" rx="4" transform="rotate(-18 44 340)" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
-        <!-- Circuit / Code Bracket Icon -->
-        <path d="M318 332 L302 348 L318 364 M352 332 L368 348 L352 364" stroke="#FFD000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- Computer Icon -->
+        <rect x="34" y="54" width="54" height="36" rx="5" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+        <path d="M52 90 L48 98 H74 L70 90" stroke="#00BDF2" stroke-width="2.5" fill="none"/>
+
+        <!-- Theodolite Icon -->
+        <rect x="342" y="52" width="32" height="24" rx="4" stroke="#FFD000" stroke-width="2.5" fill="none"/>
+        <path d="M358 76 V104 M358 88 L342 104 M358 88 L374 104" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+        <!-- House Icon -->
+        <path d="M40 338 L68 314 L96 338 V372 H40 Z" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+        <rect x="61" y="348" width="14" height="24" stroke="#FFD000" stroke-width="2" fill="none"/>
+
+        <!-- Car Icon -->
+        <path d="M178 364 H252 L244 342 H186 Z" stroke="#00BDF2" stroke-width="2.5" fill="none"/>
+        <circle cx="194" cy="368" r="6" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+        <circle cx="236" cy="368" r="6" stroke="#FFFFFF" stroke-width="2.5" fill="none"/>
+
+        <!-- Electrical Pole Icon -->
+        <path d="M358 312 V374 M338 328 H378 M344 342 H372" stroke="#FFD000" stroke-width="2.5" stroke-linecap="round" fill="none"/>
       </svg>
 
       <div style="position:relative;z-index:2;">
-        ${createBrandLogo({ size: 222, glow: true })}
+        ${createBrandLogo({ size: 242, glow: true })}
       </div>
 
       <svg class="welcome-bottom-wave" viewBox="0 0 430 54" preserveAspectRatio="none">
-        <path d="M0,18 Q125,44 255,16 T430,24 L430,54 L0,54 Z" fill="#00BDF2" opacity="0.35"/>
-        <path d="M0,30 Q140,52 275,28 T430,36 L430,54 L0,54 Z" fill="#FFD000" opacity="0.82"/>
+        <path d="M0,18 Q125,44 255,16 T430,24 L430,54 L0,54 Z" fill="#00BDF2" opacity="0.38"/>
+        <path d="M0,30 Q140,52 275,28 T430,36 L430,54 L0,54 Z" fill="#FFD000" opacity="0.88"/>
       </svg>
     </div>
 
     <div class="welcome-bottom">
-      <h1 class="welcome-heading">Welcome to Engineering Campus</h1>
-      <p class="welcome-desc">
-        Explore study resources, prepare for exams, access diploma attendance, stay updated with career opportunities and enjoy essential student services in one place.
-      </p>
-      ${createPrimaryButton({ label: "Continue", id: "welcomeContinueBtn" })}
+      <div>
+        <h1 class="welcome-heading">Welcome to Engineering Campus</h1>
+        <p class="welcome-desc">
+          Explore study resources, prepare for exams, access diploma attendance, stay updated with career opportunities and enjoy essential student services in one place.
+        </p>
+      </div>
+
+      <div class="welcome-action-right">
+        ${createPrimaryButton({ label: "Continue", id: "welcomeContinueBtn", compact: true })}
+      </div>
     </div>
   `;
 
@@ -106,14 +59,14 @@ export function renderSignInScreen(container, { onSignIn, onGoSignUp, onForgotPa
   container.className = "screen signin-screen";
   container.innerHTML = `
     <div class="auth-header-signin">
-      <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 430 230" preserveAspectRatio="none">
-        <path d="M0,0 L430,0 L430,170 Q300,220 180,165 T0,185 Z" fill="#071F59" opacity="0.45"/>
-        <path d="M0,145 Q120,190 245,144 T430,158 L430,230 L0,230 Z" fill="#00BDF2" opacity="0.28"/>
-        <path d="M0,174 Q145,138 285,176 T430,156 L430,230 L0,230 Z" fill="#FFD000" opacity="0.85"/>
+      <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 430 276" preserveAspectRatio="none">
+        <path d="M0,0 L430,0 L430,210 Q300,262 180,204 T0,224 Z" fill="#071F59" opacity="0.45"/>
+        <path d="M0,180 Q120,228 245,178 T430,192 L430,276 L0,276 Z" fill="#00BDF2" opacity="0.28"/>
+        <path d="M0,212 Q145,174 285,214 T430,192 L430,276 L0,276 Z" fill="#FFD000" opacity="0.88"/>
       </svg>
 
       <div style="position:relative;z-index:2;">
-        ${createBrandLogo({ size: 152, glow: true })}
+        ${createBrandLogo({ size: 176, glow: true })}
       </div>
     </div>
 
@@ -194,14 +147,14 @@ export function renderSignUpScreen(container, { onSignUp, onGoSignIn }) {
   container.className = "screen signup-screen";
   container.innerHTML = `
     <div class="auth-header-signup">
-      <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 430 185" preserveAspectRatio="none">
-        <path d="M0,126 Q125,166 250,122 T430,136 L430,185 L0,185 Z" fill="#00BDF2" opacity="0.3"/>
-        <path d="M0,146 Q145,112 285,148 T430,130 L430,185 L0,185 Z" fill="#FFD000" opacity="0.88"/>
-        <path d="M0,162 Q160,140 310,164 T430,152 L430,185 L0,185 Z" fill="#FFFFFF"/>
+      <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" viewBox="0 0 430 222" preserveAspectRatio="none">
+        <path d="M0,156 Q125,198 250,152 T430,168 L430,222 L0,222 Z" fill="#00BDF2" opacity="0.32"/>
+        <path d="M0,178 Q145,142 285,180 T430,160 L430,222 L0,222 Z" fill="#FFD000" opacity="0.9"/>
+        <path d="M0,196 Q160,172 310,198 T430,184 L430,222 L0,222 Z" fill="#FFFFFF"/>
       </svg>
 
       <div style="position:relative;z-index:2;">
-        ${createBrandLogo({ size: 124, glow: true })}
+        ${createBrandLogo({ size: 146, glow: true })}
       </div>
     </div>
 
