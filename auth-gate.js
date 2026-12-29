@@ -475,7 +475,7 @@ function openSubpage(type) {
             <input type="password" id="ecConfirmPass" class="ec-input-control" placeholder="Enter confirm password" minlength="6" required>
           </div>
         </div>
-        ${createPrimaryButton({ label: "Change Password", id: "ecPwdSubmitBtn", type: "submit" })}
+        ${createPrimaryButton({ label: "Change Password", id: "ecPwdSubmitBtn", type: "submit", withArrow: false })}
       </form>
     `;
     subpage.classList.add("open");
