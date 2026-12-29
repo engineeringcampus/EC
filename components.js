@@ -11,11 +11,21 @@ export function createBrandLogo({ size = 150, glow = true, id = "" } = {}) {
   `;
 }
 
-export function createPrimaryButton({ label, id, type = "button" }) {
+export function createPrimaryButton({
+  label,
+  id,
+  type = "button",
+  compact = false,
+  withArrow = true
+}) {
+  const compactClass = compact ? " ec-btn-compact" : "";
+  const arrowHtml = withArrow
+    ? `<span class="ec-btn-arrow-circle" aria-hidden="true">&#8594;</span>`
+    : "";
   return `
-    <button type="${type}" id="${id}" class="ec-btn-primary">
+    <button type="${type}" id="${id}" class="ec-btn-primary${compactClass}">
       <span>${label}</span>
-      <span class="ec-btn-arrow-circle" aria-hidden="true">&#8594;</span>
+      ${arrowHtml}
     </button>
   `;
 }
