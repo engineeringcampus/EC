@@ -8,6 +8,7 @@ import {
   signOut,
   updateProfile,
   updatePassword,
+  deleteUser,
   reauthenticateWithCredential,
   EmailAuthProvider,
   setPersistence,
@@ -19,11 +20,12 @@ import {
   doc,
   setDoc,
   getDoc,
+  deleteDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
 const LOGO_URL =
-  "https://raw.githubusercontent.com/engineeringcampus/EC/69d52e936e1788ed24da5ce2e8287bbaea6f3027/icon-1254.png";
+  "https://raw.githubusercontent.com/engineeringcampus/EC/cb56093c9e5d8909c688b96c1453a652a62e598b/icon-1254.png";
 const WHATSAPP_URL =
   "https://whatsapp.com/channel/0029Vb7v3gu5q08cBnGgwW3Z";
 const YOUTUBE_URL =
@@ -45,7 +47,9 @@ const db = getFirestore(app);
 
 let currentUser = null;
 let currentProfile = null;
-let splashHandled = false;
+let splashStarted = false;
+let splashFinished = false;
+let authResolved = false;
 
 function isStandalonePWA() {
   return (
@@ -61,17 +65,24 @@ function getFirstName(fullName, email) {
   return "Student";
 }
 
+function releaseBootHide() {
+  document.documentElement.classList.remove("ec-pwa-booting");
+}
+
 function injectStyles() {
   if (document.getElementById("ecAuthGateStyles")) return;
   const style = document.createElement("style");
   style.id = "ecAuthGateStyles";
   style.textContent = `
+    html, body { max-width: 100% !important; overflow-x: hidden !important; }
+
+    /* Top White Strip Above Blue Box */
     .ec-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: #ffffff;
-      padding: 6px 6px 8px 6px;
+      padding: 6px 4px 8px 4px;
       margin-bottom: 4px;
       min-height: 36px;
     }
@@ -79,12 +90,15 @@ function injectStyles() {
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
     }
     .ec-hello-text {
       font-size: 16px;
       font-weight: 800;
       color: #0F294A;
-      letter-spacing: 0.1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .ec-chrome-signin-btn {
       background: #0F294A;
@@ -92,10 +106,11 @@ function injectStyles() {
       border: none;
       border-radius: 999px;
       padding: 5px 13px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
+    /* Decreasing 3-line Menu Icon */
     .ec-menu-btn {
       background: transparent;
       border: none;
@@ -105,22 +120,18 @@ function injectStyles() {
       flex-direction: column;
       align-items: flex-end;
       justify-content: center;
-      gap: 4px;
+      gap: 4.5px;
       border-radius: 8px;
+      flex-shrink: 0;
     }
     .ec-menu-btn:active { background: #f1f5f9; }
-    .ec-menu-line {
-      height: 2.6px;
-      border-radius: 99px;
-      background: #0F294A;
-      display: block;
-    }
-    .ec-menu-line.l1 { width: 22px; }
-    .ec-menu-line.l2 { width: 16px; }
-    .ec-menu-line.l3 { width: 10px; }
+    .ec-m-line { height: 2.8px; border-radius: 99px; background: #0F294A; display: block; }
+    .ec-m-l1 { width: 24px; }
+    .ec-m-l2 { width: 17px; }
+    .ec-m-l3 { width: 11px; }
 
-    /* Drawer Menu */
-    .ec-drawer-backdrop {
+    /* Side Drawer Menu */
+    .ec-drawer-bg {
       display: none;
       position: fixed;
       inset: 0;
@@ -129,18 +140,18 @@ function injectStyles() {
       opacity: 0;
       transition: opacity 0.25s ease;
     }
-    .ec-drawer-backdrop.open { display: block; opacity: 1; }
+    .ec-drawer-bg.open { display: block; opacity: 1; }
     .ec-drawer {
       position: fixed;
       top: 0;
-      right: -290px;
-      width: 276px;
-      max-width: 82vw;
+      right: -305px;
+      width: 290px;
+      max-width: 84vw;
       height: 100%;
       background: #ffffff;
       z-index: 99996;
-      box-shadow: -8px 0 24px rgba(15, 41, 74, 0.22);
-      padding: 20px 16px;
+      box-shadow: -8px 0 24px rgba(15, 41, 74, 0.24);
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -148,22 +159,27 @@ function injectStyles() {
       overflow-y: auto;
     }
     .ec-drawer.open { right: 0; }
-    .ec-drawer-head {
+    .ec-drawer-top-logo {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-bottom: 12px;
-      border-bottom: 1px solid #e2e8f0;
       margin-bottom: 10px;
+      border-bottom: 1.5px solid #e2e8f0;
     }
-    .ec-drawer-title { font-size: 15px; font-weight: 900; color: #0F294A; }
-    .ec-drawer-close {
+    .ec-drawer-logo-img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+    }
+    .ec-drawer-x {
       background: #f1f5f9;
       border: none;
-      border-radius: 8px;
-      width: 28px;
-      height: 28px;
-      font-weight: 800;
+      border-radius: 9px;
+      width: 30px;
+      height: 30px;
+      font-size: 14px;
+      font-weight: 900;
       color: #0F294A;
       cursor: pointer;
     }
@@ -171,78 +187,170 @@ function injectStyles() {
       width: 100%;
       background: transparent;
       border: none;
-      padding: 11px 10px;
+      padding: 13px 10px;
       text-align: left;
-      font-size: 13.5px;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 900;
       color: #0F294A;
-      border-radius: 10px;
+      border-radius: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
-    .ec-drawer-item:hover { background: #eff6ff; }
+    .ec-drawer-item:active { background: #eff6ff; }
     .ec-drawer-connect {
-      border-top: 1px solid #e2e8f0;
-      padding-top: 12px;
-      margin-top: 8px;
+      border-top: 1.5px solid #e2e8f0;
+      padding-top: 14px;
+      margin-top: 10px;
     }
-    .ec-connect-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: #475569;
-      margin-bottom: 10px;
-    }
-    .ec-connect-icons {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .ec-social-link {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      color: #ffffff;
-      font-weight: 900;
-      font-size: 12px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-    }
-    .ec-social-wa { background: #22C55E; }
-    .ec-social-yt { background: #EF4444; }
-
-    /* Info / Profile / Change Password Modal */
-    .ec-submodal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 41, 74, 0.7);
-      z-index: 99998;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .ec-submodal-bg.open { display: flex; }
-    .ec-submodal-card {
-      background: #ffffff;
-      border-radius: 18px;
-      width: 100%;
-      max-width: 360px;
-      padding: 20px 18px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-    }
-    .ec-submodal-title {
-      font-size: 17px;
+    .ec-connect-title {
+      font-size: 15px;
       font-weight: 900;
       color: #0F294A;
       margin-bottom: 12px;
     }
+    .ec-social-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ec-social-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 5px 12px rgba(15, 41, 74, 0.16);
+    }
 
-    /* Splash Screen */
+    /* Full Pages (My Courses, My Profile, Change Password) */
+    .ec-fullpage {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      z-index: 99997;
+      overflow-y: auto;
+      padding: 16px 18px 30px 18px;
+    }
+    .ec-fullpage.open { display: block; }
+    .ec-fp-inner {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: calc(100vh - 46px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .ec-fp-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid #e2e8f0;
+      margin-bottom: 18px;
+    }
+    .ec-back-btn {
+      background: #eff6ff;
+      color: #0F294A;
+      border: 1.5px solid #93C5FD;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ec-fp-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: #0F294A;
+      margin: 0;
+    }
+    .ec-profile-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .ec-profile-k {
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      margin-bottom: 3px;
+    }
+    .ec-profile-v {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0F294A;
+      word-break: break-word;
+    }
+    .ec-delete-btn {
+      width: 100%;
+      background: #DC2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+    }
+
+    /* Confirm Modal for Delete Account */
+    .ec-confirm-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 41, 74, 0.72);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .ec-confirm-bg.open { display: flex; }
+    .ec-confirm-card {
+      background: #ffffff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 345px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    }
+    .ec-confirm-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .ec-btn-cancel {
+      flex: 1;
+      background: #e2e8f0;
+      color: #0F294A;
+      border: none;
+      border-radius: 11px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ec-btn-delete {
+      flex: 1;
+      background: #DC2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Splash Screen (Smooth Morph-like Fade/Scale) */
     .ec-splash {
       position: fixed;
       inset: 0;
@@ -251,34 +359,51 @@ function injectStyles() {
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(180deg, #E8F2FC 0%, #FFFFFF 52%, #DCEBFF 100%);
+      background: #ffffff;
       overflow: hidden;
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .ec-splash.active { display: flex; }
-    .ec-splash.exit-anim {
       opacity: 0;
-      transform: translateY(-22px) scale(1.05);
+      transform: scale(0.97);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ec-splash.show {
+      display: flex;
+      opacity: 1;
+      transform: scale(1);
+    }
+    .ec-splash.morph-out {
+      opacity: 0;
+      transform: scale(1.08);
       pointer-events: none;
     }
+    .ec-sp-top-wave {
+      width: 100%;
+      line-height: 0;
+      flex-shrink: 0;
+    }
+    .ec-sp-mid {
+      flex: 1;
+      width: 100%;
+      max-width: 410px;
+      padding: 6px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
     .ec-sp-logo {
-      width: 158px;
-      height: 158px;
+      width: 165px;
+      height: 165px;
+      max-width: 46vw;
+      max-height: 22vh;
       object-fit: contain;
-      animation: ecLogoFloat 2.2s ease-in-out infinite;
-      filter: drop-shadow(0 10px 22px rgba(15, 41, 74, 0.22));
+      margin-bottom: 10px;
     }
-    @keyframes ecLogoFloat {
-      0%, 100% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.05) translateY(-5px); }
-    }
-    .ec-sp-pill-top {
+    .ec-sp-hl-top {
       display: inline-block;
       background: #ffffff;
       color: #0F294A;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
       font-style: italic;
       padding: 4px 16px;
@@ -287,44 +412,98 @@ function injectStyles() {
       border-bottom: none;
       margin-bottom: -3px;
     }
-    .ec-sp-pill-main {
+    .ec-sp-hl-main {
       display: inline-block;
-      background: linear-gradient(90deg, #0B4DA2, #1D4ED8);
+      background: linear-gradient(90deg, #082B66 0%, #1D4ED8 100%);
       color: #ffffff;
-      font-size: 18.5px;
+      font-size: 19px;
       font-weight: 900;
       font-style: italic;
       padding: 8px 20px;
       border-radius: 999px;
       border-bottom: 3px solid #FACC15;
     }
-    .ec-sp-feats {
+    .ec-sp-sub {
+      margin-top: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      font-style: italic;
+      color: #0F294A;
+    }
+    .ec-sp-pillars {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      width: 100%;
-      max-width: 360px;
-      margin-top: 14px;
-      text-align: center;
+      gap: 8px;
+      margin-top: 12px;
     }
-    .ec-sp-feat-ic {
+    .ec-sp-p-circle {
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      margin: 0 auto 5px auto;
+      margin: 0 auto 4px auto;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
       font-size: 19px;
     }
-    .ec-sp-feat-lbl {
+    .ec-sp-p-lbl {
       font-size: 11px;
       font-weight: 800;
       color: #0F294A;
     }
 
-    /* Auth Gate Container */
+    /* Bottom 40% Splash Stack: Colorful Blue -> Yellow (No Text) -> White Bottom (No Text) */
+    .ec-sp-bottom-stack {
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .ec-sp-blue-zone {
+      background: linear-gradient(135deg, #082B66 0%, #0284C7 55%, #1E40AF 100%);
+      padding: 20px 14px 16px 14px;
+      border-top-left-radius: 44% 26px;
+      border-top-right-radius: 44% 26px;
+      text-align: center;
+    }
+    .ec-sp-eec-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 11px;
+      flex-wrap: wrap;
+    }
+    .ec-sp-hub-pill {
+      display: block;
+      width: calc(100% - 16px);
+      margin: 0 auto;
+      background: #FACC15;
+      color: #082B66;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 8px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .ec-sp-yellow-band {
+      height: 34px;
+      width: 100%;
+      background: linear-gradient(90deg, #FACC15 0%, #F59E0B 100%);
+    }
+    .ec-sp-white-band {
+      height: 28px;
+      width: 100%;
+      background: #ffffff;
+    }
+
+    /* Auth Gate Screens */
     .ec-gate {
       position: fixed;
       inset: 0;
@@ -332,75 +511,80 @@ function injectStyles() {
       display: none;
       background: #ffffff;
       overflow-y: auto;
+      overflow-x: hidden;
     }
     .ec-gate.active { display: block; }
     .ec-screen {
       min-height: 100vh;
+      width: 100%;
       max-width: 440px;
       margin: 0 auto;
       background: #ffffff;
       display: none;
       flex-direction: column;
       justify-content: space-between;
+      overflow-x: hidden;
     }
     .ec-screen.active { display: flex; }
 
-    /* Welcome Top (~70% colorful curved area) */
-    .ec-welcome-top {
+    /* Welcome (~70% vertical colorful circular-cut design + engineering motif) */
+    .ec-w-top {
       position: relative;
-      min-height: 68vh;
-      background: linear-gradient(145deg, #0F294A 0%, #0284C7 48%, #7C3AED 100%);
+      min-height: 67vh;
+      background:
+        radial-gradient(circle at 86% 14%, rgba(250, 204, 21, 0.34) 0%, transparent 38%),
+        radial-gradient(circle at 14% 86%, rgba(56, 189, 248, 0.35) 0%, transparent 42%),
+        linear-gradient(150deg, #0F294A 0%, #0369A1 50%, #6D28D9 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px 20px 68px 20px;
-      border-bottom-left-radius: 46% 52px;
-      border-bottom-right-radius: 46% 52px;
+      padding: 24px 16px 56px 16px;
+      border-bottom-right-radius: 48% 54px;
+      border-top-left-radius: 26% 24px;
       overflow: hidden;
     }
-    .ec-welcome-top::before {
-      content: "";
+    .ec-w-motif {
       position: absolute;
-      width: 240px;
-      height: 240px;
-      border-radius: 50%;
-      background: rgba(250, 204, 21, 0.22);
-      top: -50px;
-      right: -50px;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.16;
     }
-    .ec-welcome-logo {
+    .ec-w-logo {
       position: relative;
       z-index: 2;
-      width: 215px;
-      max-width: 72vw;
-      height: 215px;
-      max-height: 72vw;
+      width: 255px;
+      max-width: 82vw;
+      height: 255px;
+      max-height: 44vh;
       object-fit: contain;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.3));
     }
-    .ec-welcome-bottom {
+    .ec-w-bottom {
       flex: 1;
-      padding: 14px 22px 24px 22px;
+      padding: 12px 18px 18px 18px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
+      gap: 6px;
     }
-    .ec-welcome-h1 {
-      font-size: 24px;
+    .ec-w-h1 {
+      font-size: 21px;
       font-weight: 900;
       color: #0F294A;
-      margin: 0 0 8px 0;
+      margin: 0;
       white-space: nowrap;
+      letter-spacing: -0.2px;
     }
-    .ec-welcome-p {
+    .ec-w-p {
       font-size: 13px;
       color: #475569;
-      line-height: 1.55;
-      margin: 0 0 18px 0;
+      line-height: 1.5;
+      margin: 0;
     }
-    .ec-continue-wrap {
+    .ec-w-action {
       display: flex;
       justify-content: flex-end;
+      margin-top: 8px;
     }
     .ec-continue-btn {
       display: inline-flex;
@@ -428,56 +612,58 @@ function injectStyles() {
       font-weight: 900;
     }
 
-    /* Sign In Top (~42% colorful curved area, different gradient) */
-    .ec-signin-top {
+    /* Sign In (~42% colorful dark-blue + orange + red curved top) */
+    .ec-si-top {
       position: relative;
       height: 36vh;
       min-height: 195px;
-      background: linear-gradient(135deg, #1E1B4B 0%, #BE185D 55%, #F59E0B 100%);
+      background: linear-gradient(135deg, #0F294A 0%, #DC2626 55%, #F97316 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px 20px 44px 20px;
-      border-bottom-left-radius: 50% 42px;
-      border-bottom-right-radius: 50% 42px;
+      padding: 16px 18px 42px 18px;
+      border-bottom-left-radius: 48% 42px;
+      border-bottom-right-radius: 48% 42px;
       flex-shrink: 0;
     }
-    .ec-signin-logo {
-      width: 122px;
-      height: 122px;
+    .ec-si-logo {
+      width: 152px;
+      height: 152px;
+      max-height: 24vh;
       object-fit: contain;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
     }
 
-    /* Sign Up Top (distinct colorful curved area) */
-    .ec-signup-top {
+    /* Sign Up (distinct dark-blue + red + orange/amber curved top) */
+    .ec-su-top {
       position: relative;
-      height: 26vh;
-      min-height: 145px;
-      background: linear-gradient(135deg, #064E3B 0%, #0284C7 55%, #38BDF8 100%);
+      height: 25vh;
+      min-height: 142px;
+      background: linear-gradient(145deg, #991B1B 0%, #0F294A 52%, #EA580C 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 20px 36px 20px;
-      border-bottom-left-radius: 52% 38px;
-      border-bottom-right-radius: 52% 38px;
+      padding: 12px 18px 34px 18px;
+      border-top-right-radius: 36% 24px;
+      border-bottom-left-radius: 50% 36px;
       flex-shrink: 0;
     }
-    .ec-signup-logo {
-      width: 96px;
-      height: 96px;
+    .ec-su-logo {
+      width: 118px;
+      height: 118px;
+      max-height: 17vh;
       object-fit: contain;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
     }
 
-    .ec-form-shell {
+    .ec-form-body {
       flex: 1;
-      padding: 10px 22px 16px 22px;
+      padding: 10px 20px 10vh 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .ec-form-heading {
+    .ec-form-title {
       font-size: 24px;
       font-weight: 900;
       color: #0F294A;
@@ -489,7 +675,7 @@ function injectStyles() {
     .ec-field { margin-bottom: 11px; }
     .ec-label {
       display: block;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #0F294A;
       margin-bottom: 4px;
@@ -588,10 +774,10 @@ function injectStyles() {
     }
     .ec-bottom-switch {
       text-align: center;
-      font-size: 12.5px;
+      font-size: 13px;
       color: #475569;
-      font-weight: 600;
-      padding-top: 12px;
+      font-weight: 700;
+      padding-top: 14px;
       margin-top: auto;
     }
     .ec-bottom-switch button {
@@ -599,7 +785,7 @@ function injectStyles() {
       border: none;
       color: #1E40AF;
       font-weight: 800;
-      font-size: 12.5px;
+      font-size: 13px;
       text-decoration: underline;
       cursor: pointer;
     }
@@ -623,109 +809,140 @@ function buildDOM() {
   root.id = "ecAuthGateRoot";
 
   root.innerHTML = `
-    <!-- Top White Bar (Above Blue Box) -->
+    <!-- Top White Bar Above Blue Box -->
     <div class="ec-top-bar" id="ecTopBar">
       <div class="ec-hello-wrap">
         <span class="ec-hello-text" id="ecHelloLabel"></span>
         <button type="button" class="ec-chrome-signin-btn" id="ecChromeSignInBtn" style="display:none;">Sign in</button>
       </div>
       <button type="button" class="ec-menu-btn" id="ecMenuBtn" aria-label="Menu">
-        <span class="ec-menu-line l1"></span>
-        <span class="ec-menu-line l2"></span>
-        <span class="ec-menu-line l3"></span>
+        <span class="ec-m-line ec-m-l1"></span>
+        <span class="ec-m-line ec-m-l2"></span>
+        <span class="ec-m-line ec-m-l3"></span>
       </button>
     </div>
 
     <!-- Drawer Backdrop & Menu -->
-    <div class="ec-drawer-backdrop" id="ecDrawerBackdrop"></div>
+    <div class="ec-drawer-bg" id="ecDrawerBg"></div>
     <aside class="ec-drawer" id="ecDrawer">
       <div>
-        <div class="ec-drawer-head">
-          <span class="ec-drawer-title">Menu</span>
-          <button type="button" class="ec-drawer-close" id="ecDrawerClose">✕</button>
+        <div class="ec-drawer-top-logo">
+          <img src="${LOGO_URL}" alt="EC Logo" class="ec-drawer-logo-img">
+          <button type="button" class="ec-drawer-x" id="ecDrawerX">✕</button>
         </div>
+
         <button type="button" class="ec-drawer-item" data-nav="home">🏠 <span>Home</span></button>
         <button type="button" class="ec-drawer-item" data-nav="my-courses">🎓 <span>My Courses</span></button>
         <button type="button" class="ec-drawer-item" data-nav="profile">👤 <span>My Profile</span></button>
-        <button type="button" class="ec-drawer-item" data-nav="change-password">🔑 <span>Change Password</span></button>
-        <button type="button" class="ec-drawer-item" data-nav="logout">🚪 <span>Logout</span></button>
+        <button type="button" class="ec-drawer-item" data-nav="change-password">🔐 <span>Change Password</span></button>
+        <button type="button" class="ec-drawer-item" data-nav="logout"><span style="color:#DC2626;">⏻</span> <span>Logout</span></button>
       </div>
 
       <div class="ec-drawer-connect">
-        <div class="ec-connect-label">Connect with us</div>
-        <div class="ec-connect-icons">
-          <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="ec-social-link ec-social-wa" aria-label="WhatsApp">WA</a>
-          <a href="${YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" class="ec-social-link ec-social-yt" aria-label="YouTube">YT</a>
+        <div class="ec-connect-title">Connect with us</div>
+        <div class="ec-social-row">
+          <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="ec-social-btn" style="background:#25D366;" aria-label="WhatsApp">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-1.8-.1-.4-.1-1-.3-1.8-.7-3.2-1.4-5.2-4.6-5.4-4.8-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.4.4-.5.5-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.1.5.2.6.4.1.2.1.9-.1 1.5z"/>
+            </svg>
+          </a>
+          <a href="${YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" class="ec-social-btn" style="background:#FF0000;" aria-label="YouTube">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5A3 3 0 0 0 2.4 7.2 31.3 31.3 0 0 0 2 12a31.3 31.3 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 22 12a31.3 31.3 0 0 0-.4-4.8zM10 15.2V8.8l5.8 3.2-5.8 3.2z"/>
+            </svg>
+          </a>
         </div>
       </div>
     </aside>
 
-    <!-- Submodal for My Courses / My Profile / Change Password -->
-    <div class="ec-submodal-bg" id="ecSubmodalBg">
-      <div class="ec-submodal-card" id="ecSubmodalCard"></div>
+    <!-- Full-Screen Subpage Container (My Courses / My Profile / Change Password) -->
+    <div class="ec-fullpage" id="ecFullpage">
+      <div class="ec-fp-inner" id="ecFullpageInner"></div>
     </div>
 
-    <!-- Splash Screen (Standalone PWA) -->
-    <div class="ec-splash" id="ecSplash">
-      <svg style="width:100%;height:78px;display:block;" viewBox="0 0 1440 200" preserveAspectRatio="none">
-        <path fill="#082B66" d="M0,0 L1440,0 L1440,120 Q1080,190 720,115 T0,140 Z"></path>
-        <path fill="#0EA5E9" d="M0,110 Q380,175 780,100 T1440,115 L1440,145 Q1060,200 680,130 T0,155 Z" opacity="0.9"></path>
-        <path fill="#FACC15" d="M0,130 Q440,70 880,140 T1440,105 L1440,130 Q980,180 540,118 T0,150 Z"></path>
-      </svg>
+    <!-- Confirm Modal for Delete Account -->
+    <div class="ec-confirm-bg" id="ecConfirmBg">
+      <div class="ec-confirm-card">
+        <div style="font-size:17px;font-weight:900;color:#0F294A;margin-bottom:8px;">Are you sure you want to delete your account?</div>
+        <div style="font-size:13px;color:#475569;line-height:1.5;">Your account and profile data will be removed. You will need to sign up again to use this account.</div>
+        <div class="ec-confirm-btns">
+          <button type="button" class="ec-btn-cancel" id="ecCancelDeleteBtn">Cancel</button>
+          <button type="button" class="ec-btn-delete" id="ecConfirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
 
-      <div style="padding:0 18px;text-align:center;max-width:400px;">
-        <img src="${LOGO_URL}" alt="EC Logo" class="ec-sp-logo">
-        <div style="margin-top:10px;">
-          <span class="ec-sp-pill-top">Everything You Need for</span><br>
-          <span class="ec-sp-pill-main">Your Polytechnic Journey.</span>
+    <!-- Splash Screen -->
+    <div class="ec-splash" id="ecSplash">
+      <div class="ec-sp-top-wave">
+        <svg style="width:100%;height:72px;display:block;" viewBox="0 0 1440 200" preserveAspectRatio="none">
+          <path fill="#1E1B4B" d="M0,0 L1440,0 L1440,125 Q1060,185 680,110 T0,145 Z"></path>
+          <path fill="#EA580C" d="M0,115 Q380,170 780,95 T1440,120 L1440,148 Q1060,195 660,125 T0,158 Z"></path>
+          <path fill="#FACC15" d="M0,135 Q450,75 900,140 T1440,108 L1440,126 Q980,175 540,120 T0,150 Z"></path>
+        </svg>
+      </div>
+
+      <div class="ec-sp-mid">
+        <img src="${LOGO_URL}" alt="Engineering Campus Logo" class="ec-sp-logo">
+        <div>
+          <span class="ec-sp-hl-top">Everything you need for</span><br>
+          <span class="ec-sp-hl-main">your polytechnic journey.</span>
         </div>
-        <div style="margin-top:10px;font-size:13px;font-weight:800;font-style:italic;color:#0F294A;">
-          Learn, Prepare and Move Toward Success.
-        </div>
-        <div class="ec-sp-feats">
+        <div class="ec-sp-sub">Learn, prepare and move toward success.</div>
+
+        <div class="ec-sp-pillars">
           <div>
-            <div class="ec-sp-feat-ic" style="background:#2563EB;">📖</div>
-            <div class="ec-sp-feat-lbl">Education</div>
+            <div class="ec-sp-p-circle" style="background:#2563EB;">📖</div>
+            <div class="ec-sp-p-lbl">Education</div>
           </div>
           <div>
-            <div class="ec-sp-feat-ic" style="background:#16A34A;">📋</div>
-            <div class="ec-sp-feat-lbl">Exams</div>
+            <div class="ec-sp-p-circle" style="background:#16A34A;">📋</div>
+            <div class="ec-sp-p-lbl">Exams</div>
           </div>
           <div>
-            <div class="ec-sp-feat-ic" style="background:#EA580C;">💼</div>
-            <div class="ec-sp-feat-lbl">Career</div>
+            <div class="ec-sp-p-circle" style="background:#EA580C;">💼</div>
+            <div class="ec-sp-p-lbl">Career</div>
           </div>
         </div>
       </div>
 
-      <div style="width:100%;background:#082B66;text-align:center;">
-        <svg style="width:100%;height:44px;display:block;background:#DCEBFF;" viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path fill="#FACC15" d="M0,45 Q360,5 760,60 T1440,35 L1440,120 L0,120 Z"></path>
-          <path fill="#082B66" d="M0,75 Q480,30 960,82 T1440,60 L1440,120 L0,120 Z"></path>
-        </svg>
-        <div style="padding:4px 14px 14px 14px;">
-          <span style="display:inline-block;background:#FACC15;color:#082B66;font-size:11.5px;font-weight:900;padding:5px 18px;border-radius:999px;">
-            Your Complete Polytechnic Hub
-          </span>
+      <div class="ec-sp-bottom-stack">
+        <div class="ec-sp-blue-zone">
+          <div class="ec-sp-eec-row">
+            <span>📘 Education</span>
+            <span>•</span>
+            <span>📝 Exams</span>
+            <span>•</span>
+            <span>💼 Career</span>
+          </div>
+          <span class="ec-sp-hub-pill">Your Complete Polytechnic Hub</span>
         </div>
+        <div class="ec-sp-yellow-band"></div>
+        <div class="ec-sp-white-band"></div>
       </div>
     </div>
 
     <!-- Auth Gate Screens (Welcome -> Sign In -> Sign Up) -->
     <div class="ec-gate" id="ecGate">
-      <!-- 1. Welcome (~70% colorful curved top, only logo, no text under logo) -->
+      <!-- 1. Welcome (~70% vertical colorful circular-cut design) -->
       <section class="ec-screen active" id="ecWelcomeScreen">
-        <div class="ec-welcome-top">
-          <img src="${LOGO_URL}" alt="EC Logo" class="ec-welcome-logo">
+        <div class="ec-w-top">
+          <svg class="ec-w-motif" viewBox="0 0 400 500" preserveAspectRatio="none">
+            <rect x="35" y="210" width="52" height="190" rx="6" fill="#FFFFFF"/>
+            <rect x="98" y="160" width="60" height="240" rx="6" fill="#FFFFFF"/>
+            <rect x="170" y="240" width="48" height="160" rx="6" fill="#FFFFFF"/>
+            <circle cx="315" cy="95" r="42" stroke="#FACC15" stroke-width="8" fill="none"/>
+            <path d="M40 70 L90 70 M65 45 L65 95" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <img src="${LOGO_URL}" alt="EC Logo" class="ec-w-logo">
         </div>
-        <div class="ec-welcome-bottom">
-          <div>
-            <h1 class="ec-welcome-h1">Welcome to Engineering Campus</h1>
-            <p class="ec-welcome-p">
-              Explore study resources, prepare for exams, access diploma attendance, stay updated with career opportunities and enjoy essential student services in one place.
-            </p>
-          </div>
-          <div class="ec-continue-wrap">
+
+        <div class="ec-w-bottom">
+          <h1 class="ec-w-h1">Welcome to Engineering Campus</h1>
+          <p class="ec-w-p">
+            Explore study resources, prepare for exams, access diploma attendance, stay updated with career opportunities and enjoy essential student services in one place.
+          </p>
+          <div class="ec-w-action">
             <button type="button" class="ec-continue-btn" id="ecContinueBtn">
               <span>Continue</span>
               <span class="ec-continue-arrow">→</span>
@@ -734,14 +951,14 @@ function buildDOM() {
         </div>
       </section>
 
-      <!-- 2. Sign In (~40% colorful curved top, different color, only logo, no text under logo) -->
+      <!-- 2. Sign In -->
       <section class="ec-screen" id="ecSignInScreen">
-        <div class="ec-signin-top">
-          <img src="${LOGO_URL}" alt="EC Logo" class="ec-signin-logo">
+        <div class="ec-si-top">
+          <img src="${LOGO_URL}" alt="EC Logo" class="ec-si-logo">
         </div>
-        <div class="ec-form-shell">
+        <div class="ec-form-body">
           <div>
-            <h2 class="ec-form-heading">Sign in</h2>
+            <h2 class="ec-form-title">Sign in</h2>
             <div class="ec-alert" id="ecSignInAlert"></div>
 
             <form id="ecSignInForm">
@@ -778,14 +995,14 @@ function buildDOM() {
         </div>
       </section>
 
-      <!-- 3. Sign Up (distinct colorful curved top, only logo, no text under logo) -->
+      <!-- 3. Sign Up -->
       <section class="ec-screen" id="ecSignUpScreen">
-        <div class="ec-signup-top">
-          <img src="${LOGO_URL}" alt="EC Logo" class="ec-signup-logo">
+        <div class="ec-su-top">
+          <img src="${LOGO_URL}" alt="EC Logo" class="ec-su-logo">
         </div>
-        <div class="ec-form-shell">
+        <div class="ec-form-body">
           <div>
-            <h2 class="ec-form-heading">Sign up</h2>
+            <h2 class="ec-form-title">Sign up</h2>
             <div class="ec-alert" id="ecSignUpAlert"></div>
 
             <form id="ecSignUpForm">
@@ -839,7 +1056,6 @@ function buildDOM() {
     </div>
   `;
 
-  // Place top bar right above existing .app-header if present
   const appHeader = document.querySelector(".app-header");
   const topBar = root.querySelector("#ecTopBar");
   if (appHeader && appHeader.parentNode) {
@@ -848,31 +1064,10 @@ function buildDOM() {
   document.body.appendChild(root);
 }
 
-function addMyCoursesToBottomNav() {
-  const nav = document.querySelector(".box-nav");
-  if (!nav || document.getElementById("ecNavMyCourses")) return;
-
-  const item = document.createElement("div");
-  item.className = "box-nav-item";
-  item.id = "ecNavMyCourses";
-  item.innerHTML = `
-    <div class="box-nav-svg">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-        <rect x="1" y="1" width="22" height="22" rx="7" fill="#0EA5E9"/>
-        <path d="M5 9.5L12 6L19 9.5L12 13L5 9.5Z" fill="#FFFFFF"/>
-        <path d="M8 11.8V15.5C8 16.8 9.8 18 12 18C14.2 18 16 16.8 16 15.5V11.8L12 13.8L8 11.8Z" fill="#FACC15"/>
-      </svg>
-    </div>
-    <span>My Courses</span>
-  `;
-  item.addEventListener("click", () => openSubmodal("my-courses"));
-  nav.appendChild(item);
-}
-
-function showScreen(screenId) {
-  ["ecWelcomeScreen", "ecSignInScreen", "ecSignUpScreen"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle("active", id === screenId);
+function showAuthScreen(id) {
+  ["ecWelcomeScreen", "ecSignInScreen", "ecSignUpScreen"].forEach((s) => {
+    const el = document.getElementById(s);
+    if (el) el.classList.toggle("active", s === id);
   });
 }
 
@@ -893,33 +1088,63 @@ function clearAlerts() {
   });
 }
 
-function hideSplashSmoothly(afterHide) {
+function finishSplashToGateIfNeeded() {
+  splashFinished = true;
   const splash = document.getElementById("ecSplash");
-  if (!splash || !splash.classList.contains("active")) {
-    if (afterHide) afterHide();
+  const gate = document.getElementById("ecGate");
+  if (!splash) return;
+
+  if (authResolved && currentUser) {
+    releaseBootHide();
+    splash.classList.add("morph-out");
+    setTimeout(() => splash.classList.remove("show", "morph-out"), 760);
+    gate.classList.remove("active");
     return;
   }
-  splash.classList.add("exit-anim");
+
+  splash.classList.add("morph-out");
   setTimeout(() => {
-    splash.classList.remove("active", "exit-anim");
-    if (afterHide) afterHide();
-  }, 560);
+    splash.classList.remove("show", "morph-out");
+    if (!currentUser && isStandalonePWA()) {
+      showAuthScreen("ecWelcomeScreen");
+      gate.classList.add("active");
+    }
+  }, 760);
 }
 
-function applyGateState(user) {
+function startSplashOnce() {
+  if (!isStandalonePWA() || splashStarted) return;
+  splashStarted = true;
   const splash = document.getElementById("ecSplash");
+  if (!splash) return;
+  splash.classList.remove("morph-out");
+  splash.classList.add("show");
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      splash.style.opacity = "1";
+      splash.style.transform = "scale(1)";
+    });
+  });
+
+  setTimeout(() => {
+    finishSplashToGateIfNeeded();
+  }, 2100);
+}
+
+function syncUIWithAuthState() {
   const gate = document.getElementById("ecGate");
   const helloEl = document.getElementById("ecHelloLabel");
   const chromeBtn = document.getElementById("ecChromeSignInBtn");
 
-  if (user) {
-    const name = (currentProfile && currentProfile.name) || user.displayName || "";
-    const firstName = getFirstName(name, user.email);
-    helloEl.textContent = "Hello, " + firstName;
+  if (currentUser) {
+    releaseBootHide();
+    const name = (currentProfile && currentProfile.name) || currentUser.displayName || "";
+    helloEl.textContent = "Hello, " + getFirstName(name, currentUser.email);
     chromeBtn.style.display = "none";
     gate.classList.remove("active");
-    if (splash.classList.contains("active")) {
-      hideSplashSmoothly();
+    if (splashFinished) {
+      const splash = document.getElementById("ecSplash");
+      if (splash) splash.classList.remove("show", "morph-out");
     }
     return;
   }
@@ -928,155 +1153,215 @@ function applyGateState(user) {
   chromeBtn.style.display = isStandalonePWA() ? "none" : "inline-block";
 
   if (!isStandalonePWA()) {
-    splash.classList.remove("active");
+    releaseBootHide();
     return;
   }
 
-  if (!splashHandled) {
-    splashHandled = true;
-    splash.classList.remove("exit-anim");
-    splash.classList.add("active");
-    setTimeout(() => {
-      hideSplashSmoothly(() => {
-        if (!auth.currentUser) {
-          showScreen("ecWelcomeScreen");
-          gate.classList.add("active");
-        }
-      });
-    }, 2000);
-  } else {
-    showScreen("ecWelcomeScreen");
+  if (splashFinished) {
+    showAuthScreen("ecWelcomeScreen");
     gate.classList.add("active");
   }
 }
 
 function openDrawer() {
-  document.getElementById("ecDrawerBackdrop").classList.add("open");
+  document.getElementById("ecDrawerBg").classList.add("open");
   document.getElementById("ecDrawer").classList.add("open");
 }
 
 function closeDrawer() {
-  document.getElementById("ecDrawerBackdrop").classList.remove("open");
+  document.getElementById("ecDrawerBg").classList.remove("open");
   document.getElementById("ecDrawer").classList.remove("open");
 }
 
-function closeSubmodal() {
-  document.getElementById("ecSubmodalBg").classList.remove("open");
+function closeFullpage() {
+  document.getElementById("ecFullpage").classList.remove("open");
 }
 
-function openSubmodal(type) {
+function closeDeleteConfirm() {
+  document.getElementById("ecConfirmBg").classList.remove("open");
+}
+
+function openFullpage(pageType) {
   closeDrawer();
-  const bg = document.getElementById("ecSubmodalBg");
-  const card = document.getElementById("ecSubmodalCard");
+  const page = document.getElementById("ecFullpage");
+  const inner = document.getElementById("ecFullpageInner");
 
   if (!currentUser) {
-    card.innerHTML = `
-      <div class="ec-submodal-title">Sign in Required</div>
-      <p style="font-size:13px;color:#475569;margin-bottom:14px;">Please sign in to view your profile, courses, or account settings.</p>
-      <button type="button" class="ec-submit-btn" id="ecModalSignInNow">Sign in</button>
-      <button type="button" class="ec-link-btn" style="display:block;margin:10px auto 0;" id="ecModalCancel">Close</button>
+    inner.innerHTML = `
+      <div>
+        <div class="ec-fp-header">
+          <button type="button" class="ec-back-btn" id="ecFpBack">← Back</button>
+          <h2 class="ec-fp-title">Account</h2>
+        </div>
+        <p style="font-size:14px;color:#475569;margin-bottom:16px;">Please sign in to access this page.</p>
+        <button type="button" class="ec-submit-btn" id="ecFpSignInNow">Sign in</button>
+      </div>
+      <div></div>
     `;
-    bg.classList.add("open");
-    document.getElementById("ecModalSignInNow").onclick = () => {
-      closeSubmodal();
+    page.classList.add("open");
+    document.getElementById("ecFpBack").onclick = closeFullpage;
+    document.getElementById("ecFpSignInNow").onclick = () => {
+      closeFullpage();
       clearAlerts();
-      showScreen("ecSignInScreen");
+      showAuthScreen("ecSignInScreen");
       document.getElementById("ecGate").classList.add("active");
     };
-    document.getElementById("ecModalCancel").onclick = closeSubmodal;
     return;
   }
 
-  if (type === "my-courses") {
-    const courses = (currentProfile && Array.isArray(currentProfile.myCourses)) ? currentProfile.myCourses : [];
-    card.innerHTML = `
-      <div class="ec-submodal-title">My Courses</div>
-      ${
-        courses.length
-          ? `<ul style="padding-left:18px;font-size:13px;color:#0F294A;margin-bottom:14px;">${courses.map((c) => `<li style="margin-bottom:6px;font-weight:700;">${c}</li>`).join("")}</ul>`
-          : `<p style="font-size:13px;color:#475569;margin-bottom:14px;">You have not enrolled in any course yet.</p>`
-      }
-      <button type="button" class="ec-submit-btn" id="ecModalCloseBtn">Close</button>
-    `;
-    bg.classList.add("open");
-    document.getElementById("ecModalCloseBtn").onclick = closeSubmodal;
-    return;
-  }
-
-  if (type === "profile") {
-    const p = currentProfile || {};
-    card.innerHTML = `
-      <div class="ec-submodal-title">My Profile</div>
-      <div style="font-size:13px;color:#0F294A;line-height:1.8;margin-bottom:14px;">
-        <div><strong>Name:</strong> ${p.name || currentUser.displayName || "Student"}</div>
-        <div><strong>Email:</strong> ${p.email || currentUser.email || "-"}</div>
-        <div><strong>Mobile:</strong> ${p.mobile ? "+91 " + p.mobile : "-"}</div>
+  if (pageType === "my-courses") {
+    const courses = currentProfile && Array.isArray(currentProfile.myCourses) ? currentProfile.myCourses : [];
+    inner.innerHTML = `
+      <div>
+        <div class="ec-fp-header">
+          <button type="button" class="ec-back-btn" id="ecFpBack">← Back</button>
+          <h2 class="ec-fp-title">My Courses</h2>
+        </div>
+        ${
+          courses.length
+            ? courses
+                .map(
+                  (c) =>
+                    `<div class="ec-profile-box"><div class="ec-profile-v">${c}</div></div>`
+                )
+                .join("")
+            : `<div class="ec-profile-box"><div class="ec-profile-v" style="font-weight:700;color:#475569;">No enrolled courses yet.</div></div>`
+        }
       </div>
-      <button type="button" class="ec-submit-btn" id="ecModalCloseBtn">Close</button>
+      <div></div>
     `;
-    bg.classList.add("open");
-    document.getElementById("ecModalCloseBtn").onclick = closeSubmodal;
+    page.classList.add("open");
+    document.getElementById("ecFpBack").onclick = closeFullpage;
     return;
   }
 
-  if (type === "change-password") {
-    card.innerHTML = `
-      <div class="ec-submodal-title">Change Password</div>
-      <div class="ec-alert" id="ecPwdModalAlert"></div>
-      <form id="ecChangePwdForm">
-        <div class="ec-field">
-          <label class="ec-label" for="ecCurrentPwd">Current Password</label>
-          <input type="password" id="ecCurrentPwd" class="ec-input" placeholder="Enter current password" required>
+  if (pageType === "profile") {
+    const p = currentProfile || {};
+    inner.innerHTML = `
+      <div>
+        <div class="ec-fp-header">
+          <button type="button" class="ec-back-btn" id="ecFpBack">← Back</button>
+          <h2 class="ec-fp-title">My Profile</h2>
         </div>
-        <div class="ec-field">
-          <label class="ec-label" for="ecNewPwd">New Password</label>
-          <input type="password" id="ecNewPwd" class="ec-input" placeholder="Enter new password" minlength="6" required>
+
+        <div class="ec-profile-box">
+          <div class="ec-profile-k">Name</div>
+          <div class="ec-profile-v">${p.name || currentUser.displayName || "-"}</div>
         </div>
-        <button type="submit" class="ec-submit-btn" id="ecSavePwdBtn">Update Password</button>
-        <button type="button" class="ec-link-btn" style="display:block;margin:10px auto 0;" id="ecModalCancel">Cancel</button>
-      </form>
+
+        <div class="ec-profile-box">
+          <div class="ec-profile-k">Email</div>
+          <div class="ec-profile-v">${p.email || currentUser.email || "-"}</div>
+        </div>
+
+        <div class="ec-profile-box">
+          <div class="ec-profile-k">Mobile Number</div>
+          <div class="ec-profile-v">${p.mobile ? "+91 " + p.mobile : "-"}</div>
+        </div>
+
+        <div class="ec-profile-box">
+          <div class="ec-profile-k">Password</div>
+          <div class="ec-profile-v">••••••••</div>
+        </div>
+
+        <div class="ec-alert" id="ecProfileAlert"></div>
+      </div>
+
+      <div style="padding-top:16px;">
+        <button type="button" class="ec-delete-btn" id="ecOpenDeleteConfirmBtn">Delete Account</button>
+      </div>
     `;
-    bg.classList.add("open");
-    document.getElementById("ecModalCancel").onclick = closeSubmodal;
-    document.getElementById("ecChangePwdForm").onsubmit = async (e) => {
+    page.classList.add("open");
+    document.getElementById("ecFpBack").onclick = closeFullpage;
+    document.getElementById("ecOpenDeleteConfirmBtn").onclick = () => {
+      document.getElementById("ecConfirmBg").classList.add("open");
+    };
+    return;
+  }
+
+  if (pageType === "change-password") {
+    inner.innerHTML = `
+      <div>
+        <div class="ec-fp-header">
+          <button type="button" class="ec-back-btn" id="ecFpBack">← Back</button>
+          <h2 class="ec-fp-title">Change Password</h2>
+        </div>
+
+        <div class="ec-alert" id="ecPwdPageAlert"></div>
+
+        <form id="ecPwdPageForm">
+          <div class="ec-field">
+            <label class="ec-label" for="ecOldPwdInput">Old Password</label>
+            <input type="password" id="ecOldPwdInput" class="ec-input" placeholder="Enter old password" required>
+          </div>
+
+          <div class="ec-field">
+            <label class="ec-label" for="ecNewPwdInput">New Password</label>
+            <input type="password" id="ecNewPwdInput" class="ec-input" placeholder="Enter new password" minlength="6" required>
+          </div>
+
+          <div class="ec-field">
+            <label class="ec-label" for="ecConfirmPwdInput">Confirm Password</label>
+            <input type="password" id="ecConfirmPwdInput" class="ec-input" placeholder="Enter confirm password" minlength="6" required>
+          </div>
+
+          <button type="submit" class="ec-submit-btn" id="ecSavePwdPageBtn">Change Password</button>
+        </form>
+      </div>
+      <div></div>
+    `;
+    page.classList.add("open");
+    document.getElementById("ecFpBack").onclick = closeFullpage;
+
+    document.getElementById("ecPwdPageForm").onsubmit = async (e) => {
       e.preventDefault();
-      const curPwd = document.getElementById("ecCurrentPwd").value;
-      const newPwd = document.getElementById("ecNewPwd").value;
-      const alertEl = document.getElementById("ecPwdModalAlert");
+      const oldPwd = document.getElementById("ecOldPwdInput").value;
+      const newPwd = document.getElementById("ecNewPwdInput").value;
+      const confPwd = document.getElementById("ecConfirmPwdInput").value;
+      const alertEl = document.getElementById("ecPwdPageAlert");
+
+      if (newPwd !== confPwd) {
+        alertEl.className = "ec-alert err";
+        alertEl.textContent = "New password and confirm password do not match.";
+        return;
+      }
+
       try {
-        const cred = EmailAuthProvider.credential(currentUser.email, curPwd);
+        const cred = EmailAuthProvider.credential(currentUser.email, oldPwd);
         await reauthenticateWithCredential(currentUser, cred);
         await updatePassword(currentUser, newPwd);
         alertEl.className = "ec-alert ok";
-        alertEl.textContent = "Password updated successfully.";
-        setTimeout(closeSubmodal, 1000);
+        alertEl.textContent = "Password changed successfully.";
+        document.getElementById("ecPwdPageForm").reset();
       } catch (err) {
         alertEl.className = "ec-alert err";
-        alertEl.textContent = err.message || "Could not update password.";
+        alertEl.textContent = err.message || "Unable to change password.";
       }
     };
   }
 }
+
+window.ecOpenSubpage = openFullpage;
 
 function bindEvents() {
   document.getElementById("ecContinueBtn").addEventListener("click", () => {
     clearAlerts();
-    showScreen("ecSignInScreen");
+    showAuthScreen("ecSignInScreen");
   });
 
   document.getElementById("ecGoSignUpBtn").addEventListener("click", () => {
     clearAlerts();
-    showScreen("ecSignUpScreen");
+    showAuthScreen("ecSignUpScreen");
   });
 
   document.getElementById("ecGoSignInBtn").addEventListener("click", () => {
     clearAlerts();
-    showScreen("ecSignInScreen");
+    showAuthScreen("ecSignInScreen");
   });
 
   document.getElementById("ecChromeSignInBtn").addEventListener("click", () => {
     clearAlerts();
-    showScreen("ecSignInScreen");
+    showAuthScreen("ecSignInScreen");
     document.getElementById("ecGate").classList.add("active");
   });
 
@@ -1095,34 +1380,92 @@ function bindEvents() {
   });
 
   document.getElementById("ecMenuBtn").addEventListener("click", openDrawer);
-  document.getElementById("ecDrawerClose").addEventListener("click", closeDrawer);
-  document.getElementById("ecDrawerBackdrop").addEventListener("click", closeDrawer);
-
-  document.getElementById("ecSubmodalBg").addEventListener("click", (e) => {
-    if (e.target.id === "ecSubmodalBg") closeSubmodal();
-  });
+  document.getElementById("ecDrawerX").addEventListener("click", closeDrawer);
+  document.getElementById("ecDrawerBg").addEventListener("click", closeDrawer);
 
   document.querySelectorAll(".ec-drawer-item").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const action = btn.getAttribute("data-nav");
-      if (action === "home") {
+      const nav = btn.getAttribute("data-nav");
+      if (nav === "home") {
         closeDrawer();
+        closeFullpage();
         window.scrollTo({ top: 0, behavior: "smooth" });
-      } else if (action === "my-courses") {
-        openSubmodal("my-courses");
-      } else if (action === "profile") {
-        openSubmodal("profile");
-      } else if (action === "change-password") {
-        openSubmodal("change-password");
-      } else if (action === "logout") {
+      } else if (nav === "my-courses") {
+        openFullpage("my-courses");
+      } else if (nav === "profile") {
+        openFullpage("profile");
+      } else if (nav === "change-password") {
+        openFullpage("change-password");
+      } else if (nav === "logout") {
         closeDrawer();
+        closeFullpage();
         await signOut(auth);
         if (isStandalonePWA()) {
-          showScreen("ecSignInScreen");
+          showAuthScreen("ecSignInScreen");
           document.getElementById("ecGate").classList.add("active");
         }
       }
     });
+  });
+
+  document.getElementById("ecCancelDeleteBtn").addEventListener("click", closeDeleteConfirm);
+  document.getElementById("ecConfirmBg").addEventListener("click", (e) => {
+    if (e.target.id === "ecConfirmBg") closeDeleteConfirm();
+  });
+
+  document.getElementById("ecConfirmDeleteBtn").addEventListener("click", async () => {
+    closeDeleteConfirm();
+    const alertEl = document.getElementById("ecProfileAlert");
+    if (!currentUser) return;
+
+    const uid = currentUser.uid;
+    try {
+      await deleteUser(currentUser);
+      try {
+        await deleteDoc(doc(db, "students", uid));
+      } catch (e) {}
+      currentUser = null;
+      currentProfile = null;
+      closeFullpage();
+      syncUIWithAuthState();
+      if (isStandalonePWA()) {
+        showAuthScreen("ecSignInScreen");
+        document.getElementById("ecGate").classList.add("active");
+      }
+    } catch (err) {
+      if (err && err.code === "auth/requires-recent-login") {
+        const enteredPwd = prompt("Security check: Please enter your current password to delete account.");
+        if (enteredPwd) {
+          try {
+            const cred = EmailAuthProvider.credential(currentUser.email, enteredPwd);
+            await reauthenticateWithCredential(currentUser, cred);
+            await deleteUser(currentUser);
+            try {
+              await deleteDoc(doc(db, "students", uid));
+            } catch (e) {}
+            currentUser = null;
+            currentProfile = null;
+            closeFullpage();
+            syncUIWithAuthState();
+            if (isStandalonePWA()) {
+              showAuthScreen("ecSignInScreen");
+              document.getElementById("ecGate").classList.add("active");
+            }
+            return;
+          } catch (reErr) {
+            if (alertEl) {
+              alertEl.className = "ec-alert err";
+              alertEl.textContent = reErr.message || "Re-authentication failed.";
+            }
+            return;
+          }
+        }
+      }
+      if (alertEl) {
+        alertEl.className = "ec-alert err";
+        alertEl.textContent = err.message || "Could not delete account.";
+      }
+    }
   });
 
   document.getElementById("ecSignInForm").addEventListener("submit", async (e) => {
@@ -1201,10 +1544,11 @@ function bindEvents() {
 
 injectStyles();
 buildDOM();
-addMyCoursesToBottomNav();
 bindEvents();
+startSplashOnce();
 
 onAuthStateChanged(auth, async (user) => {
+  authResolved = true;
   currentUser = user;
   if (user) {
     try {
@@ -1218,5 +1562,5 @@ onAuthStateChanged(auth, async (user) => {
   } else {
     currentProfile = null;
   }
-  applyGateState(user);
+  syncUIWithAuthState();
 });
