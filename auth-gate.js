@@ -24,7 +24,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import { AppRouter } from "./router.js";
-import { LOGO_ASSET_PATH } from "./components.js";
+import { LOGO_ASSET_PATH, createPrimaryButton } from "./components.js";
 
 const WHATSAPP_URL =
   "https://whatsapp.com/channel/0029Vb7v3gu5q08cBnGgwW3Z";
@@ -50,9 +50,6 @@ const db = getFirestore(app);
 let router = null;
 let currentUser = null;
 let currentProfile = null;
-let splashRunning = false;
-let splashCompleted = false;
-let authStateReady = false;
 
 function isStandalonePWA() {
   return (
@@ -105,7 +102,7 @@ function createGateContainer() {
   document.body.appendChild(overlay);
 }
 
-function ensureRouter(initialScreen = "splash", skipSplash = false) {
+function ensureRouter(initialScreen = "welcome") {
   createGateContainer();
   const overlay = document.getElementById("ecGateOverlay");
   const mount = document.getElementById("ecGateMount");
@@ -113,16 +110,6 @@ function ensureRouter(initialScreen = "splash", skipSplash = false) {
 
   if (!router) {
     router = new AppRouter(mount, {
-      splashDurationMs: 5200,
-      onSplashComplete: () => {
-        splashRunning = false;
-        splashCompleted = true;
-        if (currentUser) {
-          closeGate();
-        } else if (isStandalonePWA()) {
-          router.navigate("welcome");
-        }
-      },
       onSignIn: async ({ email, password, rememberMe, feedback }) => {
         try {
           await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
@@ -178,23 +165,27 @@ function ensureRouter(initialScreen = "splash", skipSplash = false) {
       }
     });
 
-    if (!skipSplash) {
-      splashRunning = true;
-      router.start({ skipSplash: false, initialScreen: "splash" });
-    } else {
-      splashCompleted = true;
-      router.start({ skipSplash: true, initialScreen });
-    }
+    router.start({ initialScreen });
   } else {
     router.navigate(initialScreen);
   }
 }
 
 function closeGate() {
-  if (splashRunning) return;
   const overlay = document.getElementById("ecGateOverlay");
   if (overlay) overlay.style.display = "none";
   unhideMainApp();
+}
+
+function updateDrawerGreeting() {
+  const el = document.getElementById("ecDrawerWelcomeText");
+  if (!el) return;
+  if (currentUser) {
+    const name = (currentProfile && currentProfile.name) || currentUser.displayName || "";
+    el.textContent = `Welcome, ${getFirstName(name, currentUser.email)}`;
+  } else {
+    el.textContent = "Welcome, Student";
+  }
 }
 
 function buildTopStripAndMenu() {
@@ -205,13 +196,18 @@ function buildTopStripAndMenu() {
   strip.id = "ecTopStrip";
   strip.className = "ec-top-strip";
   strip.innerHTML = `
-    <div style="display:flex;align-items:center;gap:8px;">
+    <div class="ec-top-left">
+      <button type="button" class="ec-menu-trigger" id="ecMenuTriggerBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
       <span class="ec-hello-label" id="ecHelloLabel">${cached.active ? "Hello, " + cached.firstName : ""}</span>
-      <button type="button" class="ec-chrome-signin" id="ecChromeSignInBtn" style="display:none;">Sign in</button>
     </div>
-    <button type="button" class="ec-menu-trigger" id="ecMenuTriggerBtn" aria-label="Open menu">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="ec-top-right">
+      <button type="button" class="ec-chrome-signin" id="ecChromeSignInBtn" style="display:none;">
+        <span>Sign in</span>
+        <span>&#8594;</span>
+      </button>
+    </div>
   `;
 
   const backdrop = document.createElement("div");
@@ -223,36 +219,38 @@ function buildTopStripAndMenu() {
   panel.className = "ec-menu-panel";
   panel.innerHTML = `
     <div>
-      <div style="position:relative;display:flex;align-items:center;justify-content:center;padding-bottom:14px;margin-bottom:12px;border-bottom:1.5px solid #e2e8f0;">
-        <img src="${LOGO_ASSET_PATH}" alt="Logo" style="width:108px;height:108px;object-fit:contain;border-radius:50%;">
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;padding-bottom:8px;">
+        <img src="${LOGO_ASSET_PATH}" alt="Logo" style="width:128px;height:128px;object-fit:contain;border-radius:50%;">
         <button type="button" id="ecMenuCloseBtn" style="position:absolute;top:0;right:0;background:#eff6ff;border:none;border-radius:10px;width:34px;height:34px;font-size:16px;font-weight:900;color:#0F294A;cursor:pointer;">✕</button>
+      </div>
+
+      <div class="ec-drawer-welcome" id="ecDrawerWelcomeText">
+        ${cached.active ? "Welcome, " + cached.firstName : "Welcome, Student"}
       </div>
 
       <button type="button" class="ec-menu-btn-row" data-act="home">🏠 <span>Home</span></button>
       <button type="button" class="ec-menu-btn-row" data-act="courses">🎓 <span>My Courses</span></button>
       <button type="button" class="ec-menu-btn-row" data-act="profile">👤 <span>My Profile</span></button>
       <button type="button" class="ec-menu-btn-row" data-act="password">🔒 <span>Change Password</span></button>
-
-      <button type="button" data-act="logout" style="width:100%;margin-top:12px;background:linear-gradient(90deg,#DC2626,#EF4444);color:#FFFFFF;border:none;border-radius:14px;padding:13px 16px;font-size:18px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 14px rgba(220,38,38,0.28);">
-        <span>↪|</span>
-        <span>Logout</span>
-      </button>
     </div>
 
-    <div style="border-top:1.5px solid #cbd5e1;padding-top:14px;margin-top:12px;text-align:center;">
-      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;">
-        <span style="height:2px;flex:1;background:#0F294A;"></span>
-        <span style="background:#082B66;color:#FFFFFF;font-size:14px;font-weight:900;padding:6px 16px;border-radius:999px;">Connect with us</span>
-        <span style="height:2px;flex:1;background:#0F294A;"></span>
+    <div>
+      <div style="border-top:1.5px solid #e2e8f0;padding-top:12px;margin-bottom:14px;">
+        <div style="font-size:14px;font-weight:900;color:#0F294A;margin-bottom:10px;">Connect with us</div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="width:44px;height:44px;border-radius:50%;background:#25D366;display:inline-flex;align-items:center;justify-content:center;">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-1.8-.1-.4-.1-1-.3-1.8-.7-3.2-1.4-5.2-4.6-5.4-4.8-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.4.4-.5.5-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.1.5.2.6.4.1.2.1.9-.1 1.5z"/></svg>
+          </a>
+          <a href="${YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style="width:44px;height:44px;border-radius:50%;background:#FF0000;display:inline-flex;align-items:center;justify-content:center;">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5A3 3 0 0 0 2.4 7.2 31.3 31.3 0 0 0 2 12a31.3 31.3 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 22 12a31.3 31.3 0 0 0-.4-4.8zM10 15.2V8.8l5.8 3.2-5.8 3.2z"/></svg>
+          </a>
+        </div>
       </div>
-      <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
-        <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="width:50px;height:50px;border-radius:50%;background:#25D366;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(37,211,102,0.3);">
-          <svg width="25" height="25" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-1.8-.1-.4-.1-1-.3-1.8-.7-3.2-1.4-5.2-4.6-5.4-4.8-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.4.4-.5.5-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.1.5.2.6.4.1.2.1.9-.1 1.5z"/></svg>
-        </a>
-        <a href="${YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style="width:50px;height:50px;border-radius:50%;background:#FF0000;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(255,0,0,0.3);">
-          <svg width="25" height="25" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5A3 3 0 0 0 2.4 7.2 31.3 31.3 0 0 0 2 12a31.3 31.3 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 22 12a31.3 31.3 0 0 0-.4-4.8zM10 15.2V8.8l5.8 3.2-5.8 3.2z"/></svg>
-        </a>
-      </div>
+
+      <button type="button" data-act="logout" style="width:100%;background:#DC2626;color:#FFFFFF;border:none;border-radius:12px;padding:12px 16px;font-size:17px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;">
+        <span>&#8618;|</span>
+        <span>Logout</span>
+      </button>
     </div>
   `;
 
@@ -272,6 +270,7 @@ function buildTopStripAndMenu() {
   document.body.appendChild(subpage);
 
   const openMenu = () => {
+    updateDrawerGreeting();
     backdrop.classList.add("open");
     panel.classList.add("open");
   };
@@ -285,7 +284,7 @@ function buildTopStripAndMenu() {
   backdrop.addEventListener("click", closeMenu);
 
   document.getElementById("ecChromeSignInBtn").addEventListener("click", () => {
-    ensureRouter("signin", true);
+    ensureRouter("signin");
   });
 
   panel.querySelectorAll("[data-act]").forEach((btn) => {
@@ -306,8 +305,7 @@ function buildTopStripAndMenu() {
         setSessionCache(false, "");
         await signOut(auth);
         if (isStandalonePWA()) {
-          splashCompleted = true;
-          ensureRouter("signin", true);
+          ensureRouter("signin");
         }
       }
     });
@@ -336,19 +334,16 @@ function openSubpage(type) {
   if (!currentUser) {
     wrap.innerHTML = `
       ${subpageHeaderHtml("Account")}
-      <div class="ec-plain-row">
-        <div class="ec-plain-v" style="font-weight:600;color:#475569;margin-bottom:12px;">Please sign in to view this page.</div>
-        <button type="button" class="ec-btn-primary" id="ecSubSignInBtn">
-          <span>Sign in</span>
-          <span class="ec-btn-arrow-circle">&#8594;</span>
-        </button>
+      <div class="ec-2d-box">
+        <div class="ec-2d-v" style="font-weight:600;color:#475569;margin-bottom:12px;">Please sign in to view this page.</div>
+        ${createPrimaryButton({ label: "Sign in", id: "ecSubSignInBtn" })}
       </div>
     `;
     subpage.classList.add("open");
     document.getElementById("ecSubpageRightBtn").onclick = closeSubpage;
     document.getElementById("ecSubSignInBtn").onclick = () => {
       closeSubpage();
-      ensureRouter("signin", true);
+      ensureRouter("signin");
     };
     return;
   }
@@ -359,8 +354,8 @@ function openSubpage(type) {
       ${subpageHeaderHtml("My Courses")}
       ${
         list.length
-          ? list.map((c) => `<div class="ec-plain-row"><div class="ec-plain-v">${c}</div></div>`).join("")
-          : `<div class="ec-plain-row"><div class="ec-plain-v" style="font-weight:600;color:#475569;">No courses enrolled yet.</div></div>`
+          ? list.map((c) => `<div class="ec-2d-box"><div class="ec-2d-v">${c}</div></div>`).join("")
+          : `<div class="ec-2d-box"><div class="ec-2d-v" style="font-weight:600;color:#475569;">No courses enrolled yet.</div></div>`
       }
     `;
     subpage.classList.add("open");
@@ -372,21 +367,21 @@ function openSubpage(type) {
     const p = currentProfile || {};
     wrap.innerHTML = `
       ${subpageHeaderHtml("My Profile")}
-      <div class="ec-plain-row">
-        <div class="ec-plain-k">Name</div>
-        <div class="ec-plain-v">${p.name || currentUser.displayName || "-"}</div>
+      <div class="ec-2d-box">
+        <div class="ec-2d-k">Name</div>
+        <div class="ec-2d-v">${p.name || currentUser.displayName || "-"}</div>
       </div>
-      <div class="ec-plain-row">
-        <div class="ec-plain-k">Email</div>
-        <div class="ec-plain-v">${p.email || currentUser.email || "-"}</div>
+      <div class="ec-2d-box">
+        <div class="ec-2d-k">Email</div>
+        <div class="ec-2d-v">${p.email || currentUser.email || "-"}</div>
       </div>
-      <div class="ec-plain-row">
-        <div class="ec-plain-k">Mobile Number</div>
-        <div class="ec-plain-v">${p.mobile ? "+91 " + p.mobile : "-"}</div>
+      <div class="ec-2d-box">
+        <div class="ec-2d-k">Mobile Number</div>
+        <div class="ec-2d-v">${p.mobile ? "+91 " + p.mobile : "-"}</div>
       </div>
-      <div class="ec-plain-row">
-        <div class="ec-plain-k">Password</div>
-        <div class="ec-plain-v">••••••••</div>
+      <div class="ec-2d-box">
+        <div class="ec-2d-k">Password</div>
+        <div class="ec-2d-v">••••••••</div>
       </div>
       <div id="ecDeleteStatus" class="auth-feedback"></div>
       <div style="margin-top:20px;">
@@ -411,8 +406,7 @@ function openSubpage(type) {
         closeSubpage();
         updateHeaderUI(null, null);
         if (isStandalonePWA()) {
-          splashCompleted = true;
-          ensureRouter("signin", true);
+          ensureRouter("signin");
         }
       } catch (err) {
         if (err && err.code === "auth/requires-recent-login") {
@@ -429,8 +423,7 @@ function openSubpage(type) {
               closeSubpage();
               updateHeaderUI(null, null);
               if (isStandalonePWA()) {
-                splashCompleted = true;
-                ensureRouter("signin", true);
+                ensureRouter("signin");
               }
               return;
             } catch (reErr) {
@@ -452,19 +445,19 @@ function openSubpage(type) {
       ${subpageHeaderHtml("Change Password")}
       <div id="ecPwdStatus" class="auth-feedback"></div>
       <form id="ecPwdForm">
-        <div class="ec-field-group">
+        <div class="ec-2d-box">
           <label class="ec-field-label" for="ecOldPass">Old Password</label>
           <div class="ec-input-shell">
             <input type="password" id="ecOldPass" class="ec-input-control" placeholder="Enter old password" required>
           </div>
         </div>
-        <div class="ec-field-group">
+        <div class="ec-2d-box">
           <label class="ec-field-label" for="ecNewPass">New Password</label>
           <div class="ec-input-shell">
             <input type="password" id="ecNewPass" class="ec-input-control" placeholder="Enter new password" minlength="6" required>
           </div>
         </div>
-        <div class="ec-field-group">
+        <div class="ec-2d-box">
           <label class="ec-field-label" for="ecConfirmPass">Confirm Password</label>
           <div class="ec-input-shell">
             <input type="password" id="ecConfirmPass" class="ec-input-control" placeholder="Enter confirm password" minlength="6" required>
@@ -519,20 +512,25 @@ function updateHeaderUI(user, profile) {
   } else {
     setSessionCache(false, "");
     if (helloEl) helloEl.textContent = "";
-    if (chromeBtn) chromeBtn.style.display = isStandalonePWA() ? "none" : "inline-block";
+    if (chromeBtn) chromeBtn.style.display = isStandalonePWA() ? "none" : "inline-flex";
   }
+  updateDrawerGreeting();
 }
 
 buildTopStripAndMenu();
 
 if (isStandalonePWA()) {
-  ensureRouter("splash", false);
+  const cached = getCachedSession();
+  if (!cached.active) {
+    ensureRouter("welcome");
+  } else {
+    unhideMainApp();
+  }
 } else {
   unhideMainApp();
 }
 
 onAuthStateChanged(auth, async (user) => {
-  authStateReady = true;
   currentUser = user;
 
   if (user) {
@@ -545,9 +543,7 @@ onAuthStateChanged(auth, async (user) => {
       currentProfile = { uid: user.uid, name: user.displayName || "", email: user.email || "", myCourses: [] };
     }
     updateHeaderUI(user, currentProfile);
-    if (!splashRunning) {
-      closeGate();
-    }
+    closeGate();
   } else {
     currentProfile = null;
     updateHeaderUI(null, null);
@@ -555,8 +551,6 @@ onAuthStateChanged(auth, async (user) => {
       unhideMainApp();
       return;
     }
-    if (splashCompleted && authStateReady) {
-      ensureRouter("welcome", true);
-    }
+    ensureRouter("welcome");
   }
 });
