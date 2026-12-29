@@ -30,6 +30,9 @@ const WHATSAPP_URL =
   "https://whatsapp.com/channel/0029Vb7v3gu5q08cBnGgwW3Z";
 const YOUTUBE_URL =
   "https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM";
+const SESSION_FLAG_KEY = "ec_auth_session_active";
+const CACHED_NAME_KEY = "ec_cached_first_name";
+const SPLASH_SEEN_KEY = "ec_splash_shown_in_session";
 
 const firebaseConfig = {
   apiKey: "AIzaSyA32ThUl3UGZ0-rdBJH8y9hHQTRY3BnDBs",
@@ -48,8 +51,8 @@ const db = getFirestore(app);
 let currentUser = null;
 let currentProfile = null;
 let splashStarted = false;
-let splashFinished = false;
-let authResolved = false;
+let splashDone = false;
+let authChecked = false;
 
 function isStandalonePWA() {
   return (
@@ -65,7 +68,44 @@ function getFirstName(fullName, email) {
   return "Student";
 }
 
-function releaseBootHide() {
+function setSessionCache(active, firstName) {
+  try {
+    if (active) {
+      localStorage.setItem(SESSION_FLAG_KEY, "1");
+      if (firstName) localStorage.setItem(CACHED_NAME_KEY, firstName);
+    } else {
+      localStorage.removeItem(SESSION_FLAG_KEY);
+      localStorage.removeItem(CACHED_NAME_KEY);
+    }
+  } catch (e) {}
+}
+
+function getCachedSession() {
+  try {
+    return {
+      active: localStorage.getItem(SESSION_FLAG_KEY) === "1",
+      firstName: localStorage.getItem(CACHED_NAME_KEY) || "Student"
+    };
+  } catch (e) {
+    return { active: false, firstName: "Student" };
+  }
+}
+
+function hasSplashShownThisSession() {
+  try {
+    return sessionStorage.getItem(SPLASH_SEEN_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
+function markSplashShownThisSession() {
+  try {
+    sessionStorage.setItem(SPLASH_SEEN_KEY, "1");
+  } catch (e) {}
+}
+
+function unhideApp() {
   document.documentElement.classList.remove("ec-pwa-booting");
 }
 
@@ -76,7 +116,7 @@ function injectStyles() {
   style.textContent = `
     html, body { max-width: 100% !important; overflow-x: hidden !important; }
 
-    /* Top White Strip Above Blue Box */
+    /* Top White Bar Above Blue Box */
     .ec-top-bar {
       display: flex;
       align-items: center;
@@ -93,7 +133,7 @@ function injectStyles() {
       min-width: 0;
     }
     .ec-hello-text {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
       color: #0F294A;
       white-space: nowrap;
@@ -110,6 +150,7 @@ function injectStyles() {
       font-weight: 800;
       cursor: pointer;
     }
+
     /* Decreasing 3-line Menu Icon */
     .ec-menu-btn {
       background: transparent;
@@ -144,9 +185,9 @@ function injectStyles() {
     .ec-drawer {
       position: fixed;
       top: 0;
-      right: -305px;
-      width: 290px;
-      max-width: 84vw;
+      right: -320px;
+      width: 300px;
+      max-width: 85vw;
       height: 100%;
       background: #ffffff;
       z-index: 99996;
@@ -159,29 +200,34 @@ function injectStyles() {
       overflow-y: auto;
     }
     .ec-drawer.open { right: 0; }
-    .ec-drawer-top-logo {
+    .ec-drawer-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-bottom: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 1.5px solid #e2e8f0;
     }
-    .ec-drawer-logo-img {
-      width: 68px;
-      height: 68px;
+    .ec-drawer-logo {
+      width: 92px;
+      height: 92px;
       object-fit: contain;
     }
     .ec-drawer-x {
       background: #f1f5f9;
       border: none;
-      border-radius: 9px;
-      width: 30px;
-      height: 30px;
-      font-size: 14px;
+      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      font-size: 15px;
       font-weight: 900;
       color: #0F294A;
       cursor: pointer;
+    }
+    .ec-drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
     .ec-drawer-item {
       width: 100%;
@@ -189,7 +235,7 @@ function injectStyles() {
       border: none;
       padding: 13px 10px;
       text-align: left;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 900;
       color: #0F294A;
       border-radius: 12px;
@@ -199,25 +245,34 @@ function injectStyles() {
       gap: 12px;
     }
     .ec-drawer-item:active { background: #eff6ff; }
+    .ec-logout-pill {
+      margin-top: 8px;
+      background: #DC2626 !important;
+      color: #ffffff !important;
+      border-radius: 999px !important;
+      justify-content: center !important;
+      padding: 12px 16px !important;
+      box-shadow: 0 5px 14px rgba(220, 38, 38, 0.25);
+    }
     .ec-drawer-connect {
-      border-top: 1.5px solid #e2e8f0;
-      padding-top: 14px;
-      margin-top: 10px;
+      border-top: 1.5px solid #cbd5e1;
+      padding-top: 16px;
+      margin-top: 14px;
     }
     .ec-connect-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 900;
       color: #0F294A;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .ec-social-row {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
     }
     .ec-social-btn {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 14px;
       display: inline-flex;
       align-items: center;
@@ -231,16 +286,16 @@ function injectStyles() {
       display: none;
       position: fixed;
       inset: 0;
-      background: #ffffff;
+      background: #f8fafc;
       z-index: 99997;
       overflow-y: auto;
-      padding: 16px 18px 30px 18px;
+      padding: 16px 16px 28px 16px;
     }
     .ec-fullpage.open { display: block; }
     .ec-fp-inner {
       max-width: 440px;
       margin: 0 auto;
-      min-height: calc(100vh - 46px);
+      min-height: calc(100vh - 44px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -248,57 +303,68 @@ function injectStyles() {
     .ec-fp-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1.5px solid #e2e8f0;
-      margin-bottom: 18px;
-    }
-    .ec-back-btn {
-      background: #eff6ff;
-      color: #0F294A;
-      border: 1.5px solid #93C5FD;
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.08);
+      margin-bottom: 16px;
     }
     .ec-fp-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 900;
       color: #0F294A;
       margin: 0;
     }
-    .ec-profile-box {
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
+    .ec-fp-actions {
+      display: flex;
+      gap: 8px;
     }
-    .ec-profile-k {
+    .ec-fp-nav-btn {
+      background: #eff6ff;
+      color: #0F294A;
+      border: 1.5px solid #93C5FD;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ec-3d-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1.5px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 14px rgba(15, 41, 74, 0.08);
+    }
+    .ec-3d-k {
       font-size: 12px;
       font-weight: 800;
       color: #64748b;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
-    .ec-profile-v {
-      font-size: 15px;
-      font-weight: 800;
+    .ec-3d-v {
+      font-size: 15.5px;
+      font-weight: 900;
       color: #0F294A;
       word-break: break-word;
     }
     .ec-delete-btn {
       width: 100%;
-      background: #DC2626;
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
       color: #ffffff;
       border: none;
-      border-radius: 12px;
+      border-bottom: 4px solid #7f1d1d;
+      border-radius: 14px;
       padding: 13px;
       font-size: 15px;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.28);
     }
 
     /* Confirm Modal for Delete Account */
@@ -350,7 +416,7 @@ function injectStyles() {
       cursor: pointer;
     }
 
-    /* Splash Screen (Smooth Morph-like Fade/Scale) */
+    /* Splash Screen (Smooth Morph-like Fade/Scale, Static Logo) */
     .ec-splash {
       position: fixed;
       inset: 0;
@@ -362,8 +428,8 @@ function injectStyles() {
       background: #ffffff;
       overflow: hidden;
       opacity: 0;
-      transform: scale(0.97);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.96);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .ec-splash.show {
       display: flex;
@@ -372,32 +438,42 @@ function injectStyles() {
     }
     .ec-splash.morph-out {
       opacity: 0;
-      transform: scale(1.08);
+      transform: scale(1.09);
       pointer-events: none;
     }
-    .ec-sp-top-wave {
+    .ec-sp-top-stack {
       width: 100%;
-      line-height: 0;
       flex-shrink: 0;
+      position: relative;
+      line-height: 0;
+    }
+    .ec-sp-corner-book {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      z-index: 3;
     }
     .ec-sp-mid {
       flex: 1;
       width: 100%;
-      max-width: 410px;
-      padding: 6px 16px;
+      max-width: 415px;
+      padding: 4px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
+      background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 65%, #EFF6FF 100%);
     }
     .ec-sp-logo {
-      width: 165px;
-      height: 165px;
-      max-width: 46vw;
-      max-height: 22vh;
+      width: 185px;
+      height: 185px;
+      max-width: 52vw;
+      max-height: 24vh;
       object-fit: contain;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .ec-sp-hl-top {
       display: inline-block;
@@ -424,7 +500,7 @@ function injectStyles() {
       border-bottom: 3px solid #FACC15;
     }
     .ec-sp-sub {
-      margin-top: 9px;
+      margin-top: 8px;
       font-size: 13px;
       font-weight: 800;
       font-style: italic;
@@ -435,18 +511,18 @@ function injectStyles() {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .ec-sp-p-circle {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       margin: 0 auto 4px auto;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      font-size: 19px;
+      font-size: 18px;
     }
     .ec-sp-p-lbl {
       font-size: 11px;
@@ -454,7 +530,7 @@ function injectStyles() {
       color: #0F294A;
     }
 
-    /* Bottom 40% Splash Stack: Colorful Blue -> Yellow (No Text) -> White Bottom (No Text) */
+    /* Bottom ~38% Stack: Blue + Icons + Wide Hub Pill -> Yellow (No Text) -> White (No Text) */
     .ec-sp-bottom-stack {
       width: 100%;
       flex-shrink: 0;
@@ -463,7 +539,7 @@ function injectStyles() {
     }
     .ec-sp-blue-zone {
       background: linear-gradient(135deg, #082B66 0%, #0284C7 55%, #1E40AF 100%);
-      padding: 20px 14px 16px 14px;
+      padding: 20px 12px 16px 12px;
       border-top-left-radius: 44% 26px;
       border-top-right-radius: 44% 26px;
       text-align: center;
@@ -472,33 +548,32 @@ function injectStyles() {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       color: #ffffff;
       font-size: 12px;
       font-weight: 800;
       margin-bottom: 11px;
-      flex-wrap: wrap;
     }
     .ec-sp-hub-pill {
       display: block;
-      width: calc(100% - 16px);
+      width: calc(100% - 12px);
       margin: 0 auto;
       background: #FACC15;
       color: #082B66;
       font-size: 13px;
       font-weight: 900;
-      padding: 8px 10px;
+      padding: 8px 8px;
       border-radius: 999px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
       text-transform: uppercase;
     }
     .ec-sp-yellow-band {
-      height: 34px;
+      height: 36px;
       width: 100%;
       background: linear-gradient(90deg, #FACC15 0%, #F59E0B 100%);
     }
     .ec-sp-white-band {
-      height: 28px;
+      height: 30px;
       width: 100%;
       background: #ffffff;
     }
@@ -527,18 +602,18 @@ function injectStyles() {
     }
     .ec-screen.active { display: flex; }
 
-    /* Welcome (~70% vertical colorful circular-cut design + engineering motif) */
+    /* Welcome (~70% vertical circular-cut colorful top + engineering motif + large logo) */
     .ec-w-top {
       position: relative;
-      min-height: 67vh;
+      min-height: 68vh;
       background:
-        radial-gradient(circle at 86% 14%, rgba(250, 204, 21, 0.34) 0%, transparent 38%),
-        radial-gradient(circle at 14% 86%, rgba(56, 189, 248, 0.35) 0%, transparent 42%),
+        radial-gradient(circle at 86% 14%, rgba(250, 204, 21, 0.34) 0%, transparent 40%),
+        radial-gradient(circle at 14% 88%, rgba(56, 189, 248, 0.35) 0%, transparent 44%),
         linear-gradient(150deg, #0F294A 0%, #0369A1 50%, #6D28D9 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px 56px 16px;
+      padding: 20px 14px 52px 14px;
       border-bottom-right-radius: 48% 54px;
       border-top-left-radius: 26% 24px;
       overflow: hidden;
@@ -552,23 +627,23 @@ function injectStyles() {
     .ec-w-logo {
       position: relative;
       z-index: 2;
-      width: 255px;
-      max-width: 82vw;
-      height: 255px;
-      max-height: 44vh;
+      width: 270px;
+      max-width: 86vw;
+      height: 270px;
+      max-height: 46vh;
       object-fit: contain;
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.3));
     }
     .ec-w-bottom {
       flex: 1;
-      padding: 12px 18px 18px 18px;
+      padding: 10px 16px 14px 16px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 6px;
+      gap: 5px;
     }
     .ec-w-h1 {
-      font-size: 21px;
+      font-size: 20.5px;
       font-weight: 900;
       color: #0F294A;
       margin: 0;
@@ -578,13 +653,13 @@ function injectStyles() {
     .ec-w-p {
       font-size: 13px;
       color: #475569;
-      line-height: 1.5;
+      line-height: 1.48;
       margin: 0;
     }
     .ec-w-action {
       display: flex;
       justify-content: flex-end;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .ec-continue-btn {
       display: inline-flex;
@@ -612,45 +687,45 @@ function injectStyles() {
       font-weight: 900;
     }
 
-    /* Sign In (~42% colorful dark-blue + orange + red curved top) */
+    /* Sign In (colorful dark-blue + red + orange curved top) */
     .ec-si-top {
       position: relative;
-      height: 36vh;
-      min-height: 195px;
+      height: 35vh;
+      min-height: 190px;
       background: linear-gradient(135deg, #0F294A 0%, #DC2626 55%, #F97316 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px 18px 42px 18px;
+      padding: 14px 16px 38px 16px;
       border-bottom-left-radius: 48% 42px;
       border-bottom-right-radius: 48% 42px;
       flex-shrink: 0;
     }
     .ec-si-logo {
-      width: 152px;
-      height: 152px;
-      max-height: 24vh;
+      width: 165px;
+      height: 165px;
+      max-height: 25vh;
       object-fit: contain;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
     }
 
-    /* Sign Up (distinct dark-blue + red + orange/amber curved top) */
+    /* Sign Up (distinct colorful curved top) */
     .ec-su-top {
       position: relative;
-      height: 25vh;
-      min-height: 142px;
+      height: 24vh;
+      min-height: 138px;
       background: linear-gradient(145deg, #991B1B 0%, #0F294A 52%, #EA580C 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 18px 34px 18px;
+      padding: 12px 16px 32px 16px;
       border-top-right-radius: 36% 24px;
       border-bottom-left-radius: 50% 36px;
       flex-shrink: 0;
     }
     .ec-su-logo {
-      width: 118px;
-      height: 118px;
+      width: 125px;
+      height: 125px;
       max-height: 17vh;
       object-fit: contain;
       filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
@@ -658,7 +733,7 @@ function injectStyles() {
 
     .ec-form-body {
       flex: 1;
-      padding: 10px 20px 10vh 20px;
+      padding: 10px 20px 6vh 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -777,7 +852,7 @@ function injectStyles() {
       font-size: 13px;
       color: #475569;
       font-weight: 700;
-      padding-top: 14px;
+      padding-top: 12px;
       margin-top: auto;
     }
     .ec-bottom-switch button {
@@ -808,11 +883,13 @@ function buildDOM() {
   const root = document.createElement("div");
   root.id = "ecAuthGateRoot";
 
+  const cached = getCachedSession();
+
   root.innerHTML = `
     <!-- Top White Bar Above Blue Box -->
     <div class="ec-top-bar" id="ecTopBar">
       <div class="ec-hello-wrap">
-        <span class="ec-hello-text" id="ecHelloLabel"></span>
+        <span class="ec-hello-text" id="ecHelloLabel">${cached.active ? "Hello, " + cached.firstName : ""}</span>
         <button type="button" class="ec-chrome-signin-btn" id="ecChromeSignInBtn" style="display:none;">Sign in</button>
       </div>
       <button type="button" class="ec-menu-btn" id="ecMenuBtn" aria-label="Menu">
@@ -826,28 +903,30 @@ function buildDOM() {
     <div class="ec-drawer-bg" id="ecDrawerBg"></div>
     <aside class="ec-drawer" id="ecDrawer">
       <div>
-        <div class="ec-drawer-top-logo">
-          <img src="${LOGO_URL}" alt="EC Logo" class="ec-drawer-logo-img">
+        <div class="ec-drawer-top">
+          <img src="${LOGO_URL}" alt="EC Logo" class="ec-drawer-logo">
           <button type="button" class="ec-drawer-x" id="ecDrawerX">✕</button>
         </div>
 
-        <button type="button" class="ec-drawer-item" data-nav="home">🏠 <span>Home</span></button>
-        <button type="button" class="ec-drawer-item" data-nav="my-courses">🎓 <span>My Courses</span></button>
-        <button type="button" class="ec-drawer-item" data-nav="profile">👤 <span>My Profile</span></button>
-        <button type="button" class="ec-drawer-item" data-nav="change-password">🔐 <span>Change Password</span></button>
-        <button type="button" class="ec-drawer-item" data-nav="logout"><span style="color:#DC2626;">⏻</span> <span>Logout</span></button>
+        <div class="ec-drawer-list">
+          <button type="button" class="ec-drawer-item" data-nav="home">🏠 <span>Home</span></button>
+          <button type="button" class="ec-drawer-item" data-nav="my-courses">🎓 <span>My Courses</span></button>
+          <button type="button" class="ec-drawer-item" data-nav="profile">👤 <span>My Profile</span></button>
+          <button type="button" class="ec-drawer-item" data-nav="change-password">🔐 <span>Change Password</span></button>
+          <button type="button" class="ec-drawer-item ec-logout-pill" data-nav="logout">⏻ <span>Logout</span></button>
+        </div>
       </div>
 
       <div class="ec-drawer-connect">
         <div class="ec-connect-title">Connect with us</div>
         <div class="ec-social-row">
           <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="ec-social-btn" style="background:#25D366;" aria-label="WhatsApp">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="#FFFFFF">
               <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-1.8-.1-.4-.1-1-.3-1.8-.7-3.2-1.4-5.2-4.6-5.4-4.8-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.4.4-.5.5-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.1.5.2.6.4.1.2.1.9-.1 1.5z"/>
             </svg>
           </a>
           <a href="${YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" class="ec-social-btn" style="background:#FF0000;" aria-label="YouTube">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="#FFFFFF">
               <path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5A3 3 0 0 0 2.4 7.2 31.3 31.3 0 0 0 2 12a31.3 31.3 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 22 12a31.3 31.3 0 0 0-.4-4.8zM10 15.2V8.8l5.8 3.2-5.8 3.2z"/>
             </svg>
           </a>
@@ -874,12 +953,19 @@ function buildDOM() {
 
     <!-- Splash Screen -->
     <div class="ec-splash" id="ecSplash">
-      <div class="ec-sp-top-wave">
-        <svg style="width:100%;height:72px;display:block;" viewBox="0 0 1440 200" preserveAspectRatio="none">
-          <path fill="#1E1B4B" d="M0,0 L1440,0 L1440,125 Q1060,185 680,110 T0,145 Z"></path>
-          <path fill="#EA580C" d="M0,115 Q380,170 780,95 T1440,120 L1440,148 Q1060,195 660,125 T0,158 Z"></path>
-          <path fill="#FACC15" d="M0,135 Q450,75 900,140 T1440,108 L1440,126 Q980,175 540,120 T0,150 Z"></path>
+      <div class="ec-sp-top-stack">
+        <svg style="width:100%;height:78px;display:block;" viewBox="0 0 1440 210" preserveAspectRatio="none">
+          <path fill="#082B66" d="M0,0 L1440,0 L1440,130 Q1080,195 720,120 T0,150 Z"></path>
+          <path fill="#0EA5E9" d="M0,115 Q380,175 780,105 T1440,125 L1440,158 Q1060,205 680,135 T0,165 Z"></path>
+          <path fill="#FACC15" d="M0,140 Q440,80 880,145 T1440,112 L1440,134 Q980,185 540,126 T0,158 Z"></path>
+          <path fill="#F0F9FF" d="M0,155 Q480,110 960,160 T1440,135 L1440,210 L0,210 Z"></path>
         </svg>
+        <div class="ec-sp-corner-book">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 5.5C2 4.7 2.7 4 3.5 4H9c1.7 0 3 1.3 3 3v12c0-1.1-.9-2-2-2H3.5c-.8 0-1.5-.7-1.5-1.5v-10z"/>
+            <path d="M22 5.5c0-.8-.7-1.5-1.5-1.5H15c-1.7 0-3 1.3-3 3v12c0-1.1.9-2 2-2h6.5c.8 0 1.5-.7 1.5-1.5v-10z"/>
+          </svg>
+        </div>
       </div>
 
       <div class="ec-sp-mid">
@@ -924,7 +1010,7 @@ function buildDOM() {
 
     <!-- Auth Gate Screens (Welcome -> Sign In -> Sign Up) -->
     <div class="ec-gate" id="ecGate">
-      <!-- 1. Welcome (~70% vertical colorful circular-cut design) -->
+      <!-- 1. Welcome (~70% vertical circular-cut colorful top) -->
       <section class="ec-screen active" id="ecWelcomeScreen">
         <div class="ec-w-top">
           <svg class="ec-w-motif" viewBox="0 0 400 500" preserveAspectRatio="none">
@@ -1088,32 +1174,33 @@ function clearAlerts() {
   });
 }
 
-function finishSplashToGateIfNeeded() {
-  splashFinished = true;
+function finishSplashAndOpenGate() {
+  splashDone = true;
+  markSplashShownThisSession();
   const splash = document.getElementById("ecSplash");
   const gate = document.getElementById("ecGate");
   if (!splash) return;
 
-  if (authResolved && currentUser) {
-    releaseBootHide();
-    splash.classList.add("morph-out");
-    setTimeout(() => splash.classList.remove("show", "morph-out"), 760);
-    gate.classList.remove("active");
-    return;
-  }
-
   splash.classList.add("morph-out");
   setTimeout(() => {
     splash.classList.remove("show", "morph-out");
+    unhideApp();
     if (!currentUser && isStandalonePWA()) {
       showAuthScreen("ecWelcomeScreen");
       gate.classList.add("active");
     }
-  }, 760);
+  }, 820);
 }
 
-function startSplashOnce() {
+function startSplashIfNeeded() {
   if (!isStandalonePWA() || splashStarted) return;
+  const cached = getCachedSession();
+  if (cached.active || hasSplashShownThisSession()) {
+    splashDone = true;
+    unhideApp();
+    return;
+  }
+
   splashStarted = true;
   const splash = document.getElementById("ecSplash");
   if (!splash) return;
@@ -1127,8 +1214,8 @@ function startSplashOnce() {
   });
 
   setTimeout(() => {
-    finishSplashToGateIfNeeded();
-  }, 2100);
+    finishSplashAndOpenGate();
+  }, 2200);
 }
 
 function syncUIWithAuthState() {
@@ -1137,29 +1224,36 @@ function syncUIWithAuthState() {
   const chromeBtn = document.getElementById("ecChromeSignInBtn");
 
   if (currentUser) {
-    releaseBootHide();
     const name = (currentProfile && currentProfile.name) || currentUser.displayName || "";
-    helloEl.textContent = "Hello, " + getFirstName(name, currentUser.email);
+    const firstName = getFirstName(name, currentUser.email);
+    setSessionCache(true, firstName);
+    helloEl.textContent = "Hello, " + firstName;
     chromeBtn.style.display = "none";
     gate.classList.remove("active");
-    if (splashFinished) {
+    unhideApp();
+    if (splashDone) {
       const splash = document.getElementById("ecSplash");
       if (splash) splash.classList.remove("show", "morph-out");
     }
     return;
   }
 
-  helloEl.textContent = "";
-  chromeBtn.style.display = isStandalonePWA() ? "none" : "inline-block";
+  if (authChecked) {
+    setSessionCache(false, "");
+    helloEl.textContent = "";
+    chromeBtn.style.display = isStandalonePWA() ? "none" : "inline-block";
 
-  if (!isStandalonePWA()) {
-    releaseBootHide();
-    return;
-  }
+    if (!isStandalonePWA()) {
+      unhideApp();
+      return;
+    }
 
-  if (splashFinished) {
-    showAuthScreen("ecWelcomeScreen");
-    gate.classList.add("active");
+    if (splashDone || hasSplashShownThisSession()) {
+      splashDone = true;
+      unhideApp();
+      showAuthScreen("ecWelcomeScreen");
+      gate.classList.add("active");
+    }
   }
 }
 
@@ -1190,16 +1284,20 @@ function openFullpage(pageType) {
     inner.innerHTML = `
       <div>
         <div class="ec-fp-header">
-          <button type="button" class="ec-back-btn" id="ecFpBack">← Back</button>
           <h2 class="ec-fp-title">Account</h2>
+          <div class="ec-fp-actions">
+            <button type="button" class="ec-fp-nav-btn" id="ecFpBack">← Back</button>
+            <button type="button" class="ec-fp-nav-btn" id="ecFpHome">🏠 Home</button>
+          </div>
         </div>
-        <p style="font-size:14px;color:#475569;margin-bottom:16px;">Please sign in to access this page.</p>
+        <p style="font-size:14px;color:#475569;margin-bottom:16px;">Please sign in to access this section.</p>
         <button type="button" class="ec-submit-btn" id="ecFpSignInNow">Sign in</button>
       </div>
       <div></div>
     `;
     page.classList.add("open");
     document.getElementById("ecFpBack").onclick = closeFullpage;
+    document.getElementById("ecFpHome").onclick = closeFullpage;
     document.getElementById("ecFpSignInNow").onclick = () => {
       closeFullpage();
       clearAlerts();
@@ -1214,24 +1312,27 @@ function openFullpage(pageType) {
     inner.innerHTML = `
       <div>
         <div class="ec-fp-header">
-          <button type="button" class="ec-back-btn" id="ecFpBack">← Back</button>
           <h2 class="ec-fp-title">My Courses</h2>
+          <div class="ec-fp-actions">
+            <button type="button" class="ec-fp-nav-btn" id="ecFpBack">← Back</button>
+            <button type="button" class="ec-fp-nav-btn" id="ecFpHome">🏠 Home</button>
+          </div>
         </div>
         ${
           courses.length
             ? courses
                 .map(
-                  (c) =>
-                    `<div class="ec-profile-box"><div class="ec-profile-v">${c}</div></div>`
+                  (c) => `<div class="ec-3d-box"><div class="ec-3d-v">🎓 ${c}</div></div>`
                 )
                 .join("")
-            : `<div class="ec-profile-box"><div class="ec-profile-v" style="font-weight:700;color:#475569;">No enrolled courses yet.</div></div>`
+            : `<div class="ec-3d-box"><div class="ec-3d-v" style="font-size:14px;color:#475569;">No enrolled courses yet.</div></div>`
         }
       </div>
       <div></div>
     `;
     page.classList.add("open");
     document.getElementById("ecFpBack").onclick = closeFullpage;
+    document.getElementById("ecFpHome").onclick = closeFullpage;
     return;
   }
 
@@ -1240,28 +1341,31 @@ function openFullpage(pageType) {
     inner.innerHTML = `
       <div>
         <div class="ec-fp-header">
-          <button type="button" class="ec-back-btn" id="ecFpBack">← Back</button>
           <h2 class="ec-fp-title">My Profile</h2>
+          <div class="ec-fp-actions">
+            <button type="button" class="ec-fp-nav-btn" id="ecFpBack">← Back</button>
+            <button type="button" class="ec-fp-nav-btn" id="ecFpHome">🏠 Home</button>
+          </div>
         </div>
 
-        <div class="ec-profile-box">
-          <div class="ec-profile-k">Name</div>
-          <div class="ec-profile-v">${p.name || currentUser.displayName || "-"}</div>
+        <div class="ec-3d-box">
+          <div class="ec-3d-k">Name</div>
+          <div class="ec-3d-v">${p.name || currentUser.displayName || "-"}</div>
         </div>
 
-        <div class="ec-profile-box">
-          <div class="ec-profile-k">Email</div>
-          <div class="ec-profile-v">${p.email || currentUser.email || "-"}</div>
+        <div class="ec-3d-box">
+          <div class="ec-3d-k">Email</div>
+          <div class="ec-3d-v">${p.email || currentUser.email || "-"}</div>
         </div>
 
-        <div class="ec-profile-box">
-          <div class="ec-profile-k">Mobile Number</div>
-          <div class="ec-profile-v">${p.mobile ? "+91 " + p.mobile : "-"}</div>
+        <div class="ec-3d-box">
+          <div class="ec-3d-k">Mobile Number</div>
+          <div class="ec-3d-v">${p.mobile ? "+91 " + p.mobile : "-"}</div>
         </div>
 
-        <div class="ec-profile-box">
-          <div class="ec-profile-k">Password</div>
-          <div class="ec-profile-v">••••••••</div>
+        <div class="ec-3d-box">
+          <div class="ec-3d-k">Password</div>
+          <div class="ec-3d-v">••••••••</div>
         </div>
 
         <div class="ec-alert" id="ecProfileAlert"></div>
@@ -1273,6 +1377,7 @@ function openFullpage(pageType) {
     `;
     page.classList.add("open");
     document.getElementById("ecFpBack").onclick = closeFullpage;
+    document.getElementById("ecFpHome").onclick = closeFullpage;
     document.getElementById("ecOpenDeleteConfirmBtn").onclick = () => {
       document.getElementById("ecConfirmBg").classList.add("open");
     };
@@ -1283,24 +1388,27 @@ function openFullpage(pageType) {
     inner.innerHTML = `
       <div>
         <div class="ec-fp-header">
-          <button type="button" class="ec-back-btn" id="ecFpBack">← Back</button>
           <h2 class="ec-fp-title">Change Password</h2>
+          <div class="ec-fp-actions">
+            <button type="button" class="ec-fp-nav-btn" id="ecFpBack">← Back</button>
+            <button type="button" class="ec-fp-nav-btn" id="ecFpHome">🏠 Home</button>
+          </div>
         </div>
 
         <div class="ec-alert" id="ecPwdPageAlert"></div>
 
         <form id="ecPwdPageForm">
-          <div class="ec-field">
+          <div class="ec-3d-box">
             <label class="ec-label" for="ecOldPwdInput">Old Password</label>
             <input type="password" id="ecOldPwdInput" class="ec-input" placeholder="Enter old password" required>
           </div>
 
-          <div class="ec-field">
+          <div class="ec-3d-box">
             <label class="ec-label" for="ecNewPwdInput">New Password</label>
             <input type="password" id="ecNewPwdInput" class="ec-input" placeholder="Enter new password" minlength="6" required>
           </div>
 
-          <div class="ec-field">
+          <div class="ec-3d-box">
             <label class="ec-label" for="ecConfirmPwdInput">Confirm Password</label>
             <input type="password" id="ecConfirmPwdInput" class="ec-input" placeholder="Enter confirm password" minlength="6" required>
           </div>
@@ -1312,6 +1420,7 @@ function openFullpage(pageType) {
     `;
     page.classList.add("open");
     document.getElementById("ecFpBack").onclick = closeFullpage;
+    document.getElementById("ecFpHome").onclick = closeFullpage;
 
     document.getElementById("ecPwdPageForm").onsubmit = async (e) => {
       e.preventDefault();
@@ -1399,6 +1508,7 @@ function bindEvents() {
       } else if (nav === "logout") {
         closeDrawer();
         closeFullpage();
+        setSessionCache(false, "");
         await signOut(auth);
         if (isStandalonePWA()) {
           showAuthScreen("ecSignInScreen");
@@ -1426,6 +1536,7 @@ function bindEvents() {
       } catch (e) {}
       currentUser = null;
       currentProfile = null;
+      setSessionCache(false, "");
       closeFullpage();
       syncUIWithAuthState();
       if (isStandalonePWA()) {
@@ -1445,6 +1556,7 @@ function bindEvents() {
             } catch (e) {}
             currentUser = null;
             currentProfile = null;
+            setSessionCache(false, "");
             closeFullpage();
             syncUIWithAuthState();
             if (isStandalonePWA()) {
@@ -1545,10 +1657,10 @@ function bindEvents() {
 injectStyles();
 buildDOM();
 bindEvents();
-startSplashOnce();
+startSplashIfNeeded();
 
 onAuthStateChanged(auth, async (user) => {
-  authResolved = true;
+  authChecked = true;
   currentUser = user;
   if (user) {
     try {
