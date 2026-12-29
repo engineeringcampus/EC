@@ -6,6 +6,7 @@
 <title>Engineering Campus</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="./styles.css">
 
 <!-- Instant Standalone PWA Pre-Gate Script -->
 <script>
@@ -25,7 +26,7 @@
 </script>
 
 <style>
-  html.ec-pwa-booting body > *:not(#ecAuthGateRoot):not(script):not(style) {
+  html.ec-pwa-booting body > *:not(#ecGateOverlay):not(script):not(style) {
     display: none !important;
   }
 
@@ -36,7 +37,6 @@
     background: #ffffff !important;
     background-color: #ffffff !important;
     width: 100%;
-    max-width: 100%;
     min-height: 100%;
     overflow-x: hidden;
   }
@@ -51,6 +51,10 @@
     text-align: left;
     box-shadow: 0 6px 14px rgba(15, 41, 74, 0.2);
     border-bottom: 2.5px solid rgba(250, 204, 21, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
   }
   .app-title { font-size: 18px; font-weight: 800; margin: 0 0 8px 0; color: #ffffff; letter-spacing: 0.2px; }
   .founder-badge {
@@ -63,6 +67,46 @@
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.2px;
+  }
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .header-signin-btn {
+    background: #FACC15;
+    color: #0F294A;
+    border: none;
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .header-user-pill {
+    display: none;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(250, 204, 21, 0.5);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .header-signout-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #E2E8F0;
+    border-radius: 10px;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
   }
 
   /* 2. Scrolling Notice Ticker */
@@ -247,8 +291,15 @@
 
   <!-- 1. App Style Header -->
   <div class="app-header">
-    <div class="app-title">Welcome to Engineering Campus 👋</div>
-    <div class="founder-badge">By - Rishu Raj</div>
+    <div>
+      <div class="app-title" id="mainGreetingTitle">Welcome to Engineering Campus 👋</div>
+      <div class="founder-badge">By - Rishu Raj</div>
+    </div>
+    <div class="header-right">
+      <button type="button" class="header-signin-btn" id="chromeSignInBtn" onclick="window.openChromeSignIn && window.openChromeSignIn()">Sign in</button>
+      <div class="header-user-pill" id="headerUserPill"></div>
+      <button type="button" class="header-signout-btn" id="headerSignOutBtn" onclick="window.signOutStudent && window.signOutStudent()">Sign out</button>
+    </div>
   </div>
 
   <!-- 2. Latest Update Ticker -->
@@ -348,16 +399,16 @@
         <span>Home</span>
       </div>
 
-      <div class="box-nav-item" id="ecNavMyCourses" onclick="window.ecOpenSubpage && window.ecOpenSubpage('my-courses')">
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="box-nav-item">
         <div class="box-nav-svg">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-            <rect x="1" y="1" width="22" height="22" rx="7" fill="#0EA5E9"/>
-            <path d="M5 9.5L12 6L19 9.5L12 13L5 9.5Z" fill="#FFFFFF"/>
-            <path d="M8 11.8V15.5C8 16.8 9.8 18 12 18C14.2 18 16 16.8 16 15.5V11.8L12 13.8L8 11.8Z" fill="#FACC15"/>
+            <rect x="1" y="1" width="22" height="22" rx="7" fill="#7C3AED"/>
+            <path d="M12 5L13.8 10.2L19 12L13.8 13.8L12 19L10.2 13.8L5 12L10.2 10.2L12 5Z" fill="#FACC15"/>
+            <circle cx="17.8" cy="6.2" r="1.4" fill="#FFFFFF"/>
           </svg>
         </div>
-        <span>My Courses</span>
-      </div>
+        <span>AI Solver</span>
+      </a>
 
       <div class="box-nav-item" onclick="showCS('📡', 'Live Classes', 'This feature is coming soon.')">
         <div class="box-nav-svg">
@@ -373,15 +424,14 @@
         <span>Live Classes</span>
       </div>
 
-      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="box-nav-item">
+      <a href="https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM" target="_blank" rel="noopener noreferrer" class="box-nav-item">
         <div class="box-nav-svg">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-            <rect x="1" y="1" width="22" height="22" rx="7" fill="#7C3AED"/>
-            <path d="M12 5L13.8 10.2L19 12L13.8 13.8L12 19L10.2 13.8L5 12L10.2 10.2L12 5Z" fill="#FACC15"/>
-            <circle cx="17.8" cy="6.2" r="1.4" fill="#FFFFFF"/>
+            <rect x="1" y="3" width="22" height="18" rx="5.5" fill="#FF0000"/>
+            <polygon points="9.8,8 16.5,12 9.8,16" fill="#FFFFFF"/>
           </svg>
         </div>
-        <span>AI Solver</span>
+        <span>YouTube</span>
       </a>
 
       <a href="https://whatsapp.com/channel/0029Vb7v3gu5q08cBnGgwW3Z" target="_blank" rel="noopener noreferrer" class="box-nav-item">
