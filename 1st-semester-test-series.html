@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root {
+    --navy: #142D59;
+    --royal: #2455B4;
+    --sky: #EAF3FF;
+    --gold: #D5A51B;
+    --green: #159653;
+    --red: #E53935;
+    --orange: #E99A24;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; font-family: "Inter", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: var(--navy);
+  }
+
+  .page-header { background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%); color: var(--white); padding: 18px 14px; border-radius: 16px; margin-bottom: 12px; box-shadow: 0 6px 16px rgba(20,45,89,0.2); text-align: center; border-bottom: 3px solid var(--gold); }
+  .page-header h1 { font-size: 16.5px; font-weight: 900; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.4px; }
+  .page-header p { font-size: 11.5px; color: var(--gold); margin: 0; font-weight: 700; }
+
+  .search-box { margin-bottom: 10px; width: 100%; }
+  .search-input { width: 100%; padding: 13px 15px; border: 1.5px solid #cbd5e1; border-radius: 14px; font-size: 13.5px; outline: none; background: var(--white); color: var(--navy); font-weight: 700; }
+  .search-input:focus { border-color: var(--royal); }
+
+  .sem-filter-bar { display: flex; align-items: center; gap: 7px; overflow-x: auto; white-space: nowrap; padding: 2px 0 10px 0; margin-bottom: 6px; scrollbar-width: none; }
+  .sem-filter-bar::-webkit-scrollbar { display: none; }
+  .sem-pill { background: var(--white); color: #334155; border: 1.5px solid #cbd5e1; padding: 8px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; text-decoration: none; flex-shrink: 0; }
+  .sem-pill.active { background: var(--royal); color: var(--white); border-color: var(--royal); }
+
+  .subject-container { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+  .subject-card { width: 100%; background: var(--white); border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 12px; display: flex; align-items: center; gap: 13px; cursor: pointer; box-shadow: 0 4px 10px rgba(20,45,89,0.06); }
+  .subject-card:active { transform: scale(0.99); border-color: var(--royal); background: var(--sky); }
+  .sub-16-9 { width: 114px; height: 64px; aspect-ratio: 16 / 9; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; color: var(--white); }
+  .sub-name { font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.32; flex: 1; }
+
+  .view-box { display: none; width: 100%; }
+  .top-nav { background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%); color: var(--white); padding: 14px; border-radius: 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2.5px solid var(--gold); }
+  .top-nav-title { font-size: 14.5px; font-weight: 900; line-height: 1.25; }
+  .top-nav-sub { font-size: 11px; color: var(--gold); font-weight: 700; margin-top: 2px; }
+  .back-btn { background: rgba(255,255,255,0.18); color: var(--white); border: 1.5px solid rgba(255,255,255,0.4); padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+  .timer-badge { background: var(--gold); color: var(--navy); font-size: 12.5px; font-weight: 900; padding: 6px 11px; border-radius: 999px; white-space: nowrap; }
+
+  .sec-head { font-size: 12px; font-weight: 900; text-transform: uppercase; color: var(--navy); letter-spacing: 0.4px; margin: 10px 2px 8px 2px; }
+  .test-card { width: 100%; background: var(--white); border: 1.5px solid #cbd5e1; border-radius: 15px; padding: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 13px; color: var(--navy); cursor: pointer; box-shadow: 0 3px 8px rgba(20,45,89,0.05); }
+  .test-card:active { transform: scale(0.99); background: var(--sky); border-color: var(--royal); }
+  .test-16-9 { width: 104px; height: 58px; aspect-ratio: 16 / 9; border-radius: 11px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--white); font-size: 23px; }
+  .test-tag { font-size: 9px; font-weight: 900; background: rgba(0,0,0,0.28); color: var(--gold); padding: 1px 6px; border-radius: 5px; margin-top: 2px; }
+  .test-title { font-size: 14px; font-weight: 800; color: var(--navy); line-height: 1.35; flex: 1; }
+
+  .quiz-card { background: var(--white); border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 14px; margin-bottom: 11px; box-shadow: 0 4px 10px rgba(20,45,89,0.06); }
+  .q-progress-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12.5px; font-weight: 800; color: var(--royal); background: var(--sky); padding: 8px 12px; border-radius: 10px; }
+  .q-title { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 10px; line-height: 1.45; }
+  .q-input { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--navy); margin-bottom: 9px; outline: none; }
+  .q-input:focus { border-color: var(--royal); }
+  .rules-box { background: #fffbeb; border: 1.5px solid var(--gold); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; font-size: 13px; color: var(--navy); line-height: 1.55; }
+  .rules-box ul { margin: 5px 0 0 0; padding-left: 18px; }
+  .decl-row { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 10px; cursor: pointer; }
+  .decl-row input { margin-top: 3px; transform: scale(1.15); flex-shrink: 0; }
+
+  .opt-row { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 11px; margin-bottom: 8px; cursor: pointer; background: #f8fafc; font-size: 14px; font-weight: 600; color: var(--navy); }
+  .opt-row.selected { background: var(--sky); border-color: var(--royal); font-weight: 800; }
+  .opt-row input { transform: scale(1.15); flex-shrink: 0; }
+
+  .q-nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .btn-prev { width: 100%; padding: 11px 8px; border-radius: 11px; border: 1.5px solid var(--navy); background: var(--white); color: var(--navy); font-size: 13px; font-weight: 800; cursor: pointer; }
+  .btn-prev:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-skip { width: 100%; padding: 11px 8px; border-radius: 11px; border: none; background: var(--orange); color: var(--white); font-size: 13px; font-weight: 900; cursor: pointer; }
+  .btn-next { width: 100%; padding: 11px 8px; border-radius: 11px; border: none; background: linear-gradient(135deg, var(--navy), var(--royal)); color: var(--white); font-size: 13px; font-weight: 900; cursor: pointer; }
+
+  .btn-submit { width: 100%; padding: 12px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--green), #0f7642); color: var(--white); font-size: 14px; font-weight: 900; cursor: pointer; }
+  .btn-start { width: 100%; padding: 13px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--navy), var(--royal)); color: var(--white); font-size: 14px; font-weight: 900; cursor: pointer; }
+  .btn-reattempt { width: 100%; padding: 12px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--orange), #c97d0e); color: var(--white); font-size: 13.5px; font-weight: 900; cursor: pointer; margin-top: 10px; }
+
+  .history-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 10px 0; scrollbar-width: none; }
+  .history-tabs::-webkit-scrollbar { display: none; }
+  .h-tab { border: 1.5px solid #cbd5e1; background: var(--white); color: var(--navy); padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .h-tab.active { background: var(--royal); color: var(--white); border-color: var(--royal); }
+
+  .rep-card { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--sky) 0%, var(--white) 28%, var(--white) 100%); border: 2.5px solid var(--navy); border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(20,45,89,0.14); }
+  .rep-wm { position: absolute; top: 50%; left: 50%; width: 66%; max-width: 380px; transform: translate(-50%, -50%); opacity: 0.08; pointer-events: none; z-index: 0; }
+  .rep-inner { position: relative; z-index: 1; }
+
+  .rep-hdr { background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%); color: var(--white); border-radius: 14px; padding: 14px; text-align: center; border-bottom: 3px solid var(--gold); margin-bottom: 12px; }
+  .rep-logo { width: 52px; height: 52px; border-radius: 12px; background: var(--white); padding: 3px; object-fit: contain; border: 2px solid var(--gold); }
+  .rep-brand { font-size: 19px; font-weight: 900; color: var(--gold); margin-top: 6px; letter-spacing: 0.4px; }
+  .rep-tag { font-size: 10.5px; font-weight: 800; color: #dbeafe; letter-spacing: 1px; margin-top: 2px; }
+  .rep-doc-title { font-size: 14.5px; font-weight: 900; color: var(--white); margin-top: 6px; text-transform: uppercase; }
+  .rep-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .rep-badge { background: rgba(255,255,255,0.14); border: 1px solid var(--gold); color: var(--gold); font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+
+  .rep-sec-title { font-size: 12px; font-weight: 900; color: var(--navy); text-transform: uppercase; border-left: 4px solid var(--royal); padding-left: 8px; margin: 12px 0 8px 0; }
+  .profile-box { background: var(--sky); border: 1.5px solid #bfd7ff; border-radius: 12px; padding: 11px; }
+  .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 12.5px; line-height: 1.45; }
+
+  .score-hero { background: var(--white); border: 2px solid var(--royal); border-radius: 14px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .score-num { font-size: 26px; font-weight: 900; color: var(--navy); }
+  .score-rem { font-size: 13.5px; font-weight: 800; margin-top: 3px; }
+  .score-sub { font-size: 12px; color: #475569; margin-top: 3px; }
+
+  .stat-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .s-card { border-radius: 12px; padding: 10px 6px; text-align: center; color: var(--white); font-weight: 800; }
+  .s-card.ok { background: var(--green); }
+  .s-card.bad { background: var(--red); }
+  .s-card.skip { background: var(--orange); }
+  .s-card .lbl { font-size: 10px; text-transform: uppercase; opacity: 0.95; }
+  .s-card .val { font-size: 20px; font-weight: 900; margin-top: 2px; }
+
+  .dist-bar { height: 11px; width: 100%; border-radius: 999px; overflow: hidden; display: flex; background: #e2e8f0; margin: 8px 0; }
+  .rep-foot-note { text-align: center; font-size: 11px; color: #64748b; margin-top: 12px; padding-top: 10px; border-top: 1.5px solid #cbd5e1; }
+  .helper-note { font-size: 12px; font-weight: 600; color: #475569; margin-top: 8px; line-height: 1.45; text-align: center; }
+
+  .ans-box { border-radius: 12px; padding: 11px 12px; margin-bottom: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; line-height: 1.55; }
+  .ans-ok { background: #f0fdf4; border-color: var(--green); }
+  .ans-bad { background: #fef2f2; border-color: var(--red); }
+  .ans-skip { background: #fefce8; border-color: var(--orange); }
+  .exp-box { margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.92); border: 1px dashed #94a3b8; font-size: 13px; color: var(--navy); }
+
+  .cs-overlay { display: none; position: fixed; inset: 0; background: rgba(20,45,89,0.72); z-index: 99999; align-items: center; justify-content: center; padding: 16px; }
+  .cs-box { background: #FFFFFF; border: 2px solid var(--gold); border-radius: 18px; padding: 22px 18px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 10px 28px rgba(0,0,0,0.3); }
+  .cs-badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin: 6px 0; text-transform: uppercase; }
+  .cs-title { font-size: 16.5px; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+  .cs-msg { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 14px; }
+  .cs-close-btn { width: 100%; background: var(--navy); color: #FFFFFF; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+
+  @media (max-width: 520px) {
+    .profile-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <div id="mainView">
+    <div class="page-header">
+      <h1>SBTE Bihar 1st Sem Test Series</h1>
+      <p>Online Practice • Rank Card &amp; Explanations • 1st Semester</p>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search 1st semester subject..." onkeyup="filterSubjects()">
+    </div>
+    <div class="sem-filter-bar">
+      <a href="./test-series.html" class="sem-pill">All</a>
+      <a href="./1st-semester-test-series.html" class="sem-pill active">1st Sem</a>
+      <a href="./2nd-semester-test-series.html" class="sem-pill">2nd Sem</a>
+      <a href="./3rd-semester-test-series.html" class="sem-pill">3rd Sem</a>
+      <a href="./4th-semester-test-series.html" class="sem-pill">4th Sem</a>
+      <a href="./5th-semester-test-series.html" class="sem-pill">5th Sem</a>
+      <a href="./6th-semester-test-series.html" class="sem-pill">6th Sem</a>
+    </div>
+    <div class="subject-container" id="listView"></div>
+  </div>
+
+  <div id="detailView" class="view-box">
+    <div class="top-nav">
+      <div>
+        <div class="top-nav-title" id="detTitle">Subject Name</div>
+        <div class="top-nav-sub">1st Semester • Online Test Series</div>
+      </div>
+      <button type="button" class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+
+  <div id="quizView" class="view-box">
+    <div class="top-nav">
+      <div style="min-width:0;">
+        <div class="top-nav-title" id="quizHeaderTitle">Practice Test</div>
+        <div class="top-nav-sub" id="quizHeaderSub">1st Semester • Live Quiz</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <span class="timer-badge" id="quizTimer" style="display:none;">⏱ 00:00</span>
+        <button type="button" class="back-btn" onclick="backFromQuiz()">← Back</button>
+      </div>
+    </div>
+
+    <div id="preTestGate" class="quiz-card">
+      <div class="q-title" style="text-align:center;font-size:16px;color:var(--royal);">Student Details &amp; Declaration</div>
+      <input type="text" id="studentNameInput" class="q-input" placeholder="Student Full Name" required>
+      <input type="email" id="studentEmailInput" class="q-input" placeholder="Student Gmail ID" required>
+      <input type="text" id="studentBranchInput" class="q-input" placeholder="Branch (e.g. CSE / ME / EE)">
+
+      <div class="rules-box">
+        <strong>Test Rules:</strong>
+        <ul>
+          <li>No cheating, copying, or using Google Lens / external help.</li>
+          <li>Questions appear one by one with Prev, Skip, and Next buttons.</li>
+          <li>After submitting, see your Rank Card and Correct/Wrong explanation right here in the app.</li>
+        </ul>
+      </div>
+
+      <label class="decl-row">
+        <input type="checkbox" id="ruleAgreeBox">
+        <span>I agree to attempt this test honestly without unfair means.</span>
+      </label>
+
+      <button type="button" id="startTestBtn" class="btn-start" onclick="handleStartOrCheck()">Start Test / Check Rank</button>
+      <div class="helper-note" id="gateStatusNote">If you have already attempted this test, your saved Rank Card and review will open automatically.</div>
+    </div>
+
+    <div id="quizPlayArea" style="display:none;">
+      <form id="activeQuizForm">
+        <div id="singleQuestionStage"></div>
+        <div class="quiz-card">
+          <button type="submit" id="quizSubmitBtn" class="btn-submit">Submit Test</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="quizResultArea" style="display:none;"></div>
+  </div>
+
+  <div class="cs-overlay" id="csModal" onclick="if(event.target.id==='csModal') closeCS()">
+    <div class="cs-box">
+      <div style="font-size:38px;">⏳</div>
+      <div class="cs-badge">Coming Soon</div>
+      <div class="cs-title" id="csTitle">Coming Soon</div>
+      <div class="cs-msg" id="csMsg">Questions for this test are not added yet and will be available soon.</div>
+      <button type="button" class="cs-close-btn" onclick="closeCS()">Close</button>
+    </div>
+  </div>
+
+<script>
+  const BRAND_NAME = "ENGINEERING CAMPUS";
+  const SEMESTER_LABEL = "1st Semester";
+  const BRAND_LOGO_URL = "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/78f831422932839b641f901d784fa7538b3e21dd/file_00000000eaa471fdbc971d9038773ad3.png";
+  const SHEET_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyBXSj9NsZnEZJNIYqkeXG--zU9gH2zETBnm8eTO6ccAp_-2Zf-Vy_foLX3C_Es6SMv/exec";
+
+  const unitMap = {
+    "Basic Engg. Mathematics": ["Unit - 1.0: Algebra", "Unit - 2.0: Differential Calculus", "Unit - 3.0: Application of Differential Calculus", "Unit - 4.0: Co-ordinate Geometry", "Unit - 5.0: Probability and Statistics"],
+    "Applied Chemistry - A": ["Unit - 1.0: Atomic Structure, Chemical Bonding & Solutions", "Unit - 2.0: Water", "Unit - 3.0: Engineering Materials", "Unit - 4.0: Chemistry of Fuel and Lubricants", "Unit - 5.0: Electrochemistry"],
+    "Applied Chemistry - B": ["Unit - 1.0: Atomic Structure, Chemical Bonding & Solutions", "Unit - 2.0: Water", "Unit - 3.0: Engineering Materials", "Unit - 4.0: Solid State", "Unit - 5.0: Electrochemistry"],
+    "Applied Physics - B": ["Unit - 1.0: Unit and Measurements", "Unit - 2.0: Simple Harmonic and Wave Motion", "Unit - 3.0: Electrostatics, Electromagnetism and Electric Current", "Unit - 4.0: Semiconductor Physics", "Unit - 5.0: Modern Physics"],
+    "Introduction to Artificial Intelligence": ["Unit - 1.0: Introduction to IT Systems and Digital Technologies", "Unit - 2.0: Fundamentals of Artificial Intelligence", "Unit - 3.0: Core AI Applications - Computer Vision & NLP", "Unit - 4.0: Conversational AI and Generative Systems", "Unit - 5.0: Programming Logic & Computational Thinking using Python"],
+    "Communication Skills (English)": ["Part - A • Unit - 1.0: Communication", "Part - A • Unit - 2.0: Types of Communication", "Part - A • Unit - 3.0: Reading Comprehension", "Part - A • Unit - 4.0: Vocabulary and Grammar", "Part - A • Unit - 5.0: Professional Writing", "Part - B • Unit - 1.0: सम्प्रेषण सिद्धान्त एवं व्यवहार", "Part - B • Unit - 2.0: व्यावसायिक उत्कृष्टता हेतु व्यवहार कौशल", "Part - B • Unit - 3.0: पाठ-बोध : शब्दावली एवं व्याकरण अभ्यास", "Part - B • Unit - 4.0: शब्दावली एवं व्याकरण", "Part - B • Unit - 5.0: लेखन कौशल"],
+    "Fundamentals of Mechanical Engg.": ["Unit - 1.0: Introduction to Thermodynamics", "Unit - 2.0: Internal Combustion Engine and Refrigeration", "Unit - 3.0: Engineering Materials", "Unit - 4.0: Manufacturing Processes and Machine Tools", "Unit - 5.0: Power Transmission"],
+    "Engineering Drawing": ["Unit - 1.0: Basic Elements of Drawing", "Unit - 2.0: Elements of Orthographic Projections", "Unit - 3.0: Orthographic Projection of Un-Sectioned and Sectioned Solids", "Unit - 4.0: Isometric Projection", "Unit - 5.0: Development of Surfaces", "Unit - 6.0: Free Hand Sketches of Engineering Elements"],
+    "Basic Electrical Engg.": ["Unit - 1.0: Basic Concepts of Electrical Engineering", "Unit - 2.0: Energy Storing Elements", "Unit - 3.0: Basics of D.C & A.C Circuits", "Unit - 4.0: Magnetic Circuits", "Unit - 5.0: Electromagnetism"],
+    "Engg. Mechanics": ["Unit - 1.0: Mechanics and Force System", "Unit - 2.0: Static Equilibrium", "Unit - 3.0: Friction", "Unit - 4.0: Centroid, Centre of Gravity and Moment of Inertia", "Unit - 5.0: Simple Lifting Machine"],
+    "Fundamentals of Electrical and Electronic Engg.": ["Unit - 1.0: Basic Electrical Parameters and Concepts", "Unit - 2.0: Fundamentals of D.C. and A.C. Circuits", "Unit - 3.0: Magnetic Circuits and Electromagnetic Induction", "Unit - 4.0: Basic Electronic Components", "Unit - 5.0: Overview of Digital Electronics"]
+  };
+
+  const subjects = [
+    { id: 1, name: "Basic Engg. Mathematics", icon: "📐", bg: "linear-gradient(135deg,#142D59,#2455B4)" },
+    { id: 2, name: "Applied Chemistry - A", icon: "🧪", bg: "linear-gradient(135deg,#0f766e,#159653)" },
+    { id: 3, name: "Applied Chemistry - B", icon: "⚗️", bg: "linear-gradient(135deg,#0e7490,#0284c7)" },
+    { id: 4, name: "Applied Physics - B", icon: "⚛️", bg: "linear-gradient(135deg,#5b21b6,#7c3aed)" },
+    { id: 5, name: "Introduction to Artificial Intelligence", icon: "🤖", bg: "linear-gradient(135deg,#be185d,#ec4899)" },
+    { id: 6, name: "Communication Skills (English)", icon: "🗣️", bg: "linear-gradient(135deg,#b45309,#E99A24)" },
+    { id: 7, name: "Fundamentals of Mechanical Engg.", icon: "⚙️", bg: "linear-gradient(135deg,#b91c1c,#E53935)" },
+    { id: 8, name: "Engineering Drawing", icon: "📏", bg: "linear-gradient(135deg,#0369a1,#2455B4)" },
+    { id: 9, name: "Basic Electrical Engg.", icon: "⚡", bg: "linear-gradient(135deg,#a16207,#D5A51B)" },
+    { id: 10, name: "Engg. Mechanics", icon: "🏗️", bg: "linear-gradient(135deg,#c2410c,#E99A24)" },
+    { id: 11, name: "Fundamentals of Electrical and Electronic Engg.", icon: "🔌", bg: "linear-gradient(135deg,#3730a3,#2455B4)" }
+  ];
+
+  function stripLeadingNum(txt) {
+    return String(txt || "").replace(/^\s*(?:Q\s*)?\d+[\.\)\:]\s*/i, "").trim();
+  }
+
+  function normalizeQuestionList(list) {
+    return (Array.isArray(list) ? list : []).map((item, idx) => ({
+      q: `Q${idx + 1}. ${stripLeadingNum(item.q)}`,
+      opts: item.opts,
+      ans: item.ans,
+      exp: item.exp || `${item.opts[item.ans]} is the correct answer for this question.`
+    }));
+  }
+
+  // --- BASIC ENGG. MATHEMATICS ---
+  const mathUnit1_50 = normalizeQuestionList([
+    { q: "The value of determinant |1, -1; y, x| is: [PYQ 2025 Odd]", opts: ["xy", "x - y", "x + y", "0"], ans: 2, exp: "Determinant = (1)(x) - (-1)(y) = x + y." },
+    { q: "If any two rows or columns of a determinant are identical, its value is:", opts: ["1", "0", "-1", "Infinite"], ans: 1, exp: "Identical rows or columns always make the determinant 0." },
+    { q: "If all elements of a row or column of a determinant are zero, its value is:", opts: ["0", "1", "-1", "Undefined"], ans: 0, exp: "Expanding along a zero row/column gives 0." },
+    { q: "The value of determinant |2, 3; 4, 6| is:", opts: ["24", "12", "0", "-12"], ans: 2, exp: "(2×6) - (3×4) = 12 - 12 = 0." },
+    { q: "If two rows of a determinant are interchanged, the sign of determinant:", opts: ["Remains same", "Changes (+ to -)", "Becomes zero", "Doubles"], ans: 1, exp: "Interchanging two rows changes the sign of the determinant." },
+    { q: "Value of determinant of [1, ω, ω²; ω, ω², 1; ω², 1, ω] where ω is cube root of unity is:", opts: ["1", "ω", "0", "ω²"], ans: 2, exp: "1 + ω + ω² = 0 gives determinant value 0." },
+    { q: "If A is a square matrix of order 3 and |A| = 5, then |2A| is equal to:", opts: ["10", "40", "20", "15"], ans: 1, exp: "|2A| = 2³|A| = 8 × 5 = 40." },
+    { q: "In Cramer's rule, if Δ = 0 and at least one of Δx, Δy, Δz is non-zero, the system has:", opts: ["Unique solution", "Infinite solutions", "No solution (Inconsistent)", "Zero solution"], ans: 2, exp: "Δ = 0 with non-zero Δi means inconsistent system (no solution)." },
+    { q: "In Cramer's rule, if Δ ≠ 0, then the system of linear equations has:", opts: ["No solution", "Unique solution", "Infinite solutions", "Trivial solution"], ans: 1, exp: "Δ ≠ 0 gives a unique solution." },
+    { q: "By Cramer's rule, the value of x is given by:", opts: ["Δ / Δx", "Δx / Δ", "Δy / Δ", "Δy / Δx"], ans: 1, exp: "x = Δx / Δ." },
+    { q: "Order of matrix BA, if order of A is m×n and B is p×m: [PYQ 2024 Odd]", opts: ["m×m", "p×n", "n×p", "n×n"], ans: 1, exp: "B (p×m) × A (m×n) has order p×n." },
+    { q: "If [2, 1; -3, 2] = [2a, 1; -3, 2], then value of a is: [PYQ 2024 Odd]", opts: ["2", "0", "1", "-1"], ans: 2, exp: "Comparing entries gives 2a = 2 ⇒ a = 1." },
+    { q: "Two matrices A and B can be added or subtracted only if they have the:", opts: ["Same number of rows", "Same order", "Same determinant", "Same trace"], ans: 1, exp: "Addition/subtraction requires the same order." },
+    { q: "Product AB of two matrices A and B is defined only when:", opts: ["Columns of A = Rows of B", "Orders are same", "Rows of A = Columns of B", "Both are square"], ans: 0, exp: "Columns of A must equal rows of B." },
+    { q: "Matrix multiplication in general is:", opts: ["Commutative (AB = BA)", "Not commutative (AB ≠ BA)", "Always zero", "Always identity"], ans: 1, exp: "Matrix multiplication is generally non-commutative." },
+    { q: "If A is of order 3×2, then order of its transpose A' is:", opts: ["3×2", "2×3", "3×3", "2×2"], ans: 1, exp: "Transpose of 3×2 is 2×3." },
+    { q: "For any two conformable matrices A and B, (AB)' is equal to:", opts: ["A'B'", "B'A'", "AB", "BA"], ans: 1, exp: "(AB)' = B'A'." },
+    { q: "A square matrix A is called a symmetric matrix if:", opts: ["A' = -A", "A' = A", "|A| = 0", "A² = I"], ans: 1, exp: "Symmetric matrix satisfies A' = A." },
+    { q: "A square matrix A is called a skew-symmetric matrix if:", opts: ["A' = A", "A' = -A", "A⁻¹ = A", "|A| = 1"], ans: 1, exp: "Skew-symmetric matrix satisfies A' = -A." },
+    { q: "All diagonal elements of a skew-symmetric matrix are always:", opts: ["1", "-1", "0", "Equal"], ans: 2, exp: "a_ii = -a_ii ⇒ a_ii = 0." },
+    { q: "A square matrix A is singular if and only if:", opts: ["|A| ≠ 0", "|A| = 0", "A' = A", "|A| = 1"], ans: 1, exp: "Singular matrix has |A| = 0." },
+    { q: "The inverse of a square matrix A (A⁻¹) exists only when:", opts: ["|A| = 0", "|A| ≠ 0 (Non-singular)", "A is zero matrix", "A is rectangular"], ans: 1, exp: "A must be non-singular (|A| ≠ 0)." },
+    { q: "Formula for the inverse of a non-singular matrix A is:", opts: ["A⁻¹ = adj(A) / |A|", "A⁻¹ = |A| / adj(A)", "A⁻¹ = A' / |A|", "A⁻¹ = adj(A) · |A|"], ans: 0, exp: "A⁻¹ = adj(A) / |A|." },
+    { q: "For a square matrix A of order n, A(adj A) is equal to:", opts: ["|A| · I", "I", "0", "A"], ans: 0, exp: "A(adj A) = |A|I." },
+    { q: "If A = [a, b; c, d], then adj(A) is:", opts: ["[d, -b; -c, a]", "[d, b; c, a]", "[-d, b; c, -a]", "[a, -b; -c, d]"], ans: 0, exp: "adj([a, b; c, d]) = [d, -b; -c, a]." },
+    { q: "In matrix inversion AX = B, the solution X is given by:", opts: ["X = A·B", "X = B·A⁻¹", "X = A⁻¹·B", "X = B/A"], ans: 2, exp: "X = A⁻¹B." },
+    { q: "Position vector of point P(x, y, z) with respect to origin O is:", opts: ["xî + yĵ + zk̂", "xî - yĵ - zk̂", "(x+y+z)î", "√(x²+y²+z²)"], ans: 0, exp: "OP = xî + yĵ + zk̂." },
+    { q: "Magnitude (modulus) of vector a = 2î - 3ĵ + 6k̂ is:", opts: ["5", "7", "11", "49"], ans: 1, exp: "√(4 + 9 + 36) = √49 = 7." },
+    { q: "A unit vector in the direction of vector a is given by:", opts: ["a / |a|", "|a| / a", "a · |a|", "a × |a|"], ans: 0, exp: "â = a / |a|." },
+    { q: "If A(1, 2, 3) and B(4, 5, 6), then vector AB is:", opts: ["3î + 3ĵ + 3k̂", "5î + 7ĵ + 9k̂", "-3î - 3ĵ - 3k̂", "î + ĵ + k̂"], ans: 0, exp: "AB = OB - OA = 3î + 3ĵ + 3k̂." },
+    { q: "Two vectors a and b are perpendicular (orthogonal) if:", opts: ["a × b = 0", "a · b = 0", "a + b = 0", "a - b = 0"], ans: 1, exp: "a · b = 0 for perpendicular vectors." },
+    { q: "If 2î + 4ĵ - k̂ and 3î - 2ĵ + λk̂ are perpendicular, then λ is: [PYQ 2025 Odd]", opts: ["2", "-2", "14", "-14"], ans: 1, exp: "6 - 8 - λ = 0 ⇒ λ = -2." },
+    { q: "Scalar (dot) product of two vectors a and b is defined as:", opts: ["|a||b| sin θ", "|a||b| cos θ", "|a||b| tan θ", "|a| + |b|"], ans: 1, exp: "a · b = |a||b| cos θ." },
+    { q: "For unit vectors î, ĵ, k̂, value of î·î + ĵ·ĵ + k̂·k̂ is:", opts: ["0", "1", "3", "-3"], ans: 2, exp: "1 + 1 + 1 = 3." },
+    { q: "For unit vectors î, ĵ, k̂, value of î · ĵ is:", opts: ["1", "-1", "0", "k̂"], ans: 2, exp: "î · ĵ = 0." },
+    { q: "Projection of vector a on vector b is given by:", opts: ["(a · b) / |b|", "(a · b) / |a|", "(a × b) / |b|", "a · b"], ans: 0, exp: "Projection of a on b is (a · b) / |b|." },
+    { q: "Value of î·(ĵ×k̂) + ĵ·(î×k̂) + k̂·(î×ĵ) is: [PYQ 2025 Odd]", opts: ["1", "-1", "3", "-3"], ans: 0, exp: "1 - 1 + 1 = 1." },
+    { q: "Vector (cross) product a × b is a:", opts: ["Scalar quantity", "Vector perpendicular to both a and b", "Vector parallel to a", "Unit vector"], ans: 1, exp: "a × b is perpendicular to both a and b." },
+    { q: "For any vector a, value of a × a is:", opts: ["1", "|a|²", "0 (Zero vector)", "2a"], ans: 2, exp: "a × a = 0." },
+    { q: "For unit vectors î, ĵ, k̂, value of ĵ × î is:", opts: ["k̂", "-k̂", "0", "1"], ans: 1, exp: "ĵ × î = -k̂." },
+    { q: "Two non-zero vectors a and b are parallel (collinear) if:", opts: ["a · b = 0", "a × b = 0", "a · b = 1", "|a| = |b|"], ans: 1, exp: "a × b = 0 for parallel vectors." },
+    { q: "Area of a parallelogram with adjacent sides a and b is:", opts: ["|a · b|", "|a × b|", "(1/2)|a × b|", "|a + b|"], ans: 1, exp: "Area = |a × b|." },
+    { q: "Area of a parallelogram with diagonals d₁ and d₂ is:", opts: ["|d₁ × d₂|", "(1/2)|d₁ × d₂|", "|d₁ · d₂|", "2|d₁ × d₂|"], ans: 1, exp: "Area = (1/2)|d₁ × d₂|." },
+    { q: "Area of a triangle having adjacent sides a and b is:", opts: ["|a × b|", "(1/2)|a × b|", "(1/2)|a · b|", "|a| + |b|"], ans: 1, exp: "Area = (1/2)|a × b|." },
+    { q: "Scalar triple product [a b c] = a · (b × c) represents volume of a:", opts: ["Sphere", "Parallelepiped", "Cylinder", "Cone"], ans: 1, exp: "Volume of parallelepiped = |[a b c]|." },
+    { q: "Three vectors a, b, c are coplanar if and only if:", opts: ["[a b c] = 0", "a · b · c = 0", "a + b + c = 0", "[a b c] = 1"], ans: 0, exp: "Coplanar vectors satisfy [a b c] = 0." },
+    { q: "If |a| = 3, |b| = 4 and |a × b| = 6, angle θ between a and b is:", opts: ["30°", "45°", "60°", "90°"], ans: 0, exp: "sin θ = 6/12 = 1/2 ⇒ θ = 30°." },
+    { q: "Work done by force F through displacement d is:", opts: ["F × d", "F · d", "|F| / |d|", "F + d"], ans: 1, exp: "Work = F · d." },
+    { q: "Ancient Indian mathematicians who gave systematic methods for solving linear equations (Kuttaka & Bijaganita):", opts: ["Brahmagupta & Bhaskaracharya II", "Panini", "Charak", "Pingala"], ans: 0, exp: "Brahmagupta and Bhaskaracharya II." },
+    { q: "Who authored 'Lilavati' and 'Bijaganita'?", opts: ["Bhaskaracharya II (Bhaskara II)", "Varahamihira", "Nagarjuna", "Kanad"], ans: 0, exp: "Bhaskaracharya II." }
+  ]);
+
+  const mathUnit2_50 = normalizeQuestionList([
+    { q: "If f(x) = x³ - 1/x³, then f(x) + f(1/x) is equal to: [PYQ 2024 Odd]", opts: ["0", "1", "x³", "1/x³"], ans: 0, exp: "f(1/x) = -f(x), so sum is 0." },
+    { q: "A function f(x) is an even function if:", opts: ["f(-x) = -f(x)", "f(-x) = f(x)", "f(x) = 0", "f(-x) = 1/f(x)"], ans: 1, exp: "f(-x) = f(x) for even functions." },
+    { q: "Which of the following is an odd function?", opts: ["cos x", "x²", "sin x", "e^x"], ans: 2, exp: "sin(-x) = -sin x." },
+    { q: "If f(x) = (x - 1)/(x + 1), then f(f(x)) is equal to:", opts: ["x", "-1/x", "1/x", "-x"], ans: 1, exp: "f(f(x)) = -1/x." },
+    { q: "Domain of f(x) = √((x - 2)(x - 3)) is: [PYQ 2025 Odd]", opts: ["(0, 2] ∪ [3, ∞)", "(-∞, 2] ∪ [3, ∞)", "[2, 3]", "(2, 3)"], ans: 1, exp: "(-∞, 2] ∪ [3, ∞)." },
+    { q: "Domain of f(x) = 1/√(x - 5) is:", opts: ["[5, ∞)", "(5, ∞)", "(-∞, 5)", "R - {5}"], ans: 1, exp: "x - 5 > 0 ⇒ (5, ∞)." },
+    { q: "Domain and range of f(x) = √(9 - x²) respectively are:", opts: ["[-3, 3] and [0, 3]", "[0, 3] and [-3, 3]", "(-3, 3) and (0, 3)", "R and [0, 9]"], ans: 0, exp: "Domain [-3, 3], range [0, 3]." },
+    { q: "Range of f(x) = sin x for all real x is:", opts: ["[-1, 1]", "(0, 1)", "(-∞, ∞)", "[0, 1]"], ans: 0, exp: "sin x ∈ [-1, 1]." },
+    { q: "Range of f(x) = e^x for all real x is:", opts: ["(-∞, ∞)", "(0, ∞)", "[0, ∞)", "(-∞, 0)"], ans: 1, exp: "e^x ∈ (0, ∞)." },
+    { q: "Value of lim(x→0) (sin 5x) / x is: [PYQ 2024 Odd]", opts: ["0", "1", "1/5", "5"], ans: 3, exp: "lim(x→0) (sin 5x)/x = 5." },
+    { q: "Value of lim(x→0) (tan 3x) / (sin 2x) is:", opts: ["2/3", "3/2", "1", "0"], ans: 1, exp: "Limit equals 3/2." },
+    { q: "Value of lim(x→0) (e^x - 1) / x is:", opts: ["0", "1", "e", "∞"], ans: 1, exp: "Standard limit is 1." },
+    { q: "Value of lim(x→0) (a^x - 1) / x is:", opts: ["log_e a", "a", "1", "0"], ans: 0, exp: "Standard limit is log_e a." },
+    { q: "Value of lim(x→a) (x^n - a^n) / (x - a) is:", opts: ["n·a^(n-1)", "a^n", "n·a^n", "(n-1)a^n"], ans: 0, exp: "Limit is n·a^(n-1)." },
+    { q: "Value of lim(x→∞) (1 + 1/x)^x is:", opts: ["1", "0", "e", "∞"], ans: 2, exp: "Limit is e." },
+    { q: "Value of lim(x→0) (1 + x)^(1/x) is:", opts: ["1", "e", "0", "∞"], ans: 1, exp: "Limit is e." },
+    { q: "Value of lim(x→0) (1 - cos x) / x² is:", opts: ["1", "1/2", "0", "2"], ans: 1, exp: "Limit is 1/2." },
+    { q: "Value of lim(x→0) [log(1 + x)] / x is:", opts: ["0", "1", "e", "∞"], ans: 1, exp: "Limit is 1." },
+    { q: "Function f(x) = |x| + |x - 1| is continuous for: [PYQ 2024 Odd]", opts: ["All Real numbers", "Only at 0", "Only at 1", "Not continuous"], ans: 0, exp: "Continuous for all real numbers." },
+    { q: "A function f(x) is continuous at x = a if:", opts: ["LHL = RHL = f(a)", "LHL ≠ RHL", "f(a) = 0", "LHL = 0"], ans: 0, exp: "LHL = RHL = f(a)." },
+    { q: "Function f(x) = (x² - 4)/(x - 2) is discontinuous at:", opts: ["x = 0", "x = 2", "x = -2", "x = 4"], ans: 1, exp: "Discontinuous at x = 2." },
+    { q: "Every differentiable function is necessarily:", opts: ["Continuous", "Discontinuous", "Constant", "Periodic"], ans: 0, exp: "Differentiable ⇒ continuous." },
+    { q: "Derivative of f(x) from first principle is lim(h→0) of:", opts: ["[f(x+h) - f(x)] / h", "[f(x+h) + f(x)] / h", "[f(x) - f(h)] / x", "f(x+h) / h"], ans: 0, exp: "[f(x+h) - f(x)] / h." },
+    { q: "d/dx (x^n) is equal to:", opts: ["n·x^(n-1)", "x^(n+1)/(n+1)", "n·x^n", "(n-1)x^n"], ans: 0, exp: "n·x^(n-1)." },
+    { q: "d/dx (sin x²) is equal to: [PYQ 2025 Odd]", opts: ["cos x²", "2 sin x", "2x cos x²", "-cos x²"], ans: 2, exp: "2x cos(x²)." },
+    { q: "If y = tan⁻¹x, then dy/dx at x = -1 is: [PYQ 2024 Odd]", opts: ["1/2", "0", "1", "-1"], ans: 0, exp: "1/(1 + (-1)²) = 1/2." },
+    { q: "d/dx (log_e x) is equal to:", opts: ["1/x", "e^x", "x", "1/x²"], ans: 0, exp: "1/x." },
+    { q: "d/dx (a^x) is equal to:", opts: ["a^x", "a^x · log_e a", "x·a^(x-1)", "a^x / log_e a"], ans: 1, exp: "a^x · log_e a." },
+    { q: "d/dx (sec x) is equal to:", opts: ["sec x · tan x", "-cosec x · cot x", "sec² x", "tan x"], ans: 0, exp: "sec x · tan x." },
+    { q: "d/dx (cot x) is equal to:", opts: ["cosec² x", "-cosec² x", "-sec² x", "tan x"], ans: 1, exp: "-cosec² x." },
+    { q: "d/dx (cosec x) is equal to:", opts: ["-cosec x · cot x", "cosec x · cot x", "-sec² x", "cot² x"], ans: 0, exp: "-cosec x · cot x." },
+    { q: "d/dx (sin⁻¹x) is equal to:", opts: ["1/√(1 - x²)", "-1/√(1 - x²)", "1/(1 + x²)", "1/√(x² - 1)"], ans: 0, exp: "1/√(1 - x²)." },
+    { q: "d/dx (sec⁻¹x) is equal to:", opts: ["1/(x√(x² - 1))", "-1/(x√(x² - 1))", "1/(1 + x²)", "1/√(1 - x²)"], ans: 0, exp: "1/(x√(x² - 1))." },
+    { q: "d/dx (cos⁻¹x + sin⁻¹x) is equal to:", opts: ["1", "π/2", "0", "2/√(1 - x²)"], ans: 2, exp: "Derivative of constant π/2 is 0." },
+    { q: "Product rule d/dx (uv) is:", opts: ["u(dv/dx) + v(du/dx)", "u(dv/dx) - v(du/dx)", "(du/dx)(dv/dx)", "u/v"], ans: 0, exp: "u(dv/dx) + v(du/dx)." },
+    { q: "Quotient rule d/dx (u/v) is:", opts: ["[v(du/dx) - u(dv/dx)] / v²", "[u(dv/dx) - v(du/dx)] / v²", "[v(du/dx) + u(dv/dx)] / v²", "None"], ans: 0, exp: "[v(du/dx) - u(dv/dx)] / v²." },
+    { q: "d/dx (x · e^x) is equal to:", opts: ["e^x(x + 1)", "e^x(x - 1)", "x·e^x", "e^x"], ans: 0, exp: "e^x(x + 1)." },
+    { q: "d/dx (log(sin x)) is equal to:", opts: ["tan x", "cot x", "sec x", "cos x"], ans: 1, exp: "cot x." },
+    { q: "d/dx (log(sec x + tan x)) is equal to:", opts: ["sec x", "tan x", "cos x", "cosec x"], ans: 0, exp: "sec x." },
+    { q: "d/dx (e^(3x)) is equal to:", opts: ["e^(3x)", "3e^(3x)", "e^(3x)/3", "3x·e^(3x)"], ans: 1, exp: "3e^(3x)." },
+    { q: "d/dx (√x) is equal to:", opts: ["1/√x", "1/(2√x)", "2√x", "-1/(2√x)"], ans: 1, exp: "1/(2√x)." },
+    { q: "If y = sin(log x), then dy/dx is:", opts: ["cos(log x) / x", "cos(log x)", "-cos(log x) / x", "1/x"], ans: 0, exp: "cos(log x) / x." },
+    { q: "If y = e^(sin x), then dy/dx is:", opts: ["e^(sin x)", "cos x · e^(sin x)", "sin x · e^(cos x)", "-cos x · e^(sin x)"], ans: 1, exp: "cos x · e^(sin x)." },
+    { q: "If y = tan⁻¹((2x)/(1 - x²)), then dy/dx is:", opts: ["2/(1 + x²)", "1/(1 + x²)", "-2/(1 + x²)", "2x/(1 + x²)"], ans: 0, exp: "2/(1 + x²)." },
+    { q: "Logarithmic differentiation is most useful for:", opts: ["[f(x)]^g(x)", "f(x) + g(x)", "Constant", "Linear"], ans: 0, exp: "[f(x)]^g(x)." },
+    { q: "If y = x^x, then dy/dx is:", opts: ["x·x^(x-1)", "x^x(1 + log x)", "x^x log x", "x^x"], ans: 1, exp: "x^x(1 + log x)." },
+    { q: "If x² + y² = a², then dy/dx is:", opts: ["x/y", "-x/y", "y/x", "-y/x"], ans: 1, exp: "-x/y." },
+    { q: "x³ + y³ = 3axy is an example of:", opts: ["Explicit function", "Implicit function", "Constant function", "Parametric function"], ans: 1, exp: "Implicit function." },
+    { q: "If x = at² and y = 2at, then dy/dx is:", opts: ["t", "1/t", "2t", "a/t"], ans: 1, exp: "1/t." },
+    { q: "If x = a cos θ and y = a sin θ, then dy/dx is:", opts: ["tan θ", "-tan θ", "-cot θ", "cot θ"], ans: 2, exp: "-cot θ." }
+  ]);
+
+  const mathUnit3_50 = normalizeQuestionList([
+    { q: "If y = x⁴, then d²y/dx² is:", opts: ["4x³", "12x²", "24x", "24"], ans: 1, exp: "12x²." },
+    { q: "If y = e^(mx), then d²y/dx² is equal to:", opts: ["m·e^(mx)", "m²·e^(mx)", "e^(mx)", "m²"], ans: 1, exp: "m²·e^(mx)." },
+    { q: "If y = sin(ax), then d²y/dx² is equal to:", opts: ["a² sin(ax)", "-a² sin(ax)", "a cos(ax)", "a² cos(ax)"], ans: 1, exp: "-a² sin(ax)." },
+    { q: "If y = log x, then d²y/dx² is:", opts: ["1/x", "-1/x²", "1/x²", "-1/x"], ans: 1, exp: "-1/x²." },
+    { q: "If y = A cos x + B sin x, then d²y/dx² + y is equal to:", opts: ["1", "0", "-1", "2y"], ans: 1, exp: "0." },
+    { q: "Which is NOT a condition of Rolle's Theorem on [a, b]?", opts: ["Continuous on [a, b]", "Differentiable on (a, b)", "f(a) = f(b)", "f(a) ≠ f(b)"], ans: 3, exp: "Rolle's theorem requires f(a) = f(b)." },
+    { q: "By Rolle's Theorem, there exists c ∈ (a, b) such that:", opts: ["f(c) = 0", "f'(c) = 0", "f''(c) = 0", "f'(c) = 1"], ans: 1, exp: "f'(c) = 0." },
+    { q: "For f(x) = x² + 2x - 8 on [-4, 2], c satisfying Rolle's theorem is:", opts: ["0", "-1", "1", "-2"], ans: 1, exp: "c = -1." },
+    { q: "For f(x) = sin 2x on [0, π/2], c satisfying Rolle's theorem is:", opts: ["π/2", "π/4", "π/6", "0"], ans: 1, exp: "c = π/4." },
+    { q: "By Lagrange's MVT on [a, b], f'(c) equals:", opts: ["[f(b) - f(a)] / (b - a)", "[f(b) + f(a)] / (b - a)", "0", "f(b) - f(a)"], ans: 0, exp: "[f(b) - f(a)] / (b - a)." },
+    { q: "Rolle's theorem is a special case of LMVT when:", opts: ["f(a) = 0", "f(a) = f(b)", "a = b", "f'(c) = 1"], ans: 1, exp: "f(a) = f(b)." },
+    { q: "Geometrically, dy/dx represents the ___ of tangent to y = f(x):", opts: ["Length", "Slope (gradient)", "Area", "Intercept"], ans: 1, exp: "Slope (gradient)." },
+    { q: "Slope of tangent to y = 2x² + 3 sin x at x = 0 is: [PYQ 2025 Odd]", opts: ["-3", "-1/3", "3", "0"], ans: 2, exp: "Slope at x = 0 is 3." },
+    { q: "Slope of tangent to y = x³ - x at x = 2 is:", opts: ["11", "12", "6", "5"], ans: 0, exp: "3(4) - 1 = 11." },
+    { q: "If slope of tangent is m, slope of normal is:", opts: ["m", "-m", "-1/m", "1/m"], ans: 2, exp: "-1/m." },
+    { q: "If a tangent is parallel to x-axis, then:", opts: ["dy/dx = 0", "dx/dy = 0", "dy/dx = 1", "dy/dx = -1"], ans: 0, exp: "dy/dx = 0." },
+    { q: "If a tangent is perpendicular to x-axis (parallel to y-axis), then:", opts: ["dy/dx = 0", "dx/dy = 0", "dy/dx = 1", "None"], ans: 1, exp: "dx/dy = 0." },
+    { q: "Equation of tangent at (x₁, y₁) with slope m is:", opts: ["y - y₁ = m(x - x₁)", "y - y₁ = (-1/m)(x - x₁)", "y + y₁ = m(x + x₁)", "None"], ans: 0, exp: "y - y₁ = m(x - x₁)." },
+    { q: "Equation of normal at (x₁, y₁) with tangent slope m is:", opts: ["y - y₁ = m(x - x₁)", "y - y₁ = (-1/m)(x - x₁)", "x - x₁ = m(y - y₁)", "None"], ans: 1, exp: "y - y₁ = (-1/m)(x - x₁)." },
+    { q: "If s = t³ - 6t² + 9t, velocity (ds/dt) at t = 2 is:", opts: ["-3", "0", "3", "6"], ans: 0, exp: "v(2) = -3." },
+    { q: "Acceleration is defined as:", opts: ["ds/dt", "dv/dt = d²s/dt²", "v · ds", "None"], ans: 1, exp: "dv/dt = d²s/dt²." },
+    { q: "If radius of circle increases at 0.7 cm/s, rate of increase of circumference (2πr) is: [PYQ 2025 Odd]", opts: ["1.4π cm/s", "0.7π cm/s", "2.8π cm/s", "0.49π cm/s"], ans: 0, exp: "2π(0.7) = 1.4π cm/s." },
+    { q: "Rate of change of area A = πr² w.r.t. radius r is:", opts: ["π", "2πr", "2π", "πr²"], ans: 1, exp: "2πr." },
+    { q: "Edge of cube increases at 2 cm/s; rate of increase of volume (V = x³) at x = 3 cm is:", opts: ["18 cm³/s", "54 cm³/s", "27 cm³/s", "36 cm³/s"], ans: 1, exp: "3(9)(2) = 54 cm³/s." },
+    { q: "Maximum value of y = -x² is: [PYQ 2024 Odd]", opts: ["0", "1", "-∞", "∞"], ans: 0, exp: "Maximum value is 0." },
+    { q: "At local maxima or minima, first derivative f'(x) is:", opts: ["> 0", "< 0", "0", "1"], ans: 2, exp: "f'(x) = 0." },
+    { q: "Function f(x) has local maximum at x = c if f'(c) = 0 and:", opts: ["f''(c) > 0", "f''(c) < 0", "f''(c) = 0", "f''(c) = 1"], ans: 1, exp: "f''(c) < 0." },
+    { q: "Function f(x) has local minimum at x = c if f'(c) = 0 and:", opts: ["f''(c) > 0", "f''(c) < 0", "f''(c) = 0", "f''(c) = -1"], ans: 0, exp: "f''(c) > 0." },
+    { q: "Maximum value of y = sin x + cos x is: [PYQ 2024 Odd]", opts: ["1", "2", "√2", "0"], ans: 2, exp: "√2." },
+    { q: "Minimum value of f(x) = x² - 4x + 7 is:", opts: ["2", "3", "7", "0"], ans: 1, exp: "3." },
+    { q: "Maximum value of f(x) = sin x · cos x is:", opts: ["1", "1/2", "2", "√2"], ans: 1, exp: "1/2." },
+    { q: "If x + y = 10, maximum value of product xy is:", opts: ["20", "25", "50", "100"], ans: 1, exp: "25." },
+    { q: "Function f(x) is strictly increasing on an interval if:", opts: ["f'(x) > 0", "f'(x) < 0", "f'(x) = 0", "f''(x) < 0"], ans: 0, exp: "f'(x) > 0." },
+    { q: "Function f(x) is strictly decreasing on an interval if:", opts: ["f'(x) > 0", "f'(x) < 0", "f'(x) = 0", "f''(x) > 0"], ans: 1, exp: "f'(x) < 0." },
+    { q: "Radius of curvature (ρ) for Cartesian curve y = f(x) is:", opts: ["[1 + (dy/dx)²]^(3/2) / (d²y/dx²)", "[1 + (dy/dx)²] / (d²y/dx²)", "(d²y/dx²) / [1 + (dy/dx)²]^(3/2)", "None"], ans: 0, exp: "[1 + (dy/dx)²]^(3/2) / (d²y/dx²)." },
+    { q: "Curvature (κ) of a curve at any point is:", opts: ["Square", "Reciprocal (1/ρ)", "Double", "Negative"], ans: 1, exp: "Reciprocal (1/ρ)." },
+    { q: "Radius of curvature of a straight line at any point is:", opts: ["0", "1", "Infinite (∞)", "-1"], ans: 2, exp: "Infinite (∞)." },
+    { q: "Radius of curvature of a circle of radius R is:", opts: ["0", "R", "2R", "R²"], ans: 1, exp: "R." },
+    { q: "For curve y = x² at origin (0, 0), radius of curvature ρ is:", opts: ["1", "1/2", "2", "0"], ans: 1, exp: "1/2." },
+    { q: "If dy/dx = 0 at a point, radius of curvature ρ reduces to:", opts: ["1 / (d²y/dx²)", "d²y/dx²", "0", "1"], ans: 0, exp: "1 / (d²y/dx²)." },
+    { q: "Slope of normal to y = x² - 2x at x = 3 is:", opts: ["4", "-1/4", "-4", "1/4"], ans: 1, exp: "-1/4." },
+    { q: "For y = x³ - 3x² + 3x + 7, x = 1 is a:", opts: ["Point of Maxima", "Point of Minima", "Point of Inflection", "Discontinuity"], ans: 2, exp: "Point of Inflection." },
+    { q: "At a point of inflection, which condition holds?", opts: ["f''(x) = 0 and f'''(x) ≠ 0", "f'(x) ≠ 0", "f''(x) > 0", "f''(x) < 0"], ans: 0, exp: "f''(x) = 0 and f'''(x) ≠ 0." },
+    { q: "Sub-tangent to y = f(x) at (x, y) is:", opts: ["y / (dy/dx)", "y · (dy/dx)", "(dy/dx) / y", "x · y"], ans: 0, exp: "y / (dy/dx)." },
+    { q: "Sub-normal to y = f(x) at (x, y) is:", opts: ["y / (dy/dx)", "y · (dy/dx)", "x · (dy/dx)", "None"], ans: 1, exp: "y · (dy/dx)." },
+    { q: "For parabola y² = 4ax, length of sub-normal is constant and equal to:", opts: ["a", "2a", "4a", "0"], ans: 1, exp: "2a." },
+    { q: "If y = e^x, then d³y/dx³ is:", opts: ["e^x", "3e^x", "x³e^x", "0"], ans: 0, exp: "e^x." },
+    { q: "Maximum value of f(x) = 2x³ - 15x² + 36x + 10 occurs at:", opts: ["x = 2", "x = 3", "x = 0", "x = 5"], ans: 0, exp: "x = 2." },
+    { q: "Minimum value of f(x) = 2x³ - 15x² + 36x + 10 occurs at:", opts: ["x = 2", "x = 3", "x = 1", "x = 4"], ans: 1, exp: "x = 3." },
+    { q: "Rate of change of volume of sphere V = (4/3)πr³ w.r.t. r is:", opts: ["4πr² (Surface Area)", "2πr", "πr²", "(4/3)πr²"], ans: 0, exp: "4πr² (Surface Area)." }
+  ]);
+
+  const mathUnit4_50 = normalizeQuestionList([
+    { q: "Distance between (4, 3) and (-4, k) is 8 units; value of k is: [PYQ 2024 Odd]", opts: ["0", "1", "2", "3"], ans: 3, exp: "k = 3." },
+    { q: "Distance between (x₁, y₁) and (x₂, y₂) is:", opts: ["√[(x₂-x₁)² + (y₂-y₁)²]", "(x₂-x₁) + (y₂-y₁)", "√[(x₂+x₁)² + (y₂+y₁)²]", "None"], ans: 0, exp: "√[(x₂-x₁)² + (y₂-y₁)²]." },
+    { q: "Mid-point of segment joining (2, 4) and (6, 8) is:", opts: ["(4, 6)", "(8, 12)", "(2, 2)", "(3, 4)"], ans: 0, exp: "(4, 6)." },
+    { q: "Centroid of triangle with vertices (x₁,y₁), (x₂,y₂), (x₃,y₃) is:", opts: ["((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)", "((x₁+x₂)/2, (y₁+y₂)/2)", "(x₁+x₂+x₃, y₁+y₂+y₃)", "None"], ans: 0, exp: "((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)." },
+    { q: "Slope of line 6x + 2y + 5 = 0 is: [PYQ 2024 Odd]", opts: ["10", "-1/3", "-3", "3"], ans: 2, exp: "-6/2 = -3." },
+    { q: "Slope of line passing through (1, 2) and (4, 8) is:", opts: ["1", "2", "3", "1/2"], ans: 1, exp: "6/3 = 2." },
+    { q: "Slope of line parallel to x-axis is ___, and parallel to y-axis is ___:", opts: ["∞, 0", "0, ∞ (Undefined)", "1, -1", "-1, 1"], ans: 1, exp: "0 and ∞." },
+    { q: "Two lines with slopes m₁, m₂ are parallel if ___ and perpendicular if ___:", opts: ["m₁ = m₂; m₁·m₂ = -1", "m₁·m₂ = -1; m₁ = m₂", "m₁ + m₂ = 0; m₁ = m₂", "None"], ans: 0, exp: "m₁ = m₂ and m₁m₂ = -1." },
+    { q: "Acute angle θ between lines with slopes m₁, m₂ is given by:", opts: ["tan θ = |(m₁ - m₂)/(1 + m₁m₂)|", "tan θ = |(m₁ + m₂)/(1 - m₁m₂)|", "cos θ = m₁m₂", "None"], ans: 0, exp: "tan θ = |(m₁ - m₂)/(1 + m₁m₂)|." },
+    { q: "Slope-intercept form of a line is:", opts: ["y = mx + c", "x/a + y/b = 1", "y - y₁ = m(x - x₁)", "x cos α + y sin α = p"], ans: 0, exp: "y = mx + c." },
+    { q: "Intercept form of a straight line is:", opts: ["y = mx + c", "x/a + y/b = 1", "ax + by = 1", "x/b + y/a = 1"], ans: 1, exp: "x/a + y/b = 1." },
+    { q: "Normal form of a straight line is:", opts: ["x cos α + y sin α = p", "x sin α + y cos α = p", "y = mx + c", "ax + by + c = 0"], ans: 0, exp: "x cos α + y sin α = p." },
+    { q: "Line through (2, 3) perpendicular to 4x - 3y = 0 is: [PYQ 2025 Odd]", opts: ["3x + 4y = 18", "4x - 3y = -1", "3x - 4y = -6", "4x + 3y = 17"], ans: 0, exp: "3x + 4y = 18." },
+    { q: "Distance between parallel lines 3x + 4y + 7 = 0 and 3x + 4y - 5 = 0 is: [PYQ 2025 Odd]", opts: ["12", "5", "12/5", "2/5"], ans: 2, exp: "12/5." },
+    { q: "Perpendicular distance from (x₁, y₁) to ax + by + c = 0 is:", opts: ["|ax₁ + by₁ + c| / √(a² + b²)", "(ax₁ + by₁ + c)/(a + b)", "|c| / √(a² + b²)", "None"], ans: 0, exp: "|ax₁ + by₁ + c| / √(a² + b²)." },
+    { q: "Distance between parallel lines ax + by + c₁ = 0 and ax + by + c₂ = 0 is:", opts: ["|c₁ - c₂| / √(a² + b²)", "|c₁ + c₂| / √(a² + b²)", "|c₁ - c₂| / (a + b)", "None"], ans: 0, exp: "|c₁ - c₂| / √(a² + b²)." },
+    { q: "Ancient Indian geometric treatises on altar construction are called:", opts: ["Sulbasutras", "Lilavati", "Aryabhatiya", "Siddhanta"], ans: 0, exp: "Sulbasutras." },
+    { q: "Which Sulbasutra author stated the Pythagorean relation early?", opts: ["Baudhayana", "Madhava", "Bhaskara", "Pingala"], ans: 0, exp: "Baudhayana." },
+    { q: "Sulbasutras provide geometric methods for:", opts: ["Construction of squares & rectangles", "Circling the square (equal area)", "Both (a) and (b)", "Differential calculus"], ans: 2, exp: "Both (a) and (b)." },
+    { q: "Center of circle x² + y² - 8x - 12y - 5 = 0 is: [PYQ 2025 Odd]", opts: ["(-4, -6)", "(-4, 6)", "(4, -6)", "(4, 6)"], ans: 3, exp: "(4, 6)." },
+    { q: "General circle x² + y² + 2gx + 2fy + c = 0 has center and radius:", opts: ["(-g, -f) and √(g² + f² - c)", "(g, f) and √(g² + f² + c)", "(-g, -f) and g² + f² - c", "None"], ans: 0, exp: "(-g, -f) and √(g² + f² - c)." },
+    { q: "Radius of circle x² + y² - 4x + 6y - 12 = 0 is:", opts: ["4", "5", "25", "3"], ans: 1, exp: "5." },
+    { q: "Circle with center (h, k) and radius r has equation:", opts: ["(x - h)² + (y - k)² = r²", "(x + h)² + (y + k)² = r²", "x² + y² = r", "None"], ans: 0, exp: "(x - h)² + (y - k)² = r²." },
+    { q: "Circle touching both axes in first quadrant with radius 'a' is: [PYQ 2024 Odd]", opts: ["(x - a)² + (y - a)² = a²", "x² + y² = a²", "(x + a)² + (y + a)² = a²", "None"], ans: 0, exp: "(x - a)² + (y - a)² = a²." },
+    { q: "Circle with diameter endpoints (x₁, y₁) and (x₂, y₂) is:", opts: ["(x - x₁)(x - x₂) + (y - y₁)(y - y₂) = 0", "(x + x₁)(x + x₂) + (y + y₁)(y + y₂) = 0", "None", "x² + y² = x₁x₂ + y₁y₂"], ans: 0, exp: "(x - x₁)(x - x₂) + (y - y₁)(y - y₂) = 0." },
+    { q: "Condition for ax² + 2hxy + by² + 2gx + 2fy + c = 0 to be a circle:", opts: ["a = b and h = 0", "a ≠ b and h = 0", "h² = ab", "a + b = 0"], ans: 0, exp: "a = b and h = 0." },
+    { q: "Circle concentric with x² + y² - 4x + 6y - 3 = 0 passing through (0, 0):", opts: ["x² + y² - 4x + 6y = 0", "x² + y² + 4x - 6y = 0", "x² + y² = 13", "None"], ans: 0, exp: "x² + y² - 4x + 6y = 0." },
+    { q: "For conic section, eccentricity e = 1 gives a:", opts: ["Circle", "Parabola", "Ellipse", "Hyperbola"], ans: 1, exp: "Parabola." },
+    { q: "For Ellipse and Hyperbola, eccentricity e satisfies:", opts: ["e < 1; e > 1", "e > 1; e < 1", "e = 0; e = 1", "e = 1; e = 0"], ans: 0, exp: "e < 1 for ellipse; e > 1 for hyperbola." },
+    { q: "Eccentricity (e) of a circle is:", opts: ["1", "0", "> 1", "∞"], ans: 1, exp: "0." },
+    { q: "For parabola y² = 4ax, focus and directrix are:", opts: ["(a, 0) and x + a = 0", "(0, a) and y + a = 0", "(-a, 0) and x - a = 0", "(a, 0) and x - a = 0"], ans: 0, exp: "(a, 0) and x + a = 0." },
+    { q: "Length of latus rectum of parabola y² = 4ax is:", opts: ["a", "2a", "4a", "a/2"], ans: 2, exp: "4a." },
+    { q: "Parabola with focus (-3, 0) and directrix x - 3 = 0 is: [PYQ 2024 Odd]", opts: ["y² = 12x", "y² = -12x", "x² = 12y", "x² = -12y"], ans: 1, exp: "y² = -12x." },
+    { q: "Vertex and focus of parabola x² = 16y are:", opts: ["(0, 0) and (0, 4)", "(0, 0) and (4, 0)", "(0, 4) and (0, 0)", "(0, 0) and (0, -4)"], ans: 0, exp: "(0, 0) and (0, 4)." },
+    { q: "Focus of parabola y² = -8x is:", opts: ["(-2, 0)", "(2, 0)", "(0, -2)", "(0, 2)"], ans: 0, exp: "(-2, 0)." },
+    { q: "Length of latus rectum of ellipse x²/9 + y²/4 = 1 is: [PYQ 2025 Odd]", opts: ["8/3", "9/2", "4/3", "4a"], ans: 0, exp: "8/3." },
+    { q: "For standard ellipse x²/a² + y²/b² = 1 (a > b), latus rectum length is:", opts: ["2b²/a", "2a²/b", "b²/a", "2a"], ans: 0, exp: "2b²/a." },
+    { q: "For ellipse x²/25 + y²/16 = 1, eccentricity e is:", opts: ["3/5", "4/5", "3/4", "5/3"], ans: 0, exp: "3/5." },
+    { q: "Foci of ellipse x²/a² + y²/b² = 1 (a > b) are:", opts: ["(±ae, 0)", "(0, ±be)", "(±a/e, 0)", "(±a, 0)"], ans: 0, exp: "(±ae, 0)." },
+    { q: "Directrices of ellipse x²/a² + y²/b² = 1 (a > b) are:", opts: ["x = ±a/e", "x = ±ae", "y = ±b/e", "x = ±a"], ans: 0, exp: "x = ±a/e." },
+    { q: "Length of major axis of ellipse x²/36 + y²/25 = 1 is:", opts: ["6", "12", "10", "36"], ans: 1, exp: "12." },
+    { q: "Sum of focal distances of any point on ellipse x²/a² + y²/b² = 1 is:", opts: ["2a", "2b", "2ae", "a + b"], ans: 0, exp: "2a." },
+    { q: "Standard hyperbola with transverse axis along x-axis is:", opts: ["x²/a² - y²/b² = 1", "x²/a² + y²/b² = 1", "y²/a² - x²/b² = 1", "x² - y² = 0"], ans: 0, exp: "x²/a² - y²/b² = 1." },
+    { q: "For hyperbola x²/a² - y²/b² = 1, relation between a, b, e is:", opts: ["b² = a²(e² - 1)", "b² = a²(1 - e²)", "a² = b²(e² - 1)", "b² = a²(e² + 1)"], ans: 0, exp: "b² = a²(e² - 1)." },
+    { q: "Eccentricity of rectangular hyperbola (x² - y² = a²) is:", opts: ["1", "√2", "2", "1/√2"], ans: 1, exp: "√2." },
+    { q: "Transverse and conjugate axis lengths of x²/16 - y²/9 = 1 are:", opts: ["8 and 6", "4 and 3", "16 and 9", "6 and 8"], ans: 0, exp: "8 and 6." },
+    { q: "Length of latus rectum of hyperbola x²/16 - y²/9 = 1 is:", opts: ["9/2", "8/3", "32/3", "18/4"], ans: 0, exp: "9/2." },
+    { q: "Foci of hyperbola x²/16 - y²/9 = 1 are:", opts: ["(±5, 0)", "(0, ±5)", "(±4, 0)", "(±3, 0)"], ans: 0, exp: "(±5, 0)." },
+    { q: "Intersection point of lines x + y = 5 and x - y = 1 is:", opts: ["(3, 2)", "(2, 3)", "(4, 1)", "(1, 4)"], ans: 0, exp: "(3, 2)." },
+    { q: "If 2x + 3y - 5 = 0 and kx - 6y + 8 = 0 are parallel, k is:", opts: ["-4", "4", "-9", "9"], ans: 0, exp: "-4." }
+  ]);
+
+  const mathUnit5_50 = normalizeQuestionList([
+    { q: "Probability of any event E always lies in interval:", opts: ["(0, 1)", "[0, 1]", "[-1, 1]", "(0, ∞)"], ans: 1, exp: "[0, 1]." },
+    { q: "Probability of an impossible event and sure event are:", opts: ["1 and 0", "0 and 1", "0.5 and 1", "-1 and 1"], ans: 1, exp: "0 and 1." },
+    { q: "In a leap year, probability of having 53 Sundays is: [PYQ 2025 Odd]", opts: ["1/7", "2/7", "3/7", "1/52"], ans: 1, exp: "2/7." },
+    { q: "In a non-leap year, probability of having 53 Sundays is:", opts: ["1/7", "2/7", "1/365", "53/365"], ans: 0, exp: "1/7." },
+    { q: "Two coins tossed simultaneously; probability of at least one head is:", opts: ["1/4", "1/2", "3/4", "1"], ans: 2, exp: "3/4." },
+    { q: "Three coins tossed simultaneously; probability of getting two heads is:", opts: ["1/8", "3/8", "1/2", "5/8"], ans: 1, exp: "3/8." },
+    { q: "Three coins tossed simultaneously; total sample points in sample space:", opts: ["4", "6", "8", "16"], ans: 2, exp: "8." },
+    { q: "Die thrown once; probability of prime number (2, 3, 5) is:", opts: ["1/6", "1/3", "1/2", "2/3"], ans: 2, exp: "1/2." },
+    { q: "Die thrown once; probability of number greater than 4 is:", opts: ["1/6", "1/3", "1/2", "2/3"], ans: 1, exp: "1/3." },
+    { q: "Two dice thrown together; total possible outcomes:", opts: ["12", "24", "36", "6"], ans: 2, exp: "36." },
+    { q: "Two dice thrown together; probability of sum 7 is:", opts: ["1/6", "1/12", "5/36", "7/36"], ans: 0, exp: "1/6." },
+    { q: "Two dice thrown together; probability of getting a doublet is:", opts: ["1/6", "1/12", "1/36", "5/6"], ans: 0, exp: "1/6." },
+    { q: "Two dice thrown together; probability of sum 10 or more is:", opts: ["1/6", "1/12", "5/36", "1/9"], ans: 0, exp: "1/6." },
+    { q: "From 52 cards, probability of drawing a King or Queen is:", opts: ["1/13", "2/13", "4/13", "1/26"], ans: 1, exp: "2/13." },
+    { q: "Probability of drawing a face card (K, Q, J) from 52 cards is:", opts: ["1/13", "3/13", "4/13", "1/4"], ans: 1, exp: "3/13." },
+    { q: "Probability of drawing a red ace from 52 cards is:", opts: ["1/13", "1/26", "1/52", "2/13"], ans: 1, exp: "1/26." },
+    { q: "Tickets 1 to 30; probability of prime number ticket is:", opts: ["1/3", "11/30", "3/10", "2/5"], ans: 0, exp: "1/3." },
+    { q: "Addition theorem of probability for events A and B is:", opts: ["P(A∪B) = P(A) + P(B) - P(A∩B)", "P(A∪B) = P(A) + P(B)", "P(A∪B) = P(A)·P(B)", "None"], ans: 0, exp: "P(A∪B) = P(A) + P(B) - P(A∩B)." },
+    { q: "If A and B are mutually exclusive events, P(A∩B) is:", opts: ["1", "0", "P(A) + P(B)", "P(A)·P(B)"], ans: 1, exp: "0." },
+    { q: "If A and B are mutually exclusive, P(A∪B) is:", opts: ["P(A) + P(B)", "P(A)·P(B)", "P(A) - P(B)", "0"], ans: 0, exp: "P(A) + P(B)." },
+    { q: "If A and B are independent events, P(A∩B) equals:", opts: ["P(A) + P(B)", "P(A)·P(B)", "0", "P(A)/P(B)"], ans: 1, exp: "P(A)·P(B)." },
+    { q: "P(A) = 3/5, P(B) = 1/5 independent; P(A∩B) is: [PYQ 2025 Odd]", opts: ["4/5", "2/5", "3/25", "3"], ans: 2, exp: "3/25." },
+    { q: "For event A and complement A', P(A) + P(A') equals:", opts: ["0", "1", "-1", "0.5"], ans: 1, exp: "1." },
+    { q: "If P(A) = 0.35, then P(A') is:", opts: ["0.35", "0.65", "1.35", "0.75"], ans: 1, exp: "0.65." },
+    { q: "Conditional probability P(A|B) is defined as:", opts: ["P(A∩B) / P(B)", "P(A∩B) / P(A)", "P(A) / P(B)", "P(A) + P(B)"], ans: 0, exp: "P(A∩B) / P(B)." },
+    { q: "By De Morgan's Law, P(A' ∪ B') equals:", opts: ["1 - P(A∩B)", "1 - P(A∪B)", "P(A∩B)", "0"], ans: 0, exp: "1 - P(A∩B)." },
+    { q: "By De Morgan's Law, P(A' ∩ B') equals:", opts: ["1 - P(A∪B)", "1 - P(A∩B)", "P(A∪B)", "0"], ans: 0, exp: "1 - P(A∪B)." },
+    { q: "P(A)=0.4, P(B)=0.5, P(A∩B)=0.2; P(A∪B) is:", opts: ["0.9", "0.7", "0.3", "0.1"], ans: 1, exp: "0.7." },
+    { q: "P(A)=1/2, P(B)=1/3 independent; P(A∪B) is:", opts: ["5/6", "2/3", "1/6", "1/2"], ans: 1, exp: "2/3." },
+    { q: "Probability a random 2-digit positive integer is multiple of 3:", opts: ["1/3", "1/2", "30/89", "1/9"], ans: 0, exp: "1/3." },
+    { q: "Bag has 4 red and 6 black balls; P(red ball) is:", opts: ["2/5", "3/5", "4/6", "1/10"], ans: 0, exp: "2/5." },
+    { q: "Odds in favour of event are 3:5; probability of event is:", opts: ["3/5", "3/8", "5/8", "5/3"], ans: 1, exp: "3/8." },
+    { q: "Odds against event are 4:7; probability of event is:", opts: ["4/11", "7/11", "4/7", "7/4"], ans: 1, exp: "7/11." },
+    { q: "Mean of first 10 natural numbers (1 to 10) is: [PYQ 2024 Odd]", opts: ["6", "5.5", "4", "7"], ans: 1, exp: "5.5." },
+    { q: "Arithmetic mean of first n natural numbers is:", opts: ["n(n+1)/2", "(n+1)/2", "n/2", "(n-1)/2"], ans: 1, exp: "(n+1)/2." },
+    { q: "Arithmetic mean of first n odd natural numbers is:", opts: ["n", "n + 1", "n²", "(n+1)/2"], ans: 0, exp: "n." },
+    { q: "Arithmetic mean of first n even natural numbers is:", opts: ["n", "n + 1", "n(n+1)", "n/2"], ans: 1, exp: "n + 1." },
+    { q: "If mean of 5, 7, 9, x, 15 is 10, value of x is:", opts: ["12", "14", "10", "16"], ans: 1, exp: "14." },
+    { q: "Sum of deviations of observations from arithmetic mean is always:", opts: ["Maximum", "Minimum", "Zero (0)", "One"], ans: 2, exp: "Zero (0)." },
+    { q: "If 4 is added to each observation, arithmetic mean:", opts: ["Increases by 4", "Decreases by 4", "Remains unchanged", "Multiplies by 4"], ans: 0, exp: "Increases by 4." },
+    { q: "Median of 7, 5, 3, 2, 4, 9, 1 is: [PYQ 2025 Odd]", opts: ["2", "3", "4", "5"], ans: 2, exp: "4." },
+    { q: "For median of raw data, observations must first be arranged in:", opts: ["Ascending or descending order", "Random order", "Frequency order", "None"], ans: 0, exp: "Ascending or descending order." },
+    { q: "Median of 12, 15, 18, 20, 24, 30 is:", opts: ["18", "20", "19", "21"], ans: 2, exp: "19." },
+    { q: "Median of 10, 25, 15, 30, 20 is:", opts: ["15", "20", "25", "30"], ans: 1, exp: "20." },
+    { q: "Mode of 2, 5, 7, 3, 3, 6, 3 is: [PYQ 2025 Odd]", opts: ["2", "5", "6", "3"], ans: 3, exp: "3." },
+    { q: "Mode is the observation having:", opts: ["Minimum frequency", "Maximum frequency", "Zero frequency", "Average"], ans: 1, exp: "Maximum frequency." },
+    { q: "Empirical formula relating Mean, Median, Mode:", opts: ["Mode = 3 Median - 2 Mean", "Mode = 2 Median - 3 Mean", "Mean = 3 Median - 2 Mode", "Median = 3 Mode - 2 Mean"], ans: 0, exp: "Mode = 3 Median - 2 Mean." },
+    { q: "If Mean = 20 and Median = 22
