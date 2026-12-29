@@ -102,6 +102,12 @@ function createGateContainer() {
   document.body.appendChild(overlay);
 }
 
+function closeGate() {
+  const overlay = document.getElementById("ecGateOverlay");
+  if (overlay) overlay.style.display = "none";
+  unhideMainApp();
+}
+
 function ensureRouter(initialScreen = "welcome") {
   createGateContainer();
   const overlay = document.getElementById("ecGateOverlay");
@@ -113,9 +119,15 @@ function ensureRouter(initialScreen = "welcome") {
       onSignIn: async ({ email, password, rememberMe, feedback }) => {
         try {
           await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
-          await signInWithEmailAndPassword(auth, email, password);
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          const quickName = getFirstName(cred.user.displayName || "", cred.user.email);
+          setSessionCache(true, quickName);
+          updateHeaderUI(cred.user, { name: cred.user.displayName || "", email: cred.user.email || "" });
           feedback.className = "auth-feedback success";
           feedback.textContent = "Signed in successfully.";
+          setTimeout(() => {
+            closeGate();
+          }, 250);
           return true;
         } catch (err) {
           feedback.className = "auth-feedback error";
@@ -136,8 +148,14 @@ function ensureRouter(initialScreen = "welcome") {
             myCourses: [],
             createdAt: serverTimestamp()
           });
+          const quickName = getFirstName(name, email);
+          setSessionCache(true, quickName);
+          updateHeaderUI(cred.user, { name, email, mobile });
           feedback.className = "auth-feedback success";
           feedback.textContent = "Account created successfully.";
+          setTimeout(() => {
+            closeGate();
+          }, 250);
           return true;
         } catch (err) {
           feedback.className = "auth-feedback error";
@@ -169,12 +187,6 @@ function ensureRouter(initialScreen = "welcome") {
   } else {
     router.navigate(initialScreen);
   }
-}
-
-function closeGate() {
-  const overlay = document.getElementById("ecGateOverlay");
-  if (overlay) overlay.style.display = "none";
-  unhideMainApp();
 }
 
 function updateDrawerGreeting() {
@@ -534,16 +546,20 @@ onAuthStateChanged(auth, async (user) => {
   currentUser = user;
 
   if (user) {
+    const quickName = getFirstName(user.displayName || "", user.email);
+    setSessionCache(true, quickName);
+    updateHeaderUI(user, { name: user.displayName || "", email: user.email || "" });
+    closeGate();
+
     try {
       const snap = await getDoc(doc(db, "students", user.uid));
       currentProfile = snap.exists()
         ? snap.data()
         : { uid: user.uid, name: user.displayName || "", email: user.email || "", myCourses: [] };
+      updateHeaderUI(user, currentProfile);
     } catch (e) {
       currentProfile = { uid: user.uid, name: user.displayName || "", email: user.email || "", myCourses: [] };
     }
-    updateHeaderUI(user, currentProfile);
-    closeGate();
   } else {
     currentProfile = null;
     updateHeaderUI(null, null);
