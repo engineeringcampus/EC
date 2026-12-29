@@ -9,7 +9,8 @@ export class AppRouter {
   constructor(
     rootElement,
     {
-      splashDurationMs = 2200,
+      splashDurationMs = 3200,
+      onSplashComplete,
       onSignIn,
       onSignUp,
       onForgotPassword,
@@ -18,7 +19,8 @@ export class AppRouter {
   ) {
     this.root = rootElement;
     this.splashDurationMs = splashDurationMs;
-    this.callbacks = { onSignIn, onSignUp, onForgotPassword, onComplete };
+    this.callbacks = { onSplashComplete, onSignIn, onSignUp, onForgotPassword, onComplete };
+    this.splashTimer = null;
     this.screens = {
       splash: document.createElement("section"),
       welcome: document.createElement("section"),
@@ -65,19 +67,32 @@ export class AppRouter {
   }
 
   navigate(routeName) {
+    if (routeName !== "splash" && this.splashTimer) {
+      clearTimeout(this.splashTimer);
+      this.splashTimer = null;
+    }
     Object.entries(this.screens).forEach(([key, el]) => {
       el.classList.toggle("active", key === routeName);
     });
   }
 
   start({ skipSplash = false, initialScreen = "splash" } = {}) {
+    if (this.splashTimer) {
+      clearTimeout(this.splashTimer);
+      this.splashTimer = null;
+    }
+
     if (skipSplash) {
       this.navigate(initialScreen === "splash" ? "welcome" : initialScreen);
       return;
     }
+
     this.navigate("splash");
-    setTimeout(() => {
-      if (this.screens.splash.classList.contains("active")) {
+    this.splashTimer = setTimeout(() => {
+      this.splashTimer = null;
+      if (this.callbacks.onSplashComplete) {
+        this.callbacks.onSplashComplete();
+      } else if (this.screens.splash.classList.contains("active")) {
         this.navigate("welcome");
       }
     }, this.splashDurationMs);
