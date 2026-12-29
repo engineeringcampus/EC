@@ -30,7 +30,19 @@
     display: none !important;
   }
 
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent !important;
+    outline: none !important;
+  }
+
+  a:focus,
+  button:focus,
+  div:focus {
+    outline: none !important;
+  }
+
   html, body {
     margin: 0 !important;
     padding: 8px 10px 84px 10px !important;
@@ -130,15 +142,13 @@
     padding: 13px 5px; text-align: center; text-decoration: none; color: #0F294A;
     box-shadow: 0 3px 8px rgba(30, 64, 175, 0.08);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.14s ease;
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
   }
   .card:active {
-    transform: scale(0.95);
-    background: #eff6ff;
-    border-color: #1E40AF;
-    box-shadow: 0 2px 6px rgba(30, 64, 175, 0.18);
+    transform: scale(0.97);
+    background: #ffffff;
+    border-color: #93C5FD;
   }
   .icon {
     position: relative;
@@ -167,7 +177,7 @@
   .con-bg { background: #f3e8ff; }
   .att-bg { background: #e0f2fe; }
 
-  /* 5. Fixed Floating Rounded Box Navigation Bar */
+  /* 5. Fixed Floating Rounded Box Navigation Bar (5 Items: Home, My Courses, Live Classes, AI Solver, WhatsApp) */
   .box-nav-wrap {
     position: fixed;
     bottom: 6px;
@@ -202,11 +212,10 @@
     flex: 1;
     text-align: center;
     line-height: 1.1;
-    -webkit-tap-highlight-color: transparent;
     transition: transform 0.15s ease;
   }
   .box-nav-item:active {
-    transform: scale(0.92);
+    transform: scale(0.95);
   }
   .box-nav-item.active {
     color: #FACC15;
@@ -336,7 +345,7 @@
     </a>
   </div>
 
-  <!-- 5. Fixed Floating Rounded Box Navigation Bar -->
+  <!-- 5. Fixed Floating Rounded Box Navigation Bar (5 Items: Home, My Courses, Live Classes, AI Solver, WhatsApp) -->
   <div class="box-nav-wrap">
     <div class="box-nav">
       <div class="box-nav-item active" onclick="window.scrollTo({top:0, behavior:'smooth'})">
@@ -349,16 +358,16 @@
         <span>Home</span>
       </div>
 
-      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="box-nav-item">
+      <div class="box-nav-item" id="ecNavMyCourses" onclick="window.ecOpenSubpage && window.ecOpenSubpage('courses')">
         <div class="box-nav-svg">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-            <rect x="1" y="1" width="22" height="22" rx="7" fill="#7C3AED"/>
-            <path d="M12 5L13.8 10.2L19 12L13.8 13.8L12 19L10.2 13.8L5 12L10.2 10.2L12 5Z" fill="#FACC15"/>
-            <circle cx="17.8" cy="6.2" r="1.4" fill="#FFFFFF"/>
+            <rect x="1" y="1" width="22" height="22" rx="7" fill="#0EA5E9"/>
+            <path d="M5 9.5L12 6L19 9.5L12 13L5 9.5Z" fill="#FFFFFF"/>
+            <path d="M8 11.8V15.5C8 16.8 9.8 18 12 18C14.2 18 16 16.8 16 15.5V11.8L12 13.8L8 11.8Z" fill="#FACC15"/>
           </svg>
         </div>
-        <span>AI Solver</span>
-      </a>
+        <span>My Courses</span>
+      </div>
 
       <div class="box-nav-item" onclick="showCS('📡', 'Live Classes', 'This feature is coming soon.')">
         <div class="box-nav-svg">
@@ -374,14 +383,15 @@
         <span>Live Classes</span>
       </div>
 
-      <a href="https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM" target="_blank" rel="noopener noreferrer" class="box-nav-item">
+      <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="box-nav-item">
         <div class="box-nav-svg">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-            <rect x="1" y="3" width="22" height="18" rx="5.5" fill="#FF0000"/>
-            <polygon points="9.8,8 16.5,12 9.8,16" fill="#FFFFFF"/>
+            <rect x="1" y="1" width="22" height="22" rx="7" fill="#7C3AED"/>
+            <path d="M12 5L13.8 10.2L19 12L13.8 13.8L12 19L10.2 13.8L5 12L10.2 10.2L12 5Z" fill="#FACC15"/>
+            <circle cx="17.8" cy="6.2" r="1.4" fill="#FFFFFF"/>
           </svg>
         </div>
-        <span>YouTube</span>
+        <span>AI Solver</span>
       </a>
 
       <a href="https://whatsapp.com/channel/0029Vb7v3gu5q08cBnGgwW3Z" target="_blank" rel="noopener noreferrer" class="box-nav-item">
