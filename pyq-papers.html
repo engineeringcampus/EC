@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+
+  .pyq-header {
+    background: linear-gradient(135deg, #065F46 0%, #059669 100%);
+    color: #ffffff;
+    padding: 16px 16px;
+    border-radius: 22px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 18px rgba(6, 95, 70, 0.22);
+  }
+  .pyq-title { font-size: 16px; font-weight: 900; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.3px; }
+  .pyq-sub { font-size: 11px; color: #D1FAE5; font-weight: 700; margin-top: 3px; line-height: 1.3; }
+  .home-btn {
+    background: rgba(255,255,255,0.2);
+    border: 1.5px solid rgba(255,255,255,0.45);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 13px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .home-btn:active { transform: scale(0.95); background: rgba(255,255,255,0.32); }
+
+  .sem-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+  }
+  .sem-card {
+    position: relative;
+    border-radius: 22px;
+    padding: 16px 12px 14px 12px;
+    height: 158px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(15, 41, 74, 0.16), inset 0 2px 3px rgba(255,255,255,0.35);
+    border-bottom: 4px solid rgba(0, 0, 0, 0.18);
+    transition: transform 0.14s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sem-card:active { transform: scale(0.97); }
+
+  .sc-1 { background: linear-gradient(145deg, #FBBF24 0%, #D97706 100%); }
+  .sc-2 { background: linear-gradient(145deg, #38BDF8 0%, #0284C7 100%); }
+  .sc-3 { background: linear-gradient(145deg, #34D399 0%, #059669 100%); }
+  .sc-4 { background: linear-gradient(145deg, #FB7185 0%, #DC2626 100%); }
+  .sc-5 { background: linear-gradient(145deg, #A78BFA 0%, #6D28D9 100%); }
+  .sc-6 { background: linear-gradient(145deg, #2DD4BF 0%, #0F766E 100%); }
+
+  .pill-box {
+    display: inline-block;
+    background: rgba(255,255,255,0.24);
+    border: 1.5px solid rgba(255,255,255,0.55);
+    border-radius: 16px;
+    padding: 7px 11px;
+    max-width: 100%;
+  }
+  .pill-top { font-size: 13.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3px; }
+  .pill-sub { font-size: 10px; font-weight: 700; opacity: 0.95; margin-top: 1px; text-transform: uppercase; }
+
+  .num-circle {
+    align-self: flex-end;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+  }
+  .n-1 { color: #B45309; }
+  .n-2 { color: #0369A1; }
+  .n-3 { color: #047857; }
+  .n-4 { color: #B91C1C; }
+  .n-5 { color: #5B21B6; }
+  .n-6 { color: #0F766E; }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <div class="pyq-header">
+    <div>
+      <div class="pyq-title">SBTE Bihar PYQ Papers</div>
+      <div class="pyq-sub">Previous Year Question Papers (All Semesters)</div>
+    </div>
+    <a href="./index.html" class="home-btn">🏠 Home</a>
+  </div>
+
+  <div class="sem-grid">
+    <a href="./1st-sem-pyq.html" class="sem-card sc-1">
+      <div class="pill-box">
+        <div class="pill-top">1st Sem</div>
+        <div class="pill-sub">PYQ Papers</div>
+      </div>
+      <div class="num-circle n-1">1</div>
+    </a>
+
+    <a href="./2nd-sem-pyq.html" class="sem-card sc-2">
+      <div class="pill-box">
+        <div class="pill-top">2nd Sem</div>
+        <div class="pill-sub">PYQ Papers</div>
+      </div>
+      <div class="num-circle n-2">2</div>
+    </a>
+
+    <a href="./3rd-sem-pyq.html" class="sem-card sc-3">
+      <div class="pill-box">
+        <div class="pill-top">3rd Sem</div>
+        <div class="pill-sub">PYQ Papers</div>
+      </div>
+      <div class="num-circle n-3">3</div>
+    </a>
+
+    <a href="./4th-sem-pyq.html" class="sem-card sc-4">
+      <div class="pill-box">
+        <div class="pill-top">4th Sem</div>
+        <div class="pill-sub">PYQ Papers</div>
+      </div>
+      <div class="num-circle n-4">4</div>
+    </a>
+
+    <a href="./5th-sem-pyq.html" class="sem-card sc-5">
+      <div class="pill-box">
+        <div class="pill-top">5th Sem</div>
+        <div class="pill-sub">PYQ Papers</div>
+      </div>
+      <div class="num-circle n-5">5</div>
+    </a>
+
+    <a href="./6th-sem-pyq.html" class="sem-card sc-6">
+      <div class="pill-box">
+        <div class="pill-top">6th Sem</div>
+        <div class="pill-sub">PYQ Papers</div>
+      </div>
+      <div class="num-circle n-6">6</div>
+    </a>
+  </div>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
