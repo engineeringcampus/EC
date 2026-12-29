@@ -539,4 +539,1351 @@
     { q: "Mode of 2, 5, 7, 3, 3, 6, 3 is: [PYQ 2025 Odd]", opts: ["2", "5", "6", "3"], ans: 3, exp: "3." },
     { q: "Mode is the observation having:", opts: ["Minimum frequency", "Maximum frequency", "Zero frequency", "Average"], ans: 1, exp: "Maximum frequency." },
     { q: "Empirical formula relating Mean, Median, Mode:", opts: ["Mode = 3 Median - 2 Mean", "Mode = 2 Median - 3 Mean", "Mean = 3 Median - 2 Mode", "Median = 3 Mode - 2 Mean"], ans: 0, exp: "Mode = 3 Median - 2 Mean." },
-    { q: "If Mean = 20 and Median = 22
+    { q: "If Mean = 20 and Median = 22, Mode is:", opts: ["24", "26", "18", "22"], ans: 1, exp: "26." },
+    { q: "If Mode = 18 and Mean = 24, Median is:", opts: ["20", "22", "21", "23"], ans: 1, exp: "22." },
+    { q: "Measure of central tendency most affected by extreme values:", opts: ["Mean", "Median", "Mode", "None"], ans: 0, exp: "Mean." }
+  ]);
+
+  const mathFullMock100 = normalizeQuestionList([
+    ...mathUnit1_50.slice(0, 20),
+    ...mathUnit2_50.slice(0, 20),
+    ...mathUnit3_50.slice(0, 20),
+    ...mathUnit4_50.slice(0, 20),
+    ...mathUnit5_50.slice(0, 20)
+  ]);
+
+  // --- APPLIED CHEMISTRY - A ---
+  const chemUnit1_50 = normalizeQuestionList([
+    { q: "The lightest fundamental particle is: [PYQ 2025]", opts: ["Electron", "Proton", "Neutron", "Meson"], ans: 0 },
+    { q: "Proton is ___ than electron. [PYQ 2024]", opts: ["Heavier", "Lighter", "Equal", "None"], ans: 0 },
+    { q: "Electron and neutron were discovered respectively by:", opts: ["Thomson & Chadwick", "Goldstein & Bohr", "Rutherford & Thomson", "None"], ans: 0 },
+    { q: "Which isotope of Hydrogen does not contain any neutron?", opts: ["Protium", "Deuterium", "Tritium", "None"], ans: 0 },
+    { q: "Atoms of different elements having same mass number (A) but different atomic number (Z) are called: [PYQ 2024]", opts: ["Isotopes", "Isobars", "Isotones", "Isoelectronic"], ans: 1 },
+    { q: "Which species is isoelectronic with Ne (10e-)?", opts: ["Na+", "Mg2+", "F-", "All of these"], ans: 3 },
+    { q: "Rutherford's alpha-particle scattering experiment discovered:", opts: ["Electron", "Proton", "Nucleus", "Neutron"], ans: 2 },
+    { q: "Alpha-particles used in Rutherford's experiment are doubly ionized ___ ions.", opts: ["Hydrogen", "Helium (He2+)", "Lithium", "Neon"], ans: 1 },
+    { q: "The circular screen in Rutherford's scattering experiment was coated with:", opts: ["ZnS", "BaSO4", "AgNO3", "CaCO3"], ans: 0 },
+    { q: "Major drawback of Rutherford's atomic model was failure to explain:", opts: ["Stability of atom", "Line spectrum", "Both (a) & (b)", "Nucleus"], ans: 2 },
+    { q: "According to Bohr's model, angular momentum (mvr) of an electron is an integral multiple of:", opts: ["h/4π", "h/2π", "2π/h", "h/π"], ans: 1 },
+    { q: "Radius of nth Bohr orbit of Hydrogen atom is:", opts: ["0.529 × n² Å", "0.529 / n² Å", "2.18 × n Å", "-13.6 / n² Å"], ans: 0 },
+    { q: "Energy of an electron in the first orbit (n = 1) of Hydrogen atom is:", opts: ["-13.6 eV", "+13.6 eV", "-3.4 eV", "0 eV"], ans: 0 },
+    { q: "Which spectral series of Hydrogen lies in the visible region?", opts: ["Lyman", "Balmer", "Paschen", "Brackett"], ans: 1 },
+    { q: "Lyman series is obtained when electron jumps from higher orbits to:", opts: ["n = 1", "n = 2", "n = 3", "n = 4"], ans: 0 },
+    { q: "Splitting of spectral lines in magnetic & electric fields respectively are:", opts: ["Stark & Zeeman", "Zeeman & Stark", "Compton & Stark", "None"], ans: 1 },
+    { q: "The de Broglie wavelength equation is:", opts: ["λ = h/mv", "λ = mv/h", "λ = hmv", "λ = h/mc²"], ans: 0 },
+    { q: "Heisenberg's Uncertainty Principle is expressed as:", opts: ["Δx · Δp ≥ h/4π", "Δx · Δp ≥ h/2π", "Δx / Δp ≥ h/4π", "None"], ans: 0 },
+    { q: "de Broglie wavelength of an electron accelerated by V volts is:", opts: ["12.27 / √V Å", "0.286 / √V Å", "0.101 / √V Å", "6.62 / √V Å"], ans: 0 },
+    { q: "In hydrogen-like species, the energy of 3d orbital is greater than 4s orbital. [PYQ 2025]", opts: ["True", "False"], ans: 1 },
+    { q: "The value of azimuthal quantum number (l) for second orbit (n = 2) is: [PYQ 2025]", opts: ["0, 1", "1, 2", "-1, +1", "2"], ans: 0 },
+    { q: "Quantum number determining spatial orientation of an orbital is:", opts: ["Principal (n)", "Azimuthal (l)", "Magnetic (m)", "Spin (s)"], ans: 2 },
+    { q: "The shape of s-orbital is: [PYQ 2025]", opts: ["Spherical", "Dumbbell", "Double dumbbell", "Complex"], ans: 0 },
+    { q: "Shapes of p-orbital and d-orbital respectively are:", opts: ["Spherical & Dumbbell", "Dumbbell & Double dumbbell", "Linear & Spherical", "None"], ans: 1 },
+    { q: "The number of radial nodes in 4f orbital is: [PYQ 2025]", opts: ["0", "1", "2", "3"], ans: 0 },
+    { q: "The number of radial nodes in 4s orbital is: [PYQ 2024/25]", opts: ["0", "1", "2", "3"], ans: 3 },
+    { q: "The maximum number of electrons in a given shell (n) is: [PYQ 2024]", opts: ["n", "n²", "2n²", "2l + 1"], ans: 2 },
+    { q: "Total orbitals in d-subshell (l = 2) and f-subshell (l = 3) respectively are:", opts: ["3 & 5", "5 & 7", "7 & 9", "1 & 3"], ans: 1 },
+    { q: "'No two electrons in an atom can have the same set of all four quantum numbers' is:", opts: ["Aufbau Principle", "Hund's Rule", "Pauli's Exclusion Principle", "Bohr's Rule"], ans: 2 },
+    { q: "According to Aufbau principle, which orbital has lower energy and is filled first?", opts: ["3d", "4s", "4p", "4d"], ans: 1 },
+    { q: "The atomic number and electronic configuration of Copper (Cu) are: [PYQ 2025]", opts: ["24, [Ar]3d⁴4s²", "24, [Ar]3d⁵4s¹", "29, [Ar]3d⁹4s²", "29, [Ar]3d¹⁰4s¹"], ans: 3 },
+    { q: "Electronic configuration of Chromium (Cr, Z = 24) is:", opts: ["[Ar]3d⁴4s²", "[Ar]3d⁵4s¹", "[Ar]3d⁶4s⁰", "[Ar]3d³4s²4p¹"], ans: 1 },
+    { q: "Rule stating pairing in degenerate orbitals starts only after each is singly occupied:", opts: ["Aufbau Principle", "Pauli's Principle", "Hund's Rule of Max Multiplicity", "None"], ans: 2 },
+    { q: "CaCl2 has ___ bond whereas Ammonia (NH3) has ___ bond. [PYQ 2024]", opts: ["Covalent, Ionic", "Ionic, Covalent", "Co-ordinate, Ionic", "None"], ans: 1 },
+    { q: "Ionic bond in NaCl and MgO is formed by:", opts: ["Mutual sharing", "Complete transfer of electrons", "Lone pair donation", "None"], ans: 1 },
+    { q: "Which of the following is a non-polar covalent molecule?", opts: ["HF", "HCl", "H2 and F2", "H2O"], ans: 2 },
+    { q: "Which of the following is a polar covalent molecule?", opts: ["HF", "HCl", "Both (a) & (b)", "F2"], ans: 2 },
+    { q: "Which species contains a co-ordinate (dative) bond?", opts: ["CO", "NH4+", "O3 and H2SO4", "All of these"], ans: 3 },
+    { q: "The species with a greater dipole moment is: [PYQ 2024]", opts: ["NH3", "NF3", "BF3", "CO2"], ans: 0 },
+    { q: "Which of the following is more polar? [PYQ 2024]", opts: ["H2O", "Cl2", "CO2", "N2"], ans: 0 },
+    { q: "Hydrogen attached to Carbon forms a Hydrogen bond. [PYQ 2024]", opts: ["True", "False"], ans: 1 },
+    { q: "Type of hydrogen bonding present in ortho-nitrophenol is:", opts: ["Intermolecular", "Intramolecular", "Metallic", "Ionic"], ans: 1 },
+    { q: "Number of gram equivalents of solute dissolved per litre of solution is called: [PYQ 2025]", opts: ["Molarity", "Molality", "Normality", "Mole fraction"], ans: 2 },
+    { q: "Which concentration unit is independent of temperature?", opts: ["Molarity", "Normality", "Molality", "Formality"], ans: 2 },
+    { q: "Units of Molarity and Molality respectively are:", opts: ["mol/L & mol/kg", "mol/kg & mol/L", "g/L & eq/L", "None"], ans: 0 },
+    { q: "Molality if 32.4 g Ca(HCO3)2 (MM = 162) is dissolved in 1 kg of water is: [PYQ 2025]", opts: ["0.1 m", "0.2 m", "0.5 m", "1.0 m"], ans: 1 },
+    { q: "Molarity of 2 g NaOH (MM = 40) in 500 mL solution is:", opts: ["0.1 M", "0.2 M", "0.5 M", "1.0 M"], ans: 0 },
+    { q: "Ancient Indian sage who proposed the atomic theory (Parmanu):", opts: ["Acharya Kanad", "Acharya Charak", "Sushruta", "Aryabhata"], ans: 0 },
+    { q: "Acharya Kanad founded which school of Indian philosophy?", opts: ["Nyaya", "Vaisheshika", "Sankhya", "Mimamsa"], ans: 1 },
+    { q: "According to Acharya Kanad, two Parmanus combine to form a:", opts: ["Tryanuka", "Dvyanuka", "Anu", "Dravya"], ans: 1 }
+  ]);
+
+  const chemUnit2_50 = normalizeQuestionList([
+    { q: "Water is known as the universal ___ because it can dissolve many substances. [PYQ 2025]", opts: ["Solvent", "Solute", "Solution", "Catalyst"], ans: 0 },
+    { q: "Which natural source of water is considered the purest initially?", opts: ["River water", "Sea water", "Rain water", "Well water"], ans: 2 },
+    { q: "___ and ___ are responsible for hardness of water. [PYQ 2024]", opts: ["Ca, Na", "Ca, Mg", "Mg, Hg", "Na, K"], ans: 1 },
+    { q: "Hard water does not lather easily with soap due to formation of insoluble:", opts: ["Sodium stearate", "Ca/Mg stearate (scum)", "NaCl", "CaCO3"], ans: 1 },
+    { q: "Temporary hardness of water is caused by the presence of: [PYQ 2025]", opts: ["Bicarbonates", "Chlorides", "Sulphates", "Nitrates"], ans: 0 },
+    { q: "Permanent hardness of water is due to the presence of which salts? [PYQ 2025]", opts: ["Ca(HCO3)2, CaSO4", "MgCl2, Ca(HCO3)2", "MgCl2, CaSO4", "Mg(HCO3)2, CaSO4"], ans: 2 },
+    { q: "Clark's reagent used to remove temporary hardness is:", opts: ["CaCO3", "Ca(OH)2", "Na2CO3", "NaOH"], ans: 1 },
+    { q: "On boiling temporary hard water, Ca(HCO3)2 decomposes into:", opts: ["CaO + H2O", "CaCO3 + H2O + CO2", "Ca(OH)2", "CaCl2"], ans: 1 },
+    { q: "Hardness of water is conventionally expressed in terms of equivalent amount of: [PYQ 2024]", opts: ["MgCO3", "CaCO3", "CaSO4", "MgCl2"], ans: 1 },
+    { q: "Why is CaCO3 chosen as the standard for expressing water hardness?", opts: ["Mol. wt. is 100", "Most insoluble salt", "Easy calculation", "All of these"], ans: 3 },
+    { q: "Which of the following is equal to 1 ppm? [PYQ 2025]", opts: ["0.07°Cl & 1°Fr", "70°Cl & 0.01°Fr", "700°Cl & 100°Fr", "0.07°Cl & 0.1°Fr"], ans: 3 },
+    { q: "2 Degree Clark (2°Cl) is equal to: [PYQ 2025]", opts: ["25 ppm", "0.07 ppm", "0.7 ppm", "28.6 ppm"], ans: 3 },
+    { q: "1 mg/L of CaCO3 hardness is equal to:", opts: ["1 ppm", "10 ppm", "100 ppm", "0.1 ppm"], ans: 0 },
+    { q: "Hardness of water containing 11.1 mg/L CaCl2 (MW = 111) is:", opts: ["1 ppm", "10 ppm", "11.1 ppm", "100 ppm"], ans: 1 },
+    { q: "Hardness of water containing 13.6 mg/L CaSO4 (MW = 136) is:", opts: ["10 ppm", "13.6 ppm", "100 ppm", "1.36 ppm"], ans: 0 },
+    { q: "Hardness of water containing 9.5 mg/L MgCl2 (MW = 95) is:", opts: ["9.5 ppm", "10 ppm", "95 ppm", "19 ppm"], ans: 1 },
+    { q: "Hardness of water containing 16.2 mg/L Ca(HCO3)2 (MW = 162) is:", opts: ["16.2 ppm", "10 ppm", "1.62 ppm", "100 ppm"], ans: 1 },
+    { q: "The indicator used in the EDTA method is: [PYQ 2024/25]", opts: ["Methyl orange", "Phenolphthalein", "Eriochrome Black-T (EBT)", "Starch"], ans: 2 },
+    { q: "Complexometric titration of hard water with EDTA takes place at pH 10.5 in presence of phenolphthalein. [PYQ 2024]", opts: ["True", "False"], ans: 1 },
+    { q: "Full form of EDTA is:", opts: ["Ethylene Diamine Tetra-Acetic Acid", "Ethyl Di-Amine Tartaric Acid", "None"], ans: 0 },
+    { q: "Buffer solution used in EDTA titration to maintain pH 10 is:", opts: ["CH3COOH + CH3COONa", "NH4Cl + NH4OH", "HCl + NaCl", "None"], ans: 1 },
+    { q: "Colour change at the endpoint of EDTA titration is from:", opts: ["Blue to wine-red", "Wine-red to blue", "Pink to colourless", "Yellow to red"], ans: 1 },
+    { q: "Most widely used coagulant in municipal water treatment is:", opts: ["Alum", "NaCl", "CaCO3", "Cl2"], ans: 0 },
+    { q: "Process of killing pathogenic bacteria in drinking water is called:", opts: ["Sedimentation", "Coagulation", "Filtration", "Disinfection/Sterilization"], ans: 3 },
+    { q: "Soft loose precipitates in boiler are ___ while hard sticky crusts are ___:", opts: ["Scale, Sludge", "Sludge, Scale", "Scum, Foam", "None"], ans: 1 },
+    { q: "Carry-over of water droplets along with steam in a boiler is called:", opts: ["Foaming", "Priming", "Caustic embrittlement", "Scaling"], ans: 1 },
+    { q: "In Soda-Lime process, permanent hardness is removed by adding:", opts: ["Lime Ca(OH)2", "Soda Na2CO3", "Alum", "Brine"], ans: 1 },
+    { q: "Zeolite is the silicate of: [PYQ 2025]", opts: ["Ca and Mg", "Si and Ge", "Na and Al", "Fe and Cu"], ans: 2 },
+    { q: "Permutit is chemically:", opts: ["Hydrated sodium aluminosilicate", "CaCO3", "Mg(OH)2", "Resin"], ans: 0 },
+    { q: "Exhausted Zeolite bed is regenerated by passing:", opts: ["Dilute HCl", "10% NaCl (Brine)", "NaOH", "Distilled water"], ans: 1 },
+    { q: "Temporary hardness can be removed by the ion-exchange method. [PYQ 2025]", opts: ["True", "False"], ans: 0 },
+    { q: "Which water softening method produces zero-hardness (demineralized) water?", opts: ["Boiling", "Soda-Lime", "Zeolite", "Ion-exchange process"], ans: 3 },
+    { q: "Exhausted cation and anion exchange resins are regenerated respectively using:", opts: ["NaOH & HCl", "HCl & NaOH", "NaCl & HCl", "Ca(OH)2 & Na2CO3"], ans: 1 },
+    { q: "Standard BOD test is measured over a period of ___ days at ___ °C.", opts: ["3 days, 25°C", "5 days, 20°C", "7 days, 30°C", "5 days, 37°C"], ans: 1 },
+    { q: "For pure drinking water, the BOD value should be:", opts: ["< 1 mg/L", "10 mg/L", "50 mg/L", "> 100 mg/L"], ans: 0 },
+    { q: "Parameter measuring both biodegradable & non-biodegradable organic matter is:", opts: ["DO", "BOD", "COD", "TDS"], ans: 2 },
+    { q: "Oxidizing agent used in COD determination is:", opts: ["KMnO4", "K2Cr2O7", "H2O2", "O3"], ans: 1 },
+    { q: "Which relation is always true for a polluted water sample?", opts: ["BOD > COD", "COD > BOD", "COD = BOD", "BOD = 0"], ans: 1 },
+    { q: "Formula for calculating BOD from Dissolved Oxygen (DO) readings is:", opts: ["DO_initial - DO_final", "DO_final - DO_initial", "DO_initial + DO_final", "None"], ans: 0 },
+    { q: "According to BIS (IS 10500), acceptable pH range for drinking water is:", opts: ["5.0 - 6.5", "6.5 - 8.5", "7.5 - 9.5", "4.0 - 7.0"], ans: 1 },
+    { q: "Acceptable limit of Total Hardness in drinking water as per Indian Standards is:", opts: ["50 mg/L", "200 mg/L", "600 mg/L", "1000 mg/L"], ans: 1 },
+    { q: "Acceptable and permissible limits of TDS in drinking water are:", opts: ["500 & 2000 mg/L", "200 & 600 mg/L", "100 & 500 mg/L", "None"], ans: 0 },
+    { q: "Acceptable limit of Fluoride (F-) in drinking water is:", opts: ["0.01 mg/L", "1.0 mg/L", "5.0 mg/L", "45 mg/L"], ans: 1 },
+    { q: "Acceptable limit of Nitrate (NO3-) in drinking water is:", opts: ["10 mg/L", "45 mg/L", "100 mg/L", "250 mg/L"], ans: 1 },
+    { q: "Acceptable limit of Arsenic (As) and Lead (Pb) in drinking water is:", opts: ["0.01 mg/L", "0.1 mg/L", "1.0 mg/L", "5.0 mg/L"], ans: 0 },
+    { q: "Acceptable limit of Iron (Fe) in drinking water is:", opts: ["0.3 mg/L", "1.5 mg/L", "5.0 mg/L", "10 mg/L"], ans: 0 },
+    { q: "Acceptable limit of Chloride (Cl-) in drinking water is:", opts: ["100 mg/L", "250 mg/L", "500 mg/L", "1000 mg/L"], ans: 1 },
+    { q: "Acceptable limit of Sulphate (SO4 2-) in drinking water is:", opts: ["200 mg/L", "400 mg/L", "50 mg/L", "1000 mg/L"], ans: 0 },
+    { q: "Turbidity of drinking water is measured in:", opts: ["ppm", "NTU", "Hazen", "mg/L"], ans: 1 },
+    { q: "Acceptable limit of Turbidity in drinking water as per Indian Standards is:", opts: ["1 NTU", "5 NTU", "10 NTU", "25 NTU"], ans: 0 }
+  ]);
+
+  const chemUnit3_50 = normalizeQuestionList([
+    { q: "Minerals from which metal can be easily and effectively extracted are called: [PYQ 2025]", opts: ["Slag", "Flux", "Gangue", "Ore"], ans: 3 },
+    { q: "Main ore of Iron is ___ and main ore of Copper is ___. [PYQ 2025]", opts: ["Bauxite & Galena", "Haematite & Copper pyrite", "Calamine & Cuprite", "None"], ans: 1 },
+    { q: "Bauxite (Al2O3·2H2O) is the principal ore of:", opts: ["Iron", "Aluminium", "Copper", "Zinc"], ans: 1 },
+    { q: "Metals found in free (native) state in nature are:", opts: ["Gold & Platinum", "Sodium & Potassium", "Aluminium & Iron", "Zinc & Lead"], ans: 0 },
+    { q: "Concentration of ore is also called: [PYQ 2024]", opts: ["Dressing", "Slag", "Flux", "Gangue"], ans: 0 },
+    { q: "Earthy impurities present in an ore are called:", opts: ["Flux", "Slag", "Gangue / Matrix", "Alloy"], ans: 2 },
+    { q: "Sulphide ores like ZnS and CuFeS2 are concentrated by: [PYQ 2024/25]", opts: ["Gravity separation", "Magnetic separation", "Froth flotation method", "Leaching"], ans: 2 },
+    { q: "Calcination is heating in ___ air while Roasting is heating in ___ air. [PYQ 2024]", opts: ["Excess, Limited", "Limited/Absence, Excess", "Open, Closed", "None"], ans: 1 },
+    { q: "Substance added during smelting to remove gangue as fusible slag is:", opts: ["Flux", "Catalyst", "Gangue", "Mineral"], ans: 0 },
+    { q: "In Blast Furnace, limestone (CaCO3) acts as a ___ flux.", opts: ["Acidic", "Basic", "Neutral", "Amphoteric"], ans: 1 },
+    { q: "Electrolytic reduction is used for extracting:", opts: ["Highly reactive metals", "Less reactive metals", "Noble metals", "Metalloids"], ans: 0 },
+    { q: "In the metallurgy of aluminium, purified bauxite is mixed with Na3AlF6. [PYQ 2024]", opts: ["True", "False"], ans: 0 },
+    { q: "Role of Cryolite (Na3AlF6) in Hall-Héroult process is to:", opts: ["Lower melting point", "Increase electrical conductivity", "Both (a) & (b)", "None"], ans: 2 },
+    { q: "Chemical used to leach Bauxite ore in Bayer's process is:", opts: ["HCl", "NaOH", "H2SO4", "NH4OH"], ans: 1 },
+    { q: "The purest form of iron is: [PYQ 2024]", opts: ["Pig iron", "Cast iron", "Wrought iron", "Steel"], ans: 2 },
+    { q: "In electrolytic refining of copper, impure Cu is made ___ and pure Cu is made ___. [PYQ 2024]", opts: ["Cathode, Anode", "Anode, Cathode", "Electrolyte, Anode", "None"], ans: 1 },
+    { q: "In copper extraction, acidic flux ___ removes basic FeO impurity as FeSiO3.", opts: ["CaO", "SiO2 (Silica)", "CaCO3", "MgO"], ans: 1 },
+    { q: "Duralumin is an alloy of: [PYQ 2025]", opts: ["Al, Mg, Na, Si", "Cu, Al, Mg, Mn", "Cu, Al, Zn, Ag", "Cu, Zn, Ni"], ans: 1 },
+    { q: "Bronze is an alloy of: [PYQ 2024]", opts: ["Copper and Zinc", "Copper and Tin", "Zinc and Mercury", "Lead and Tin"], ans: 1 },
+    { q: "The composition of German Silver is: [PYQ 2025]", opts: ["Cu + Zn + Pb", "Ni + Zn + Cu", "Sn + Pb + Ni", "Cu + Sn"], ans: 1 },
+    { q: "Brass is an alloy of:", opts: ["Cu + Zn", "Cu + Sn", "Pb + Sn", "Fe + Cr"], ans: 0 },
+    { q: "Solder is an alloy of:", opts: ["Cu + Zn", "Pb + Sn", "Cu + Sn", "Al + Cu"], ans: 1 },
+    { q: "Stainless steel is an alloy of Iron with Chromium and:", opts: ["Nickel", "Zinc", "Tin", "Lead"], ans: 0 },
+    { q: "Rust-resistant Iron Pillar at Mehrauli (Delhi) is an example of:", opts: ["Ancient Indian Metallurgy", "Electroplating", "Galvanization", "None"], ans: 0 },
+    { q: "Ancient India pioneered distillation extraction of which metal at Zawar (Rajasthan)?", opts: ["Zinc (Zn)", "Aluminium (Al)", "Titanium (Ti)", "Nickel (Ni)"], ans: 0 },
+    { q: "Ancient Indian text Rasaratnakara (by Nagarjuna) describes extraction of:", opts: ["Zinc, Mercury & Copper", "Uranium & Plutonium", "Titanium", "Lithium"], ans: 0 },
+    { q: "Polythene is a ___ and Nylon-6,6 is a ___. [PYQ 2024]", opts: ["Copolymer, Homopolymer", "Homopolymer, Copolymer", "Natural, Semi-synthetic", "None"], ans: 1 },
+    { q: "Which of the following is a thermosetting plastic? [PYQ 2024]", opts: ["PVC", "Polythene", "Bakelite", "Teflon"], ans: 2 },
+    { q: "Which of the following is a natural polymer?", opts: ["Cellulose & Starch", "PVC", "Nylon-6,6", "Bakelite"], ans: 0 },
+    { q: "Condensation polymerization involves elimination of small molecules like:", opts: ["H2O or HCl", "O2", "N2", "H2"], ans: 0 },
+    { q: "Polymers that soften on heating and can be remoulded repeatedly are:", opts: ["Thermoplastics", "Thermosetting plastics", "Elastomers", "Cross-linked"], ans: 0 },
+    { q: "The monomer of Neoprene is: [PYQ 2024/25]", opts: ["Chloroprene", "Isoprene", "Vinyl chloride", "Styrene"], ans: 0 },
+    { q: "The monomer of Teflon (PTFE) is: [PYQ 2025]", opts: ["Tetrafluoroethene", "Vinyl chloride", "Acrylonitrile", "Ethene"], ans: 0 },
+    { q: "The monomer of Nylon-6 is: [PYQ 2024]", opts: ["Styrene", "Caprolactam", "Adipic acid", "Ethylene glycol"], ans: 1 },
+    { q: "Monomer of Polythene is:", opts: ["Ethene (CH2=CH2)", "Propene", "Vinyl chloride", "Styrene"], ans: 0 },
+    { q: "Monomer of PVC (Polyvinyl Chloride) is:", opts: ["Ethene", "Vinyl chloride (CH2=CHCl)", "Chloroprene", "Acrylonitrile"], ans: 1 },
+    { q: "Monomer of Orlon (Polyacrylonitrile) is:", opts: ["Vinyl chloride", "Acrylonitrile (CH2=CHCN)", "Tetrafluoroethene", "Caprolactam"], ans: 1 },
+    { q: "Terylene (Dacron) is a condensation polymer of:", opts: ["Terephthalic acid & Ethylene glycol", "Adipic acid & Hexamethylene diamine", "None"], ans: 0 },
+    { q: "Nylon-6,6 is formed by condensation polymerization of:", opts: ["Adipic acid & Hexamethylene diamine", "Terephthalic acid & Ethylene glycol", "None"], ans: 0 },
+    { q: "Bakelite is formed by condensation of:", opts: ["Phenol & Formaldehyde", "Urea & Formaldehyde", "Ethene & Propene", "None"], ans: 0 },
+    { q: "The monomer of Natural Rubber is: [PYQ 2024/25]", opts: ["Chloroprene", "Isoprene", "Ethylene", "Caprolactam"], ans: 1 },
+    { q: "Vulcanization of rubber is done by heating raw rubber with: [PYQ 2024]", opts: ["Carbon", "Sulphur", "Phosphorus", "Chlorine"], ans: 1 },
+    { q: "In vulcanization, sulphur forms ___ between polyisoprene chains.", opts: ["Ionic bonds", "Disulphide cross-links", "Hydrogen bonds", "Co-ordinate bonds"], ans: 1 },
+    { q: "Percentage of sulphur typically added during vulcanization of rubber is:", opts: ["3 - 5%", "20 - 30%", "50%", "0.1%"], ans: 0 },
+    { q: "Main raw materials for manufacturing Portland cement are:", opts: ["Limestone & Clay", "Gypsum & Sand", "Bauxite & Coke", "Silica & Soda"], ans: 0 },
+    { q: "In Portland cement, oxide present in highest percentage (50-60%) is:", opts: ["Silica (SiO2)", "Lime (CaO)", "Alumina (Al2O3)", "Fe2O3"], ans: 1 },
+    { q: "Percentage of Silica (SiO2) in Portland cement is:", opts: ["50 - 60%", "20 - 25%", "5 - 10%", "1 - 2%"], ans: 1 },
+    { q: "Gypsum (CaSO4·2H2O) is added to cement clinkers to:", opts: ["Speed up setting", "Retard initial setting time", "Waterproof cement", "None"], ans: 1 },
+    { q: "Compound in Portland cement responsible for early strength (first 7 days) is:", opts: ["Tricalcium silicate (3CaO·SiO2)", "Dicalcium silicate", "Gypsum", "Lime"], ans: 0 },
+    { q: "Setting and hardening of cement is an ___ reaction.", opts: ["Endothermic", "Exothermic", "Photochemical", "Reversible"], ans: 1 }
+  ]);
+
+  const chemUnit4_50 = normalizeQuestionList([
+    { q: "A good fuel should have: [PYQ 2025]", opts: ["High moisture", "Low calorific value", "Moderate ignition temperature", "High ash"], ans: 2 },
+    { q: "A fuel is a substance that produces ___ on combustion.", opts: ["Heat and energy", "Only smoke", "Only ash", "Water"], ans: 0 },
+    { q: "Which is NOT a characteristic of an ideal fuel?", opts: ["High calorific value", "Low ash content", "Very low ignition temperature", "Low cost"], ans: 2 },
+    { q: "Gaseous fuels are superior to solid & liquid fuels because of:", opts: ["Zero ash residue", "High calorific value", "Easy pipe transport", "All of these"], ans: 3 },
+    { q: "An example of primary (natural) fuel is: [PYQ 2025]", opts: ["Lignite", "Coke", "Charcoal", "Water gas"], ans: 0 },
+    { q: "Coal variety with highest carbon content & highest calorific value is:", opts: ["Peat", "Lignite", "Bituminous", "Anthracite"], ans: 3 },
+    { q: "Total heat liberated when unit mass of fuel burns completely & products cool to room temp:", opts: ["HCV (Gross Calorific Value)", "LCV (Net Calorific Value)", "Flash point", "Fire point"], ans: 0 },
+    { q: "Difference between HCV and LCV is due to:", opts: ["Latent heat of condensation of steam", "Ash content", "Moisture in air", "None"], ans: 0 },
+    { q: "Calorific value of solid & non-volatile liquid fuels is measured by:", opts: ["Bomb calorimeter", "Junker's calorimeter", "Viscometer", "Hydrometer"], ans: 0 },
+    { q: "SI unit of Calorific Value of solid/liquid fuel is:", opts: ["J/kg or kcal/kg", "J/m³", "Watt", "Calorie"], ans: 0 },
+    { q: "Refining of crude petroleum into useful fractions is done by:", opts: ["Destructive distillation", "Fractional distillation", "Steam distillation", "Sublimation"], ans: 1 },
+    { q: "Petroleum fraction having lowest boiling range (30°C - 70°C) is:", opts: ["Petroleum ether", "Diesel oil", "Lubricating oil", "Asphalt"], ans: 0 },
+    { q: "Petroleum fraction used as aviation fuel and domestic fuel is:", opts: ["Kerosene oil", "Asphalt", "Heavy oil", "Paraffin wax"], ans: 0 },
+    { q: "Black residual mass left at bottom of fractionating tower is:", opts: ["Asphalt / Bitumen", "Gasoline", "Naphtha", "Petroleum gas"], ans: 0 },
+    { q: "The octane number of n-heptane is zero. [PYQ 2024/25]", opts: ["True", "False"], ans: 0 },
+    { q: "The octane number of Iso-octane is: [PYQ 2024]", opts: ["0", "50", "100", "80"], ans: 2 },
+    { q: "Decomposition of higher hydrocarbons into lower useful ones (petrol) is called:", opts: ["Polymerization", "Cracking", "Knocking", "Refining"], ans: 1 },
+    { q: "Sharp metallic rattling sound in IC engine due to premature ignition is called:", opts: ["Cracking", "Knocking", "Priming", "Foaming"], ans: 1 },
+    { q: "Octane number expresses knocking quality of ___ while Cetane rates ___.", opts: ["Diesel, Petrol", "Petrol, Diesel", "CNG, LPG", "None"], ans: 1 },
+    { q: "In Cetane rating, Cetane (n-hexadecane) is assigned ___ and α-methyl naphthalene ___.", opts: ["0 & 100", "100 & 0", "50 & 50", "80 & 20"], ans: 1 },
+    { q: "Tetraethyl lead (TEL) is added to petrol as an:", opts: ["Anti-knocking agent", "Lubricant", "Coagulant", "Oxidizer"], ans: 0 },
+    { q: "Main constituents of LPG (Liquefied Petroleum Gas) are:", opts: ["Methane & Ethane", "Propane & Butane", "CO & H2", "N2 & CH4"], ans: 1 },
+    { q: "Strong-smelling substance added to LPG to detect gas leakage is:", opts: ["Ethyl mercaptan (C2H5SH)", "Ethanol", "Benzene", "Chloroform"], ans: 0 },
+    { q: "Main constituent of CNG (Compressed Natural Gas) is:", opts: ["Methane (CH4, 80-90%)", "Butane", "Hydrogen", "Propane"], ans: 0 },
+    { q: "Main constituent of Biogas (Gobar gas) is:", opts: ["Methane (50-60%) + CO2", "Butane + Propane", "CO + N2", "H2 + O2"], ans: 0 },
+    { q: "Biogas is produced by ___ fermentation of organic waste.", opts: ["Aerobic", "Anaerobic", "Photochemical", "Electrolytic"], ans: 1 },
+    { q: "NPK fertilizers supply which three primary plant nutrients?", opts: ["Nitrogen, Phosphorus, Potassium", "Sodium, Phosphorus, Krypton", "None"], ans: 0 },
+    { q: "Chemical fertilizer with highest nitrogen content (~46%) is:", opts: ["Urea (NH2CONH2)", "Ammonium sulphate", "Superphosphate", "KCl"], ans: 0 },
+    { q: "Urea is prepared industrially by reacting liquid ammonia with:", opts: ["Carbon dioxide (CO2)", "Sulphuric acid", "Nitric acid", "KCl"], ans: 0 },
+    { q: "Muriate of potash (KCl) is a ___ fertilizer while Superphosphate is ___.", opts: ["Potassic, Phosphatic", "Nitrogenous, Potassic", "Phosphatic, Nitrogenous", "None"], ans: 0 },
+    { q: "Natural organic substances obtained from decomposition of plant/animal waste:", opts: ["Chemical fertilizers", "Manures", "Lubricants", "Refractories"], ans: 1 },
+    { q: "Fire extinguisher used for electrical (Class C) & oil fires (Class B):", opts: ["Water extinguisher", "CO2 or Dry Chemical Powder (DCP)", "Soda-acid", "None"], ans: 1 },
+    { q: "Water-based fire extinguishers should NEVER be used on:", opts: ["Wood & paper fires", "Electrical & petrol/oil fires", "Cloth fires", "Grass fires"], ans: 1 },
+    { q: "In Soda-Acid fire extinguisher, which two chemicals react to form CO2?", opts: ["NaHCO3 & H2SO4", "NaCl & HCl", "CaCO3 & HNO3", "NaOH & HCl"], ans: 0 },
+    { q: "Foam-type fire extinguishers are best suited for extinguishing:", opts: ["Oil & flammable liquid fires", "Electrical fires", "Metal fires", "None"], ans: 0 },
+    { q: "A lubricant should possess high: [PYQ 2024]", opts: ["Volatility", "Acidity", "Oiliness", "Ash content"], ans: 2 },
+    { q: "Which of the following is a solid lubricant?", opts: ["Graphite & MoS2", "Grease", "Castor oil", "Mineral oil"], ans: 0 },
+    { q: "Grease is an example of a ___ lubricant.", opts: ["Solid", "Liquid", "Semi-solid", "Gaseous"], ans: 2 },
+    { q: "Grease is prepared by thickening lubricating oil with:", opts: ["Metallic soaps (Na, Ca, Li soap)", "Graphite", "Silica", "Water"], ans: 0 },
+    { q: "Primary function of a lubricant is to:", opts: ["Reduce friction & wear", "Act as coolant", "Prevent corrosion", "All of these"], ans: 3 },
+    { q: "A good lubricant generally possesses a ___ viscosity index. [PYQ 2024]", opts: ["High", "Low", "Zero", "Negative"], ans: 0 },
+    { q: "The most important property of a lubricant is its viscosity index. [PYQ 2025]", opts: ["True", "False"], ans: 0 },
+    { q: "With increase in temperature, viscosity of lubricating oil decreases. [PYQ 2025]", opts: ["True", "False"], ans: 0 },
+    { q: "The temperature at which oil ceases to flow is called: [PYQ 2025]", opts: ["Pour point", "Fire point", "Cloud point", "Flash point"], ans: 0 },
+    { q: "Viscosity of lubricating oil is measured using:", opts: ["Redwood viscometer", "Bomb calorimeter", "Pensky-Martens apparatus", "Hydrometer"], ans: 0 },
+    { q: "Lowest temperature at which oil gives enough vapour to ignite momentarily:", opts: ["Fire point", "Flash point", "Cloud point", "Pour point"], ans: 1 },
+    { q: "Lowest temperature at which oil vapours catch fire and burn continuously for 5 sec:", opts: ["Flash point", "Fire point", "Cloud point", "Pour point"], ans: 1 },
+    { q: "A good lubricating oil must have a ___ flash point.", opts: ["Low", "High", "Negative", "Zero"], ans: 1 },
+    { q: "Temperature at which lubricating oil becomes cloudy/hazy on cooling is:", opts: ["Pour point", "Cloud point", "Flash point", "Fire point"], ans: 1 },
+    { q: "For machines in cold climates, lubricant should have a ___ pour point.", opts: ["High", "Low", "100°C", "None"], ans: 1 }
+  ]);
+
+  const chemUnit5_50 = normalizeQuestionList([
+    { q: "Which of the following is NOT a non-electrolyte? [PYQ 2025]", opts: ["Acetic acid", "Glucose", "Urea", "Sugar"], ans: 0 },
+    { q: "Conductivity in electrolytic conductors is due to electrons. [PYQ 2024]", opts: ["True", "False"], ans: 1 },
+    { q: "In metallic conductors electricity is carried by ___ while in electrolytic by ___.", opts: ["Ions, Electrons", "Free electrons, Ions", "Protons, Neutrons", "None"], ans: 1 },
+    { q: "With rise in temperature, metallic conductance ___ & electrolytic conductance ___.", opts: ["Increases, Decreases", "Decreases, Increases", "Remains constant", "None"], ans: 1 },
+    { q: "The unit of cell constant is: [PYQ 2025]", opts: ["cm⁻¹", "Ohm", "Siemen", "Ohm cm⁻¹"], ans: 0 },
+    { q: "Cell constant (G*) is equal to:", opts: ["l/A", "R × κ", "Both (a) and (b)", "A/l"], ans: 2 },
+    { q: "SI unit of specific conductance (conductivity, κ) is:", opts: ["S cm⁻¹ or S m⁻¹", "Ohm cm", "cm⁻¹", "S cm² mol⁻¹"], ans: 0 },
+    { q: "The specific conductivity of a solution: [PYQ 2025]", opts: ["Increases with dilution", "Decreases with dilution", "Remains unchanged", "None"], ans: 1 },
+    { q: "Molar conductivity (Λm) and Equivalent conductivity (Λeq) ___ on dilution.", opts: ["Increase", "Decrease", "Remain constant", "Become zero"], ans: 0 },
+    { q: "Unit of Molar Conductivity (Λm) is:", opts: ["S cm² mol⁻¹", "S cm⁻¹", "cm⁻¹", "Ohm⁻¹"], ans: 0 },
+    { q: "Relation between Molar conductivity (Λm) and Specific conductivity (κ) is:", opts: ["Λm = (κ × 1000) / M", "Λm = (M × 1000) / κ", "Λm = κ × M", "None"], ans: 0 },
+    { q: "Law stating limiting molar conductivity is sum of individual ionic conductivities:", opts: ["Faraday's law", "Kohlrausch's law", "Nernst law", "Ohm's law"], ans: 1 },
+    { q: "Kohlrausch's law is especially useful for determining Λm° of:", opts: ["Strong electrolytes", "Weak electrolytes (CH3COOH)", "Metals", "Non-electrolytes"], ans: 1 },
+    { q: "Charge required for the reduction of 1 mol of MnO4- to Mn2+ is: [PYQ 2025]", opts: ["2 F", "3 F", "5 F", "1 F"], ans: 2 },
+    { q: "Faraday's First Law of Electrolysis is mathematically expressed as:", opts: ["W = Z · I · t", "W = I/t", "W = Z/Q", "W = E · F"], ans: 0 },
+    { q: "By Faraday's 2nd Law, masses deposited by same charge are proportional to:", opts: ["Atomic weights", "Equivalent weights", "Valencies", "Densities"], ans: 1 },
+    { q: "Charge on 1 mole of electrons (1 Faraday) is equal to:", opts: ["96500 C", "1.6 × 10⁻¹⁹ C", "6.022 × 10²³ C", "9.11 × 10⁻³¹ C"], ans: 0 },
+    { q: "If 4 A current passes for 20 minutes (1200 s), total charge Q passed is:", opts: ["80 C", "4800 C", "2400 C", "96500 C"], ans: 1 },
+    { q: "In a galvanic cell, ___ energy is converted into ___ energy. [PYQ 2025]", opts: ["Electrical, Chemical", "Chemical, Electrical", "Light, Heat", "None"], ans: 1 },
+    { q: "The electrode potential of Standard Hydrogen Electrode (S.H.E.) is: [PYQ 2024/25]", opts: ["0.00 V", "0.059 V", "-0.059 V", "0.34 V"], ans: 0 },
+    { q: "The strongest reducing agent among the following is: [PYQ 2024]", opts: ["Li", "Na", "K", "Ba"], ans: 0 },
+    { q: "Loss of electron is called: [PYQ 2024]", opts: ["Oxidation", "Reduction", "Corrosion", "Electrolysis"], ans: 0 },
+    { q: "In a Galvanic cell, oxidation occurs at ___ and reduction occurs at ___.", opts: ["Cathode, Anode", "Anode, Cathode", "Salt bridge, Cathode", "None"], ans: 1 },
+    { q: "Function of a Salt Bridge in a Galvanic cell is to:", opts: ["Complete internal circuit", "Maintain electrical neutrality", "Both (a) & (b)", "None"], ans: 2 },
+    { q: "Salt bridge is filled with an inert electrolyte like:", opts: ["KCl or KNO3 in agar-agar", "H2SO4", "NaOH", "CuSO4"], ans: 0 },
+    { q: "In S.H.E., H2 gas is bubbled at ___ pressure over Pt foil in ___ HCl.", opts: ["1 atm, 1 M", "2 atm, 0.1 M", "1 atm, 10 M", "None"], ans: 0 },
+    { q: "Standard EMF of Daniell cell (E°Zn = -0.76V, E°Cu = +0.34V) is:", opts: ["1.10 V", "-0.42 V", "0.42 V", "-1.10 V"], ans: 0 },
+    { q: "Strongest oxidizing agent in the electrochemical series is:", opts: ["Fluorine (F2)", "Lithium (Li)", "Zinc (Zn)", "Copper (Cu)"], ans: 0 },
+    { q: "Nernst equation for electrode potential at 298 K (25°C) is:", opts: ["E = E° - (0.0591/n) log([Red]/[Ox])", "E = E° + (0.0591/n) log Q", "None"], ans: 0 },
+    { q: "Leclanche cell is an example of: [PYQ 2025]", opts: ["Primary cell", "Secondary cell", "Fuel cell", "Solar cell"], ans: 0 },
+    { q: "Lead storage cell converts ___ energy into ___ energy. [PYQ 2024]", opts: ["Electrical, Chemical", "Chemical, Electrical", "Light, Heat", "None"], ans: 1 },
+    { q: "Cells which cannot be recharged once discharged are called:", opts: ["Primary cells", "Secondary cells", "Fuel cells", "Storage cells"], ans: 0 },
+    { q: "In Dry Cell (Leclanche cell), anode is ___ and cathode is ___.", opts: ["Graphite, Zinc", "Zinc container, Graphite rod with MnO2", "None"], ans: 1 },
+    { q: "EMF of a standard Dry Cell is approximately:", opts: ["1.5 V", "2.0 V", "6.0 V", "12.0 V"], ans: 0 },
+    { q: "In Lead Storage Battery, anode is ___ and cathode is ___.", opts: ["Spongy Lead (Pb), Lead dioxide (PbO2)", "PbO2, Pb", "Zn, Cu", "None"], ans: 0 },
+    { q: "Electrolyte used in a Lead Storage Battery is:", opts: ["38% H2SO4", "KOH", "NH4Cl", "NaCl"], ans: 0 },
+    { q: "During discharging of Lead Storage Battery, both electrodes convert to:", opts: ["PbSO4", "PbO", "PbCl2", "Pb(OH)2"], ans: 0 },
+    { q: "Device directly converting chemical energy of fuel (H2 & O2) to electricity:", opts: ["Fuel cell", "Dry cell", "Electrolytic cell", "Solar cell"], ans: 0 },
+    { q: "In an H2-O2 fuel cell, the only by-product formed is:", opts: ["Water (H2O)", "CO2", "SO2", "H2SO4"], ans: 0 },
+    { q: "Process of deposition of a superior metal layer on an inferior metal is called: [PYQ 2024]", opts: ["Electrolysis", "Electroplating", "Electrometallurgy", "Electrorefining"], ans: 1 },
+    { q: "Galvanization is the process of coating iron with: [PYQ 2024]", opts: ["Mg", "Cu", "Zn", "Ni"], ans: 2 },
+    { q: "Gradual destruction of metals by reaction with environment is called:", opts: ["Corrosion", "Metallurgy", "Electroplating", "Vulcanization"], ans: 0 },
+    { q: "Chemical formula of rust formed on iron is:", opts: ["Fe2O3·xH2O", "FeO", "Fe3O4", "FeCl3"], ans: 0 },
+    { q: "Dry corrosion occurs due to direct chemical action of gases like:", opts: ["O2, SO2, Cl2", "Water", "NaCl solution", "Acids"], ans: 0 },
+    { q: "Wet (electrochemical) corrosion takes place in the presence of:", opts: ["Conducting liquid / moisture", "Vacuum", "Dry air only", "Inert gas"], ans: 0 },
+    { q: "Tinning is the process of coating iron sheets with:", opts: ["Tin (Sn)", "Zinc (Zn)", "Copper (Cu)", "Chromium (Cr)"], ans: 0 },
+    { q: "Metal used as sacrificial anode to protect underground iron pipes:", opts: ["Magnesium (Mg) or Zinc (Zn)", "Copper (Cu)", "Silver (Ag)", "Gold (Au)"], ans: 0 },
+    { q: "Why is galvanized iron preferred over tin-plated iron against rusting?", opts: ["Zn is more anodic than Fe, protecting Fe even if scratched", "Sn is cheaper", "None"], ans: 0 },
+    { q: "Which coating is non-toxic and used on food containers?", opts: ["Tin coating (Tinning)", "Zinc coating", "Lead coating", "Cadmium coating"], ans: 0 },
+    { q: "Corrosion of buried iron pipelines connected to Mg block is prevented by:", opts: ["Sacrificial anodic protection", "Tinning", "Alloying", "Painting"], ans: 0 }
+  ]);
+
+  const chemFullMock100 = normalizeQuestionList([
+    ...chemUnit1_50.slice(0, 20),
+    ...chemUnit2_50.slice(0, 20),
+    ...chemUnit3_50.slice(0, 20),
+    ...chemUnit4_50.slice(0, 20),
+    ...chemUnit5_50.slice(0, 20)
+  ]);
+
+  // --- COMMUNICATION SKILLS (ENGLISH) ---
+  const commUnit1_50 = normalizeQuestionList([
+    { q: "The goal of communication is to convey a message that is ___ and easy to understand. [PYQ 2025 Odd]", opts: ["complex", "ambiguous", "clear", "vague"], ans: 2 },
+    { q: "Feedback is the ___ of the receiver. [PYQ 2025 Odd]", opts: ["sender", "channel", "letter", "response"], ans: 3 },
+    { q: "The ___ of communication starts with ___ where ideas are generated. [PYQ 2024 Odd]", opts: ["process, ideation", "element, encoding", "types, transmitting", "process, feedback"], ans: 0 },
+    { q: "___ barriers in communication include language differences and jargon. [PYQ 2024 Odd]", opts: ["Semantic", "Physical", "Psychological", "Physiological"], ans: 0 },
+    { q: "The word 'communication' is derived from the Latin word 'communis' which means:", opts: ["To command", "Common / To share", "To argue", "To write"], ans: 1 },
+    { q: "Communication is essentially a ___ process.", opts: ["One-way", "Two-way", "Static", "Mechanical"], ans: 1 },
+    { q: "Who initiates the process of communication by generating an idea?", opts: ["Receiver", "Channel", "Sender", "Decoder"], ans: 2 },
+    { q: "The medium through which the message travels from sender to receiver is called:", opts: ["Context", "Channel", "Feedback", "Encoding"], ans: 1 },
+    { q: "Converting an idea into words, symbols, or gestures by the sender is known as:", opts: ["Decoding", "Encoding", "Feedback", "Noise"], ans: 1 },
+    { q: "Interpreting and understanding the sender's message by the receiver is called:", opts: ["Encoding", "Decoding", "Ideation", "Transmission"], ans: 1 },
+    { q: "Which element makes communication a complete and effective two-way cycle?", opts: ["Noise", "Feedback", "Encoding", "Channel"], ans: 1 },
+    { q: "What is the correct sequence of stages in the communication process?", opts: ["Sender -> Message -> Channel -> Receiver -> Feedback", "Receiver -> Channel -> Sender -> Feedback", "Message -> Sender -> Feedback -> Receiver", "None"], ans: 0 },
+    { q: "The physical, social, or chronological environment in which communication takes place is:", opts: ["Noise", "Context", "Channel", "Filter"], ans: 1 },
+    { q: "Any disturbance or interference that distorts the message during transmission is called:", opts: ["Feedback", "Noise", "Encoding", "Clarity"], ans: 1 },
+    { q: "Without feedback, communication remains:", opts: ["Complete", "One-way / Incomplete", "Dynamic", "Effective"], ans: 1 },
+    { q: "Which of the following is NOT one of the 7 Cs of effective communication?", opts: ["Clarity", "Conciseness", "Confusion", "Courtesy"], ans: 2 },
+    { q: "Communicating the message in the fewest possible words without losing meaning is:", opts: ["Concreteness", "Conciseness", "Courtesy", "Completeness"], ans: 1 },
+    { q: "Being polite, respectful, and considerate toward the receiver's feelings refers to:", opts: ["Courtesy", "Correctness", "Concreteness", "Completeness"], ans: 0 },
+    { q: "Using specific facts, figures, and definite details instead of vague statements is:", opts: ["Concreteness", "Conciseness", "Courtesy", "Consideration"], ans: 0 },
+    { q: "Focusing on 'You-attitude' and stepping into the shoes of the receiver is:", opts: ["Consideration", "Correctness", "Clarity", "Concreteness"], ans: 0 },
+    { q: "Ensuring that the message contains all necessary facts required by the receiver is:", opts: ["Conciseness", "Completeness", "Courtesy", "Correctness"], ans: 1 },
+    { q: "Using accurate grammar, spelling, punctuation, and verified facts refers to:", opts: ["Correctness", "Courtesy", "Consideration", "Conciseness"], ans: 0 },
+    { q: "A message that emphasizes one specific goal at a time and avoids ambiguous words has:", opts: ["Clarity", "Courtesy", "Completeness", "Noise"], ans: 0 },
+    { q: "Which of the following is an example of a Physical barrier to communication?", opts: ["Loud traffic noise & faulty microphone", "Fear & anger", "Technical jargon", "Cultural differences"], ans: 0 },
+    { q: "Closed doors, poor lighting, and long geographical distance act as ___ barriers.", opts: ["Semantic", "Physical", "Psychological", "Cultural"], ans: 1 },
+    { q: "Emotional disturbances like anger, fear, stress, and prejudice cause ___ barriers.", opts: ["Psychological", "Mechanical", "Physiological", "Physical"], ans: 0 },
+    { q: "Poor eyesight, hearing impairment, or stammering are examples of ___ barriers.", opts: ["Physiological", "Psychological", "Semantic", "Cultural"], ans: 0 },
+    { q: "Faulty internet connection, broken telephone line, or software crash are ___ barriers.", opts: ["Mechanical", "Psychological", "Cultural", "Physiological"], ans: 0 },
+    { q: "Misinterpretation of words having multiple meanings (homonyms) creates a ___ barrier.", opts: ["Semantic / Language", "Physical", "Mechanical", "Physiological"], ans: 0 },
+    { q: "Use of complex technical terms understood only by specialists is known as:", opts: ["Jargon", "Feedback", "Context", "Encoding"], ans: 0 },
+    { q: "Differences in values, beliefs, gestures, and traditions across nations cause ___ barriers.", opts: ["Cultural", "Mechanical", "Physiological", "Physical"], ans: 0 },
+    { q: "Inattentive listening and premature evaluation by the receiver are ___ barriers.", opts: ["Psychological", "Physical", "Mechanical", "Cultural"], ans: 0 },
+    { q: "Which of the following helps in overcoming communication barriers?", opts: ["Active listening & simple language", "Using heavy jargon", "Ignoring feedback", "Speaking rapidly"], ans: 0 },
+    { q: "Information overload occurs when:", opts: ["Too much information is sent at once", "No message is sent", "Feedback is immediate", "Language is simple"], ans: 0 },
+    { q: "Filtering of information happens when a sender:", opts: ["Manipulates information to make it look favourable", "Speaks loudly", "Uses a telephone", "Writes clearly"], ans: 0 },
+    { q: "In the Bhagavad Gita (IKS), the dialogue takes place between:", opts: ["Lord Krishna and Arjuna", "Rama and Ravana", "Bhishma and Karna", "Drona and Yudhishthira"], ans: 0 },
+    { q: "Where did the famous conversation between Krishna and Arjuna take place before the war?", opts: ["Ayodhya", "Kurukshetra", "Hastinapur", "Mathura"], ans: 1 },
+    { q: "In the Bhagavad Gita, Arjuna's initial hesitation and grief before the war represent a ___ barrier.", opts: ["Mechanical", "Psychological / Emotional", "Physical", "Physiological"], ans: 1 },
+    { q: "How did Lord Krishna overcome Arjuna's psychological barrier in the Bhagavad Gita?", opts: ["Active listening, empathy, and logical clarity", "Force and anger", "Ignoring his questions", "Leaving the battlefield"], ans: 0 },
+    { q: "In the Mahabharata war field case study, conch shells (Shankhas) were blown as a form of:", opts: ["Non-verbal acoustic signaling", "Written letter", "Semantic barrier", "Mechanical noise"], ans: 0 },
+    { q: "Which of the following is a psychological barrier?", opts: ["Lack of trust & closed mind", "Poor Wi-Fi", "Deafness", "Different accents"], ans: 0 },
+    { q: "The receiver's reaction or reply to the sender's message is called:", opts: ["Encoding", "Feedback", "Ideation", "Medium"], ans: 1 },
+    { q: "Which of the following is NOT an element of the communication cycle?", opts: ["Sender", "Receiver", "Channel", "Ignorance"], ans: 3 },
+    { q: "Communication in an organization is essential for:", opts: ["Planning and decision making", "Coordination and motivation", "Smooth workflow", "All of these"], ans: 3 },
+    { q: "When a message is misunderstood due to faulty translation, it is a ___ barrier.", opts: ["Semantic", "Physical", "Mechanical", "Physiological"], ans: 0 },
+    { q: "Clarity of thought in the sender's mind occurs during which stage?", opts: ["Ideation", "Decoding", "Feedback", "Transmission"], ans: 0 },
+    { q: "Selecting whether to send an email, make a phone call, or hold a meeting is:", opts: ["Selecting proper channel", "Decoding", "Feedback", "Noise"], ans: 0 },
+    { q: "Which C of communication avoids biased, discriminatory, or offensive language?", opts: ["Courtesy & Consideration", "Conciseness", "Concreteness", "Speed"], ans: 0 },
+    { q: "Noise can occur at which stage of the communication process?", opts: ["Sender's end", "Channel / Transmission", "Receiver's end", "Any stage of the process"], ans: 3 },
+    { q: "Active listening requires:", opts: ["Full attention and empathy", "Interrupting the speaker", "Daydreaming", "Judging prematurely"], ans: 0 }
+  ]);
+
+  const commUnit2_50 = normalizeQuestionList([
+    { q: "Proxemics primarily deals with the use of ___ in communication. [PYQ 2025 Odd]", opts: ["time", "touch", "distance", "economics"], ans: 2 },
+    { q: "Nonverbal cues such as ___ can convey emotions and attitudes. [PYQ 2025 Odd]", opts: ["facial expressions", "written words", "spoken words", "numbers"], ans: 0 },
+    { q: "___ communication comprises oral and written communication. [PYQ 2025 Odd]", opts: ["Verbal", "Non verbal", "Kinesics", "Loud"], ans: 0 },
+    { q: "The ___ code of non-verbal communication deals with the use of physical ___. [PYQ 2024 Odd]", opts: ["proxemics, space", "chronemics, space", "kinesics, space", "artifacts, space"], ans: 0 },
+    { q: "An example of ___ communication is a face-to-face conversation. [PYQ 2024 Odd]", opts: ["non-verbal", "oral / verbal", "written", "diagonal"], ans: 1 },
+    { q: "Communication that flows through official channels according to organizational hierarchy is:", opts: ["Informal communication", "Formal communication", "Grapevine", "Rumour"], ans: 1 },
+    { q: "Informal communication network in an organization is popularly known as:", opts: ["Vertical channel", "Grapevine", "Diagonal flow", "Official memo"], ans: 1 },
+    { q: "Communication flowing from a superior to a subordinate (e.g., Manager to Engineer) is:", opts: ["Upward communication", "Downward communication", "Horizontal communication", "Diagonal communication"], ans: 1 },
+    { q: "Communication flowing from a subordinate to a superior (e.g., feedback, complaints, reports) is:", opts: ["Downward communication", "Upward communication", "Horizontal communication", "Grapevine"], ans: 1 },
+    { q: "Both Downward and Upward communication together constitute:", opts: ["Vertical communication", "Horizontal communication", "Diagonal communication", "Informal communication"], ans: 0 },
+    { q: "Communication between employees working at the same hierarchical level is:", opts: ["Vertical", "Horizontal / Lateral", "Diagonal", "Downward"], ans: 1 },
+    { q: "Cross-functional communication cutting across different levels and departments is:", opts: ["Diagonal communication", "Horizontal communication", "Vertical communication", "Intra-personal"], ans: 0 },
+    { q: "Which type of communication spreads fastest in an organization but often carries rumours?", opts: ["Formal downward", "Grapevine (Informal)", "Written circular", "Upward report"], ans: 1 },
+    { q: "Which of the following is an advantage of Written communication over Oral communication?", opts: ["Permanent legal record", "Immediate feedback", "Saves paper", "Spontaneous expression"], ans: 0 },
+    { q: "Which of the following is an advantage of Oral communication?", opts: ["Immediate feedback & personal touch", "Permanent legal proof", "Suitable for lengthy data", "Zero distortion"], ans: 0 },
+    { q: "Study of body language, facial expressions, gestures, posture, and eye contact is called:", opts: ["Proxemics", "Kinesics", "Chronemics", "Haptics"], ans: 1 },
+    { q: "Study of how time is used in communication (punctuality, waiting time) is called:", opts: ["Proxemics", "Kinesics", "Chronemics", "Vocalics"], ans: 2 },
+    { q: "Communication through physical touch (handshake, pat on the back) is known as:", opts: ["Haptics", "Proxemics", "Kinesics", "Artifacts"], ans: 0 },
+    { q: "Tone of voice, pitch, volume, speed, and pauses during speech are part of:", opts: ["Vocalics / Paralanguage", "Proxemics", "Haptics", "Kinesics"], ans: 0 },
+    { q: "According to Edward T. Hall, intimate space zone in Proxemics is:", opts: ["0 to 1.5 feet", "1.5 to 4 feet", "4 to 12 feet", "Beyond 12 feet"], ans: 0 },
+    { q: "In Proxemics, the personal distance zone (used with friends and close colleagues) is:", opts: ["0 to 1.5 feet", "1.5 to 4 feet", "4 to 12 feet", "Over 12 feet"], ans: 1 },
+    { q: "In Proxemics, the social distance zone (used in formal business interactions) is:", opts: ["0 to 1.5 feet", "1.5 to 4 feet", "4 to 12 feet", "Beyond 12 feet"], ans: 2 },
+    { q: "In Proxemics, public distance zone (used in public speeches/lectures) is:", opts: ["0 to 1.5 feet", "1.5 to 4 feet", "4 to 12 feet", "More than 12 feet"], ans: 3 },
+    { q: "Maintaining proper eye contact during an interview shows:", opts: ["Confidence and honesty", "Disrespect", "Fear", "Sleepiness"], ans: 0 },
+    { q: "Physical objects like clothing, jewelry, office decor, and badges used to communicate status are:", opts: ["Artifacts", "Chronemics", "Haptics", "Vocalics"], ans: 0 },
+    { q: "Charts, graphs, maps, pie diagrams, and traffic signs are examples of:", opts: ["Graphic & Visual communication", "Haptics", "Chronemics", "Oral communication"], ans: 0 },
+    { q: "Communication taking place within an individual's own mind (self-talk, reflection) is:", opts: ["Interpersonal communication", "Intrapersonal communication", "Group communication", "Mass communication"], ans: 1 },
+    { q: "Direct exchange of ideas and feelings between two or more individuals is:", opts: ["Intrapersonal communication", "Interpersonal communication", "Extrapersonal communication", "None"], ans: 1 },
+    { q: "Meetings, seminars, workshops, and team discussions are examples of:", opts: ["Intrapersonal communication", "Group communication", "Haptics", "Diagonal"], ans: 1 },
+    { q: "Oculesics is the sub-branch of Kinesics that deals specifically with:", opts: ["Eye contact and eye movement", "Handshakes", "Punctuality", "Voice pitch"], ans: 0 },
+    { q: "Posture refers to:", opts: ["The way a person sits, stands, or walks", "Tone of voice", "Use of time", "Facial wrinkles"], ans: 0 },
+    { q: "Slouching in a chair during a meeting conveys:", opts: ["Boredom or lack of interest", "High enthusiasm", "Respect", "Punctuality"], ans: 0 },
+    { q: "A firm handshake in a business meeting is a positive cue of:", opts: ["Haptics", "Chronemics", "Proxemics", "Graphic code"], ans: 0 },
+    { q: "Arriving late for an important job interview sends a negative ___ message.", opts: ["Chronemic", "Haptic", "Graphic", "Written"], ans: 0 },
+    { q: "Which of the following is NOT a form of non-verbal communication?", opts: ["Gestures", "Facial expressions", "E-mail", "Eye contact"], ans: 2 },
+    { q: "Silence in communication can act as a:", opts: ["Powerful non-verbal cue", "Written notice", "Mechanical channel", "None"], ans: 0 },
+    { q: "Which communication flow promotes coordination among peers of different departments at the same level?", opts: ["Horizontal communication", "Downward communication", "Upward communication", "Intrapersonal"], ans: 0 },
+    { q: "Orders, instructions, policy statements, and circulars are examples of:", opts: ["Downward communication", "Upward communication", "Grapevine", "Diagonal"], ans: 0 },
+    { q: "Suggestion boxes, grievance procedures, and progress reports facilitate:", opts: ["Upward communication", "Downward communication", "Horizontal communication", "None"], ans: 0 },
+    { q: "In Keith Davis's classification of Grapevine, the chain where one person tells a few selected trusted friends is:", opts: ["Single strand chain", "Gossip chain", "Probability chain", "Cluster chain"], ans: 3 },
+    { q: "In Grapevine, when one person tells everyone indiscriminately, it is called:", opts: ["Gossip chain", "Single strand chain", "Cluster chain", "Formal chain"], ans: 0 },
+    { q: "Non-verbal communication is often considered more reliable than verbal communication because:", opts: ["It is spontaneous and harder to fake", "It uses dictionary words", "It is always written", "It takes longer"], ans: 0 },
+    { q: "Nodding the head up and down generally signifies:", opts: ["Agreement or understanding", "Disagreement", "Anger", "Confusion"], ans: 0 },
+    { q: "Crossed arms across the chest during a conversation often indicate:", opts: ["Defensiveness or resistance", "Openness", "Excitement", "Agreement"], ans: 0 },
+    { q: "Which type of communication relies on words (spoken or written)?", opts: ["Verbal communication", "Non-verbal communication", "Kinesics", "Proxemics"], ans: 0 },
+    { q: "Paralanguage deals with:", opts: ["How something is said rather than what is said", "Dictionary meanings", "Physical distance", "Dress code"], ans: 0 },
+    { q: "Which of the following is an example of Graphic communication?", opts: ["Pie chart & Bar graph", "Handshake", "Voice tone", "Punctuality"], ans: 0 },
+    { q: "In the Bhagavad Gita (IKS), Arjuna's inner conflict and self-questioning before speaking is:", opts: ["Intrapersonal communication", "Mass communication", "Diagonal communication", "Graphic communication"], ans: 0 },
+    { q: "The dialogue between Krishna and Arjuna during the war in the Bhagavad Gita exemplifies:", opts: ["Interpersonal communication", "Mechanical noise", "Grapevine", "Written notice"], ans: 0 },
+    { q: "In Bhagavad Gita, Krishna showing his Vishwaroopa to Arjuna is an example of:", opts: ["Visual / Non-verbal communication", "Written circular", "Upward memo", "Semantic barrier"], ans: 0 }
+  ]);
+
+  const commUnit3_20 = normalizeQuestionList([
+    { q: "Who is the author of the short story 'An Astrologer's Day'?", opts: ["R. K. Narayan", "M. K. Gandhi", "Swami Vivekananda", "Booker T. Washington"], ans: 0 },
+    { q: "What is the name of the stranger whom the astrologer meets in 'An Astrologer's Day'?", opts: ["Guru Nayak", "Swami", "Raju", "Chandran"], ans: 0 },
+    { q: "Why did the astrologer leave his ancestral village in 'An Astrologer's Day'?", opts: ["He thought he had killed Guru Nayak in a fight", "To study astrology", "For business", "Floods"], ans: 0 },
+    { q: "Who wrote the essay 'Indian Civilization and Culture'?", opts: ["M. K. Gandhi", "Jawaharlal Nehru", "R. N. Tagore", "Swami Vivekananda"], ans: 0 },
+    { q: "According to M. K. Gandhi in 'Indian Civilization and Culture', true civilization consists in:", opts: ["Voluntary reduction of wants", "Multiplication of wants", "Material luxury", "Industrialization"], ans: 0 },
+    { q: "Who is the author of 'The Secret of Work'?", opts: ["Swami Vivekananda", "M. K. Gandhi", "R. K. Narayan", "Rabindranath Tagore"], ans: 0 },
+    { q: "According to Swami Vivekananda in 'The Secret of Work', how should one work to avoid misery?", opts: ["Without attachment (Nishkama Karma)", "For selfish rewards", "Out of fear", "Lazily"], ans: 0 },
+    { q: "'My Struggle for an Education' by Booker T. Washington discusses the ___ faced in acquiring education. [PYQ 2024 Odd]", opts: ["struggle", "affection", "hatred", "envy"], ans: 0 },
+    { q: "Which school did Booker T. Washington walk hundreds of miles to attend?", opts: ["Hampton Normal and Agricultural Institute", "Harvard University", "Oxford University", "Tuskegee Institute"], ans: 0 },
+    { q: "How did Booker T. Washington impress the head teacher at Hampton Institute?", opts: ["By sweeping and dusting the recitation room three times", "By paying gold coins", "By giving a speech", "Through a recommendation letter"], ans: 0 },
+    { q: "Who composed the famous poem 'Where the Mind is Without Fear'?", opts: ["Rabindranath Tagore", "Alexander Pope", "Robert Frost", "H. W. Longfellow"], ans: 0 },
+    { q: "The poem 'Where the Mind is Without Fear' is taken from Tagore's collection:", opts: ["Gitanjali", "Geetabitan", "Kabuliwala", "Gora"], ans: 0 },
+    { q: "In 'Where the Mind is Without Fear', what does 'narrow domestic walls' symbolize?", opts: ["Divisions of caste, creed, religion, and region", "House walls", "Prison bars", "Border fences"], ans: 0 },
+    { q: "Who is the poet of 'Ode on Solitude'? [PYQ 2025 Odd]", opts: ["Alexander Pope", "Robert Frost", "R. N. Tagore", "H. W. Longfellow"], ans: 0 },
+    { q: "At what age did Alexander Pope write the poem 'Ode on Solitude'?", opts: ["12 years", "25 years", "40 years", "60 years"], ans: 0 },
+    { q: "In 'Ode on Solitude', the poet wishes to live and die ___: [PYQ 2025 Odd]", opts: ["unseen, unknown and unlamented", "rich and famous", "in a palace", "surrounded by crowds"], ans: 0 },
+    { q: "Who wrote the poem 'Stopping by Woods on a Snowy Evening'? [PYQ 2024 Odd]", opts: ["Robert Frost", "Alexander Pope", "H. W. Longfellow", "William Wordsworth"], ans: 0 },
+    { q: "In 'Stopping by Woods on a Snowy Evening', why does the poet not stop in the lovely woods? [PYQ 2024 Odd]", opts: ["Because he has promises (duties) to keep before he sleeps", "Because his horse is scared", "Because it is raining", "Because he lost his way"], ans: 0 },
+    { q: "Who is the poet of 'A Psalm of Life'?", opts: ["H. W. Longfellow", "Robert Frost", "R. N. Tagore", "Alexander Pope"], ans: 0 },
+    { q: "What is the central message of H. W. Longfellow's 'A Psalm of Life'?", opts: ["Life is real and earnest; act in the living present", "Life is an empty dream", "Sit idle and mourn the past", "Fear death"], ans: 0 }
+  ]);
+
+  const commUnit4_40 = normalizeQuestionList([
+    { q: "The suitable prefix to be used with the root word 'perfect' is: [PYQ 2025 Odd]", opts: ["dis", "un", "im", "anti"], ans: 2 },
+    { q: "Select the correct form of verb: The patient had died before the doctor ___. [PYQ 2025 Odd]", opts: ["come", "came", "is coming", "has come"], ans: 1 },
+    { q: "Passive voice of 'She writes a letter': 'A letter ___ by her.' [PYQ 2024 Odd]", opts: ["is written", "has written", "is being written", "was written"], ans: 0 },
+    { q: "The word 'education' can be broken down into 'educate' and the ___ '-ion'. [PYQ 2024 Odd]", opts: ["suffix", "prefix", "punctuation", "article"], ans: 0 },
+    { q: "Which prefix is added to 'legal' to form its opposite?", opts: ["in", "il", "un", "dis"], ans: 1 },
+    { q: "Which prefix is added to 'regular' to form its antonym?", opts: ["ir", "il", "im", "un"], ans: 0 },
+    { q: "Identify the suffix in the word 'management':", opts: ["manage", "-ment", "man", "-ent"], ans: 1 },
+    { q: "An abbreviation formed from initial letters and pronounced as a word (e.g., RADAR, LASER) is:", opts: ["Synonym", "Acronym", "Homonym", "Antonym"], ans: 1 },
+    { q: "Choose the correct synonym of 'Abundant':", opts: ["Scarce", "Plentiful", "Rare", "Empty"], ans: 1 },
+    { q: "Choose the correct synonym of 'Benevolent':", opts: ["Cruel", "Kind / Generous", "Selfish", "Harsh"], ans: 1 },
+    { q: "Choose the correct antonym of 'Optimistic':", opts: ["Hopeful", "Pessimistic", "Cheerful", "Bright"], ans: 1 },
+    { q: "Choose the correct antonym of 'Transparent':", opts: ["Clear", "Opaque", "Lucid", "Glassy"], ans: 1 },
+    { q: "Words having same spelling/pronunciation but different meanings are:", opts: ["Synonyms", "Antonyms", "Homonyms", "Acronyms"], ans: 2 },
+    { q: "One word substitution for 'A person who looks at the bright side of things':", opts: ["Pessimist", "Optimist", "Atheist", "Fatalist"], ans: 1 },
+    { q: "One word substitution for 'A speech delivered without previous preparation':", opts: ["Extempore", "Debate", "Dialogue", "Soliloquy"], ans: 0 },
+    { q: "One word substitution for 'That which cannot be read':", opts: ["Illegible", "Inaudible", "Invisible", "Indelible"], ans: 0 },
+    { q: "Meaning of the idiom 'A piece of cake':", opts: ["Very difficult task", "Very easy task", "Sweet food", "Waste of time"], ans: 1 },
+    { q: "Meaning of the idiom 'Once in a blue moon':", opts: ["Very rarely", "Every night", "Frequently", "Never"], ans: 0 },
+    { q: "Meaning of the idiom 'To burn the midnight oil':", opts: ["To work or study late into the night", "To waste fuel", "To sleep early", "To start a fire"], ans: 0 },
+    { q: "In engineering, 'CAD' is a technical acronym standing for:", opts: ["Computer-Aided Design", "Civil Area Development", "Central Auto Device", "None"], ans: 0 },
+    { q: "Identify the part of speech: 'She runs fast.' (fast)", opts: ["Noun", "Adverb", "Adjective", "Conjunction"], ans: 1 },
+    { q: "Identify the part of speech: 'Honesty is the best policy.' (policy)", opts: ["Verb", "Noun", "Adjective", "Preposition"], ans: 1 },
+    { q: "Fill in the blank: 'He is afraid ___ dogs.'", opts: ["from", "of", "with", "by"], ans: 1 },
+    { q: "Fill in the blank: 'She has been living here ___ 2020.'", opts: ["for", "since", "from", "in"], ans: 1 },
+    { q: "Choose the correct verb form: 'The sun ___ in the east.'", opts: ["rise", "rises", "rose", "rising"], ans: 1 },
+    { q: "Choose the correct verb form: 'If it rains, we ___ at home.'", opts: ["will stay", "stayed", "had stayed", "staying"], ans: 0 },
+    { q: "Choose the correct verb: 'Neither Ram nor his friends ___ present.'", opts: ["was", "were", "is", "has"], ans: 1 },
+    { q: "Choose the correct verb: 'Each of the students ___ given a prize.'", opts: ["was", "were", "are", "have"], ans: 0 },
+    { q: "Change into Passive Voice: 'He is writing a poem.'", opts: ["A poem is being written by him.", "A poem was written by him.", "A poem is written by him.", "None"], ans: 0 },
+    { q: "Change into Passive Voice: 'Open the door.'", opts: ["Let the door be opened.", "The door is opened.", "Door should open.", "None"], ans: 0 },
+    { q: "Change into Indirect Speech: He said, 'I am busy now.'", opts: ["He said that he was busy then.", "He said that I am busy now.", "He told he is busy.", "None"], ans: 0 },
+    { q: "Change into Indirect Speech: The teacher said, 'The earth revolves round the sun.'", opts: ["The teacher said that the earth revolves round the sun.", "The teacher said that the earth revolved round the sun.", "None"], ans: 0 },
+    { q: "Change into Indirect Speech: She said to me, 'Where do you live?'", opts: ["She asked me where I lived.", "She asked me where did I live.", "She told me where I live.", "None"], ans: 0 },
+    { q: "Remove 'too': 'He is too weak to walk.'", opts: ["He is so weak that he cannot walk.", "He is very weak to walk.", "He is so weak that he could not walk.", "None"], ans: 0 },
+    { q: "Question Tag: 'He is a good engineer, ___?'", opts: ["isn't he", "is he", "doesn't he", "wasn't he"], ans: 0 },
+    { q: "Question Tag: 'Let us go for a walk, ___?'", opts: ["shall we", "will we", "don't we", "aren't we"], ans: 0 },
+    { q: "Which punctuation mark is used at the end of an interrogative sentence?", opts: ["Full stop (.)", "Question mark (?)", "Exclamation mark (!)", "Comma (,)"], ans: 1 },
+    { q: "Which punctuation mark indicates possession (e.g., Rohan's book)?", opts: ["Apostrophe (')", "Colon (:)", "Slash (/)", "Brackets ()"], ans: 0 },
+    { q: "Choose the correct article: 'He is ___ honest man.'", opts: ["a", "an", "the", "no article"], ans: 1 },
+    { q: "Synonym of 'Diligent' is ___ and Antonym of 'Expand' is ___.", opts: ["Hardworking & Contract", "Lazy & Grow", "Careless & Spread", "Weak & Enlarge"], ans: 0 }
+  ]);
+
+  const commUnit5_40 = normalizeQuestionList([
+    { q: "A Precis is generally written in ___ of the length of the original passage.", opts: ["One-third (1/3)", "Half (1/2)", "Double", "Equal"], ans: 0 },
+    { q: "A good precis must always have a suitable:", opts: ["Title / Heading", "Diagram", "Salutation", "Footnote"], ans: 0 },
+    { q: "In precis writing, sentences should always be written in:", opts: ["Indirect speech & Third person", "Direct speech & First person", "Second person", "Bullet points only"], ans: 0 },
+    { q: "Which of the following must be avoided in Precis writing?", opts: ["Personal comments, examples, and repetitions", "Main central idea", "Clarity", "Brevity"], ans: 0 },
+    { q: "In a formal business letter, the sender's address is written at the:", opts: ["Top left (or top right)", "Bottom center", "Back of page", "Inside the signature"], ans: 0 },
+    { q: "Which part of a formal letter states the main purpose in one line?", opts: ["Subject", "Salutation", "Enclosure", "Postscript"], ans: 0 },
+    { q: "Correct salutation in a formal business letter when recipient's name is unknown:", opts: ["Dear Sir/Madam", "My Dear Friend", "Hi Buddy", "Dearest"], ans: 0 },
+    { q: "Correct complimentary close when a formal letter starts with 'Dear Sir/Madam':", opts: ["Yours faithfully", "Yours lovingly", "Your best friend", "Cheers"], ans: 0 },
+    { q: "When a formal letter is addressed by name (e.g., 'Dear Mr. Sharma'), complimentary close is:", opts: ["Yours sincerely", "Yours faithfully", "Yours obediently", "Yours affectionately"], ans: 0 },
+    { q: "In a formal application to the Principal of a college, complimentary close is usually:", opts: ["Yours obediently / Yours sincerely", "Yours lovingly", "Your friend", "None"], ans: 0 },
+    { q: "'Encl.' written at the bottom of a business letter stands for:", opts: ["Enclosure", "Encyclopedia", "End clause", "Enclosed date"], ans: 0 },
+    { q: "A letter written by a buyer to a seller asking for prices and terms is:", opts: ["Letter of Enquiry", "Complaint letter", "Sales letter", "Resignation letter"], ans: 0 },
+    { q: "A reply sent by a seller quoting prices and terms is called:", opts: ["Quotation", "Order letter", "Memo", "Notice"], ans: 0 },
+    { q: "Modern business letter layout where every line starts from the left margin:", opts: ["Full Block format", "Indented format", "Hanging format", "Traditional format"], ans: 0 },
+    { q: "E-mail stands for:", opts: ["Electronic Mail", "Express Mail", "Easy Mail", "External Mail"], ans: 0 },
+    { q: "In an E-mail, 'CC' stands for ___ and 'BCC' stands for ___.", opts: ["Carbon Copy & Blind Carbon Copy", "Computer Copy & Back Copy", "Central Copy & Blank Copy", "None"], ans: 0 },
+    { q: "Which field in an E-mail hides recipient addresses from other recipients?", opts: ["BCC", "CC", "To", "Subject"], ans: 0 },
+    { q: "Writing an entire email in CAPITAL LETTERS is considered bad etiquette because it implies:", opts: ["Shouting / Anger", "Politeness", "Humour", "Modesty"], ans: 0 },
+    { q: "A formal written announcement displayed on a board is:", opts: ["Notice", "Memo", "Report", "Letter of complaint"], ans: 0 },
+    { q: "A Notice is always enclosed inside a:", opts: ["Rectangular box", "Circle", "Triangle", "Oval"], ans: 0 },
+    { q: "Which pronoun is generally avoided in formal Notice writing?", opts: ["First person ('I' and 'We')", "Third person ('All students')", "Passive voice", "Future tense"], ans: 0 },
+    { q: "Full form of 'Memo' is:", opts: ["Memorandum", "Memory", "Memorial", "Membership"], ans: 0 },
+    { q: "A Memo (Memorandum) is primarily used for:", opts: ["Internal communication within the same organization", "External communication with customers", "Newspaper ads", "Personal letters"], ans: 0 },
+    { q: "Which of the following is NOT included in a standard Memo format?", opts: ["Salutation ('Dear Sir') and Complimentary close", "To & From", "Date", "Subject"], ans: 0 },
+    { q: "In a Memo, the four standard header fields are:", opts: ["TO, FROM, DATE, SUBJECT", "Dear Sir, Body, Yours faithfully, Name", "Place, Time, Venue, Chief Guest", "None"], ans: 0 },
+    { q: "A formal written document meant for wide distribution among many employees/branches:", opts: ["Circular", "Personal diary", "Enquiry letter", "Resume"], ans: 0 },
+    { q: "Main difference between a Notice and a Circular is that:", opts: ["Notice is pinned on a board; Circular is circulated to individuals", "Notice is longer than a book", "Circular has no date", "None"], ans: 0 },
+    { q: "An objective, factual document presenting findings of an investigation or event is:", opts: ["Report", "Poem", "Story", "Notice"], ans: 0 },
+    { q: "A report must always be based on:", opts: ["Facts, evidence, and objective analysis", "Rumours and guesses", "Emotional poetry", "Fiction"], ans: 0 },
+    { q: "An event or accident report is generally written in:", opts: ["Past tense", "Future tense", "Imperative mood", "Present continuous"], ans: 0 },
+    { q: "Terms of Reference in a formal report state:", opts: ["Purpose, scope, and authority of the report", "List of employees", "Price list", "Salutation"], ans: 0 },
+    { q: "Suggestions for future action at the end of a formal report are written under:", opts: ["Recommendations", "Title", "Salutation", "Bibliography"], ans: 0 },
+    { q: "A brief summary at the beginning of a long technical project report is called:", opts: ["Executive Summary / Abstract", "Appendix", "Glossary", "Index"], ans: 0 },
+    { q: "A complaint letter is written when:", opts: ["Goods received are damaged, defective, or delayed", "Applying for leave", "Inviting a chief guest", "Announcing a holiday"], ans: 0 },
+    { q: "Which tone should be maintained even while writing a Complaint letter?", opts: ["Polite, firm, and objective", "Abusive and angry", "Sarcastic", "Humorous"], ans: 0 },
+    { q: "Documents attached with a business letter are mentioned under:", opts: ["Enclosures (Encl.)", "Subject", "Salutation", "CC"], ans: 0 },
+    { q: "Ideal word count for a precis of a 150-word passage is around:", opts: ["50 words", "100 words", "150 words", "15 words"], ans: 0 },
+    { q: "Which of the following should be mentioned in a Notice about an upcoming event?", opts: ["Date, Time, Venue, and Eligibility", "Teacher's salary", "Exam results of last year", "Bank account number"], ans: 0 },
+    { q: "A formal letter requesting a job interview along with a resume is called:", opts: ["Cover letter / Job application", "Order letter", "Circular", "Memo"], ans: 0 },
+    { q: "Objectivity in report writing means:", opts: ["Presenting facts without personal bias or emotion", "Supporting one side unfairly", "Writing fictional stories", "Using flowery language"], ans: 0 }
+  ]);
+
+  const commFullMock100 = normalizeQuestionList([
+    ...commUnit1_50.slice(0, 20),
+    ...commUnit2_50.slice(0, 20),
+    ...commUnit3_20.slice(0, 20),
+    ...commUnit4_40.slice(0, 20),
+    ...commUnit5_40.slice(0, 20)
+  ]);
+
+  // --- FUNDAMENTALS OF MECHANICAL ENGG. ---
+  const mechUnit1_50 = normalizeQuestionList([
+    { q: "___ law of thermodynamics is used to understand the concept of energy conservation. [PYQ 2025 Odd]", opts: ["Zeroth", "First", "Second", "Third"], ans: 1 },
+    { q: "Heat from the sun comes to the earth by: [PYQ 2024 Odd, 2025 Odd]", opts: ["Conduction", "Convection", "Radiation", "Advection"], ans: 2 },
+    { q: "The SI unit of energy and work is: [PYQ 2024 Odd]", opts: ["Joule", "Watt", "Joule-meter", "Newton"], ans: 0 },
+    { q: "Zeroth law of thermodynamics deals with:", opts: ["Conservation of energy", "Thermal equilibrium & temperature measurement", "Entropy", "Absolute zero"], ans: 1 },
+    { q: "A thermodynamic system in which neither mass nor energy crosses the boundary is:", opts: ["Open system", "Closed system", "Isolated system", "Homogeneous system"], ans: 2 },
+    { q: "A thermodynamic system in which only energy crosses the boundary, not mass, is:", opts: ["Open system", "Closed system", "Isolated system", "Control volume"], ans: 1 },
+    { q: "An air compressor or a steam turbine is an example of:", opts: ["Closed system", "Open system", "Isolated system", "None"], ans: 1 },
+    { q: "Which of the following is an intensive property of a thermodynamic system?", opts: ["Volume", "Mass", "Temperature & Pressure", "Total Energy"], ans: 2 },
+    { q: "Which of the following is an extensive property of a thermodynamic system?", opts: ["Density", "Temperature", "Volume & Mass", "Viscosity"], ans: 2 },
+    { q: "Ratio of two extensive properties (e.g., Mass/Volume = Density) is always an ___ property.", opts: ["Extensive", "Intensive", "Path function", "Constant"], ans: 1 },
+    { q: "Which of the following is a point function (thermodynamic property)?", opts: ["Work", "Heat", "Temperature & Pressure", "None"], ans: 2 },
+    { q: "Heat and work are ___ functions.", opts: ["Point", "Path", "State", "Intensive"], ans: 1 },
+    { q: "Absolute zero temperature on the Celsius scale is:", opts: ["0°C", "-100°C", "-273.15°C", "273.15°C"], ans: 2 },
+    { q: "Relation between Kelvin (K) and Celsius (°C) temperature scale is:", opts: ["K = °C + 273.15", "K = °C - 273.15", "K = 1.8 × °C + 32", "None"], ans: 0 },
+    { q: "Standard atmospheric pressure is equal to:", opts: ["1.01325 bar", "101.325 kPa", "760 mm of Hg", "All of these"], ans: 3 },
+    { q: "Absolute pressure is equal to:", opts: ["Gauge pressure + Atmospheric pressure", "Gauge pressure - Atmospheric pressure", "Atmospheric pressure - Vacuum pressure", "Both (a) & (c)"], ans: 3 },
+    { q: "A process carried out at constant pressure is called:", opts: ["Isochoric", "Isobaric", "Isothermal", "Adiabatic"], ans: 1 },
+    { q: "A process carried out at constant volume is called:", opts: ["Isochoric", "Isobaric", "Isothermal", "Polytropic"], ans: 0 },
+    { q: "A process in which no heat enters or leaves the system (Q = 0) is called:", opts: ["Isothermal", "Adiabatic", "Isobaric", "Isochoric"], ans: 1 },
+    { q: "For an isothermal process, internal energy of an ideal gas:", opts: ["Increases", "Decreases", "Remains constant (ΔU = 0)", "Becomes zero"], ans: 2 },
+    { q: "Mathematical form of First Law of Thermodynamics for a closed system process is:", opts: ["δQ = dU + δW", "δQ = dU - δW", "dU = δQ + δW", "δW = dU + δQ"], ans: 0 },
+    { q: "For a cyclic process, the cyclic integral of heat (∮δQ) is equal to:", opts: ["Zero", "Cyclic integral of work (∮δW)", "Internal energy", "Enthalpy"], ans: 1 },
+    { q: "A perpetual motion machine of the first kind (PMM-1) violates:", opts: ["Zeroth law", "First law of thermodynamics", "Second law", "Boyle's law"], ans: 1 },
+    { q: "Kelvin-Planck statement of Second Law of Thermodynamics deals with:", opts: ["Conversion of heat into work (Heat Engine)", "Heat transfer from cold to hot body", "Temperature measurement", "Enthalpy"], ans: 0 },
+    { q: "Clausius statement of Second Law of Thermodynamics deals with:", opts: ["Heat engine", "Refrigerator / Heat pump", "Internal combustion engine", "Boiler"], ans: 1 },
+    { q: "Thermal efficiency (η) of a heat engine operating between T1 and T2 is:", opts: ["1 - (T2/T1)", "1 + (T2/T1)", "(T1 - T2)/T2", "T2/(T1 - T2)"], ans: 0 },
+    { q: "Which thermodynamic cycle has the highest possible thermal efficiency between two temperatures?", opts: ["Otto cycle", "Diesel cycle", "Carnot cycle", "Rankine cycle"], ans: 2 },
+    { q: "Entropy of an isolated system always:", opts: ["Decreases", "Increases or remains constant", "Remains zero", "Becomes negative"], ans: 1 },
+    { q: "SI unit of Entropy is:", opts: ["kJ/kg", "kJ/K", "kW", "N/m²"], ans: 1 },
+    { q: "Enthalpy (H) of a system is defined as:", opts: ["U + PV", "U - PV", "U + RT", "PV - U"], ans: 0 },
+    { q: "Ratio of mass of dry steam to the total mass of wet steam is called:", opts: ["Wetness fraction", "Dryness fraction (x)", "Degree of superheat", "Latent heat"], ans: 1 },
+    { q: "For dry and saturated steam, the dryness fraction (x) is equal to:", opts: ["0", "0.5", "1", "> 1"], ans: 2 },
+    { q: "Sum of dryness fraction (x) and wetness fraction is always equal to:", opts: ["0", "1", "100", "0.5"], ans: 1 },
+    { q: "Heat required to convert 1 kg of saturated water into dry saturated steam at constant pressure:", opts: ["Sensible heat", "Latent heat of vaporization (h_fg)", "Superheat", "Specific heat"], ans: 1 },
+    { q: "Difference between superheated steam temperature (T_sup) and saturation temperature (T_sat):", opts: ["Dryness fraction", "Degree of superheat", "Subcooling", "Latent heat"], ans: 1 },
+    { q: "Fourier's Law governs which mode of heat transfer?", opts: ["Conduction", "Convection", "Radiation", "Evaporation"], ans: 0 },
+    { q: "Mathematical expression for Fourier's law of heat conduction is:", opts: ["Q = -kA(dT/dx)", "Q = hAΔT", "Q = σAT⁴", "Q = mcΔT"], ans: 0 },
+    { q: "SI unit of thermal conductivity (k) is:", opts: ["W/m·K", "W/m²·K", "J/kg·K", "W/K"], ans: 0 },
+    { q: "Which metal has the highest thermal conductivity among common engineering metals?", opts: ["Iron", "Copper & Silver", "Aluminium", "Lead"], ans: 1 },
+    { q: "Newton's Law of Cooling governs which mode of heat transfer?", opts: ["Conduction", "Convection", "Radiation", "Boiling"], ans: 1 },
+    { q: "SI unit of convective heat transfer coefficient (h) is:", opts: ["W/m·K", "W/m²·K", "W/m²", "J/K"], ans: 1 },
+    { q: "Stefan-Boltzmann Law governs which mode of heat transfer?", opts: ["Conduction", "Convection", "Radiation", "Condensation"], ans: 2 },
+    { q: "According to Stefan-Boltzmann law, emissive power of a black body is proportional to:", opts: ["T", "T²", "T³", "T⁴"], ans: 3 },
+    { q: "Value of Stefan-Boltzmann constant (σ) is:", opts: ["5.67 × 10⁻⁸ W/m²K⁴", "8.314 J/mol·K", "6.626 × 10⁻³⁴ J·s", "9.81 m/s²"], ans: 0 },
+    { q: "Emissivity (ε) of a perfectly black body is:", opts: ["0", "0.5", "1", "∞"], ans: 2 },
+    { q: "Which mode of heat transfer does NOT require any material medium?", opts: ["Conduction", "Convection", "Radiation", "All require medium"], ans: 2 },
+    { q: "Heat transfer in liquids and gases mainly takes place by:", opts: ["Conduction", "Convection", "Radiation", "Reflection"], ans: 1 },
+    { q: "According to Boyle's Law, at constant temperature:", opts: ["P ∝ 1/V", "P ∝ V", "V ∝ T", "P ∝ T"], ans: 0 },
+    { q: "Characteristic gas equation for an ideal gas is:", opts: ["PV = mRT", "PV = RT²", "P/V = mRT", "PV = constant"], ans: 0 },
+    { q: "Value of Universal Gas Constant (R_u) is:", opts: ["8.314 kJ/kmol·K", "0.287 kJ/kg·K", "4.187 kJ/kg·K", "1.005 kJ/kg·K"], ans: 0 }
+  ]);
+
+  const mechUnit2_50 = normalizeQuestionList([
+    { q: "The highest temperature during the cycle in a vapour compression system occurs after: [PYQ 2024 Odd, 2025 Odd]", opts: ["Evaporation", "Compression", "Condensation", "Expansion"], ans: 1 },
+    { q: "In a diesel cycle, heat is rejected at constant: [PYQ 2024 Odd]", opts: ["Temperature", "Pressure", "Volume", "Entropy"], ans: 2 },
+    { q: "S.I. Engine uses ___ to ignite the fuel-air mixture. [PYQ 2025 Odd]", opts: ["Fuel injector", "Spark plug", "Heater coil", "Glow plug"], ans: 1 },
+    { q: "C.I. Engine is powered by compression of ___ alone, igniting the fuel automatically. [PYQ 2025 Odd]", opts: ["Air", "Petrol", "Steam", "Coolant"], ans: 0 },
+    { q: "Otto cycle is the air-standard cycle for:", opts: ["Petrol (S.I.) engine", "Diesel (C.I.) engine", "Steam turbine", "Gas turbine"], ans: 0 },
+    { q: "In an Otto cycle, heat addition and heat rejection both take place at constant:", opts: ["Pressure", "Volume", "Temperature", "Entropy"], ans: 1 },
+    { q: "In a Diesel cycle, heat addition takes place at constant ___ and heat rejection at constant ___.", opts: ["Volume, Pressure", "Pressure, Volume", "Temperature, Volume", "Pressure, Temperature"], ans: 1 },
+    { q: "Compression ratio of a Petrol (S.I.) engine generally lies between:", opts: ["6 to 10", "16 to 22", "2 to 4", "25 to 35"], ans: 0 },
+    { q: "Compression ratio of a Diesel (C.I.) engine generally lies between:", opts: ["6 to 10", "16 to 22", "2 to 5", "30 to 40"], ans: 1 },
+    { q: "Which device mixes air and petrol in proper proportion in a traditional S.I. engine?", opts: ["Fuel injector", "Carburetor", "Spark plug", "Radiator"], ans: 1 },
+    { q: "Which component replaces the carburetor and spark plug in a Diesel (C.I.) engine?", opts: ["Fuel pump & Fuel injector", "Condenser", "Evaporator", "Magneto"], ans: 0 },
+    { q: "In a 4-stroke engine, one power stroke is obtained in every ___ revolution(s) of the crankshaft.", opts: ["One (1)", "Two (2)", "Four (4)", "Half (0.5)"], ans: 1 },
+    { q: "In a 2-stroke engine, one power stroke is obtained in every ___ revolution(s) of the crankshaft.", opts: ["One (1)", "Two (2)", "Four (4)", "Three (3)"], ans: 0 },
+    { q: "Correct sequence of strokes in a 4-stroke IC engine is:", opts: ["Suction - Compression - Power - Exhaust", "Compression - Suction - Power - Exhaust", "Suction - Power - Compression - Exhaust", "Power - Suction - Compression - Exhaust"], ans: 0 },
+    { q: "In a 2-stroke engine, valves are replaced by:", opts: ["Ports (Inlet, Exhaust, Transfer)", "Cams", "Rocker arms", "Push rods"], ans: 0 },
+    { q: "Component that converts reciprocating motion of piston into rotary motion of crankshaft:", opts: ["Camshaft", "Connecting rod & Crank", "Flywheel", "Piston rings"], ans: 1 },
+    { q: "Function of a Flywheel in an IC engine is to:", opts: ["Store energy during power stroke & supply during idle strokes", "Cool the engine", "Ignite fuel", "Filter air"], ans: 0 },
+    { q: "Ratio of Brake Power (BP) to Indicated Power (IP) is called:", opts: ["Thermal efficiency", "Mechanical efficiency", "Volumetric efficiency", "Relative efficiency"], ans: 1 },
+    { q: "Difference between Indicated Power (IP) and Brake Power (BP) is:", opts: ["Friction Power (FP)", "Shaft Power", "Calorific value", "Heat rejected"], ans: 0 },
+    { q: "Thermal efficiency of a Diesel engine is ___ than that of a Petrol engine of same size.", opts: ["Lower", "Higher", "Equal", "Zero"], ans: 1 },
+    { q: "Scavenging in a 2-stroke engine is the process of:", opts: ["Pushing out burnt exhaust gases using fresh charge", "Cooling cylinder walls", "Lubricating piston", "Igniting fuel"], ans: 0 },
+    { q: "Coefficient of Performance (COP) of a refrigerator is defined as:", opts: ["Refrigeration Effect / Work Input", "Work Input / Refrigeration Effect", "Heat Rejected / Work Input", "Work Input / Heat Supplied"], ans: 0 },
+    { q: "Correct relation between COP of Heat Pump and COP of Refrigerator is: [PYQ 2025 Odd]", opts: ["(COP)_HP = (COP)_Ref + 1", "(COP)_HP = (COP)_Ref - 1", "(COP)_HP = 1 / (COP)_Ref", "(COP)_HP = (COP)_Ref"], ans: 0 },
+    { q: "One Ton of Refrigeration (1 TR) is equal to:", opts: ["3.5 kW (or 210 kJ/min)", "10 kW", "1000 kJ/min", "1.5 kW"], ans: 0 },
+    { q: "For a Carnot refrigerator operating between T1 (higher) and T2 (lower), COP is:", opts: ["T2 / (T1 - T2)", "T1 / (T1 - T2)", "(T1 - T2) / T2", "(T1 - T2) / T1"], ans: 0 },
+    { q: "For a Carnot heat pump operating between T1 (higher) and T2 (lower), COP is:", opts: ["T2 / (T1 - T2)", "T1 / (T1 - T2)", "(T1 - T2) / T1", "T2 / T1"], ans: 1 },
+    { q: "In a Vapour Compression Refrigeration System (VCRS), the four main components in order are:", opts: ["Compressor - Condenser - Expansion Valve - Evaporator", "Evaporator - Condenser - Compressor - Valve", "Compressor - Evaporator - Condenser - Valve", "None"], ans: 0 },
+    { q: "In a domestic refrigerator, cooling takes place in the:", opts: ["Condenser", "Compressor", "Evaporator (Freezer)", "Capillary tube"], ans: 2 },
+    { q: "Heat is rejected to the surroundings in a refrigerator through the:", opts: ["Evaporator", "Condenser", "Expansion valve", "Compressor"], ans: 1 },
+    { q: "Expansion device commonly used in domestic refrigerators is:", opts: ["Capillary tube", "Centrifugal pump", "Turbine", "Nozzle"], ans: 0 },
+    { q: "Throttling process in an expansion valve takes place at constant:", opts: ["Pressure", "Temperature", "Enthalpy", "Entropy"], ans: 2 },
+    { q: "Which of the following is a primary refrigerant?", opts: ["Brine", "Water", "Ammonia (NH3) & R-134a", "Air"], ans: 2 },
+    { q: "Which of the following is a secondary refrigerant?", opts: ["R-22", "Ammonia", "Chilled water & Brine solution", "Freon-12"], ans: 2 },
+    { q: "Refrigerant commonly used in ice plants and cold storages is:", opts: ["Ammonia (NH3 / R-717)", "R-134a", "CO2", "SO2"], ans: 0 },
+    { q: "Eco-friendly refrigerant widely used in modern domestic refrigerators and car ACs is:", opts: ["R-12", "R-134a", "Methyl chloride", "SO2"], ans: 1 },
+    { q: "A desirable refrigerant should have ___ boiling point and ___ latent heat of vaporization.", opts: ["Low, High", "High, Low", "High, High", "Low, Low"], ans: 0 },
+    { q: "In a Vapour Absorption Refrigeration System (VARS), the compressor is replaced by:", opts: ["Absorber, Pump, and Generator", "Condenser and Evaporator", "Turbine", "Capillary tube"], ans: 0 },
+    { q: "In an Ammonia-Water absorption refrigeration system, refrigerant is ___ and absorbent is ___.", opts: ["Water, Ammonia", "Ammonia, Water", "Lithium bromide, Water", "Air, Water"], ans: 1 },
+    { q: "Branch of science dealing with properties of moist air is called:", opts: ["Thermodynamics", "Psychrometry", "Metallurgy", "Kinematics"], ans: 1 },
+    { q: "Temperature of air measured by an ordinary thermometer is called:", opts: ["Wet Bulb Temperature (WBT)", "Dry Bulb Temperature (DBT)", "Dew Point Temperature (DPT)", "Saturation temperature"], ans: 1 },
+    { q: "Temperature at which moisture present in air begins to condense when cooled is called:", opts: ["Dry bulb temperature", "Wet bulb temperature", "Dew Point Temperature (DPT)", "Critical temperature"], ans: 2 },
+    { q: "For saturated air (100% relative humidity), DBT, WBT, and DPT are:", opts: ["Equal (DBT = WBT = DPT)", "DBT > WBT > DPT", "DBT < WBT < DPT", "All zero"], ans: 0 },
+    { q: "Ratio of actual mass of water vapour in air to the maximum mass it can hold at same temperature:", opts: ["Specific humidity", "Relative Humidity (RH)", "Degree of saturation", "Dryness fraction"], ans: 1 },
+    { q: "Human comfort air conditioning generally maintains temperature around ___ and RH around ___.", opts: ["22°C - 25°C and 50% - 60%", "10°C - 15°C and 90%", "35°C and 20%", "0°C and 100%"], ans: 0 },
+    { q: "In summer air conditioning, the air is:", opts: ["Cooled and dehumidified", "Heated and humidified", "Only heated", "Cooled and humidified"], ans: 0 },
+    { q: "In winter air conditioning, the air is:", opts: ["Cooled and dehumidified", "Heated and humidified", "Only cooled", "Dehumidified only"], ans: 1 },
+    { q: "Which device removes moisture from air during summer air conditioning?", opts: ["Dehumidifier / Cooling coil", "Humidifier", "Heater", "Blower"], ans: 0 },
+    { q: "Which type of compressor is commonly used in domestic refrigerators?", opts: ["Hermetically sealed reciprocating compressor", "Axial flow compressor", "Open type rotary compressor", "Steam ejector"], ans: 0 },
+    { q: "In a window air conditioner, the evaporator faces ___ and the condenser faces ___.", opts: ["Inside room, Outside atmosphere", "Outside, Inside room", "Both inside", "Both outside"], ans: 0 },
+    { q: "COP of a refrigerator is always:", opts: ["Less than 1", "Greater than 1", "Equal to 0", "Negative"], ans: 1 }
+  ]);
+
+  const mechUnit3_50 = normalizeQuestionList([
+    { q: "Bronze is an alloy of: [PYQ 2025 Odd]", opts: ["Copper", "Silver", "Gold", "Iron"], ans: 0 },
+    { q: "The ability of a material to be formed by hammering or rolling into thin sheets is: [PYQ 2025 Odd]", opts: ["Malleability", "Brittleness", "Hardness", "Elasticity"], ans: 0 },
+    { q: "Steel is more brittle than cast iron. [PYQ 2024 Odd]", opts: ["True", "False"], ans: 1 },
+    { q: "Time-dependent permanent deformation of a material under constant load at high temp: [PYQ 2024 Odd]", opts: ["Creep", "Fatigue", "Brittleness", "Toughness"], ans: 0 },
+    { q: "Ability of a material to be drawn into thin wires without fracture is called:", opts: ["Malleability", "Ductility", "Hardness", "Stiffness"], ans: 1 },
+    { q: "Resistance of a material to surface indentation, scratching, or abrasion is called:", opts: ["Toughness", "Hardness", "Plasticity", "Creep"], ans: 1 },
+    { q: "Ability of a material to absorb energy before fracture under impact/shock load is called:", opts: ["Brittleness", "Toughness", "Elasticity", "Malleability"], ans: 1 },
+    { q: "Failure of a material under repeated or fluctuating stresses below yield strength is called:", opts: ["Creep", "Fatigue", "Resilience", "Plasticity"], ans: 1 },
+    { q: "Property of a material to regain its original shape and size after removal of load is:", opts: ["Plasticity", "Elasticity", "Brittleness", "Ductility"], ans: 1 },
+    { q: "According to Hooke's Law, within the elastic limit, stress is directly proportional to:", opts: ["Strain", "Load", "Area", "Hardness"], ans: 0 },
+    { q: "Ratio of lateral strain to linear (longitudinal) strain within elastic limit is called:", opts: ["Young's modulus", "Poisson's ratio", "Bulk modulus", "Modulus of rigidity"], ans: 1 },
+    { q: "For most engineering metals, Poisson's ratio lies between:", opts: ["0.25 to 0.35", "0.8 to 1.0", "1.5 to 2.0", "-1 to 0"], ans: 0 },
+    { q: "Ferrous metals are those which contain ___ as their main constituent.", opts: ["Copper", "Aluminium", "Iron (Fe)", "Zinc"], ans: 2 },
+    { q: "Which of the following is a non-ferrous metal/alloy?", opts: ["Cast iron", "Mild steel", "Brass & Aluminium", "Stainless steel"], ans: 2 },
+    { q: "Carbon content in Cast Iron generally ranges from:", opts: ["0.05% to 0.15%", "2% to 4.5%", "0.15% to 0.3%", "0.8% to 1.5%"], ans: 1 },
+    { q: "Carbon content in Mild Steel (Low carbon steel) is:", opts: ["0.05% to 0.30%", "2% to 4%", "0.8% to 1.5%", "Above 5%"], ans: 0 },
+    { q: "Which type of cast iron has excellent damping capacity and is used for machine tool beds?", opts: ["White cast iron", "Grey cast iron", "Malleable cast iron", "Chilled cast iron"], ans: 1 },
+    { q: "Stainless steel is corrosion-resistant mainly due to the presence of at least 10.5%:", opts: ["Chromium (Cr)", "Lead (Pb)", "Zinc (Zn)", "Tin (Sn)"], ans: 0 },
+    { q: "High-speed steel (HSS) used for cutting tools typically contains:", opts: ["18% Tungsten, 4% Chromium, 1% Vanadium", "18% Copper, 4% Zinc", "50% Lead, 50% Tin", "Pure Iron"], ans: 0 },
+    { q: "Brass is an alloy of:", opts: ["Copper and Zinc", "Copper and Tin", "Aluminium and Copper", "Lead and Tin"], ans: 0 },
+    { q: "Bronze is an alloy of:", opts: ["Copper and Zinc", "Copper and Tin", "Iron and Carbon", "Nickel and Copper"], ans: 1 },
+    { q: "Duralumin is a lightweight, high-strength alloy of ___ used in aircraft structures.", opts: ["Copper", "Aluminium", "Iron", "Lead"], ans: 1 },
+    { q: "Which non-metallic material is an organic compound of high molecular weight?", opts: ["Polymer (Plastic)", "Ceramic", "Cast iron", "Bronze"], ans: 0 },
+    { q: "Polymers that soften on heating and harden on cooling repeatedly are called:", opts: ["Thermoplastic polymers", "Thermosetting polymers", "Elastomers", "Ceramics"], ans: 0 },
+    { q: "Polymers that undergo permanent chemical cross-linking on heating and cannot be remoulded:", opts: ["Thermoplastics", "Thermosetting polymers", "Natural rubber", "PVC"], ans: 1 },
+    { q: "Which of the following is a thermoplastic polymer?", opts: ["PVC & Polythene", "Bakelite", "Melamine", "Epoxy resin"], ans: 0 },
+    { q: "Which of the following is a thermosetting polymer?", opts: ["Nylon", "Polystyrene", "Bakelite", "Teflon"], ans: 2 },
+    { q: "Inorganic, non-metallic crystalline solids made by firing clay/oxides at high temp:", opts: ["Ceramics", "Polymers", "Ferrous alloys", "Elastomers"], ans: 0 },
+    { q: "Ceramics generally possess:", opts: ["High hardness, brittleness & high melting point", "High ductility & electrical conductivity", "Low melting point", "High malleability"], ans: 0 },
+    { q: "Materials made by combining two or more distinct constituents (matrix + reinforcement):", opts: ["Alloys", "Composites", "Ceramics", "Pure metals"], ans: 1 },
+    { q: "Fiberglass (GFRP) and Reinforced Cement Concrete (RCC) are examples of:", opts: ["Ceramics", "Composite materials", "Pure polymers", "Non-ferrous metals"], ans: 1 },
+    { q: "In a fiber-reinforced composite, the phase that transfers load and protects fibers is:", opts: ["Matrix", "Reinforcement", "Alloy", "Catalyst"], ans: 0 },
+    { q: "Which property is characteristic of metallic materials compared to non-metallic materials?", opts: ["High electrical & thermal conductivity", "Electrical insulation", "Low density", "Transparency"], ans: 0 },
+    { q: "Purest commercial form of iron containing less than 0.08% carbon is:", opts: ["Pig iron", "Cast iron", "Wrought iron", "High carbon steel"], ans: 2 },
+    { q: "Which material is used for making electrical insulators, spark plug bodies, and refractory bricks?", opts: ["Ceramics", "Copper", "Mild steel", "Polythene"], ans: 0 },
+    { q: "Hardness of materials is commonly measured using:", opts: ["Brinell & Rockwell hardness testers", "Venturimeter", "Tachometer", "Hydrometer"], ans: 0 },
+    { q: "Impact toughness of a material is measured by:", opts: ["Izod & Charpy tests", "Brinell test", "Creep test", "Torsion test"], ans: 0 },
+    { q: "Which ferrous alloy is used for making surgical instruments and kitchen utensils?", opts: ["Stainless steel", "Grey cast iron", "Pig iron", "Wrought iron"], ans: 0 },
+    { q: "Teflon (PTFE) is known for its:", opts: ["Non-stick property & chemical inertness", "High electrical conductivity", "Magnetic nature", "Brittleness"], ans: 0 },
+    { q: "Rubber and elastomers exhibit very high:", opts: ["Elasticity", "Brittleness", "Hardness", "Thermal conductivity"], ans: 0 },
+    { q: "Smart materials that change shape when subjected to temperature changes are called:", opts: ["Shape Memory Alloys (SMA)", "Cast irons", "Refractories", "Plain carbon steels"], ans: 0 },
+    { q: "Piezoelectric materials generate an electric charge when subjected to:", opts: ["Mechanical stress", "Darkness", "Magnetic field only", "Vacuum"], ans: 0 },
+    { q: "Which property allows metals to be bent or twisted without breaking?", opts: ["Toughness & Ductility", "Brittleness", "Hardness", "Stiffness"], ans: 0 },
+    { q: "Glass is an example of an ___ solid.", opts: ["Amorphous (non-crystalline)", "Crystalline", "Metallic", "Composite"], ans: 0 },
+    { q: "Carbon Fiber Reinforced Polymer (CFRP) is widely used in aerospace due to its:", opts: ["High strength-to-weight ratio", "High density", "Low cost", "Magnetic property"], ans: 0 },
+    { q: "Unit of Young's Modulus (E) is:", opts: ["N/m² or Pa (GPa)", "Dimensionless", "Newton", "Meter"], ans: 0 },
+    { q: "Poisson's ratio is a ___ quantity.", opts: ["Dimensionless (unitless)", "Vector", "Measured in N/m²", "Measured in kg"], ans: 0 },
+    { q: "Which heat treatment process softens steel and improves machinability?", opts: ["Annealing", "Quenching (Hardening)", "Nitriding", "Galvanizing"], ans: 0 },
+    { q: "Babbitt metal (tin/lead-based alloy) is primarily used for:", opts: ["Bearings", "Springs", "Cutting tools", "Boilers"], ans: 0 },
+    { q: "Main reason for alloying metals is to improve:", opts: ["Strength, hardness & corrosion resistance", "Brittleness", "Weight", "Rusting"], ans: 0 }
+  ]);
+
+  const mechUnit4_50 = normalizeQuestionList([
+    { q: "Pattern cannot be constructed out of which of the following materials? [PYQ 2025 Odd]", opts: ["Wood", "Wax", "Oil", "Metal"], ans: 2 },
+    { q: "In drilling, the motion of the job (workpiece) is rotary. [PYQ 2025 Odd]", opts: ["True", "False"], ans: 1 },
+    { q: "___ machine is known as the 'Mother of all machine tools'. [PYQ 2024 Odd]", opts: ["Lathe", "Milling", "Drill", "Shaper"], ans: 0 },
+    { q: "___ form of metal is used in the casting process. [PYQ 2024 Odd]", opts: ["Liquid", "Solid", "Plastic", "Powder"], ans: 0 },
+    { q: "Replica of the final object to be cast, used to make a mould cavity, is called:", opts: ["Core", "Pattern", "Riser", "Sprue"], ans: 1 },
+    { q: "Which allowance is provided on a pattern to compensate for cooling contraction of metal?", opts: ["Draft allowance", "Shrinkage allowance", "Machining allowance", "Distortion allowance"], ans: 1 },
+    { q: "Taper provided on vertical surfaces of a pattern for easy withdrawal from sand mould is:", opts: ["Shrinkage allowance", "Draft allowance", "Shake allowance", "Machining allowance"], ans: 1 },
+    { q: "In sand casting, a ___ is used to create internal cavities or hollow holes in the casting.", opts: ["Riser", "Core", "Runner", "Chaplet"], ans: 1 },
+    { q: "Reservoir of molten metal in a mould that feeds metal to compensate for solidification shrinkage:", opts: ["Sprue", "Riser", "Gate", "Pouring basin"], ans: 1 },
+    { q: "Primary constituent of moulding sand is:", opts: ["Silica sand (SiO2)", "Limestone", "Graphite", "Plaster of Paris"], ans: 0 },
+    { q: "Ability of moulding sand to allow trapped gases and steam to escape is called:", opts: ["Cohesiveness", "Permeability (Porosity)", "Refractoriness", "Adhesiveness"], ans: 1 },
+    { q: "Ability of moulding sand to withstand high temperature of molten metal without fusing:", opts: ["Permeability", "Refractoriness", "Collapsibility", "Flowability"], ans: 1 },
+    { q: "In a Lathe machine, the workpiece ___ while the cutting tool ___.", opts: ["Rotates, Feeds linearly", "Stationary, Rotates", "Reciprocates, Stationary", "None"], ans: 0 },
+    { q: "Lathe operation used to reduce the diameter of a cylindrical workpiece is called:", opts: ["Facing", "Turning", "Knurling", "Drilling"], ans: 1 },
+    { q: "Lathe operation used to produce a flat surface at the end of a workpiece is called:", opts: ["Turning", "Facing", "Boring", "Parting"], ans: 1 },
+    { q: "Operation of embossing a diamond-shaped pattern on a workpiece for better grip is:", opts: ["Threading", "Knurling", "Taper turning", "Reaming"], ans: 1 },
+    { q: "Part of a lathe that holds the live center and houses speed-changing gears is:", opts: ["Tailstock", "Headstock", "Carriage", "Bed"], ans: 1 },
+    { q: "Part of a lathe that supports the free end of a long workpiece or holds drill bits is:", opts: ["Headstock", "Tailstock", "Apron", "Cross-slide"], ans: 1 },
+    { q: "In a Drilling machine, the cutting tool (twist drill) ___ and feeds into a stationary workpiece.", opts: ["Rotates", "Reciprocates", "Remains stationary", "Oscillates"], ans: 0 },
+    { q: "Operation of enlarging an already drilled hole accurately using a single-point tool is:", opts: ["Drilling", "Boring", "Tapping", "Knurling"], ans: 1 },
+    { q: "Operation of cutting internal threads inside a drilled hole is called:", opts: ["Tapping", "Dieing", "Reaming", "Counterboring"], ans: 0 },
+    { q: "In a Milling machine, metal is removed by a rotating ___ cutting tool.", opts: ["Single-point", "Multi-point (Milling cutter)", "Abrasive wheel", "Non-rotating"], ans: 1 },
+    { q: "In Up Milling (Conventional milling), the cutter rotates ___ the direction of workpiece feed.", opts: ["Against (opposite to)", "With (same as)", "Perpendicular to", "None"], ans: 0 },
+    { q: "In Down Milling (Climb milling), the cutter rotates ___ the direction of workpiece feed.", opts: ["Against", "With (same as)", "Opposite to", "None"], ans: 1 },
+    { q: "Which milling process gives a better surface finish and pushes workpiece downward onto table?", opts: ["Up milling", "Down milling", "Face milling", "End milling"], ans: 1 },
+    { q: "Welding is a ___ joining process.", opts: ["Temporary", "Permanent", "Semi-permanent", "Mechanical"], ans: 1 },
+    { q: "In Electric Arc Welding, heat is generated by an electric arc struck between:", opts: ["Electrode and Workpiece", "Two fuel gases", "Two rollers", "Torch and air"], ans: 0 },
+    { q: "Temperature of the electric arc in arc welding is approximately:", opts: ["500°C", "1500°C", "5000°C to 6000°C", "100°C"], ans: 2 },
+    { q: "Purpose of flux coating on a welding electrode is to:", opts: ["Protect molten weld pool from oxidation", "Stabilize the arc", "Form protective slag", "All of these"], ans: 3 },
+    { q: "Gases commonly used in Oxy-Acetylene Gas Welding are:", opts: ["Oxygen and Acetylene (C2H2)", "Nitrogen and Hydrogen", "CO2 and Argon", "LPG and Helium"], ans: 0 },
+    { q: "Which gas welding flame has equal proportions of Oxygen and Acetylene (1:1)?", opts: ["Neutral flame", "Oxidizing flame", "Carburizing flame", "Reducing flame"], ans: 0 },
+    { q: "Maximum temperature of an oxy-acetylene neutral flame is around:", opts: ["1200°C", "3200°C", "6000°C", "800°C"], ans: 1 },
+    { q: "Joining two metal pieces using a filler metal having melting point BELOW 450°C is called:", opts: ["Welding", "Brazing", "Soldering", "Forging"], ans: 2 },
+    { q: "Joining two metal pieces using a filler metal (spelter) having melting point ABOVE 450°C:", opts: ["Soldering", "Brazing", "Arc welding", "Casting"], ans: 1 },
+    { q: "Common solder alloy used in electronics consists of:", opts: ["Lead and Tin (Pb + Sn)", "Copper and Zinc", "Iron and Carbon", "Aluminium and Copper"], ans: 0 },
+    { q: "Filler metal (spelter) commonly used in Brazing is an alloy of:", opts: ["Copper and Zinc", "Lead and Tin", "Iron and Nickel", "Pure Aluminium"], ans: 0 },
+    { q: "3D Printing is also known as:", opts: ["Subtractive manufacturing", "Additive manufacturing", "Casting", "Forging"], ans: 1 },
+    { q: "Full form of FDM in 3D printing is:", opts: ["Fused Deposition Modeling", "Fast Digital Manufacturing", "Fluid Dynamic Molding", "Fused Direct Machining"], ans: 0 },
+    { q: "In an FDM 3D printer, objects are built:", opts: ["Layer by layer from bottom to top", "By cutting a solid block", "By pouring molten steel", "By forging"], ans: 0 },
+    { q: "Common filament materials used in FDM 3D printers are:", opts: ["PLA and ABS thermoplastics", "Cast iron and Steel", "Wood and Sand", "Concrete"], ans: 0 },
+    { q: "Standard file format exported from CAD software to 3D printer slicing software is:", opts: [".STL", ".MP3", ".JPG", ".XLSX"], ans: 0 },
+    { q: "Which safety gear is essential to protect eyes from UV/IR rays during arc welding?", opts: ["Welding helmet / Dark safety goggles", "Cotton cap", "Earplugs only", "Rubber boots only"], ans: 0 },
+    { q: "Shaping metal in plastic state by compressive hammer blows or press is called:", opts: ["Casting", "Forging", "Welding", "Drilling"], ans: 1 },
+    { q: "Passing hot or cold metal between rotating rolls to reduce thickness is called:", opts: ["Rolling", "Extrusion", "Drawing", "Turning"], ans: 0 },
+    { q: "In a Lathe machine, taper turning can be performed by:", opts: ["Compound rest method", "Tailstock set-over method", "Taper turning attachment", "All of these"], ans: 3 },
+    { q: "Reaming operation on a drilling machine is used to:", opts: ["Finish and size an existing hole accurately", "Drill a new hole", "Cut external threads", "Cut grooves"], ans: 0 },
+    { q: "In gas welding, oxygen cylinder is painted ___ and acetylene cylinder is painted ___.", opts: ["Black, Maroon", "Red, Blue", "Green, Yellow", "White, Black"], ans: 0 },
+    { q: "Which flame is used for welding Brass?", opts: ["Oxidizing flame", "Carburizing flame", "Neutral flame", "None"], ans: 0 },
+    { q: "Which joining process gives the strongest joint among Soldering, Brazing, and Welding?", opts: ["Welding", "Brazing", "Soldering", "All equal"], ans: 0 },
+    { q: "Part of FDM 3D printer that melts thermoplastic filament and deposits it onto build plate:", opts: ["Extruder / Heated Nozzle", "Chuck", "Tailstock", "Riser"], ans: 0 }
+  ]);
+
+  const mechUnit5_50 = normalizeQuestionList([
+    { q: "___ gear train is also called as 'Sun and planet gear train'. [PYQ 2025 Odd]", opts: ["Reverted", "Epicyclic", "Compound", "Simple"], ans: 1 },
+    { q: "The main advantage of a sunk key is that it is a ___ drive. [PYQ 2025 Odd]", opts: ["Positive", "Negative", "Neutral", "Friction"], ans: 0 },
+    { q: "In ___ gear train, the first and last gears lie on the same axis. [PYQ 2024 Odd]", opts: ["Reverted", "Epicyclic", "Compound", "Simple"], ans: 0 },
+    { q: "V-belts are usually used for: [PYQ 2024 Odd]", opts: ["Long drives", "Short drives", "Medium drives", "Vertical drives only"], ans: 1 },
+    { q: "Flat belts are generally used when the distance between two shafts is:", opts: ["Very small", "Large (up to 10 m)", "Zero", "Less than 10 cm"], ans: 1 },
+    { q: "Which belt drive is used when two parallel shafts rotate in the SAME direction?", opts: ["Open belt drive", "Crossed belt drive", "Quarter-turn belt drive", "Compound belt drive"], ans: 0 },
+    { q: "Which belt drive is used when two parallel shafts rotate in OPPOSITE directions?", opts: ["Open belt drive", "Crossed belt drive", "Stepped cone pulley drive", "Jockey pulley"], ans: 1 },
+    { q: "Ratio of tensions on tight side (T1) and slack side (T2) of a flat belt drive: [PYQ 2024 Odd]", opts: ["T1 / T2 = e^(μθ)", "T1 / T2 = μθ", "T2 / T1 = e^(μθ)", "T1 - T2 = e^(μθ)"], ans: 0 },
+    { q: "Power transmitted (P) by a belt drive is given by:", opts: ["(T1 - T2) · v", "(T1 + T2) · v", "(T1 / T2) · v", "T1 · T2 · v"], ans: 0 },
+    { q: "In a V-belt drive, the included angle of the V-groove on the pulley is usually:", opts: ["10° to 15°", "30° to 40°", "60° to 75°", "90°"], ans: 1 },
+    { q: "V-belts have higher power transmission capacity than flat belts due to:", opts: ["Wedging action in pulley groove", "Larger length", "Lower friction", "Higher speed"], ans: 0 },
+    { q: "Velocity ratio (N2/N1) of a belt drive neglecting belt thickness and slip is:", opts: ["d1 / d2", "d2 / d1", "d1 × d2", "(d1 + d2)/2"], ans: 0 },
+    { q: "Slight difference in linear speed between pulley rim and belt due to uneven stretching:", opts: ["Slip", "Creep", "Crowning", "Dressing"], ans: 1 },
+    { q: "Which drive is a positive drive (no slip) among belt, rope, and chain drives?", opts: ["Flat belt drive", "V-belt drive", "Chain drive", "Rope drive"], ans: 2 },
+    { q: "Chain drives are used with toothed wheels called:", opts: ["Pulleys", "Sprockets", "Cams", "Flywheels"], ans: 1 },
+    { q: "Gears are used to transmit power between shafts when the center distance is:", opts: ["Very large", "Small (compact)", "Infinite", "50 meters"], ans: 1 },
+    { q: "Which type of gears are used to connect two parallel shafts with straight teeth?", opts: ["Spur gears", "Bevel gears", "Worm gears", "Spiral gears"], ans: 0 },
+    { q: "Which gears are used to connect two intersecting shafts (usually at 90°)?", opts: ["Spur gears", "Bevel gears", "Helical gears", "Rack and pinion"], ans: 1 },
+    { q: "Which gear arrangement converts rotary motion into linear (translatory) motion?", opts: ["Spur gear", "Bevel gear", "Rack and Pinion", "Worm and worm wheel"], ans: 2 },
+    { q: "Which gear drive provides very high velocity reduction ratio in a single step?", opts: ["Spur gear", "Worm and Worm wheel", "Helical gear", "Reverted gear"], ans: 1 },
+    { q: "Module (m) of a gear is defined as the ratio of:", opts: ["Pitch circle diameter (D) to Number of teeth (T)", "Number of teeth (T) to Diameter (D)", "Addendum to Dedendum", "Circular pitch to Diametral pitch"], ans: 0 },
+    { q: "In a Simple Gear Train, each shaft carries ___ gear(s).", opts: ["Only one", "Two", "Three", "Four"], ans: 0 },
+    { q: "In a Compound Gear Train, at least one intermediate shaft carries ___ gears rotating together.", opts: ["One", "More than one (two)", "Zero", "Infinite"], ans: 1 },
+    { q: "Reverted gear trains are commonly used in:", opts: ["Clocks and automobile gearboxes", "Bicycles", "Cranes only", "Belt conveyors"], ans: 0 },
+    { q: "Epicyclic gear trains are widely used in:", opts: ["Differential gear of automobiles & wrist watches", "Simple pulleys", "Chain hoists only", "Hand drills"], ans: 0 },
+    { q: "A machine element used to connect a shaft to a rotating hub to prevent relative rotation:", opts: ["Key", "Bearing", "Brake", "Spring"], ans: 0 },
+    { q: "A key that fits half into the keyway of the shaft and half into the hub is:", opts: ["Saddle key", "Sunk key", "Tangent key", "Cone key"], ans: 1 },
+    { q: "Which key has a gib head to facilitate easy removal?", opts: ["Woodruff key", "Gib-head key", "Feather key", "Hollow saddle key"], ans: 1 },
+    { q: "A semi-circular disc-shaped key used in tapered shafts of automobiles is called:", opts: ["Woodruff key", "Saddle key", "Pin key", "Flat saddle key"], ans: 0 },
+    { q: "A device used to permanently or semi-permanently connect two collinear shafts end-to-end:", opts: ["Clutch", "Coupling", "Brake", "Key"], ans: 1 },
+    { q: "Muff (Sleeve) coupling and Flange coupling are examples of:", opts: ["Rigid couplings", "Flexible couplings", "Friction clutches", "Brakes"], ans: 0 },
+    { q: "Oldham coupling is used to connect two parallel shafts having:", opts: ["Small lateral misalignment", "Large angular misalignment", "Intersecting axes", "Zero offset"], ans: 0 },
+    { q: "Universal (Hooke's) coupling is used to connect two shafts whose axes:", opts: ["Intersect at a small angle", "Are strictly parallel", "Are collinear", "Are perpendicular"], ans: 0 },
+    { q: "A device used to engage and disengage the driving shaft from the driven shaft at will:", opts: ["Coupling", "Clutch", "Brake", "Bearing"], ans: 1 },
+    { q: "In an automobile, the clutch is located between:", opts: ["Engine and Gearbox", "Gearbox and Differential", "Differential and Wheels", "Radiator and Engine"], ans: 0 },
+    { q: "Single plate clutch works on the principle of:", opts: ["Friction", "Electromagnetic induction", "Fluid pressure", "Centrifugal force only"], ans: 0 },
+    { q: "Multi-plate clutches are used in motorcycles and racing cars because they:", opts: ["Transmit higher torque in compact radial space", "Are cheaper than single plate", "Have no friction plates", "Never heat up"], ans: 0 },
+    { q: "Centrifugal clutch engages automatically when:", opts: ["Engine speed reaches a certain limit", "Pedal is pressed", "Engine stops", "Gear is in neutral"], ans: 0 },
+    { q: "A device used to absorb kinetic energy of a moving member to slow down or stop it:", opts: ["Clutch", "Brake", "Coupling", "Flywheel"], ans: 1 },
+    { q: "In a brake, the kinetic energy of the vehicle is converted mainly into:", opts: ["Heat energy", "Electrical energy", "Chemical energy", "Potential energy"], ans: 0 },
+    { q: "Which type of brake is most commonly used in rear wheels of automobiles?", opts: ["Internal expanding shoe brake", "Band brake", "Block brake", "Rope brake"], ans: 0 },
+    { q: "In an internal expanding shoe brake, brake shoes expand against inner surface of:", opts: ["Rotating brake drum", "Axle shaft", "Tyre", "Rim"], ans: 0 },
+    { q: "Disc brakes are preferred in modern front wheels of cars/bikes because of:", opts: ["Better heat dissipation & no brake fade", "Zero friction", "Lower cost", "No brake pads"], ans: 0 },
+    { q: "A machine element that supports a rotating shaft and reduces friction is called:", opts: ["Bearing", "Key", "Coupling", "Sprocket"], ans: 0 },
+    { q: "Ball bearings and roller bearings are classified as:", opts: ["Anti-friction (rolling contact) bearings", "Sliding contact bearings", "Journal bearings", "Thrust blocks"], ans: 0 },
+    { q: "Which bearing is designed to carry purely axial (thrust) loads?", opts: ["Thrust bearing", "Radial ball bearing", "Cylindrical roller bearing", "Needle bearing"], ans: 0 },
+    { q: "Idler pulley in an open belt drive is used to:", opts: ["Increase angle of contact and belt tension", "Decrease speed", "Reverse direction", "Stop the belt"], ans: 0 },
+    { q: "Two mating gears in external mesh always rotate in ___ directions.", opts: ["Same", "Opposite", "Perpendicular", "Parallel"], ans: 1 },
+    { q: "In a multi-plate clutch with n1 driving and n2 driven discs, total contact pairs is:", opts: ["n1 + n2 - 1", "n1 + n2", "n1 × n2", "n1 - n2"], ans: 0 },
+    { q: "Crowning of a flat belt pulley is done to:", opts: ["Prevent the belt from slipping off the pulley", "Increase weight", "Reduce speed", "Increase slip"], ans: 0 }
+  ]);
+
+  const mechFullMock100 = normalizeQuestionList([
+    ...mechUnit1_50.slice(0, 20),
+    ...mechUnit2_50.slice(0, 20),
+    ...mechUnit3_50.slice(0, 20),
+    ...mechUnit4_50.slice(0, 20),
+    ...mechUnit5_50.slice(0, 20)
+  ]);
+
+  const testConfigMap = {
+    // Mathematics
+    "Basic Engg. Mathematics All Units Test Series": { durationSec: 4500, questions: mathFullMock100 },
+    "Basic Engg. Mathematics — Unit - 1.0: Algebra": { durationSec: 2700, questions: mathUnit1_50 },
+    "Basic Engg. Mathematics — Unit - 2.0: Differential Calculus": { durationSec: 2700, questions: mathUnit2_50 },
+    "Basic Engg. Mathematics — Unit - 3.0: Application of Differential Calculus": { durationSec: 2700, questions: mathUnit3_50 },
+    "Basic Engg. Mathematics — Unit - 4.0: Co-ordinate Geometry": { durationSec: 2700, questions: mathUnit4_50 },
+    "Basic Engg. Mathematics — Unit - 5.0: Probability and Statistics": { durationSec: 2700, questions: mathUnit5_50 },
+
+    // Applied Chemistry - A
+    "Applied Chemistry - A All Units Test Series": { durationSec: 3600, questions: chemFullMock100 },
+    "Applied Chemistry - A — Unit - 1.0: Atomic Structure, Chemical Bonding & Solutions": { durationSec: 1800, questions: chemUnit1_50 },
+    "Applied Chemistry - A — Unit - 2.0: Water": { durationSec: 1800, questions: chemUnit2_50 },
+    "Applied Chemistry - A — Unit - 3.0: Engineering Materials": { durationSec: 1800, questions: chemUnit3_50 },
+    "Applied Chemistry - A — Unit - 4.0: Chemistry of Fuel and Lubricants": { durationSec: 1800, questions: chemUnit4_50 },
+    "Applied Chemistry - A — Unit - 5.0: Electrochemistry": { durationSec: 1800, questions: chemUnit5_50 },
+
+    // Communication Skills (English)
+    "Communication Skills (English) All Units Test Series": { durationSec: 3600, questions: commFullMock100 },
+    "Communication Skills (English) — Part - A • Unit - 1.0: Communication": { durationSec: 1800, questions: commUnit1_50 },
+    "Communication Skills (English) — Part - A • Unit - 2.0: Types of Communication": { durationSec: 1800, questions: commUnit2_50 },
+    "Communication Skills (English) — Part - A • Unit - 3.0: Reading Comprehension": { durationSec: 1200, questions: commUnit3_20 },
+    "Communication Skills (English) — Part - A • Unit - 4.0: Vocabulary and Grammar": { durationSec: 1500, questions: commUnit4_40 },
+    "Communication Skills (English) — Part - A • Unit - 5.0: Professional Writing": { durationSec: 1500, questions: commUnit5_40 },
+
+    // Fundamentals of Mechanical Engg.
+    "Fundamentals of Mechanical Engg. All Units Test Series": { durationSec: 4500, questions: mechFullMock100 },
+    "Fundamentals of Mechanical Engg. — Unit - 1.0: Introduction to Thermodynamics": { durationSec: 2700, questions: mechUnit1_50 },
+    "Fundamentals of Mechanical Engg. — Unit - 2.0: Internal Combustion Engine and Refrigeration": { durationSec: 2700, questions: mechUnit2_50 },
+    "Fundamentals of Mechanical Engg. — Unit - 3.0: Engineering Materials": { durationSec: 2700, questions: mechUnit3_50 },
+    "Fundamentals of Mechanical Engg. — Unit - 4.0: Manufacturing Processes and Machine Tools": { durationSec: 2700, questions: mechUnit4_50 },
+    "Fundamentals of Mechanical Engg. — Unit - 5.0: Power Transmission": { durationSec: 2700, questions: mechUnit5_50 }
+  };
+
+  const memoryAttemptStore = {};
+  let currentMeta = null;
+  let currentBundle = null;
+  let activeStudentName = "";
+  let activeStudentEmail = "";
+  let activeStudentBranch = "";
+  let currentQIndex = 0;
+  let selectedAnswers = {};
+  let timeLeft = 0;
+  let timerRef = null;
+  let submittedNow = false;
+  let activeHistoryList = [];
+  let selectedHistoryIdx = 0;
+
+  function showComingSoon(title, msg) {
+    document.getElementById("csTitle").innerText = title || "Coming Soon";
+    document.getElementById("csMsg").innerText = msg || "Questions for this test are not added yet and will be available soon.";
+    document.getElementById("csModal").style.display = "flex";
+  }
+
+  function closeCS() {
+    document.getElementById("csModal").style.display = "none";
+  }
+
+  function renderSubjects(data) {
+    const listEl = document.getElementById("listView");
+    if (!data.length) {
+      listEl.innerHTML = '<div style="text-align:center;padding:24px;color:#64748b;font-weight:800;">No subject found.</div>';
+      return;
+    }
+    listEl.innerHTML = data.map(sub => `
+      <div class="subject-card" onclick="openSubject(${sub.id})">
+        <div class="sub-16-9" style="background:${sub.bg}">${sub.icon}</div>
+        <div class="sub-name">${sub.name}</div>
+      </div>`).join("");
+  }
+
+  function filterSubjects() {
+    const q = document.getElementById("searchInput").value.toLowerCase();
+    renderSubjects(subjects.filter(s => s.name.toLowerCase().includes(q)));
+  }
+
+  function openSubject(id) {
+    const sub = subjects.find(s => s.id === id);
+    if (!sub) return;
+    document.getElementById("mainView").style.display = "none";
+    document.getElementById("detTitle").innerText = sub.name;
+    const units = unitMap[sub.name] || ["Unit - 1.0", "Unit - 2.0", "Unit - 3.0", "Unit - 4.0", "Unit - 5.0"];
+    const bgs = ["linear-gradient(135deg,#142D59,#2455B4)","linear-gradient(135deg,#0f766e,#159653)","linear-gradient(135deg,#b45309,#E99A24)","linear-gradient(135deg,#5b21b6,#7c3aed)","linear-gradient(135deg,#be185d,#E53935)"];
+
+    const mockTitle = `${sub.name} All Units Test Series`;
+    const mockMeta = { testId: `${sub.id}_ALL`, testTitle: mockTitle, subject: sub.name, unit: "All Units (Full Mock)", semester: SEMESTER_LABEL };
+
+    let html = `<div class="sec-head">Full Mock Test</div>
+      <div class="test-card" onclick='handleTestCardClick(${JSON.stringify(mockMeta)})'>
+        <div class="test-16-9" style="background:${sub.bg}">🏆<div class="test-tag">MOCK</div></div>
+        <div class="test-title">${mockTitle}</div>
+      </div>
+      <div class="sec-head">Unit-Wise Test Series</div>`;
+
+    units.forEach((u, i) => {
+      const unitTestTitle = `${sub.name} — ${u}`;
+      const uMeta = { testId: `${sub.id}_U${i + 1}`, testTitle: unitTestTitle, subject: sub.name, unit: u, semester: SEMESTER_LABEL };
+      html += `<div class="test-card" onclick='handleTestCardClick(${JSON.stringify(uMeta)})'>
+        <div class="test-16-9" style="background:${bgs[i % bgs.length]}">📝<div class="test-tag">UNIT</div></div>
+        <div class="test-title">${u}</div>
+      </div>`;
+    });
+
+    document.getElementById("detailContent").innerHTML = html;
+    document.getElementById("detailView").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleTestCardClick(meta) {
+    if (!meta || !testConfigMap[meta.testTitle]) {
+      showComingSoon(meta ? meta.testTitle : "Coming Soon", "Questions for this test/unit have not been added yet. Coming soon!");
+      return;
+    }
+    openPreTestGate(meta);
+  }
+
+  function goBack() {
+    document.getElementById("detailView").style.display = "none";
+    document.getElementById("mainView").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function normStr(s) { return String(s || "").trim().toLowerCase(); }
+  function makeKey(testId, email) { return `EC_HIST_${String(testId || "").trim()}_${normStr(email)}`; }
+
+  function findLocalAttempts(testId, email) {
+    const key = makeKey(testId, email);
+    if (Array.isArray(memoryAttemptStore[key]) && memoryAttemptStore[key].length) return memoryAttemptStore[key];
+    try { const raw = localStorage.getItem(key); if (raw) return JSON.parse(raw); } catch (e) {}
+    try { const raw = sessionStorage.getItem(key); if (raw) return JSON.parse(raw); } catch (e) {}
+    return [];
+  }
+
+  function cacheAttemptsLocally(testId, email, list) {
+    const key = makeKey(testId, email);
+    if (!key || !Array.isArray(list)) return;
+    memoryAttemptStore[key] = list;
+    try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+    try { sessionStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+  }
+
+  function fetchAttemptsFromSheetJsonp(testId, testTitle, name, email) {
+    return new Promise(resolve => {
+      if (!SHEET_SCRIPT_URL) return resolve([]);
+      const cbName = "ecJsonpCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+      const script = document.createElement("script");
+      const timeoutId = setTimeout(() => { cleanup(); resolve([]); }, 6000);
+      function cleanup() {
+        clearTimeout(timeoutId);
+        try { delete window[cbName]; } catch (e) {}
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+      window[cbName] = function (res) {
+        cleanup();
+        resolve(res && res.ok && Array.isArray(res.attempts) ? res.attempts : []);
+      };
+      script.src = `${SHEET_SCRIPT_URL}?action=get_attempts&testId=${encodeURIComponent(testId || "")}&testTitle=${encodeURIComponent(testTitle || "")}&name=${encodeURIComponent(name || "")}&email=${encodeURIComponent(email || "")}&callback=${encodeURIComponent(cbName)}`;
+      script.onerror = () => { cleanup(); resolve([]); };
+      document.body.appendChild(script);
+    });
+  }
+
+  function openPreTestGate(meta) {
+    currentMeta = meta;
+    currentBundle = testConfigMap[meta.testTitle];
+    if (!currentBundle) return;
+    submittedNow = false;
+    activeHistoryList = [];
+    selectedHistoryIdx = 0;
+
+    const mins = Math.round(currentBundle.durationSec / 60);
+    document.getElementById("detailView").style.display = "none";
+    document.getElementById("quizView").style.display = "block";
+    document.getElementById("quizHeaderTitle").innerText = meta.testTitle;
+    document.getElementById("quizHeaderSub").innerText = `${meta.semester} • ${currentBundle.questions.length} Qs • ${mins} Mins`;
+    document.getElementById("quizTimer").style.display = "none";
+    document.getElementById("preTestGate").style.display = "block";
+    document.getElementById("quizPlayArea").style.display = "none";
+    document.getElementById("quizResultArea").style.display = "none";
+    document.getElementById("ruleAgreeBox").checked = false;
+    document.getElementById("gateStatusNote").innerText = "If you have already attempted this test, your saved Rank Card and review will open automatically.";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  async function handleStartOrCheck() {
+    const name = document.getElementById("studentNameInput").value.trim();
+    const email = document.getElementById("studentEmailInput").value.trim();
+    const branch = document.getElementById("studentBranchInput").value.trim();
+    const agreed = document.getElementById("ruleAgreeBox").checked;
+    const noteEl = document.getElementById("gateStatusNote");
+    const btn = document.getElementById("startTestBtn");
+
+    if (!name || !email || !email.includes("@")) {
+      noteEl.innerText = "Please enter your full Name and a valid Gmail ID.";
+      return;
+    }
+    if (!agreed) {
+      noteEl.innerText = "Please check the declaration box first.";
+      return;
+    }
+
+    activeStudentName = name;
+    activeStudentEmail = email;
+    activeStudentBranch = branch;
+
+    btn.disabled = true;
+    btn.innerText = "Checking records...";
+
+    let history = findLocalAttempts(currentMeta.testId, email);
+    if (!history.length) {
+      const sheetAttempts = await fetchAttemptsFromSheetJsonp(currentMeta.testId, currentMeta.testTitle, name, email);
+      if (sheetAttempts.length > 0) {
+        cacheAttemptsLocally(currentMeta.testId, email, sheetAttempts);
+        history = sheetAttempts;
+      }
+    }
+
+    btn.disabled = false;
+    btn.innerText = "Start Test / Check Rank";
+
+    if (history.length > 0) {
+      activeHistoryList = history;
+      selectedHistoryIdx = history.length - 1;
+      renderRankCardAndReview(history, selectedHistoryIdx);
+    } else {
+      startQuizQuestionsNow();
+    }
+  }
+
+  function renderSingleQuestionCard() {
+    const total = currentBundle.questions.length;
+    const idx = Math.max(0, Math.min(total - 1, currentQIndex));
+    const item = currentBundle.questions[idx];
+    const chosenVal = selectedAnswers[idx];
+    const answeredCount = Object.keys(selectedAnswers).length;
+
+    const optsHtml = item.opts.map((op, oIdx) => {
+      const isSel = chosenVal === oIdx;
+      return `
+        <label class="opt-row ${isSel ? "selected" : ""}">
+          <input type="radio" name="single_q_opt" value="${oIdx}" ${isSel ? "checked" : ""} onchange="pickOption(${idx}, ${oIdx})">
+          <span>${op}</span>
+        </label>
+      `;
+    }).join("");
+
+    const isLast = idx === total - 1;
+    const nextBtnHtml = isLast
+      ? `<button type="submit" class="btn-next">Submit</button>`
+      : `<button type="button" class="btn-next" onclick="goNextQuestion()">Next →</button>`;
+
+    document.getElementById("singleQuestionStage").innerHTML = `
+      <div class="quiz-card">
+        <div class="q-progress-bar">
+          <span>Question ${idx + 1} of ${total}</span>
+          <span>Answered: ${answeredCount}/${total}</span>
+        </div>
+        <div class="q-title">${item.q}</div>
+        ${optsHtml}
+        <div class="q-nav-grid">
+          <button type="button" class="btn-prev" onclick="goPrevQuestion()" ${idx === 0 ? "disabled" : ""}>← Prev</button>
+          <button type="button" class="btn-skip" onclick="skipCurrentQuestion()">Skip</button>
+          ${nextBtnHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  function pickOption(qIdx, oIdx) {
+    selectedAnswers[qIdx] = oIdx;
+    renderSingleQuestionCard();
+  }
+
+  function goPrevQuestion() {
+    if (currentQIndex > 0) {
+      currentQIndex--;
+      renderSingleQuestionCard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function goNextQuestion() {
+    if (currentQIndex < currentBundle.questions.length - 1) {
+      currentQIndex++;
+      renderSingleQuestionCard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function skipCurrentQuestion() {
+    delete selectedAnswers[currentQIndex];
+    if (currentQIndex < currentBundle.questions.length - 1) {
+      currentQIndex++;
+    }
+    renderSingleQuestionCard();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function startQuizQuestionsNow() {
+    submittedNow = false;
+    currentQIndex = 0;
+    selectedAnswers = {};
+    document.getElementById("preTestGate").style.display = "none";
+    document.getElementById("quizResultArea").style.display = "none";
+    document.getElementById("quizPlayArea").style.display = "block";
+    document.getElementById("quizTimer").style.display = "inline-block";
+    renderSingleQuestionCard();
+    beginCountdown(currentBundle.durationSec);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function triggerReattempt() {
+    startQuizQuestionsNow();
+  }
+
+  function selectHistoryAttempt(idx) {
+    selectedHistoryIdx = idx;
+    renderRankCardAndReview(activeHistoryList, selectedHistoryIdx);
+  }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, sec);
+    return `⏱ ${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  function beginCountdown(sec) {
+    clearInterval(timerRef);
+    timeLeft = sec;
+    document.getElementById("quizTimer").innerText = fmtTime(timeLeft);
+    timerRef = setInterval(() => {
+      if (submittedNow) { clearInterval(timerRef); return; }
+      timeLeft--;
+      document.getElementById("quizTimer").innerText = fmtTime(timeLeft);
+      if (timeLeft <= 0) { clearInterval(timerRef); submitQuizNow(); }
+    }, 1000);
+  }
+
+  function getTier(pct) {
+    if (pct >= 85) return { label: "Excellent Performance", color: "#159653" };
+    if (pct >= 70) return { label: "Very Good Performance", color: "#159653" };
+    if (pct >= 55) return { label: "Good Performance", color: "#2455B4" };
+    if (pct >= 40) return { label: "Average Performance", color: "#E99A24" };
+    return { label: "Needs Improvement", color: "#E53935" };
+  }
+
+  function renderRankCardAndReview(historyList, idx) {
+    const r = historyList[idx] || historyList[historyList.length - 1];
+    if (!r) return;
+
+    document.getElementById("preTestGate").style.display = "none";
+    document.getElementById("quizPlayArea").style.display = "none";
+    document.getElementById("quizTimer").style.display = "none";
+
+    const total = Math.max(1, Number(r.total || 0));
+    const ok = Number(r.correct || 0);
+    const bad = Number(r.wrong || 0);
+    const skip = Number(r.unattempted || 0);
+    const attempted = ok + bad;
+    const pct = Number(r.pct || Math.round((ok / total) * 100));
+    const okPct = Math.round((ok / total) * 100);
+    const badPct = Math.round((bad / total) * 100);
+    const skipPct = Math.max(0, 100 - okPct - badPct);
+    const accPct = attempted > 0 ? Math.round((ok / attempted) * 100) : 0;
+    const tier = getTier(pct);
+    const attNoStr = String(r.attemptNo || (idx + 1)).padStart(2, "0");
+    const circleDash = `${Math.min(100, Math.max(0, pct))}, 100`;
+
+    const tabsHtml = historyList.map((att, i) => `
+      <button type="button" class="h-tab ${i === idx ? "active" : ""}" onclick="selectHistoryAttempt(${i})">
+        Attempt #${String(att.attemptNo || (i + 1)).padStart(2, "0")} (${att.correct}/${att.total})
+      </button>
+    `).join("");
+
+    const reviewListHtml = Array.isArray(r.items) && r.items.length
+      ? r.items.map(it => {
+          const cls = it.status === "correct" ? "ans-ok" : it.status === "wrong" ? "ans-bad" : "ans-skip";
+          const badge = it.status === "correct"
+            ? `<strong style="color:var(--green);">✔ CORRECT</strong>`
+            : it.status === "wrong"
+              ? `<strong style="color:var(--red);">✘ WRONG</strong>`
+              : `<strong style="color:var(--orange);">— UNATTEMPTED</strong>`;
+          return `
+            <div class="ans-box ${cls}">
+              <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;"><strong>${it.q}</strong>${badge}</div>
+              <div>Your Answer: <strong>${it.yourAns}</strong></div>
+              <div>Correct Answer: <strong style="color:var(--green);">${it.correctAns}</strong></div>
+              <div class="exp-box"><strong>Explanation:</strong> ${it.exp}</div>
+            </div>
+          `;
+        }).join("")
+      : `<div class="helper-note">No detailed item list found for this attempt.</div>`;
+
+    const resArea = document.getElementById("quizResultArea");
+    resArea.style.display = "block";
+    resArea.innerHTML = `
+      <div class="rep-card">
+        <img src="${BRAND_LOGO_URL}" alt="" class="rep-wm">
+        <div class="rep-inner">
+          <div class="rep-hdr">
+            <img src="${BRAND_LOGO_URL}" alt="${BRAND_NAME}" class="rep-logo">
+            <div class="rep-brand">${BRAND_NAME}</div>
+            <div class="rep-tag">LEARN • PRACTICE • ACHIEVE</div>
+            <div class="rep-doc-title">STUDENT RANK CARD</div>
+            <div class="rep-badges">
+              <span class="rep-badge">ATTEMPT #${attNoStr}</span>
+              <span class="rep-badge">COMPLETED</span>
+            </div>
+          </div>
+
+          <div class="history-tabs">${tabsHtml}</div>
+
+          <div class="rep-sec-title">STUDENT DETAILS</div>
+          <div class="profile-box">
+            <div class="profile-grid">
+              <div><strong>Name:</strong> ${r.stName}</div>
+              <div><strong>Semester:</strong> ${r.semester}</div>
+              <div><strong>Branch:</strong> ${r.stBranch || "1st Sem"}</div>
+              <div><strong>Subject:</strong> ${r.subject}</div>
+              <div><strong>Test:</strong> ${r.testTitle}</div>
+              <div><strong>Date:</strong> ${r.submittedAt || ""}</div>
+            </div>
+          </div>
+
+          <div class="rep-sec-title">EXAMINATION SCORE</div>
+          <div class="score-hero">
+            <div>
+              <div class="score-num">${ok} / ${total} (${pct}%)</div>
+              <div class="score-rem" style="color:${tier.color};">${tier.label}</div>
+              <div class="score-sub">Attempted: ${attempted}/${total} • Accuracy: ${accPct}%</div>
+            </div>
+            <svg viewBox="0 0 36 36" width="76" height="76" style="flex-shrink:0;">
+              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e2e8f0" stroke-width="3.6"/>
+              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="${tier.color}" stroke-width="3.6" stroke-dasharray="${circleDash}"/>
+              <text x="18" y="20.5" text-anchor="middle" fill="#142D59" font-size="8.5" font-weight="900">${pct}%</text>
+            </svg>
+          </div>
+
+          <div class="rep-sec-title">QUESTION SUMMARY</div>
+          <div class="stat-row-3">
+            <div class="s-card ok"><div class="lbl">CORRECT</div><div class="val">${ok}</div></div>
+            <div class="s-card bad"><div class="lbl">WRONG</div><div class="val">${bad}</div></div>
+            <div class="s-card skip"><div class="lbl">SKIPPED</div><div class="val">${skip}</div></div>
+          </div>
+
+          <div class="dist-bar">
+            <div style="width:${okPct}%;background:var(--green);"></div>
+            <div style="width:${badPct}%;background:var(--red);"></div>
+            <div style="width:${skipPct}%;background:var(--orange);"></div>
+          </div>
+
+          <button type="button" onclick="triggerReattempt()" class="btn-reattempt">Re-attempt Test</button>
+
+          <div class="rep-foot-note">
+            <strong style="color:var(--navy);">${BRAND_NAME}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="q-title">Answer Review &amp; Explanation (Correct / Wrong / Skipped)</div>
+        ${reviewListHtml}
+      </div>
+    `;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function submitQuizNow() {
+    if (submittedNow || !currentMeta || !currentBundle) return;
+    submittedNow = true;
+    clearInterval(timerRef);
+
+    let correct = 0, wrong = 0, unattempted = 0;
+    const items = currentBundle.questions.map((qObj, idx) => {
+      const chosen = Object.prototype.hasOwnProperty.call(selectedAnswers, idx) ? Number(selectedAnswers[idx]) : null;
+      let status = "unattempted";
+      if (chosen === null) unattempted++;
+      else if (chosen === qObj.ans) { correct++; status = "correct"; }
+      else { wrong++; status = "wrong"; }
+
+      return {
+        q: qObj.q,
+        yourAns: chosen !== null ? qObj.opts[chosen] : "Not Attempted",
+        correctAns: qObj.opts[qObj.ans],
+        exp: qObj.exp,
+        status
+      };
+    });
+
+    const total = currentBundle.questions.length;
+    const pct = total ? Math.round((correct / total) * 100) : 0;
+    const existing = findLocalAttempts(currentMeta.testId, activeStudentEmail);
+    const tier = getTier(pct);
+
+    const record = {
+      ...currentMeta,
+      stName: activeStudentName,
+      stEmail: activeStudentEmail,
+      stBranch: activeStudentBranch,
+      correct, wrong, unattempted, total, pct,
+      remark: tier.label,
+      attemptNo: existing.length + 1,
+      submittedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      items
+    };
+
+    const nextList = [...existing, record];
+    cacheAttemptsLocally(currentMeta.testId, activeStudentEmail, nextList);
+    activeHistoryList = nextList;
+    selectedHistoryIdx = nextList.length - 1;
+
+    try {
+      fetch(SHEET_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "submit_test_and_email",
+          testId: record.testId,
+          semester: record.semester,
+          subject: record.subject,
+          unit: record.unit,
+          testTitle: record.testTitle,
+          stName: record.stName,
+          stEmail: record.stEmail,
+          stBranch: record.stBranch,
+          correct: record.correct,
+          wrong: record.wrong,
+          unattempted: record.unattempted,
+          total: record.total,
+          pct: record.pct,
+          remark: record.remark,
+          attemptNo: record.attemptNo,
+          submittedAt: record.submittedAt,
+          items: record.items
+        })
+      });
+    } catch (err) {}
+
+    renderRankCardAndReview(activeHistoryList, selectedHistoryIdx);
+  }
+
+  function backFromQuiz() {
+    clearInterval(timerRef);
+    document.getElementById("quizView").style.display = "none";
+    document.getElementById("detailView").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("activeQuizForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    submitQuizNow();
+  });
+
+  renderSubjects(subjects);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
