@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important; padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important; background-color: #ffffff !important;
+    width: 100%; min-height: 100%; overflow-x: hidden; color: #0F294A;
+  }
+  .page-header { background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%); color: #fff; padding: 16px 14px; border-radius: 16px; margin-bottom: 12px; box-shadow: 0 5px 14px rgba(15,41,74,0.2); text-align: center; }
+  .page-header h1 { font-size: 16px; font-weight: 900; margin: 0 0 4px 0; text-transform: uppercase; }
+  .page-header p { font-size: 11px; color: #FACC15; margin: 0; font-weight: 700; }
+  .search-box { margin-bottom: 10px; width: 100%; }
+  .search-input { width: 100%; padding: 13px 15px; border: 1.5px solid #cbd5e1; border-radius: 14px; font-size: 13.5px; outline: none; background: #fff; color: #0F294A; font-weight: 700; }
+  .search-input:focus { border-color: #1E40AF; }
+  .subject-container { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+  .subject-card { width: 100%; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 11px 12px; display: flex; align-items: center; gap: 13px; cursor: pointer; box-shadow: 0 4px 10px rgba(15,41,74,0.06); }
+  .subject-card:active { transform: scale(0.98); border-color: #1E40AF; background: #eff6ff; }
+  .sub-16-9 { width: 108px; height: 60px; aspect-ratio: 16 / 9; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; color: #fff; box-shadow: 0 3px 8px rgba(15,41,74,0.16); }
+  .sub-name { font-size: 14.5px; font-weight: 900; color: #0F294A; line-height: 1.32; flex: 1; }
+  .view-box { display: none; width: 100%; }
+  .top-nav { background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%); color: #fff; padding: 14px; border-radius: 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 5px 14px rgba(15,41,74,0.2); }
+  .top-nav-title { font-size: 15px; font-weight: 900; line-height: 1.25; }
+  .top-nav-sub { font-size: 11px; color: #FACC15; font-weight: 700; margin-top: 2px; }
+  .back-btn { background: rgba(255,255,255,0.18); color: #fff; border: 1.5px solid rgba(255,255,255,0.4); padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+  .cs-box { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 18px; padding: 28px 18px; text-align: center; box-shadow: 0 5px 14px rgba(15,41,74,0.07); }
+  .cs-icon { font-size: 46px; margin-bottom: 10px; }
+  .cs-title { font-size: 19px; font-weight: 900; color: #0F294A; margin-bottom: 8px; }
+  .cs-msg { font-size: 13.5px; color: #475569; line-height: 1.6; font-weight: 600; }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+  <div id="mainView">
+    <div class="page-header">
+      <h1>📄 SBTE Bihar 3rd Sem PYQ Papers</h1>
+      <p>Previous Year Question Papers • All Subjects</p>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search 3rd semester subject..." onkeyup="filterSubjects()">
+    </div>
+    <div class="subject-container" id="listView"></div>
+  </div>
+  <div id="detailView" class="view-box">
+    <div class="top-nav">
+      <div>
+        <div class="top-nav-title" id="detTitle">Subject Name</div>
+        <div class="top-nav-sub">SBTE Bihar • PYQ Papers</div>
+      </div>
+      <button type="button" class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+<script>
+  const subjects = [
+    { id: 1, name: "Basic Surveying", icon: "🧭", bg: "linear-gradient(135deg,#059669,#065F46)" },
+    { id: 2, name: "Concrete Technology", icon: "🧱", bg: "linear-gradient(135deg,#D97706,#92400E)" },
+    { id: 3, name: "Strength of Material for Civil Engg.", icon: "🌉", bg: "linear-gradient(135deg,#2563EB,#1E40AF)" },
+    { id: 4, name: "Building Construction & Material", icon: "🏢", bg: "linear-gradient(135deg,#DC2626,#991B1B)" },
+    { id: 5, name: "Water Resource Engg.", icon: "💧", bg: "linear-gradient(135deg,#0284C7,#075985)" },
+    { id: 6, name: "Manufacturing Engineering", icon: "🏭", bg: "linear-gradient(135deg,#4F46E5,#3730A3)" },
+    { id: 7, name: "Material Science & Engineering", icon: "🔬", bg: "linear-gradient(135deg,#9333EA,#6B21A8)" },
+    { id: 8, name: "Strength of Materials for Mechanical Engg.", icon: "🔩", bg: "linear-gradient(135deg,#E11D48,#9F1239)" },
+    { id: 9, name: "Basic Thermodynamics", icon: "🔥", bg: "linear-gradient(135deg,#EA580C,#9A3412)" },
+    { id: 10, name: "Electrical Circuit and Networks", icon: "🕸️", bg: "linear-gradient(135deg,#0D9488,#115E59)" },
+    { id: 11, name: "Electrical Measurements and Instrumentation", icon: "📟", bg: "linear-gradient(135deg,#7C3AED,#5B21B6)" },
+    { id: 12, name: "DC Machines and Transformers", icon: "🔋", bg: "linear-gradient(135deg,#CA8A04,#854D0E)" },
+    { id: 13, name: "Electrical Power Generation Transmission and Distribution", icon: "🗼", bg: "linear-gradient(135deg,#16A34A,#166534)" },
+    { id: 14, name: "Python Programming", icon: "🐍", bg: "linear-gradient(135deg,#2563EB,#1D4ED8)" },
+    { id: 15, name: "Analog Electronics", icon: "📻", bg: "linear-gradient(135deg,#DB2777,#9D174D)" },
+    { id: 16, name: "Measuring Instruments and Sensors", icon: "📡", bg: "linear-gradient(135deg,#0891B2,#155E75)" },
+    { id: 17, name: "Digital Electronics", icon: "💾", bg: "linear-gradient(135deg,#4338CA,#312E81)" },
+    { id: 18, name: "Principles of Electronic Communication", icon: "📶", bg: "linear-gradient(135deg,#059669,#047857)" },
+    { id: 19, name: "Data Structures and Algorithm", icon: "🌳", bg: "linear-gradient(135deg,#7E22CE,#581C87)" },
+    { id: 20, name: "Operating System", icon: "🖥️", bg: "linear-gradient(135deg,#0369A1,#0C4A6E)" },
+    { id: 21, name: "Discrete Structures", icon: "🔢", bg: "linear-gradient(135deg,#B45309,#78350F)" },
+    { id: 22, name: "Digital Electronics & Microprocessor", icon: "🧠", bg: "linear-gradient(135deg,#BE123C,#881337)" },
+    { id: 23, name: "Automobile Maintenance Engg.", icon: "🔧", bg: "linear-gradient(135deg,#C2410C,#7C2D12)" },
+    { id: 24, name: "Automobile Transmission System", icon: "🚗", bg: "linear-gradient(135deg,#1D4ED8,#1E3A8A)" }
+  ];
+  function renderSubjects(data) {
+    const listEl = document.getElementById('listView');
+    if (!data.length) { listEl.innerHTML = '<div style="text-align:center;padding:24px;color:#64748b;font-weight:800;">No subject found.</div>'; return; }
+    listEl.innerHTML = data.map(sub => `<div class="subject-card" onclick="openSubject(${sub.id})"><div class="sub-16-9" style="background:${sub.bg}">${sub.icon}</div><div class="sub-name">${sub.name}</div></div>`).join('');
+  }
+  function filterSubjects() { renderSubjects(subjects.filter(s => s.name.toLowerCase().includes(document.getElementById('searchInput').value.toLowerCase()))); }
+  function openSubject(id) {
+    const sub = subjects.find(s => s.id === id);
+    document.getElementById('mainView').style.display = 'none';
+    document.getElementById('detTitle').innerText = sub.name;
+    document.getElementById('detailContent').innerHTML = `<div class="cs-box"><div class="cs-icon">⏳</div><div class="cs-title">Coming Soon!</div><div class="cs-msg">Previous Year Question Papers for <b>${sub.name}</b> are currently being scanned and will be uploaded soon.</div></div>`;
+    document.getElementById('detailView').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function goBack() { document.getElementById('detailView').style.display = 'none'; document.getElementById('mainView').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  renderSubjects(subjects);
+  if ("serviceWorker" in navigator) { window.addEventListener("load", function() { navigator.serviceWorker.register("./sw.js").catch(function() {}); }); }
+</script>
+</body>
+</html>
