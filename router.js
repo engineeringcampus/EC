@@ -1,5 +1,4 @@
 import {
-  renderSplashScreen,
   renderWelcomeScreen,
   renderSignInScreen,
   renderSignUpScreen
@@ -9,8 +8,6 @@ export class AppRouter {
   constructor(
     rootElement,
     {
-      splashDurationMs = 3200,
-      onSplashComplete,
       onSignIn,
       onSignUp,
       onForgotPassword,
@@ -18,11 +15,8 @@ export class AppRouter {
     } = {}
   ) {
     this.root = rootElement;
-    this.splashDurationMs = splashDurationMs;
-    this.callbacks = { onSplashComplete, onSignIn, onSignUp, onForgotPassword, onComplete };
-    this.splashTimer = null;
+    this.callbacks = { onSignIn, onSignUp, onForgotPassword, onComplete };
     this.screens = {
-      splash: document.createElement("section"),
       welcome: document.createElement("section"),
       signin: document.createElement("section"),
       signup: document.createElement("section")
@@ -33,8 +27,6 @@ export class AppRouter {
   _mountScreens() {
     this.root.innerHTML = "";
     Object.values(this.screens).forEach((el) => this.root.appendChild(el));
-
-    renderSplashScreen(this.screens.splash);
 
     renderWelcomeScreen(this.screens.welcome, {
       onContinue: () => this.navigate("signin")
@@ -67,34 +59,13 @@ export class AppRouter {
   }
 
   navigate(routeName) {
-    if (routeName !== "splash" && this.splashTimer) {
-      clearTimeout(this.splashTimer);
-      this.splashTimer = null;
-    }
+    const valid = routeName === "splash" ? "welcome" : routeName;
     Object.entries(this.screens).forEach(([key, el]) => {
-      el.classList.toggle("active", key === routeName);
+      el.classList.toggle("active", key === valid);
     });
   }
 
-  start({ skipSplash = false, initialScreen = "splash" } = {}) {
-    if (this.splashTimer) {
-      clearTimeout(this.splashTimer);
-      this.splashTimer = null;
-    }
-
-    if (skipSplash) {
-      this.navigate(initialScreen === "splash" ? "welcome" : initialScreen);
-      return;
-    }
-
-    this.navigate("splash");
-    this.splashTimer = setTimeout(() => {
-      this.splashTimer = null;
-      if (this.callbacks.onSplashComplete) {
-        this.callbacks.onSplashComplete();
-      } else if (this.screens.splash.classList.contains("active")) {
-        this.navigate("welcome");
-      }
-    }, this.splashDurationMs);
+  start({ initialScreen = "welcome" } = {}) {
+    this.navigate(initialScreen === "splash" ? "welcome" : initialScreen);
   }
 }
