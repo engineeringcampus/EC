@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+  .page-header {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #ffffff; padding: 16px 14px; border-radius: 16px; margin-bottom: 12px;
+    box-shadow: 0 5px 14px rgba(15,41,74,0.2); text-align: center;
+  }
+  .page-header h1 { font-size: 16px; font-weight: 900; margin: 0 0 4px 0; text-transform: uppercase; letter-spacing: 0.3px; }
+  .page-header p { font-size: 11px; color: #FACC15; margin: 0; font-weight: 700; }
+
+  .search-box { margin-bottom: 10px; width: 100%; }
+  .search-input {
+    width: 100%; padding: 13px 15px; border: 1.5px solid #cbd5e1; border-radius: 14px;
+    font-size: 13.5px; outline: none; background: #ffffff; color: #0F294A; font-weight: 700;
+  }
+  .search-input:focus { border-color: #1E40AF; }
+
+  .subject-container { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+  .subject-card {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px;
+    padding: 11px 12px; display: flex; align-items: center; gap: 13px; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(15,41,74,0.06); -webkit-tap-highlight-color: transparent;
+  }
+  .subject-card:active { transform: scale(0.98); border-color: #1E40AF; background: #eff6ff; }
+  .sub-16-9 {
+    width: 108px; height: 60px; aspect-ratio: 16 / 9; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 30px; color: #ffffff;
+    box-shadow: 0 3px 8px rgba(15,41,74,0.16);
+  }
+  .sub-name { font-size: 14.5px; font-weight: 900; color: #0F294A; line-height: 1.32; flex: 1; }
+
+  .view-box { display: none; width: 100%; }
+  .top-nav {
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #ffffff; padding: 14px; border-radius: 16px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 5px 14px rgba(15,41,74,0.2);
+  }
+  .top-nav-title { font-size: 15px; font-weight: 900; line-height: 1.25; }
+  .top-nav-sub { font-size: 11px; color: #FACC15; font-weight: 700; margin-top: 2px; }
+  .back-btn {
+    background: rgba(255,255,255,0.18); color: #ffffff; border: 1.5px solid rgba(255,255,255,0.4);
+    padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800;
+    cursor: pointer; flex-shrink: 0; text-decoration: none;
+  }
+
+  .pdf-list { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .pdf-row {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 15px;
+    padding: 13px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 3px 8px rgba(15,41,74,0.05);
+  }
+  .pdf-name { font-size: 13.5px; font-weight: 800; color: #0F294A; line-height: 1.35; flex: 1; }
+  .open-pdf-btn {
+    background: #16A34A; color: #ffffff; text-decoration: none; padding: 9px 14px;
+    border-radius: 20px; font-size: 12px; font-weight: 900; white-space: nowrap; flex-shrink: 0;
+  }
+  .open-pdf-btn:active { transform: scale(0.95); background: #15803D; }
+
+  .cs-box {
+    background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 18px;
+    padding: 28px 18px; text-align: center; box-shadow: 0 5px 14px rgba(15,41,74,0.07);
+  }
+  .cs-icon { font-size: 46px; margin-bottom: 10px; }
+  .cs-title { font-size: 19px; font-weight: 900; color: #0F294A; margin-bottom: 8px; }
+  .cs-msg { font-size: 13.5px; color: #475569; line-height: 1.6; font-weight: 600; }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <div id="mainView">
+    <div class="page-header">
+      <h1>📄 SBTE Bihar 1st Sem PYQ Papers</h1>
+      <p>Previous Year Question Papers • All Subjects</p>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search 1st semester subject..." onkeyup="filterSubjects()">
+    </div>
+    <div class="subject-container" id="listView"></div>
+  </div>
+
+  <div id="detailView" class="view-box">
+    <div class="top-nav">
+      <div>
+        <div class="top-nav-title" id="detTitle">Subject Name</div>
+        <div class="top-nav-sub">SBTE Bihar • PYQ Papers</div>
+      </div>
+      <button type="button" class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+
+<script>
+  const subjects = [
+    {
+      id: 1,
+      name: "Basic Engg. Mathematics",
+      icon: "📐",
+      bg: "linear-gradient(135deg,#2563EB,#1E40AF)",
+      pdfs: [
+        { title: "Basic Engg. Mathematics PYQ 2025 Odd", url: "https://drive.google.com/file/d/1_WcpVOPXjA3JyjLaj4QVsbrspkyzZvlz/view?usp=drivesdk" },
+        { title: "Basic Engg. Mathematics PYQ 2024 Odd", url: "https://drive.google.com/file/d/19Zr_2lJ4mpyR_4Rx0cGf_2DPitdHE4VS/view?usp=drivesdk" }
+      ]
+    },
+    {
+      id: 2,
+      name: "Applied Chemistry - A",
+      icon: "🧪",
+      bg: "linear-gradient(135deg,#10B981,#047857)",
+      pdfs: [
+        { title: "Applied Chemistry - A PYQ 2025 Odd", url: "https://drive.google.com/file/d/10VQvhzuSXhqhDJody1EuXenhV4ntL4Cg/view?usp=drivesdk" },
+        { title: "Applied Chemistry - A PYQ 2024 Odd", url: "https://drive.google.com/file/d/1_dj6otWxXVVrSOM_WIvXp1WXJuTpVe-D/view?usp=drivesdk" }
+      ]
+    },
+    { id: 3, name: "Applied Chemistry - B", icon: "⚗️", bg: "linear-gradient(135deg,#14B8A6,#0F766E)", pdfs: [] },
+    { id: 4, name: "Applied Physics - B", icon: "⚛️", bg: "linear-gradient(135deg,#8B5CF6,#5B21B6)", pdfs: [] },
+    { id: 5, name: "Introduction to Artificial Intelligence", icon: "🤖", bg: "linear-gradient(135deg,#EC4899,#BE185D)", pdfs: [] },
+    {
+      id: 6,
+      name: "Communication Skills (English)",
+      icon: "🗣️",
+      bg: "linear-gradient(135deg,#F59E0B,#B45309)",
+      pdfs: [
+        { title: "Communication Skills PYQ 2025 Odd", url: "https://drive.google.com/file/d/1qzS0T3mTFBc0p_dOM08zQT_FtSuZSO8e/view?usp=drivesdk" },
+        { title: "Communication Skills PYQ 2024 Odd", url: "https://drive.google.com/file/d/1PvcJNCJALhmXOMpqr3J4dF7pP1eNvTUT/view?usp=drivesdk" }
+      ]
+    },
+    {
+      id: 7,
+      name: "Fundamentals of Mechanical Engg.",
+      icon: "⚙️",
+      bg: "linear-gradient(135deg,#EF4444,#B91C1C)",
+      pdfs: [
+        { title: "Fundamental of Mechanical Engg. PYQ 2025 Odd", url: "https://drive.google.com/file/d/10MYw9Kcr9RruNjamr5F2FVOE8aWwTXwZ/view?usp=drivesdk" },
+        { title: "Fundamental of Mechanical Engg. PYQ 2024 Odd", url: "https://drive.google.com/file/d/1Whrj7rwMZCVOwIPvT-6rsEgXjSvde-24/view?usp=drivesdk" }
+      ]
+    },
+    { id: 8, name: "Engineering Drawing", icon: "📏", bg: "linear-gradient(135deg,#0EA5E9,#0369A1)", pdfs: [] },
+    { id: 9, name: "Basic Electrical Engg.", icon: "⚡", bg: "linear-gradient(135deg,#EAB308,#A16207)", pdfs: [] },
+    { id: 10, name: "Engg. Mechanics", icon: "🏗️", bg: "linear-gradient(135deg,#F97316,#C2410C)", pdfs: [] },
+    { id: 11, name: "Fundamentals of Electrical and Electronic Engg.", icon: "🔌", bg: "linear-gradient(135deg,#6366F1,#4338CA)", pdfs: [] }
+  ];
+
+  function renderSubjects(data) {
+    const listEl = document.getElementById('listView');
+    if (!data.length) {
+      listEl.innerHTML = '<div style="text-align:center;padding:24px;color:#64748b;font-weight:800;">No subject found.</div>';
+      return;
+    }
+    listEl.innerHTML = data.map(sub => `
+      <div class="subject-card" onclick="openSubject(${sub.id})">
+        <div class="sub-16-9" style="background:${sub.bg}">${sub.icon}</div>
+        <div class="sub-name">${sub.name}</div>
+      </div>`).join('');
+  }
+
+  function filterSubjects() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    renderSubjects(subjects.filter(s => s.name.toLowerCase().includes(q)));
+  }
+
+  function openSubject(id) {
+    const sub = subjects.find(s => s.id === id);
+    if (!sub) return;
+    document.getElementById('mainView').style.display = 'none';
+    document.getElementById('detTitle').innerText = sub.name;
+
+    let html = '';
+    if (sub.pdfs && sub.pdfs.length > 0) {
+      html = '<div class="pdf-list">' + sub.pdfs.map(p => `
+        <div class="pdf-row">
+          <div class="pdf-name">📄 ${p.title}</div>
+          <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="open-pdf-btn">Open PDF ↗</a>
+        </div>`).join('') + '</div>';
+    } else {
+      html = `
+        <div class="cs-box">
+          <div class="cs-icon">⏳</div>
+          <div class="cs-title">Coming Soon!</div>
+          <div class="cs-msg">Previous Year Question Papers for <b>${sub.name}</b> are currently being scanned and will be uploaded soon.</div>
+        </div>`;
+    }
+
+    document.getElementById('detailContent').innerHTML = html;
+    document.getElementById('detailView').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goBack() {
+    document.getElementById('detailView').style.display = 'none';
+    document.getElementById('mainView').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  renderSubjects(subjects);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
