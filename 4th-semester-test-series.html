@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#ffffff">
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0 !important;
+    padding: 8px 10px 28px 10px !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    color: #0F294A;
+  }
+  .page-header { background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%); color: #fff; padding: 18px 14px; border-radius: 16px; margin-bottom: 12px; box-shadow: 0 5px 14px rgba(15,41,74,0.2); text-align: center; border-bottom: 3px solid #EA580C; }
+  .page-header h1 { font-size: 16.5px; font-weight: 900; margin: 0 0 4px 0; text-transform: uppercase; }
+  .page-header p { font-size: 11px; color: #FACC15; margin: 0; font-weight: 700; }
+  .search-box { margin-bottom: 10px; width: 100%; }
+  .search-input { width: 100%; padding: 13px 15px; border: 1.5px solid #cbd5e1; border-radius: 14px; font-size: 13.5px; outline: none; background: #fff; color: #0F294A; font-weight: 800; }
+  .search-input:focus { border-color: #1E40AF; }
+  .sem-filter-bar { display: flex; align-items: center; gap: 7px; overflow-x: auto; white-space: nowrap; padding: 2px 0 10px 0; margin-bottom: 6px; scrollbar-width: none; }
+  .sem-filter-bar::-webkit-scrollbar { display: none; }
+  .sem-pill { background: #fff; color: #334155; border: 1.5px solid #cbd5e1; padding: 8px 14px; border-radius: 12px; font-size: 12px; font-weight: 800; text-decoration: none; flex-shrink: 0; }
+  .sem-pill.active { background: #1E40AF; color: #fff; border-color: #1E40AF; }
+  .subject-container { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+  .subject-card { width: 100%; background: #fff; border: 1.5px solid #93C5FD; border-radius: 16px; padding: 12px; display: flex; align-items: center; gap: 13px; cursor: pointer; box-shadow: 0 4px 10px rgba(15,41,74,0.06); -webkit-tap-highlight-color: transparent; }
+  .subject-card:active { transform: scale(0.98); border-color: #1E40AF; background: #eff6ff; }
+  .sub-16-9 { width: 114px; height: 64px; aspect-ratio: 16 / 9; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 32px; color: #fff; box-shadow: 0 3px 8px rgba(15,41,74,0.16); }
+  .sub-name { font-size: 15px; font-weight: 900; color: #0F294A; line-height: 1.32; flex: 1; }
+  .view-box { display: none; width: 100%; }
+  .top-nav { background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%); color: #fff; padding: 14px; border-radius: 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 3px solid #EA580C; }
+  .top-nav-title { font-size: 15px; font-weight: 900; line-height: 1.25; }
+  .top-nav-sub { font-size: 11px; color: #FACC15; font-weight: 700; margin-top: 2px; }
+  .back-btn { background: #ffffff; color: #0F294A; border: 1.5px solid #cbd5e1; padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+  .sec-head { font-size: 12px; font-weight: 900; text-transform: uppercase; color: #0F294A; letter-spacing: 0.4px; margin: 10px 2px 8px 2px; }
+  .test-card { width: 100%; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 15px; padding: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 13px; text-decoration: none; color: #0F294A; cursor: pointer; box-shadow: 0 3px 8px rgba(15,41,74,0.05); }
+  .test-card:active { transform: scale(0.98); background: #eff6ff; border-color: #1E40AF; }
+  .test-16-9 { width: 104px; height: 58px; aspect-ratio: 16 / 9; border-radius: 11px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font-size: 24px; }
+  .test-tag { font-size: 9px; font-weight: 900; background: rgba(0,0,0,0.28); color: #FACC15; padding: 1px 6px; border-radius: 5px; margin-top: 2px; }
+  .test-title { font-size: 14px; font-weight: 800; color: #0F294A; line-height: 1.35; flex: 1; }
+  .cs-screen { background: #fff; border: 1.5px solid #93C5FD; border-radius: 18px; padding: 28px 18px; text-align: center; box-shadow: 0 5px 14px rgba(15,41,74,0.07); }
+  .cs-yt-btn { display: inline-block; width: 100%; background: #dc2626; color: #fff; text-decoration: none; padding: 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800; margin-top: 14px; }
+</style>
+</head>
+<body style="background: #ffffff !important; background-color: #ffffff !important;">
+
+  <div id="mainView">
+    <div class="page-header">
+      <h1>📝 SBTE Bihar 4th Sem Test Series</h1>
+      <p>Unit-Wise Practice • Full Mock Quiz • 4th Semester</p>
+    </div>
+    <div class="search-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search 4th semester subject..." onkeyup="filterSubjects()">
+    </div>
+    <div class="sem-filter-bar">
+      <a href="./test-series.html" class="sem-pill">All</a>
+      <a href="./1st-semester-test-series.html" class="sem-pill">1st Sem</a>
+      <a href="./2nd-semester-test-series.html" class="sem-pill">2nd Sem</a>
+      <a href="./3rd-semester-test-series.html" class="sem-pill">3rd Sem</a>
+      <a href="./4th-semester-test-series.html" class="sem-pill active">4th Sem</a>
+      <a href="./5th-semester-test-series.html" class="sem-pill">5th Sem</a>
+      <a href="./6th-semester-test-series.html" class="sem-pill">6th Sem</a>
+    </div>
+    <div class="subject-container" id="listView"></div>
+  </div>
+
+  <div id="detailView" class="view-box">
+    <div class="top-nav">
+      <div>
+        <div class="top-nav-title" id="detTitle">Subject Name</div>
+        <div class="top-nav-sub">4th Semester • Online Test Series</div>
+      </div>
+      <button type="button" class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+
+  <div id="csView" class="view-box">
+    <div class="top-nav">
+      <div>
+        <div class="top-nav-title" id="csHeaderTitle">Practice Test</div>
+        <div class="top-nav-sub">SBTE Bihar • Test Series</div>
+      </div>
+      <button type="button" class="back-btn" onclick="backFromCS()">← Back</button>
+    </div>
+    <div class="cs-screen">
+      <div style="font-size:44px; margin-bottom:8px;">⏳</div>
+      <div style="font-size:18px; font-weight:900; color:#0F294A; margin-bottom:8px;">Coming Soon!</div>
+      <div style="font-size:13px; color:#475569; line-height:1.6; font-weight:600;">
+        Online Mock Test for <b id="csTestName" style="color:#0F294A;">this unit</b> is currently being prepared and will be live soon.<br><br>
+        Comment on our <b>YouTube Channel</b> for the test you need first!
+      </div>
+      <a href="https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM" target="_blank" rel="noopener noreferrer" class="cs-yt-btn">▶️ Visit YouTube Channel</a>
+    </div>
+  </div>
+
+<script>
+  const subjects = [
+    { id: 1, name: "Advance Surveying", icon: "🗺️", bg: "linear-gradient(135deg,#047857,#065F46)" },
+    { id: 2, name: "Theory of Structure", icon: "🏛️", bg: "linear-gradient(135deg,#1D4ED8,#1E3A8A)" },
+    { id: 3, name: "Building Planning and Drawing with Auto CAD", icon: "📐", bg: "linear-gradient(135deg,#0891B2,#164E63)" },
+    { id: 4, name: "Soil Mechanics & Foundation", icon: "⛰️", bg: "linear-gradient(135deg,#B45309,#78350F)" },
+    { id: 5, name: "Transportation Engg.", icon: "🛣️", bg: "linear-gradient(135deg,#4F46E5,#312E81)" },
+    { id: 6, name: "Python Programming", icon: "🐍", bg: "linear-gradient(135deg,#2563EB,#1D4ED8)" },
+    { id: 7, name: "Automobile Engine", icon: "🏎️", bg: "linear-gradient(135deg,#DC2626,#7F1D1D)" },
+    { id: 8, name: "Fluid Mechanics & Hydraulic Machinery", icon: "🌊", bg: "linear-gradient(135deg,#0284C7,#0369A1)" },
+    { id: 9, name: "Automobile Control System", icon: "🎛️", bg: "linear-gradient(135deg,#9333EA,#581C87)" },
+    { id: 10, name: "Theory of Machines", icon: "⚙️", bg: "linear-gradient(135deg,#EA580C,#7C2D12)" },
+    { id: 11, name: "Auto-component Manufacturing Process", icon: "🛠️", bg: "linear-gradient(135deg,#D97706,#92400E)" },
+    { id: 12, name: "Java Programming", icon: "☕", bg: "linear-gradient(135deg,#E11D48,#881337)" },
+    { id: 13, name: "Theory of Computation", icon: "🧮", bg: "linear-gradient(135deg,#7C3AED,#4C1D95)" },
+    { id: 14, name: "Database Management System", icon: "🗄️", bg: "linear-gradient(135deg,#059669,#022C22)" },
+    { id: 15, name: "Computer Organization and Architecture", icon: "🖥️", bg: "linear-gradient(135deg,#0369A1,#082F49)" },
+    { id: 16, name: "Computer Troubleshooting and Maintenance", icon: "🧰", bg: "linear-gradient(135deg,#C2410C,#7C2D12)" },
+    { id: 17, name: "Power Electronics", icon: "⚡", bg: "linear-gradient(135deg,#CA8A04,#713F12)" },
+    { id: 18, name: "Microprocessor and Microcontrollers", icon: "🧠", bg: "linear-gradient(135deg,#BE123C,#881337)" },
+    { id: 19, name: "A C Machines", icon: "🔌", bg: "linear-gradient(135deg,#16A34A,#14532D)" },
+    { id: 20, name: "Control System and PLC", icon: "🤖", bg: "linear-gradient(135deg,#4338CA,#1E1B4B)" },
+    { id: 21, name: "Linear Integrated Circuit", icon: "📟", bg: "linear-gradient(135deg,#DB2777,#831843)" },
+    { id: 22, name: "Microcontroller and its Applications", icon: "💾", bg: "linear-gradient(135deg,#6D28D9,#4C1D95)" },
+    { id: 23, name: "Digital Communication", icon: "📡", bg: "linear-gradient(135deg,#0F766E,#134E4A)" },
+    { id: 24, name: "Engineering Metrology and Instrumentation", icon: "📏", bg: "linear-gradient(135deg,#2563EB,#172554)" },
+    { id: 25, name: "Applied Thermodynamics and HVAC", icon: "❄️", bg: "linear-gradient(135deg,#0284C7,#0C4A6E)" },
+    { id: 26, name: "Advance Manufacturing Engineering and Cost Estimation", icon: "🏭", bg: "linear-gradient(135deg,#A21CAF,#701A75)" }
+  ];
+
+  function renderSubjects(data) {
+    const listEl = document.getElementById('listView');
+    if (!data.length) { listEl.innerHTML = '<div style="text-align:center;padding:24px;color:#64748b;font-weight:800;">No subject found.</div>'; return; }
+    listEl.innerHTML = data.map(sub => `
+      <div class="subject-card" onclick="openSubject(${sub.id})">
+        <div class="sub-16-9" style="background:${sub.bg}">${sub.icon}</div>
+        <div class="sub-name">${sub.name}</div>
+      </div>`).join('');
+  }
+  function filterSubjects() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    renderSubjects(subjects.filter(s => s.name.toLowerCase().includes(q)));
+  }
+  function openSubject(id) {
+    const sub = subjects.find(s => s.id === id);
+    document.getElementById('mainView').style.display = 'none';
+    document.getElementById('detTitle').innerText = sub.name;
+    const units = ["Unit - 1.0", "Unit - 2.0", "Unit - 3.0", "Unit - 4.0", "Unit - 5.0"];
+    const bgs = ["linear-gradient(135deg,#1E3A8A,#3B82F6)","linear-gradient(135deg,#0F766E,#14B8A6)","linear-gradient(135deg,#B45309,#F59E0B)","linear-gradient(135deg,#5B21B6,#8B5CF6)","linear-gradient(135deg,#BE123C,#F43F5E)"];
+    let html = `<div class="sec-head">🏆 All Units Test Series</div>
+      <div class="test-card" onclick="openCS('${sub.name} All Units Test Series')">
+        <div class="test-16-9" style="background:${sub.bg}">🏆<div class="test-tag">MOCK</div></div>
+        <div class="test-title">${sub.name} All Units Test Series</div>
+      </div>
+      <div class="sec-head">📖 Unit-Wise Test Series</div>`;
+    units.forEach((u, i) => {
+      html += `<div class="test-card" onclick="openCS('${u}')">
+        <div class="test-16-9" style="background:${bgs[i % bgs.length]}">📝<div class="test-tag">TEST</div></div>
+        <div class="test-title">${u}</div>
+      </div>`;
+    });
+    document.getElementById('detailContent').innerHTML = html;
+    document.getElementById('detailView').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function goBack() { document.getElementById('detailView').style.display = 'none'; document.getElementById('mainView').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function openCS(t) { document.getElementById('detailView').style.display = 'none'; document.getElementById('csHeaderTitle').innerText = t; document.getElementById('csTestName').innerText = t; document.getElementById('csView').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function backFromCS() { document.getElementById('csView').style.display = 'none'; document.getElementById('detailView').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  renderSubjects(subjects);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    });
+  }
+</script>
+</body>
+</html>
