@@ -17,6 +17,14 @@
   margin: 0;
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent !important;
+  outline: none !important;
+}
+
+a:focus,
+button:focus,
+div:focus {
+  outline: none !important;
 }
 
 .ec-gate-viewport {
@@ -90,15 +98,16 @@
 
 .ec-btn-compact {
   width: auto;
-  min-width: 138px;
-  padding: 0 18px;
-  height: 44px;
-  font-size: 14.5px;
+  min-width: 112px;
+  padding: 0 14px;
+  height: 42px;
+  font-size: 14px;
+  gap: 7px;
 }
 
 .ec-btn-arrow-circle {
-  width: 26px;
-  height: 26px;
+  width: 25px;
+  height: 25px;
   border-radius: 50%;
   background: var(--yellow);
   color: var(--navy);
@@ -214,15 +223,31 @@
 .welcome-bottom {
   flex: 1;
   background: var(--white);
-  padding: 18px 20px 20px 20px;
+  padding: 18px 18px 20px 18px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+}
+
+.welcome-copy-row {
+  display: flex;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
 }
 
+.welcome-copy-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.welcome-side-btn-wrap {
+  flex-shrink: 0;
+  align-self: flex-end;
+}
+
 .welcome-heading {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 900;
   font-style: italic;
   background: linear-gradient(90deg, var(--navy) 0%, var(--royal) 65%, var(--teal) 100%);
@@ -238,13 +263,6 @@
   font-weight: 400;
   color: var(--text-muted);
   line-height: 1.5;
-}
-
-.welcome-action-right {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  padding-top: 4px;
 }
 
 /* SCREEN 2 & 3: SIGN IN & SIGN UP */
