@@ -14,7 +14,12 @@
     var isStandalone =
       (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
       window.navigator.standalone === true;
-    if (isStandalone) {
+    var hasCachedSession = false;
+    try {
+      hasCachedSession = localStorage.getItem("ec_auth_session_active") === "1";
+    } catch (e) {}
+
+    if (isStandalone && !hasCachedSession) {
       document.documentElement.classList.add("ec-pwa-booting");
     }
   })();
@@ -37,7 +42,7 @@
     overflow-x: hidden;
   }
 
-  /* 1. App Top Header Bar (Kept Intact) */
+  /* 1. App Top Header Bar */
   .app-header {
     background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
     color: #ffffff;
