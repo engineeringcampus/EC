@@ -14,12 +14,7 @@
     var isStandalone =
       (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
       window.navigator.standalone === true;
-    var hasCachedSession = false;
-    try {
-      hasCachedSession = localStorage.getItem("ec_auth_session_active") === "1";
-    } catch (e) {}
-
-    if (isStandalone && !hasCachedSession) {
+    if (isStandalone) {
       document.documentElement.classList.add("ec-pwa-booting");
     }
   })();
@@ -37,11 +32,12 @@
     background: #ffffff !important;
     background-color: #ffffff !important;
     width: 100%;
+    max-width: 100%;
     min-height: 100%;
     overflow-x: hidden;
   }
 
-  /* 1. App Top Header Bar */
+  /* 1. App Top Header Bar (Kept Intact) */
   .app-header {
     background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
     color: #ffffff;
@@ -51,10 +47,6 @@
     text-align: left;
     box-shadow: 0 6px 14px rgba(15, 41, 74, 0.2);
     border-bottom: 2.5px solid rgba(250, 204, 21, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
   }
   .app-title { font-size: 18px; font-weight: 800; margin: 0 0 8px 0; color: #ffffff; letter-spacing: 0.2px; }
   .founder-badge {
@@ -67,46 +59,6 @@
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.2px;
-  }
-  .header-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-  .header-signin-btn {
-    background: #FACC15;
-    color: #0F294A;
-    border: none;
-    border-radius: 12px;
-    padding: 7px 12px;
-    font-size: 12px;
-    font-weight: 800;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .header-user-pill {
-    display: none;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(250, 204, 21, 0.5);
-    color: #ffffff;
-    border-radius: 12px;
-    padding: 5px 10px;
-    font-size: 11.5px;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-  .header-signout-btn {
-    display: none;
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    color: #E2E8F0;
-    border-radius: 10px;
-    padding: 3px 8px;
-    font-size: 10px;
-    font-weight: 700;
-    cursor: pointer;
   }
 
   /* 2. Scrolling Notice Ticker */
@@ -291,15 +243,8 @@
 
   <!-- 1. App Style Header -->
   <div class="app-header">
-    <div>
-      <div class="app-title" id="mainGreetingTitle">Welcome to Engineering Campus 👋</div>
-      <div class="founder-badge">By - Rishu Raj</div>
-    </div>
-    <div class="header-right">
-      <button type="button" class="header-signin-btn" id="chromeSignInBtn" onclick="window.openChromeSignIn && window.openChromeSignIn()">Sign in</button>
-      <div class="header-user-pill" id="headerUserPill"></div>
-      <button type="button" class="header-signout-btn" id="headerSignOutBtn" onclick="window.signOutStudent && window.signOutStudent()">Sign out</button>
-    </div>
+    <div class="app-title">Welcome to Engineering Campus 👋</div>
+    <div class="founder-badge">By - Rishu Raj</div>
   </div>
 
   <!-- 2. Latest Update Ticker -->
