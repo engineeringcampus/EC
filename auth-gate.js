@@ -113,7 +113,7 @@ function ensureRouter(initialScreen = "splash", skipSplash = false) {
 
   if (!router) {
     router = new AppRouter(mount, {
-      splashDurationMs: 3200,
+      splashDurationMs: 5200,
       onSplashComplete: () => {
         splashRunning = false;
         splashCompleted = true;
@@ -223,24 +223,34 @@ function buildTopStripAndMenu() {
   panel.className = "ec-menu-panel";
   panel.innerHTML = `
     <div>
-      <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid #e2e8f0;">
-        <img src="${LOGO_ASSET_PATH}" alt="Logo" style="width:64px;height:64px;object-fit:contain;border-radius:50%;">
-        <button type="button" id="ecMenuCloseBtn" style="background:#f1f5f9;border:none;border-radius:8px;width:30px;height:30px;font-weight:900;color:#0F294A;cursor:pointer;">✕</button>
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;padding-bottom:14px;margin-bottom:12px;border-bottom:1.5px solid #e2e8f0;">
+        <img src="${LOGO_ASSET_PATH}" alt="Logo" style="width:108px;height:108px;object-fit:contain;border-radius:50%;">
+        <button type="button" id="ecMenuCloseBtn" style="position:absolute;top:0;right:0;background:#eff6ff;border:none;border-radius:10px;width:34px;height:34px;font-size:16px;font-weight:900;color:#0F294A;cursor:pointer;">✕</button>
       </div>
+
       <button type="button" class="ec-menu-btn-row" data-act="home">🏠 <span>Home</span></button>
       <button type="button" class="ec-menu-btn-row" data-act="courses">🎓 <span>My Courses</span></button>
       <button type="button" class="ec-menu-btn-row" data-act="profile">👤 <span>My Profile</span></button>
-      <button type="button" class="ec-menu-btn-row" data-act="password">🔑 <span>Change Password</span></button>
-      <button type="button" class="ec-menu-btn-row" data-act="logout" style="color:#DC2626;">🚪 <span>Logout</span></button>
+      <button type="button" class="ec-menu-btn-row" data-act="password">🔒 <span>Change Password</span></button>
+
+      <button type="button" data-act="logout" style="width:100%;margin-top:12px;background:linear-gradient(90deg,#DC2626,#EF4444);color:#FFFFFF;border:none;border-radius:14px;padding:13px 16px;font-size:18px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 14px rgba(220,38,38,0.28);">
+        <span>↪|</span>
+        <span>Logout</span>
+      </button>
     </div>
-    <div style="border-top:1px solid #e2e8f0;padding-top:12px;">
-      <div style="font-size:14px;font-weight:900;color:#0F294A;margin-bottom:10px;">Connect with us</div>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="width:42px;height:42px;border-radius:50%;background:#25D366;display:inline-flex;align-items:center;justify-content:center;">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-1.8-.1-.4-.1-1-.3-1.8-.7-3.2-1.4-5.2-4.6-5.4-4.8-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.4.4-.5.5-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.1.5.2.6.4.1.2.1.9-.1 1.5z"/></svg>
+
+    <div style="border-top:1.5px solid #cbd5e1;padding-top:14px;margin-top:12px;text-align:center;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;">
+        <span style="height:2px;flex:1;background:#0F294A;"></span>
+        <span style="background:#082B66;color:#FFFFFF;font-size:14px;font-weight:900;padding:6px 16px;border-radius:999px;">Connect with us</span>
+        <span style="height:2px;flex:1;background:#0F294A;"></span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
+        <a href="${WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" style="width:50px;height:50px;border-radius:50%;background:#25D366;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(37,211,102,0.3);">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.3c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.2-1.8-.1-.4-.1-1-.3-1.8-.7-3.2-1.4-5.2-4.6-5.4-4.8-.2-.2-1.3-1.7-1.3-3.2 0-1.5.8-2.3 1.1-2.6.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.4.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.4.4-.5.5-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.8 2.1 1 .3.1.5.2.6.4.1.2.1.9-.1 1.5z"/></svg>
         </a>
-        <a href="${YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style="width:42px;height:42px;border-radius:50%;background:#FF0000;display:inline-flex;align-items:center;justify-content:center;">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5A3 3 0 0 0 2.4 7.2 31.3 31.3 0 0 0 2 12a31.3 31.3 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 22 12a31.3 31.3 0 0 0-.4-4.8zM10 15.2V8.8l5.8 3.2-5.8 3.2z"/></svg>
+        <a href="${YOUTUBE_URL}" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style="width:50px;height:50px;border-radius:50%;background:#FF0000;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(255,0,0,0.3);">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5A3 3 0 0 0 2.4 7.2 31.3 31.3 0 0 0 2 12a31.3 31.3 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 22 12a31.3 31.3 0 0 0-.4-4.8zM10 15.2V8.8l5.8 3.2-5.8 3.2z"/></svg>
         </a>
       </div>
     </div>
@@ -278,7 +288,7 @@ function buildTopStripAndMenu() {
     ensureRouter("signin", true);
   });
 
-  panel.querySelectorAll(".ec-menu-btn-row").forEach((btn) => {
+  panel.querySelectorAll("[data-act]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const act = btn.getAttribute("data-act");
       closeMenu();
