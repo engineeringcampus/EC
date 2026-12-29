@@ -49,7 +49,7 @@
     color: #ffffff;
     text-decoration: none;
     padding: 8px 14px;
-    border-radius: 14px;
+    border-radius: 999px;
     font-size: 12px;
     font-weight: 800;
     white-space: nowrap;
@@ -98,27 +98,31 @@
   .sc-6 { background: linear-gradient(145deg, #2DD4BF 0%, #0F766E 100%); }
 
   .pill-box {
-    display: inline-block;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: fit-content;
+    max-width: 100%;
     background: rgba(255, 255, 255, 0.24);
     border: 1.5px solid rgba(255, 255, 255, 0.55);
-    border-radius: 16px;
-    padding: 7px 12px;
-    max-width: 100%;
+    border-radius: 999px;
+    padding: 8px 14px;
   }
   .pill-top {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.3px;
     line-height: 1.15;
   }
   .pill-sub {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
     opacity: 0.96;
     margin-top: 2px;
     text-transform: uppercase;
     letter-spacing: 0.3px;
+    line-height: 1.1;
   }
 
   .num-circle {
