@@ -205,14 +205,10 @@
     border: 1.5px solid #cbd5e1;
     border-radius: 18px;
     overflow: hidden;
-    text-decoration: none;
     display: block;
     box-shadow: 0 6px 16px rgba(15, 41, 74, 0.1);
-    transition: transform 0.15s ease;
     -webkit-tap-highlight-color: transparent;
-    cursor: pointer;
   }
-  .poster-card:active { transform: scale(0.98); }
 
   .poster-media {
     width: 100%;
@@ -224,6 +220,7 @@
     justify-content: center;
     color: #ffffff;
     overflow: hidden;
+    cursor: pointer;
   }
   .poster-media img.poster-img { width: 100%; height: 100%; object-fit: fill; display: block; }
   .pm-1 { background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); }
@@ -268,14 +265,10 @@
   }
 
   .poster-footer {
-    position: relative;
-    z-index: 5;
     padding: 0 14px 14px 14px;
     background: #ffffff;
   }
   .view-course-btn {
-    position: relative;
-    z-index: 6;
     width: 100%;
     padding: 13px 16px;
     border-radius: 12px;
@@ -288,8 +281,10 @@
     justify-content: center;
     letter-spacing: 0.4px;
     cursor: pointer;
+    text-decoration: none;
     box-shadow: 0 4px 10px rgba(15, 41, 74, 0.16);
   }
+  .view-course-btn:active { transform: scale(0.98); }
   .enroll-course-btn { background: linear-gradient(135deg, #EA580C, #C2410C) !important; }
   .vc-1 { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
   .vc-2 { background: linear-gradient(135deg, #0D9488, #0F766E); }
@@ -679,6 +674,29 @@
     return `${branchKey}__${index}__${item.sem || "sem"}`;
   }
 
+  function onPosterAreaClick(branchKey, index, safeTitle) {
+    const data = branchConfigs[branchKey];
+    const item = data?.semesters?.[index] || defaultBranchConfigs[branchKey]?.semesters?.[index];
+    if (!item) return;
+
+    const courseId = getSemesterCourseId(branchKey, index, item);
+    const enrollRec = activeEnrollmentMap.get(courseId);
+    const effectiveValidUntil = enrollRec?.validUntil ?? item.validUntil ?? "2027-05-31";
+    const isEnrolled = !!enrollRec && !isValidityExpired(effectiveValidUntil);
+    const needsEnroll = (item.requireEnroll !== false) && !isEnrolled;
+
+    if (needsEnroll) {
+      handleEnrollClick(null, branchKey, index, safeTitle);
+      return;
+    }
+
+    if (item.link) {
+      window.location.href = item.link;
+    } else {
+      showCS(item.icon || "⏳", safeTitle);
+    }
+  }
+
   function openSemesters(branchKey) {
     const data = branchConfigs[branchKey];
     if (!data || data.deleted === true) return;
@@ -718,40 +736,36 @@
       const validLabelText = formatValidUntilLabel(effectiveValidUntil, enrollRec?.validUntilLabel || item.validUntilLabel);
 
       const editSemBtn = isAdminActive
-        ? `<div class="b-card-adm-btns" onclick="event.preventDefault(); event.stopPropagation();">
+        ? `<div class="b-card-adm-btns">
              <button type="button" class="ec-inline-btn ec-inline-edit" onclick="editSemesterInline('${branchKey}', ${index})">Edit</button>
              <button type="button" class="ec-inline-btn ec-inline-del" onclick="deleteSemesterInline('${branchKey}', ${index})">Del</button>
            </div>`
         : "";
 
-      const footerBtnHtml = needsEnroll
-        ? `<button type="button" class="view-course-btn vc-${idx} enroll-course-btn" onmousedown="event.stopPropagation();" ontouchstart="event.stopPropagation();" onclick="handleEnrollClick(event, '${branchKey}', ${index}, '${safeTitle}', this)">Enroll Now</button>`
-        : `<div class="view-course-btn vc-${idx}">View Courses</div>`;
-
       const validBadgeHtml = isEnrolled
         ? `<div class="valid-until-label">Valid until ${validLabelText}</div>`
         : "";
 
-      const cardClickAttr = needsEnroll
-        ? `onclick="handleEnrollClick(event, '${branchKey}', ${index}, '${safeTitle}')"`
+      const footerBtnHtml = needsEnroll
+        ? `<button type="button" class="view-course-btn vc-${idx} enroll-course-btn" onclick="handleEnrollClick(event, '${branchKey}', ${index}, '${safeTitle}', this)">Enroll Now</button>`
         : (item.link
-            ? `href="${item.link}"`
-            : `onclick="showCS('${item.icon || "⏳"}', '${safeTitle}')"`);
+            ? `<a href="${item.link}" class="view-course-btn vc-${idx}">View Courses</a>`
+            : `<button type="button" class="view-course-btn vc-${idx}" onclick="showCS('${item.icon || "⏳"}', '${safeTitle}')">View Courses</button>`);
 
       cardsHtml += `
-        <a ${cardClickAttr} class="poster-card">
-          <div class="poster-media pm-${idx}">
+        <div class="poster-card">
+          <div class="poster-media pm-${idx}" onclick="onPosterAreaClick('${branchKey}', ${index}, '${safeTitle}')">
             ${mediaContent}
           </div>
           <div class="poster-white-body">
-            <div class="poster-course-title">${displayTitle}</div>
+            <div class="poster-course-title" onclick="onPosterAreaClick('${branchKey}', ${index}, '${safeTitle}')">${displayTitle}</div>
             ${editSemBtn}
           </div>
           ${validBadgeHtml}
           <div class="poster-footer">
             ${footerBtnHtml}
           </div>
-        </a>
+        </div>
       `;
     });
 
@@ -765,7 +779,7 @@
       event.stopPropagation();
     }
     const branchCfg = branchConfigs[branchKey];
-    const item = branchCfg?.semesters?.[index];
+    const item = branchCfg?.semesters?.[index] || defaultBranchConfigs[branchKey]?.semesters?.[index];
     if (!item) return;
 
     if (btnEl) {
