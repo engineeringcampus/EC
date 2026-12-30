@@ -538,7 +538,7 @@
     title: "SBTE Bihar Diploma Courses",
     sub: "Complete Study Kit • Notes, PYQ, VVI & Mock Tests"
   };
-  let activeEnrollmentMap = new Map(); // courseId -> enrollment object
+  let activeEnrollmentMap = new Map();
   let currentBranchKey = null;
   let isAdminActive = false;
 
@@ -563,9 +563,7 @@
   }
 
   function formatValidUntilLabel(validUntilStr, customLabel) {
-    if (customLabel && String(customLabel).trim()) {
-      return String(customLabel).trim();
-    }
+    if (customLabel && String(customLabel).trim()) return String(customLabel).trim();
     if (!validUntilStr) return "31 May 2027";
     const dt = new Date(`${String(validUntilStr).trim()}T00:00:00`);
     if (Number.isNaN(dt.getTime())) return String(validUntilStr).trim();
@@ -774,15 +772,18 @@
       link: item.link || "",
       img: item.img || "",
       icon: item.icon || "📘",
+      sem: item.sem || "",
       validUntil,
       validUntilLabel,
       enrolledAt: new Date().toISOString()
     };
 
-    const ok = await window.ecEnrollCourse?.(record);
-    if (ok !== false) {
-      activeEnrollmentMap.set(courseId, record);
-      openSemesters(branchKey);
+    if (typeof window.ecEnrollCourse === "function") {
+      const ok = await window.ecEnrollCourse(record);
+      if (ok) {
+        activeEnrollmentMap.set(courseId, record);
+        openSemesters(branchKey);
+      }
     }
   }
 
