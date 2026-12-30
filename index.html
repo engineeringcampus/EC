@@ -54,76 +54,68 @@
     overflow-x: hidden;
   }
 
-  /* Menu Row: Menu + "Hello, UserName" (max 12 chars) + Notification & Download Icons */
+  /* Lower Menu Row: Menu + "Hello, UserName" (max 12 chars) + Right-Aligned Boxless Icons */
   .menu-greeting-row {
     display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: 8px;
     padding: 4px 2px 10px 2px;
+    width: 100%;
   }
   .menu-trigger-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
+    border: none;
+    background: transparent;
     color: #0F294A;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 800;
+    padding: 2px 4px;
     cursor: pointer;
     flex-shrink: 0;
   }
-  .menu-trigger-btn:active {
-    transform: scale(0.95);
-    background: #f8fafc;
-  }
   .menu-user-hello {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     color: #0F294A;
     line-height: 1.2;
     letter-spacing: -0.1px;
     white-space: nowrap;
   }
-  .menu-action-icons {
+  .menu-right-icons {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    margin-left: 2px;
+    gap: 10px;
+    margin-left: auto;
     flex-shrink: 0;
   }
-  .mini-icon-btn {
+  .plain-icon-link {
     position: relative;
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 2px;
+    margin: 0;
     text-decoration: none;
     cursor: pointer;
-    padding: 0;
     flex-shrink: 0;
-    box-shadow: 0 2px 5px rgba(15, 41, 74, 0.06);
   }
-  .mini-icon-btn:active {
-    transform: scale(0.95);
-    background: #eff6ff;
+  .plain-icon-link:active {
+    transform: scale(0.94);
   }
-  .mini-red-dot {
+  .plain-red-dot {
     position: absolute;
-    top: 3px;
-    right: 3px;
-    width: 7.5px;
-    height: 7.5px;
+    top: 0px;
+    right: -1px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: #DC2626;
+    background: #EF4444;
     border: 1.5px solid #ffffff;
     display: none;
     z-index: 5;
@@ -330,29 +322,29 @@
 </head>
 <body style="background: #ffffff !important; background-color: #ffffff !important;">
 
-  <!-- Menu Row: Menu Button + "Hello, User Name" (max 12 chars) + Bell & Download Icons -->
-  <div class="menu-greeting-row">
+  <!-- Lower Menu Row Only: Menu + "Hello, User Name" (max 12 chars) + Right-Aligned Boxless Icons -->
+  <div class="menu-greeting-row" id="ecLowerMenuRow">
     <button type="button" id="ecMenuTriggerBtn" class="menu-trigger-btn" title="Menu" onclick="window.ecOpenMenuDrawer && window.ecOpenMenuDrawer()">☰</button>
     <span class="menu-user-hello" id="ecMenuHelloText">Hello, Engineer</span>
-    <div class="menu-action-icons">
-      <a href="./notices.html" id="headerNoticeBellBtn" class="mini-icon-btn" title="Notice Board" onclick="handleNoticeRedDotClear()">
-        <span id="nbRedDot" class="mini-red-dot"></span>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-          <path d="M12 3C8.8 3 6.2 5.5 6.2 8.7V13.4L4.2 16V16.8H19.8V16L17.8 13.4V8.7C17.8 5.5 15.2 3 12 3Z" fill="#0F294A"/>
-          <path d="M9.6 17.8C9.6 19.1 10.7 20.2 12 20.2C13.3 20.2 14.4 19.1 14.4 17.8H9.6Z" fill="#2563EB"/>
+    <div class="menu-right-icons">
+      <a href="./notices.html" id="headerNoticeBellBtn" class="plain-icon-link" title="Notice Board" onclick="handleNoticeRedDotClear()">
+        <span id="nbRedDot" class="plain-red-dot"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3.2C8.7 3.2 6.2 5.7 6.2 8.9V13.4L4.2 16V16.8H19.8V16L17.8 13.4V8.9C17.8 5.7 15.3 3.2 12 3.2Z" fill="#1D4ED8"/>
+          <path d="M9.6 17.8C9.6 19.1 10.7 20.2 12 20.2C13.3 20.2 14.4 19.1 14.4 17.8H9.6Z" fill="#F59E0B"/>
         </svg>
       </a>
-      <a href="./downloads.html" id="headerDownloadBtn" class="mini-icon-btn" title="Downloads">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-          <path d="M3 6.5C3 5.2 4.1 4.1 5.4 4.1H9.4L11.2 6.3H18.6C19.9 6.3 21 7.4 21 8.7V10H3V6.5Z" fill="#2563EB"/>
-          <path d="M3 10.5H21V18.5C21 19.8 19.9 20.9 18.6 20.9H5.4C4.1 20.9 3 19.8 3 18.5V10.5Z" fill="#0F294A"/>
-          <path d="M12 12.2V17.2M12 17.2L9.8 15M12 17.2L14.2 15" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <a href="./downloads.html" id="headerDownloadBtn" class="plain-icon-link" title="Downloads">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M3 6.5C3 5.2 4.1 4.1 5.4 4.1H9.4L11.2 6.3H18.6C19.9 6.3 21 7.4 21 8.7V10H3V6.5Z" fill="#0F766E"/>
+          <path d="M3 10.5H21V18.5C21 19.8 19.9 20.9 18.6 20.9H5.4C4.1 20.9 3 19.8 3 18.5V10.5Z" fill="#047857"/>
+          <path d="M12 12.2V17.3M12 17.3L9.7 15M12 17.3L14.3 15" stroke="#FACC15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </a>
     </div>
   </div>
 
-  <!-- 1. App Style Header -->
+  <!-- 1. App Top Header Bar -->
   <div class="app-header">
     <div class="app-title" id="ecWelcomeGreeting">Welcome to Engineering Campus</div>
     <div class="founder-badge">By - Rishu Raj</div>
@@ -543,6 +535,7 @@
     document.getElementById('csModal').style.display = 'none';
   }
 
+  /* Enforce max 12 characters for username in lower menu row */
   window.ecSetMenuUserName = function (rawName) {
     var el = document.getElementById("ecMenuHelloText");
     if (!el) return;
@@ -556,6 +549,25 @@
       var saved = localStorage.getItem("ec_user_short_name") || localStorage.getItem("ec_user_name") || "";
       if (saved) window.ecSetMenuUserName(saved);
     } catch (e) {}
+  })();
+
+  /* Remove any duplicate top header bar if injected by external script/CSS */
+  (function hideDuplicateTopBar() {
+    var observer = new MutationObserver(function () {
+      var lowerRow = document.getElementById("ecLowerMenuRow");
+      if (!lowerRow) return;
+      var prev = lowerRow.previousElementSibling;
+      while (prev) {
+        if (prev.tagName !== "SCRIPT" && prev.tagName !== "STYLE" && prev.id !== "ecGateOverlay") {
+          var txt = (prev.innerText || "").trim();
+          if (txt.indexOf("Hello,") === 0 && txt.length < 40) {
+            prev.style.display = "none";
+          }
+        }
+        prev = prev.previousElementSibling;
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
   })();
 
   function setNoticeDotState(visible) {
