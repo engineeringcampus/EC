@@ -25,6 +25,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import { AppRouter } from "./router.js";
 import { LOGO_ASSET_PATH, createPrimaryButton } from "./components.js";
+import { isAdminUser, renderAdminPanel, recordCourseEnrollment } from "./admin-panel.js";
 
 const WHATSAPP_URL =
   "https://whatsapp.com/channel/0029Vb7v3gu5q08cBnGgwW3Z";
@@ -50,6 +51,36 @@ const db = getFirestore(app);
 let router = null;
 let currentUser = null;
 let currentProfile = null;
+
+function toFriendlyError(err, fallbackMsg) {
+  const code = (err && err.code) || "";
+  const raw = ((err && err.message) || "").toLowerCase();
+
+  if (code.includes("network") || raw.includes("network") || !navigator.onLine) {
+    return "No internet connection. Please check your mobile data or Wi-Fi and try again.";
+  }
+  if (
+    code.includes("invalid-credential") ||
+    code.includes("wrong-password") ||
+    code.includes("user-not-found") ||
+    code.includes("invalid-email")
+  ) {
+    return "Invalid email or password. Please check and try again.";
+  }
+  if (code.includes("email-already-in-use")) {
+    return "This email is already registered. Please sign in instead.";
+  }
+  if (code.includes("weak-password")) {
+    return "Please choose a stronger password (at least 6 characters).";
+  }
+  if (code.includes("too-many-requests")) {
+    return "Too many attempts. Please wait a moment and try again.";
+  }
+  if (code.includes("requires-recent-login")) {
+    return "Please enter your current password to confirm this action.";
+  }
+  return fallbackMsg || "Something went wrong. Please try again.";
+}
 
 function isStandalonePWA() {
   return (
@@ -118,11 +149,26 @@ function ensureRouter(initialScreen = "welcome") {
     router = new AppRouter(mount, {
       onSignIn: async ({ email, password, rememberMe, feedback }) => {
         try {
-          await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+          await setPersistence(
+            auth,
+            rememberMe ? browserLocalPersistence : browserSessionPersistence
+          );
           const cred = await signInWithEmailAndPassword(auth, email, password);
+          await setDoc(
+            doc(db, "students", cred.user.uid),
+            {
+              uid: cred.user.uid,
+              email: cred.user.email || email,
+              lastLoginAt: serverTimestamp()
+            },
+            { merge: true }
+          );
           const quickName = getFirstName(cred.user.displayName || "", cred.user.email);
           setSessionCache(true, quickName);
-          updateHeaderUI(cred.user, { name: cred.user.displayName || "", email: cred.user.email || "" });
+          updateHeaderUI(cred.user, {
+            name: cred.user.displayName || "",
+            email: cred.user.email || ""
+          });
           feedback.className = "auth-feedback success";
           feedback.textContent = "Signed in successfully.";
           setTimeout(() => {
@@ -131,7 +177,7 @@ function ensureRouter(initialScreen = "welcome") {
           return true;
         } catch (err) {
           feedback.className = "auth-feedback error";
-          feedback.textContent = err.message || "Invalid email or password.";
+          feedback.textContent = toFriendlyError(err, "Unable to sign in. Please try again.");
           return false;
         }
       },
@@ -146,7 +192,9 @@ function ensureRouter(initialScreen = "welcome") {
             email,
             mobile,
             myCourses: [],
-            createdAt: serverTimestamp()
+            enrollments: [],
+            createdAt: serverTimestamp(),
+            lastLoginAt: serverTimestamp()
           });
           const quickName = getFirstName(name, email);
           setSessionCache(true, quickName);
@@ -159,23 +207,23 @@ function ensureRouter(initialScreen = "welcome") {
           return true;
         } catch (err) {
           feedback.className = "auth-feedback error";
-          feedback.textContent = err.message || "Sign up failed.";
+          feedback.textContent = toFriendlyError(err, "Unable to create account. Please try again.");
           return false;
         }
       },
       onForgotPassword: async (email, feedback) => {
         if (!email) {
           feedback.className = "auth-feedback error";
-          feedback.textContent = "Enter your email address first to recover your password.";
+          feedback.textContent = "Please enter your email address first.";
           return;
         }
         try {
           await sendPasswordResetEmail(auth, email);
           feedback.className = "auth-feedback success";
-          feedback.textContent = `Password recovery instructions sent to ${email}.`;
+          feedback.textContent = `Recovery instructions sent to ${email}. Please check your inbox or spam folder.`;
         } catch (err) {
           feedback.className = "auth-feedback error";
-          feedback.textContent = err.message || "Unable to send password reset email.";
+          feedback.textContent = toFriendlyError(err, "Unable to process password recovery right now.");
         }
       },
       onComplete: () => {
@@ -244,6 +292,7 @@ function buildTopStripAndMenu() {
       <button type="button" class="ec-menu-btn-row" data-act="courses">🎓 <span>My Courses</span></button>
       <button type="button" class="ec-menu-btn-row" data-act="profile">👤 <span>My Profile</span></button>
       <button type="button" class="ec-menu-btn-row" data-act="password">🔒 <span>Change Password</span></button>
+      <button type="button" class="ec-menu-btn-row" id="ecAdminMenuBtn" data-act="admin" style="display:none;">🛡️ <span>Admin Panel</span></button>
     </div>
 
     <div>
@@ -312,6 +361,14 @@ function buildTopStripAndMenu() {
         openSubpage("profile");
       } else if (act === "password") {
         openSubpage("password");
+      } else if (act === "admin") {
+        if (!currentUser || !isAdminUser(currentUser)) return;
+        await renderAdminPanel({
+          db,
+          wrap: document.getElementById("ecSubpageWrap"),
+          headerHtml: subpageHeaderHtml,
+          onClose: closeSubpage
+        });
       } else if (act === "logout") {
         subpage.classList.remove("open");
         setSessionCache(false, "");
@@ -361,7 +418,8 @@ function openSubpage(type) {
   }
 
   if (type === "courses") {
-    const list = currentProfile && Array.isArray(currentProfile.myCourses) ? currentProfile.myCourses : [];
+    const list =
+      currentProfile && Array.isArray(currentProfile.myCourses) ? currentProfile.myCourses : [];
     wrap.innerHTML = `
       ${subpageHeaderHtml("My Courses")}
       ${
@@ -411,7 +469,9 @@ function openSubpage(type) {
       const uid = currentUser.uid;
       try {
         await deleteUser(currentUser);
-        try { await deleteDoc(doc(db, "students", uid)); } catch (e) {}
+        try {
+          await deleteDoc(doc(db, "students", uid));
+        } catch (e) {}
         currentUser = null;
         currentProfile = null;
         setSessionCache(false, "");
@@ -428,7 +488,9 @@ function openSubpage(type) {
               const cred = EmailAuthProvider.credential(currentUser.email, pwd);
               await reauthenticateWithCredential(currentUser, cred);
               await deleteUser(currentUser);
-              try { await deleteDoc(doc(db, "students", uid)); } catch (e) {}
+              try {
+                await deleteDoc(doc(db, "students", uid));
+              } catch (e) {}
               currentUser = null;
               currentProfile = null;
               setSessionCache(false, "");
@@ -440,13 +502,13 @@ function openSubpage(type) {
               return;
             } catch (reErr) {
               statusEl.className = "auth-feedback error";
-              statusEl.textContent = reErr.message || "Re-authentication failed.";
+              statusEl.textContent = toFriendlyError(reErr, "Could not verify password.");
               return;
             }
           }
         }
         statusEl.className = "auth-feedback error";
-        statusEl.textContent = err.message || "Could not delete account.";
+        statusEl.textContent = toFriendlyError(err, "Could not delete account. Please try again.");
       }
     };
     return;
@@ -503,7 +565,7 @@ function openSubpage(type) {
         document.getElementById("ecPwdForm").reset();
       } catch (err) {
         statusEl.className = "auth-feedback error";
-        statusEl.textContent = err.message || "Could not change password.";
+        statusEl.textContent = toFriendlyError(err, "Could not change password. Please try again.");
       }
     };
   }
@@ -511,9 +573,50 @@ function openSubpage(type) {
 
 window.ecOpenSubpage = openSubpage;
 
+window.ecIsCourseEnrolled = function (courseKey) {
+  if (!currentProfile || !courseKey) return false;
+  const list = Array.isArray(currentProfile.myCourses) ? currentProfile.myCourses : [];
+  const enrolls = Array.isArray(currentProfile.enrollments) ? currentProfile.enrollments : [];
+  return list.includes(courseKey) || enrolls.some((e) => e.courseId === courseKey || e.courseTitle === courseKey);
+};
+
+window.ecEnrollCourse = async function ({ courseId, courseTitle }) {
+  if (!currentUser) {
+    ensureRouter("signin");
+    return false;
+  }
+  const ok = await recordCourseEnrollment({ db, user: currentUser, courseId, courseTitle });
+  if (ok) {
+    currentProfile = currentProfile || {};
+    currentProfile.myCourses = Array.isArray(currentProfile.myCourses)
+      ? [...currentProfile.myCourses]
+      : [];
+    currentProfile.enrollments = Array.isArray(currentProfile.enrollments)
+      ? [...currentProfile.enrollments]
+      : [];
+    const label = courseTitle || courseId;
+    if (!currentProfile.myCourses.includes(label)) {
+      currentProfile.myCourses.push(label);
+    }
+    if (!currentProfile.enrollments.some((e) => e.courseId === courseId)) {
+      currentProfile.enrollments.push({
+        courseId,
+        courseTitle: label,
+        enrolledAt: new Date().toISOString()
+      });
+    }
+  }
+  return ok;
+};
+
 function updateHeaderUI(user, profile) {
   const helloEl = document.getElementById("ecHelloLabel");
   const chromeBtn = document.getElementById("ecChromeSignInBtn");
+  const adminBtn = document.getElementById("ecAdminMenuBtn");
+
+  if (adminBtn) {
+    adminBtn.style.display = user && isAdminUser(user) ? "flex" : "none";
+  }
 
   if (user) {
     const name = (profile && profile.name) || user.displayName || "";
@@ -555,10 +658,22 @@ onAuthStateChanged(auth, async (user) => {
       const snap = await getDoc(doc(db, "students", user.uid));
       currentProfile = snap.exists()
         ? snap.data()
-        : { uid: user.uid, name: user.displayName || "", email: user.email || "", myCourses: [] };
+        : {
+            uid: user.uid,
+            name: user.displayName || "",
+            email: user.email || "",
+            myCourses: [],
+            enrollments: []
+          };
       updateHeaderUI(user, currentProfile);
     } catch (e) {
-      currentProfile = { uid: user.uid, name: user.displayName || "", email: user.email || "", myCourses: [] };
+      currentProfile = {
+        uid: user.uid,
+        name: user.displayName || "",
+        email: user.email || "",
+        myCourses: [],
+        enrollments: []
+      };
     }
   } else {
     currentProfile = null;
