@@ -61,11 +61,28 @@
     padding: 15px;
     border-radius: 16px;
     margin-bottom: 10px;
-    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     box-shadow: 0 6px 14px rgba(15, 41, 74, 0.2);
     border-bottom: 2.5px solid rgba(250, 204, 21, 0.55);
   }
-  .app-title { font-size: 18px; font-weight: 800; margin: 0 0 8px 0; color: #ffffff; letter-spacing: 0.2px; }
+  .app-header-left {
+    min-width: 0;
+    flex: 1;
+    text-align: left;
+  }
+  .app-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+    color: #ffffff;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .founder-badge {
     display: inline-block;
     background: rgba(250, 204, 21, 0.16);
@@ -76,6 +93,45 @@
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.2px;
+  }
+  .header-icon-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+  }
+  .hdr-icon-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    text-decoration: none;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .hdr-icon-btn:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.24);
+  }
+  .hdr-red-dot {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #EF4444;
+    border: 1.5px solid #0F294A;
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.8);
+    display: none;
+    z-index: 6;
   }
 
   /* 2. Scrolling Notice Ticker */
@@ -251,14 +307,51 @@
     width: 100%; background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%); color: #ffffff; border: none;
     padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
   }
+
+  /* Download Choice Sheet Modal (Videos / PDFs) */
+  .dl-choice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .dl-choice-btn {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #93C5FD;
+    background: #eff6ff;
+    color: #0F294A;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dl-choice-btn:active {
+    transform: scale(0.98);
+    background: #dbeafe;
+  }
 </style>
 </head>
 <body style="background: #ffffff !important; background-color: #ffffff !important;">
 
   <!-- 1. App Style Header -->
   <div class="app-header">
-    <div class="app-title">Welcome to Engineering Campus 👋</div>
-    <div class="founder-badge">By - Rishu Raj</div>
+    <div class="app-header-left">
+      <div class="app-title" id="ecWelcomeGreeting">Welcome to Engineering Campus 👋</div>
+      <div class="founder-badge">By - Rishu Raj</div>
+    </div>
+    <div class="header-icon-actions">
+      <a href="./notices.html" id="headerNoticeBellBtn" class="hdr-icon-btn" title="Notice Board" onclick="handleNoticeRedDotClear()">
+        <span id="nbRedDot" class="hdr-red-dot"></span>
+        <span>🔔</span>
+      </a>
+      <button type="button" id="headerDownloadBtn" class="hdr-icon-btn" title="Downloads" onclick="openDownloadModal()">
+        <span>⬇️</span>
+      </button>
+    </div>
   </div>
 
   <!-- 2. Latest Update Ticker -->
@@ -282,8 +375,9 @@
     </div>
   </div>
 
-  <!-- 4. All 13 Large App-Style Cards -->
+  <!-- 4. Cards Grid -->
   <div class="grid">
+    <!-- Line 1 (Unchanged) -->
     <a href="./polytechnic-entrance.html" class="card">
       <div class="icon">🎓</div><div class="title">Polytechnic<br>Entrance</div>
     </a>
@@ -296,6 +390,7 @@
       <div class="icon">📝</div><div class="title">Test<br>Series</div>
     </a>
 
+    <!-- Line 2 (Unchanged) -->
     <a href="./ebooks.html" class="card">
       <div class="icon">📖</div><div class="title">E-Books</div>
     </a>
@@ -308,28 +403,26 @@
       <div class="icon">🏛️</div><div class="title">Polytechnic<br>Colleges</div>
     </a>
 
-    <a href="./notices.html" id="noticeBoardCard" class="card" onclick="handleNoticeCardClick()">
-      <div class="icon">
-        <span id="nbRedDot" class="nb-red-dot"></span>
-        <span>🔔</span>
+    <!-- Line 3: Government Job Updates -> Diploma Attendance -> Raj Digital Seva Kendra -->
+    <a href="./government-job-updates.html" id="govJobCard" class="card" onclick="handleGovJobRedDotClear()">
+      <div class="icon job-bg">
+        <span id="jobRedDot" class="nb-red-dot"></span>
+        <span>💼</span>
       </div>
-      <div class="title">Notice<br>Board</div>
+      <div class="title">Government<br>Job Updates</div>
     </a>
 
-    <a href="./official-websites.html" class="card">
-      <div class="icon">🌐</div><div class="title">Official<br>Websites</div>
+    <a href="./diploma-attendance.html" class="card">
+      <div class="icon att-bg">📋</div><div class="title">Diploma<br>Attendance</div><div class="sub-tag">Student Attendance &amp; Marks</div>
     </a>
 
     <a href="./raj-digital-seva-kendra.html" class="card">
       <div class="icon csc-bg">🖥️</div><div class="title">Raj Digital<br>Seva Kendra</div><div class="sub-tag">Online Services &amp; Form Fill-Up</div>
     </a>
 
-    <a href="./government-job-updates.html" id="govJobCard" class="card" onclick="handleGovJobCardClick()">
-      <div class="icon job-bg">
-        <span id="jobRedDot" class="nb-red-dot"></span>
-        <span>💼</span>
-      </div>
-      <div class="title">Government<br>Job Updates</div>
+    <!-- Line 4: Official Websites -> Connect With Us -> Help & Support -->
+    <a href="./official-websites.html" class="card">
+      <div class="icon">🌐</div><div class="title">Official<br>Websites</div>
     </a>
 
     <a href="./connect-with-us.html" class="card">
@@ -338,10 +431,6 @@
 
     <a href="./help-support.html" class="card">
       <div class="icon">🎧</div><div class="title">Help &amp;<br>Support</div>
-    </a>
-
-    <a href="./diploma-attendance.html" class="card">
-      <div class="icon att-bg">📋</div><div class="title">Diploma<br>Attendance</div><div class="sub-tag">Attendance &amp; Marks</div>
     </a>
   </div>
 
@@ -406,6 +495,26 @@
     </div>
   </div>
 
+  <!-- Download Choice Modal (Videos / PDFs) -->
+  <div class="cs-overlay" id="dlChoiceModal" onclick="if(event.target.id==='dlChoiceModal') closeDownloadModal()">
+    <div class="cs-box">
+      <div class="cs-icon">⬇️</div>
+      <div class="cs-title">Downloads</div>
+      <div class="cs-msg">Choose what you want to open:</div>
+      <div class="dl-choice-list">
+        <button type="button" class="dl-choice-btn" onclick="handleDownloadChoice('videos')">
+          <span>🎬 Videos</span>
+          <span>→</span>
+        </button>
+        <button type="button" class="dl-choice-btn" onclick="handleDownloadChoice('pdfs')">
+          <span>📄 PDFs</span>
+          <span>→</span>
+        </button>
+      </div>
+      <button type="button" class="cs-close-btn" onclick="closeDownloadModal()">Close</button>
+    </div>
+  </div>
+
   <!-- 6. Dynamic Coming Soon Popup Modal -->
   <div class="cs-overlay" id="csModal" onclick="if(event.target.id==='csModal') closeCS()">
     <div class="cs-box">
@@ -454,98 +563,134 @@
     document.getElementById('csModal').style.display = 'none';
   }
 
-  /* Notice Board Red Dot Only (On Bell Icon) */
-  var NOTICE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz6ZSsaGfZtGMIvFR-qzZvABOoUmHKixrF4-Bl2JJzPKjXmOOnolccP90QNY3AzZn0XBw/exec";
-  var SEEN_NOTICE_COUNT_KEY = "ec_seen_notice_count";
-  var latestNoticeCount = 0;
+  function openDownloadModal() {
+    document.getElementById('dlChoiceModal').style.display = 'flex';
+  }
 
-  function updateNoticeRedDot(totalCount) {
-    latestNoticeCount = Number(totalCount || 0);
+  function closeDownloadModal() {
+    document.getElementById('dlChoiceModal').style.display = 'none';
+  }
+
+  function handleDownloadChoice(type) {
+    closeDownloadModal();
+    if (type === 'videos') {
+      if (typeof window.ecOpenDownloads === 'function') {
+        window.ecOpenDownloads('videos');
+      } else {
+        showCS('🎬', 'Downloaded Videos', 'Your saved video lessons will appear here.');
+      }
+    } else {
+      if (typeof window.ecOpenDownloads === 'function') {
+        window.ecOpenDownloads('pdfs');
+      } else {
+        showCS('📄', 'Downloaded PDFs', 'Your saved PDF notes will appear here.');
+      }
+    }
+  }
+
+  function setNoticeDotState(visible) {
     var dot = document.getElementById("nbRedDot");
-    if (!dot) return;
-
-    var seenCount = Number(localStorage.getItem(SEEN_NOTICE_COUNT_KEY) || "0");
-    var hasUnread = latestNoticeCount > seenCount;
-    dot.style.display = hasUnread ? "block" : "none";
+    if (dot) dot.style.display = visible ? "block" : "none";
+    try { localStorage.setItem("ec_notice_icon_red_dot", visible ? "1" : "0"); } catch (e) {}
   }
 
-  function handleNoticeCardClick() {
-    localStorage.setItem(SEEN_NOTICE_COUNT_KEY, String(latestNoticeCount));
-    updateNoticeRedDot(latestNoticeCount);
+  function handleNoticeRedDotClear() {
+    setNoticeDotState(false);
   }
 
-  function checkUnreadNotices() {
-    var cbName = "ecHomeNoticeCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-    var script = document.createElement("script");
-    var timer = setTimeout(cleanup, 6500);
-
-    function cleanup() {
-      clearTimeout(timer);
-      try { delete window[cbName]; } catch (e) {}
-      if (script.parentNode) script.parentNode.removeChild(script);
-    }
-
-    window[cbName] = function(res) {
-      cleanup();
-      var list = (res && res.notices) || [];
-      var total = typeof (res && res.count) === "number" ? res.count : list.length;
-      updateNoticeRedDot(total);
-    };
-
-    script.src = NOTICE_WEB_APP_URL + "?action=get_notices&callback=" + encodeURIComponent(cbName);
-    document.body.appendChild(script);
-  }
-
-  checkUnreadNotices();
-
-  /* Government Job Updates Red Dot Only (On Briefcase Icon) */
-  var SEEN_JOBS_COUNT_KEY = "ec_seen_jobs_count";
-  var latestJobsCount = 0;
-
-  function updateJobRedDot(totalCount) {
-    latestJobsCount = Number(totalCount || 0);
+  function setJobDotState(visible) {
     var dot = document.getElementById("jobRedDot");
-    if (!dot) return;
-
-    var seenCount = Number(localStorage.getItem(SEEN_JOBS_COUNT_KEY) || "0");
-    dot.style.display = latestJobsCount > seenCount ? "block" : "none";
+    if (dot) dot.style.display = visible ? "block" : "none";
+    try { localStorage.setItem("ec_jobs_icon_red_dot", visible ? "1" : "0"); } catch (e) {}
   }
 
-  function handleGovJobCardClick() {
-    localStorage.setItem(SEEN_JOBS_COUNT_KEY, String(latestJobsCount));
-    updateJobRedDot(latestJobsCount);
+  function handleGovJobRedDotClear() {
+    setJobDotState(false);
   }
 
-  function checkUnreadJobs() {
-    var cbName = "ecHomeJobCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-    var script = document.createElement("script");
-    var timer = setTimeout(cleanup, 6500);
-
-    function cleanup() {
-      clearTimeout(timer);
-      try { delete window[cbName]; } catch (e) {}
-      if (script.parentNode) script.parentNode.removeChild(script);
+  try {
+    if (localStorage.getItem("ec_notice_icon_red_dot") === "1") {
+      setNoticeDotState(true);
     }
+    if (localStorage.getItem("ec_jobs_icon_red_dot") === "1") {
+      setJobDotState(true);
+    }
+  } catch (e) {}
 
-    window[cbName] = function(res) {
-      cleanup();
-      var list = (res && res.jobs) || [];
-      var total = typeof (res && res.count) === "number" ? res.count : list.length;
-      updateJobRedDot(total);
-    };
+  window.addEventListener("message", function (ev) {
+    if (!ev || !ev.data) return;
+    if (ev.data.type === "EC_NOTICE_ICON_DOT") {
+      setNoticeDotState(!!ev.data.showDot);
+    } else if (ev.data.type === "EC_JOBS_ICON_DOT") {
+      setJobDotState(!!ev.data.showDot);
+    }
+  });
 
-    script.src = NOTICE_WEB_APP_URL + "?action=get_jobs&callback=" + encodeURIComponent(cbName);
-    document.body.appendChild(script);
-  }
-
-  checkUnreadJobs();
-
-  /* Register PWA Service Worker */
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
   }
+</script>
+
+<script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA32ThUl3UGZ0-rdBJH8y9hHQTRY3BnDBs",
+    authDomain: "engineering-campus-f5bf5.firebaseapp.com",
+    projectId: "engineering-campus-f5bf5",
+    storageBucket: "engineering-campus-f5bf5.firebasestorage.app",
+    messagingSenderId: "1022148364600",
+    appId: "1:1022148364600:web:37f6028a12be5a865c99cd",
+    measurementId: "G-4NL3J9P8BN"
+  };
+
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  async function syncRedDotsFromFirestore() {
+    try {
+      let joinTs = Number(localStorage.getItem("ec_user_first_open_ts") || 0);
+      if (!joinTs) {
+        joinTs = Date.now();
+        localStorage.setItem("ec_user_first_open_ts", String(joinTs));
+      }
+
+      // 1. Notice Board Red Dot
+      const nSnap = await getDoc(doc(db, "app_config", "notice_board"));
+      if (nSnap.exists()) {
+        const nList = Array.isArray(nSnap.data()?.notices) ? nSnap.data().notices : [];
+        const welcomeSeen = localStorage.getItem("ec_welcome_notice_seen") === "1";
+        const seenLatestNoticeTs = Number(localStorage.getItem("ec_seen_latest_notice_ts") || 0);
+        const sortedN = nList.slice().sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+        const welcomeOnes = sortedN.filter(n => !!n.welcomeOnly);
+        const visibleN = (welcomeOnes.length > 0 && !welcomeSeen)
+          ? [welcomeOnes[0]]
+          : sortedN.filter(n => !n.welcomeOnly && Number(n.createdAt || 0) >= joinTs);
+        const latestNTs = visibleN.length ? Number(visibleN[0].createdAt || 0) : 0;
+        setNoticeDotState(latestNTs > 0 && latestNTs > seenLatestNoticeTs);
+      }
+
+      // 2. Government Job Updates Red Dot
+      const jSnap = await getDoc(doc(db, "app_config", "gov_job_updates"));
+      if (jSnap.exists()) {
+        const jList = Array.isArray(jSnap.data()?.jobs) ? jSnap.data().jobs : [];
+        const jobWelcomeSeen = localStorage.getItem("ec_welcome_job_seen") === "1";
+        const seenLatestJobTs = Number(localStorage.getItem("ec_seen_latest_job_ts") || 0);
+        const sortedJ = jList.slice().sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+        const welcomeJobs = sortedJ.filter(j => !!j.welcomeOnly);
+        const visibleJ = (welcomeJobs.length > 0 && !jobWelcomeSeen)
+          ? [welcomeJobs[0]]
+          : sortedJ.filter(j => !j.welcomeOnly && Number(j.createdAt || 0) >= joinTs);
+        const latestJTs = visibleJ.length ? Number(visibleJ[0].createdAt || 0) : 0;
+        setJobDotState(latestJTs > 0 && latestJTs > seenLatestJobTs);
+      }
+    } catch (e) {}
+  }
+
+  syncRedDotsFromFirestore();
 </script>
 
 <script type="module" src="./auth-gate.js"></script>
