@@ -33,6 +33,12 @@
   }
   .bar-title { font-size: 15.5px; font-weight: 900; letter-spacing: 0.2px; line-height: 1.25; }
   .bar-sub { font-size: 10.5px; color: #FACC15; font-weight: 700; margin-top: 3px; line-height: 1.3; }
+  .top-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
   .nav-pill-btn {
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
@@ -50,6 +56,41 @@
     flex-shrink: 0;
   }
   .nav-pill-btn:active { transform: scale(0.95); background: #eff6ff; }
+
+  .admin-toolbar-row {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .admin-toolbar-row.visible {
+    display: flex;
+  }
+
+  .ec-inline-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    z-index: 5;
+  }
+  .ec-inline-add {
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+  }
+  .ec-inline-edit {
+    background: #E0F2FE;
+    color: #071F59;
+    border: 1px solid #93C5FD;
+  }
 
   /* 2-Column Wide Grid for Branches and Special Exam Cards */
   .branch-grid {
@@ -102,6 +143,15 @@
     border-radius: 50%;
     background: rgba(0, 0, 0, 0.08);
     pointer-events: none;
+  }
+
+  .b-card-top-row {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
   }
 
   /* Vibrant 3D Gradients */
@@ -228,6 +278,10 @@
   .poster-white-body {
     background: #ffffff;
     padding: 14px 16px 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     text-align: left;
   }
   .poster-course-title {
@@ -284,6 +338,31 @@
     width: 100%; background: #e2e8f0; color: #0F294A; border: none;
     padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
+
+  /* Inline Admin Modal */
+  .ec-inline-modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(7, 31, 89, 0.65);
+    z-index: 99998; align-items: center; justify-content: center; padding: 16px;
+  }
+  .ec-inline-modal-bg.open { display: flex; }
+  .ec-inline-modal-card {
+    width: 100%; max-width: 390px; max-height: 88vh; overflow-y: auto;
+    background: #FFFFFF; border-radius: 16px; padding: 16px;
+    box-shadow: 0 12px 30px rgba(7, 31, 89, 0.3); border: 2px solid #1E40AF;
+  }
+  .ec-inline-modal-title { font-size: 16px; font-weight: 900; color: #071F59; margin-bottom: 12px; }
+  .ec-inline-field { margin-bottom: 10px; }
+  .ec-inline-field label { display: block; font-size: 12px; font-weight: 800; color: #0F294A; margin-bottom: 4px; }
+  .ec-inline-field input {
+    width: 100%; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 9px 10px;
+    font-size: 13px; color: #0F294A; background: #FFFFFF;
+  }
+  .ec-inline-modal-foot { display: flex; gap: 8px; margin-top: 12px; }
+  .ec-inline-save-btn {
+    flex: 1; height: 40px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #0F294A, #1E40AF); color: #fff;
+    font-size: 13.5px; font-weight: 900; cursor: pointer;
+  }
 </style>
 </head>
 <body style="background: #ffffff !important; background-color: #ffffff !important;">
@@ -291,137 +370,22 @@
   <!-- Main Header -->
   <div class="top-bar">
     <div>
-      <div class="bar-title">SBTE Bihar Diploma Courses</div>
+      <div class="bar-title" id="mainHeaderTitle">SBTE Bihar Diploma Courses</div>
       <div class="bar-sub" id="headerSub">Complete Study Kit • Notes, PYQ, VVI &amp; Mock Tests</div>
     </div>
-    <a href="./index.html" class="nav-pill-btn">← Home</a>
+    <div class="top-bar-actions">
+      <button type="button" class="nav-pill-btn" id="adminEditHeaderBtn" style="display:none;" onclick="editMainHeaderInline()">Edit</button>
+      <a href="./index.html" class="nav-pill-btn">← Home</a>
+    </div>
   </div>
 
   <!-- STEP 1: BRANCH SELECTION VIEW -->
   <div id="branchView">
-    <div class="branch-grid">
-
-      <!-- 1. Civil Engineering -->
-      <div class="b-card bg-civil" onclick="openSemesters('civil')">
-        <div class="b-title">Civil<br>Engineering</div>
-        <div class="b-bottom">
-          <div class="b-arrow">➔</div>
-          <div class="b-icon-circle">
-            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
-              <path d="M24 23c-6.6 0-12 5.4-12 12 0 1.7.4 3.3 1 4.8l-2.8 2.8 3.8 3.8 2.8-2.8c1.5.6 3.1 1 4.8 1h4.8c1.7 0 3.3-.4 4.8-1l2.8 2.8 3.8-3.8-2.8-2.8c.6-1.5 1-3.1 1-4.8 0-6.6-5.4-12-12-12z" fill="#2563EB"/>
-              <circle cx="24" cy="35" r="5.2" fill="#FFFFFF"/>
-              <path d="M9 22.5C9 14.2 15.7 7.5 24 7.5s15 6.7 15 15v2.5H9v-2.5z" fill="#FACC15"/>
-              <path d="M20.5 7.8h7V24h-7V7.8z" fill="#F59E0B"/>
-              <rect x="5.5" y="23.5" width="37" height="4.2" rx="2.1" fill="#EA580C"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Mechanical Engineering -->
-      <div class="b-card bg-mech" onclick="openSemesters('mech')">
-        <div class="b-title">Mechanical<br>Engineering</div>
-        <div class="b-bottom">
-          <div class="b-arrow">➔</div>
-          <div class="b-icon-circle">
-            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
-              <path d="M28 5h-8l-1 5c-1.6.5-3.1 1.2-4.4 2.2l-4.8-2-4 6.9 3.9 3.2c-.2 1-.4 2-.4 3.1s.2 2.1.4 3.1l-3.9 3.2 4 6.9 4.8-2c1.3 1 2.8 1.7 4.4 2.2l1 5h8l1-5c1.6-.5 3.1-1.2 4.4-2.2l4.8 2 4-6.9-3.9-3.2c.2-1 .4-2 .4-3.1s-.2-2.1-.4-3.1l3.9-3.2-4-6.9-4.8 2c-1.3-1-2.8-1.7-4.4-2.2L28 5z" fill="#1E293B"/>
-              <circle cx="24" cy="24" r="11.5" fill="#FFFFFF"/>
-              <circle cx="24" cy="24" r="8.8" fill="#FACC15"/>
-              <path d="M20.2 19v10M24 19v10M27.8 19v10" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="20.2" cy="22" r="1.8" fill="#0F172A"/>
-              <circle cx="24" cy="26" r="1.8" fill="#0F172A"/>
-              <circle cx="27.8" cy="21.5" r="1.8" fill="#0F172A"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Electrical Engineering -->
-      <div class="b-card bg-elec" onclick="openSemesters('elec')">
-        <div class="b-title">Electrical<br>Engineering</div>
-        <div class="b-bottom">
-          <div class="b-arrow">➔</div>
-          <div class="b-icon-circle">
-            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
-              <path d="M14 25v-8l-4-4M19 25V11M24 25V9M29 25V11M34 25v-8l4-4" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
-              <circle cx="10" cy="13" r="2.3" fill="#F59E0B"/>
-              <circle cx="19" cy="11" r="2.3" fill="#F59E0B"/>
-              <circle cx="24" cy="9" r="2.3" fill="#F59E0B"/>
-              <circle cx="29" cy="11" r="2.3" fill="#F59E0B"/>
-              <circle cx="38" cy="13" r="2.3" fill="#F59E0B"/>
-              <rect x="8" y="25" width="29" height="16" rx="3.2" fill="#16A34A"/>
-              <rect x="37" y="29.5" width="4" height="7" rx="1.5" fill="#64748B"/>
-              <polygon points="24.5,27 18.5,33.5 23,33.5 21.5,39 27.5,32.5 23,32.5" fill="#FACC15"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. Computer Science & Engineering -->
-      <div class="b-card bg-cse" onclick="openSemesters('cse')">
-        <div class="b-title">Computer Science<br>&amp; Engineering</div>
-        <div class="b-bottom">
-          <div class="b-arrow">➔</div>
-          <div class="b-icon-circle">
-            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
-              <path d="M19 36h10l2 5H17l2-5z" fill="#475569"/>
-              <rect x="13" y="40" width="22" height="3" rx="1.5" fill="#1E293B"/>
-              <rect x="5" y="8" width="38" height="28" rx="3.8" fill="#1D4ED8"/>
-              <rect x="8" y="11" width="32" height="20" rx="2" fill="#EFF6FF"/>
-              <rect x="8" y="11" width="32" height="5" fill="#0284C7"/>
-              <circle cx="11" cy="13.5" r="1.1" fill="#EF4444"/>
-              <circle cx="14" cy="13.5" r="1.1" fill="#FACC15"/>
-              <circle cx="17" cy="13.5" r="1.1" fill="#22C55E"/>
-              <path d="M15 21l-3 3 3 3M21 21l3 3-3 3" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="31" cy="24" r="5.5" fill="#F59E0B"/>
-              <circle cx="31" cy="24" r="2.3" fill="#FFFFFF"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. Electronics Engineering -->
-      <div class="b-card bg-ece" onclick="openSemesters('ece')">
-        <div class="b-title">Electronics<br>Engineering</div>
-        <div class="b-bottom">
-          <div class="b-arrow">➔</div>
-          <div class="b-icon-circle">
-            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
-              <path d="M16 13V8M21 13V8M26 13V8M16 35v5M21 35v5M26 35v5M13 19H8M13 24H8M13 29H8M30 19h6l4-4M30 24h9M30 29h6l4 4" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="41" cy="14" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/>
-              <circle cx="41" cy="24" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/>
-              <circle cx="41" cy="34" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/>
-              <rect x="13" y="13" width="17" height="22" rx="3" fill="#7C3AED" stroke="#1E293B" stroke-width="2.2"/>
-              <circle cx="21.5" cy="24" r="5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. Automobile Engineering -->
-      <div class="b-card bg-auto" onclick="openSemesters('auto')">
-        <div class="b-title">Automobile<br>Engineering</div>
-        <div class="b-bottom">
-          <div class="b-arrow">➔</div>
-          <div class="b-icon-circle">
-            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
-              <circle cx="33" cy="16" r="9" fill="#3B82F6"/>
-              <circle cx="33" cy="16" r="3.8" fill="#FFFFFF"/>
-              <path d="M8 25l4.5-9h19l4.5 9v9h-4v-3H12v3H8v-9z" fill="#0F766E"/>
-              <path d="M14.5 18h15l2.8 5.5H11.7L14.5 18z" fill="#CCFBF1"/>
-              <rect x="9.5" y="26.5" width="3.5" height="2.2" rx="1" fill="#FACC15"/>
-              <rect x="31" y="26.5" width="3.5" height="2.2" rx="1" fill="#FACC15"/>
-              <circle cx="15" cy="34" r="4.8" fill="#0F172A"/>
-              <circle cx="15" cy="34" r="2" fill="#FACC15"/>
-              <circle cx="31" cy="34" r="4.8" fill="#0F172A"/>
-              <circle cx="31" cy="34" r="2" fill="#FACC15"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
+    <div class="admin-toolbar-row" id="branchAdminBar">
+      <button type="button" class="ec-inline-btn ec-inline-add" onclick="addBranchInline()">+ Add Branch</button>
     </div>
+
+    <div class="branch-grid" id="branchCardsContainer"></div>
 
     <!-- SBTE Bihar 1st & 2nd Sem All Subject Header -->
     <div class="special-section-title">SBTE Bihar 1st &amp; 2nd Sem All Subject</div>
@@ -450,7 +414,6 @@
         </div>
       </a>
     </div>
-
   </div>
 
   <!-- STEP 2: 16:9 POSTER STYLE SEMESTER CARDS -->
@@ -461,6 +424,10 @@
         <div id="selectedBranchTitle" style="font-size:15.5px; font-weight:900; margin-top:2px;">Civil Engineering</div>
       </div>
       <button type="button" onclick="backToBranches()" class="nav-pill-btn">← Branches</button>
+    </div>
+
+    <div class="admin-toolbar-row" id="semAdminBar">
+      <button type="button" class="ec-inline-btn ec-inline-add" onclick="addSemesterInline()">+ Add Semester</button>
     </div>
 
     <div class="sem-list" id="semCardsContainer"></div>
@@ -480,8 +447,13 @@
     </div>
   </div>
 
+  <!-- Inline Editor Modal -->
+  <div class="ec-inline-modal-bg" id="ecInlineModalBg">
+    <div class="ec-inline-modal-card" id="ecInlineModalCard"></div>
+  </div>
+
 <script>
-  const branchConfigs = {
+  const defaultBranchConfigs = {
     civil: {
       name: "Civil Engineering",
       shortName: "Civil Engg.",
@@ -642,27 +614,94 @@
     }
   };
 
+  let branchConfigs = JSON.parse(JSON.stringify(defaultBranchConfigs));
+  let headerConfig = {
+    title: "SBTE Bihar Diploma Courses",
+    sub: "Complete Study Kit • Notes, PYQ, VVI & Mock Tests"
+  };
+  let currentBranchKey = null;
+  let isAdminActive = false;
+
+  const branchIconSvgs = {
+    civil: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M24 23c-6.6 0-12 5.4-12 12 0 1.7.4 3.3 1 4.8l-2.8 2.8 3.8 3.8 2.8-2.8c1.5.6 3.1 1 4.8 1h4.8c1.7 0 3.3-.4 4.8-1l2.8 2.8 3.8-3.8-2.8-2.8c.6-1.5 1-3.1 1-4.8 0-6.6-5.4-12-12-12z" fill="#2563EB"/><circle cx="24" cy="35" r="5.2" fill="#FFFFFF"/><path d="M9 22.5C9 14.2 15.7 7.5 24 7.5s15 6.7 15 15v2.5H9v-2.5z" fill="#FACC15"/><path d="M20.5 7.8h7V24h-7V7.8z" fill="#F59E0B"/><rect x="5.5" y="23.5" width="37" height="4.2" rx="2.1" fill="#EA580C"/></svg>`,
+    mech: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M28 5h-8l-1 5c-1.6.5-3.1 1.2-4.4 2.2l-4.8-2-4 6.9 3.9 3.2c-.2 1-.4 2-.4 3.1s.2 2.1.4 3.1l-3.9 3.2 4 6.9 4.8-2c1.3 1 2.8 1.7 4.4 2.2l1 5h8l1-5c1.6-.5 3.1-1.2 4.4-2.2l4.8 2 4-6.9-3.9-3.2c.2-1 .4-2 .4-3.1s-.2-2.1-.4-3.1l3.9-3.2-4-6.9-4.8 2c-1.3-1-2.8-1.7-4.4-2.2L28 5z" fill="#1E293B"/><circle cx="24" cy="24" r="11.5" fill="#FFFFFF"/><circle cx="24" cy="24" r="8.8" fill="#FACC15"/><path d="M20.2 19v10M24 19v10M27.8 19v10" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/><circle cx="20.2" cy="22" r="1.8" fill="#0F172A"/><circle cx="24" cy="26" r="1.8" fill="#0F172A"/><circle cx="27.8" cy="21.5" r="1.8" fill="#0F172A"/></svg>`,
+    elec: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M14 25v-8l-4-4M19 25V11M24 25V9M29 25V11M34 25v-8l4-4" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="13" r="2.3" fill="#F59E0B"/><circle cx="19" cy="11" r="2.3" fill="#F59E0B"/><circle cx="24" cy="9" r="2.3" fill="#F59E0B"/><circle cx="29" cy="11" r="2.3" fill="#F59E0B"/><circle cx="38" cy="13" r="2.3" fill="#F59E0B"/><rect x="8" y="25" width="29" height="16" rx="3.2" fill="#16A34A"/><rect x="37" y="29.5" width="4" height="7" rx="1.5" fill="#64748B"/><polygon points="24.5,27 18.5,33.5 23,33.5 21.5,39 27.5,32.5 23,32.5" fill="#FACC15"/></svg>`,
+    cse: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M19 36h10l2 5H17l2-5z" fill="#475569"/><rect x="13" y="40" width="22" height="3" rx="1.5" fill="#1E293B"/><rect x="5" y="8" width="38" height="28" rx="3.8" fill="#1D4ED8"/><rect x="8" y="11" width="32" height="20" rx="2" fill="#EFF6FF"/><rect x="8" y="11" width="32" height="5" fill="#0284C7"/><circle cx="11" cy="13.5" r="1.1" fill="#EF4444"/><circle cx="14" cy="13.5" r="1.1" fill="#FACC15"/><circle cx="17" cy="13.5" r="1.1" fill="#22C55E"/><path d="M15 21l-3 3 3 3M21 21l3 3-3 3" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="24" r="5.5" fill="#F59E0B"/><circle cx="31" cy="24" r="2.3" fill="#FFFFFF"/></svg>`,
+    ece: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M16 13V8M21 13V8M26 13V8M16 35v5M21 35v5M26 35v5M13 19H8M13 24H8M13 29H8M30 19h6l4-4M30 24h9M30 29h6l4 4" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/><circle cx="41" cy="14" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/><circle cx="41" cy="24" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/><circle cx="41" cy="34" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/><rect x="13" y="13" width="17" height="22" rx="3" fill="#7C3AED" stroke="#1E293B" stroke-width="2.2"/><circle cx="21.5" cy="24" r="5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/></svg>`,
+    auto: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><circle cx="33" cy="16" r="9" fill="#3B82F6"/><circle cx="33" cy="16" r="3.8" fill="#FFFFFF"/><path d="M8 25l4.5-9h19l4.5 9v9h-4v-3H12v3H8v-9z" fill="#0F766E"/><path d="M14.5 18h15l2.8 5.5H11.7L14.5 18z" fill="#CCFBF1"/><rect x="9.5" y="26.5" width="3.5" height="2.2" rx="1" fill="#FACC15"/><rect x="31" y="26.5" width="3.5" height="2.2" rx="1" fill="#FACC15"/><circle cx="15" cy="34" r="4.8" fill="#0F172A"/><circle cx="15" cy="34" r="2" fill="#FACC15"/><circle cx="31" cy="34" r="4.8" fill="#0F172A"/><circle cx="31" cy="34" r="2" fill="#FACC15"/></svg>`
+  };
+
+  function formatMultilineTitle(title) {
+    return String(title || "").replace(/\n/g, "<br>");
+  }
+
+  function applyHeaderText() {
+    document.getElementById("mainHeaderTitle").innerText = headerConfig.title || "SBTE Bihar Diploma Courses";
+    if (!currentBranchKey) {
+      document.getElementById("headerSub").innerText = headerConfig.sub || "Complete Study Kit • Notes, PYQ, VVI & Mock Tests";
+    }
+  }
+
+  function renderBranchesGrid() {
+    const container = document.getElementById("branchCardsContainer");
+    const colorCycle = ["bg-civil", "bg-mech", "bg-elec", "bg-ece", "bg-cse", "bg-auto"];
+    let html = "";
+
+    Object.entries(branchConfigs).forEach(([key, cfg], i) => {
+      if (!cfg || !cfg.name) return;
+      const colorClass = cfg.colorClass || colorCycle[i % colorCycle.length];
+      const iconHtml = branchIconSvgs[key] || `<span style="font-size:28px;">📘</span>`;
+      const editBtn = isAdminActive
+        ? `<button type="button" class="ec-inline-btn ec-inline-edit" onclick="event.stopPropagation(); editBranchInline('${key}')">Edit</button>`
+        : "";
+
+      html += `
+        <div class="b-card ${colorClass}" onclick="openSemesters('${key}')">
+          <div class="b-card-top-row">
+            <div class="b-title">${formatMultilineTitle(cfg.name)}</div>
+            ${editBtn}
+          </div>
+          <div class="b-bottom">
+            <div class="b-arrow">➔</div>
+            <div class="b-icon-circle">${iconHtml}</div>
+          </div>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+  }
+
   function openSemesters(branchKey) {
     const data = branchConfigs[branchKey];
     if (!data) return;
+    currentBranchKey = branchKey;
 
     document.getElementById('branchView').style.display = 'none';
     document.getElementById('semView').style.display = 'block';
-    document.getElementById('selectedBranchTitle').innerText = data.name;
-    document.getElementById('headerSub').innerText = data.shortName + ' • Select Semester';
-    document.getElementById('semBanner').className = 'sem-banner ' + data.colorClass;
+    document.getElementById('selectedBranchTitle').innerText = data.name.replace(/\n/g, " ");
+    document.getElementById('headerSub').innerText = (data.shortName || data.name) + ' • Select Semester';
+    document.getElementById('semBanner').className = 'sem-banner ' + (data.colorClass || 'bg-civil');
 
     let cardsHtml = '';
-    data.semesters.forEach((item, index) => {
-      const idx = index + 1;
-      const mediaContent = item.img
-        ? `<img class="poster-img" src="${item.img}" alt="${data.shortName} - ${item.sem}">`
-        : `<div class="pm-icon-wrap">${item.icon}</div><div class="pm-badge">SBTE Bihar • ${item.sem}</div>`;
+    const sems = (Array.isArray(data.semesters) && data.semesters.length)
+      ? data.semesters
+      : (defaultBranchConfigs[branchKey]?.semesters || []);
 
-      const safeTitle = (data.shortName + " - " + item.sem).replace(/'/g, "\\'");
+    sems.forEach((item, index) => {
+      const idx = (index % 6) + 1;
+      const mediaContent = item.img
+        ? `<img class="poster-img" src="${item.img}" alt="${(data.shortName || data.name)} - ${item.sem}">`
+        : `<div class="pm-icon-wrap">${item.icon || "📘"}</div><div class="pm-badge">SBTE Bihar • ${item.sem}</div>`;
+
+      const safeTitle = ((data.shortName || data.name) + " - " + item.sem).replace(/'/g, "\\'");
       const cardAttr = item.link
         ? `href="${item.link}"`
-        : `onclick="showCS('${item.icon}', '${safeTitle}')"`;
+        : `onclick="showCS('${item.icon || "⏳"}', '${safeTitle}')"`;
+
+      const editSemBtn = isAdminActive
+        ? `<button type="button" class="ec-inline-btn ec-inline-edit" onclick="event.preventDefault(); event.stopPropagation(); editSemesterInline('${branchKey}', ${index})">Edit</button>`
+        : "";
 
       cardsHtml += `
         <a ${cardAttr} class="poster-card">
@@ -670,7 +709,8 @@
             ${mediaContent}
           </div>
           <div class="poster-white-body">
-            <div class="poster-course-title">${data.shortName} - ${item.sem}</div>
+            <div class="poster-course-title">${(data.shortName || data.name)} - ${item.sem}</div>
+            ${editSemBtn}
           </div>
           <div class="poster-footer">
             <div class="view-course-btn vc-${idx}">View Courses</div>
@@ -684,9 +724,10 @@
   }
 
   function backToBranches() {
+    currentBranchKey = null;
     document.getElementById('semView').style.display = 'none';
     document.getElementById('branchView').style.display = 'block';
-    document.getElementById('headerSub').innerText = 'Complete Study Kit • Notes, PYQ, VVI & Mock Tests';
+    document.getElementById('headerSub').innerText = headerConfig.sub || 'Complete Study Kit • Notes, PYQ, VVI & Mock Tests';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -704,11 +745,248 @@
     document.getElementById('csModal').style.display = 'none';
   }
 
+  function openInlineEditorModal({ title, fields = [], onSave }) {
+    const bg = document.getElementById("ecInlineModalBg");
+    const card = document.getElementById("ecInlineModalCard");
+
+    card.innerHTML = `
+      <div class="ec-inline-modal-title">${title}</div>
+      <form id="ecInlineModalForm">
+        ${fields.map(f => `
+          <div class="ec-inline-field">
+            <label for="${f.id}">${f.label}</label>
+            <input type="${f.type || "text"}" id="${f.id}" value="${String(f.value || "").replace(/"/g, "&quot;")}" placeholder="${f.placeholder || ""}" ${f.required ? "required" : ""}>
+          </div>
+        `).join("")}
+        <div class="ec-inline-modal-foot">
+          <button type="submit" class="ec-inline-save-btn">Save</button>
+          <button type="button" id="ecInlineCancelBtn" class="ec-inline-btn ec-inline-edit" style="padding:0 14px;">Cancel</button>
+        </div>
+      </form>
+    `;
+
+    bg.classList.add("open");
+    const closeModal = () => bg.classList.remove("open");
+    card.querySelector("#ecInlineCancelBtn").onclick = closeModal;
+
+    card.querySelector("#ecInlineModalForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const values = {};
+      for (const f of fields) {
+        const el = card.querySelector(`#${f.id}`);
+        values[f.id] = el ? el.value : "";
+      }
+      if (typeof onSave === "function") {
+        await onSave(values);
+      }
+      closeModal();
+    };
+  }
+
+  function syncAdminControlsVisibility(isAdmin) {
+    isAdminActive = !!isAdmin;
+    document.getElementById("adminEditHeaderBtn").style.display = isAdminActive ? "inline-flex" : "none";
+    document.getElementById("branchAdminBar").classList.toggle("visible", isAdminActive);
+    document.getElementById("semAdminBar").classList.toggle("visible", isAdminActive);
+    renderBranchesGrid();
+    if (currentBranchKey && document.getElementById("semView").style.display === "block") {
+      openSemesters(currentBranchKey);
+    }
+  }
+
+  renderBranchesGrid();
+
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function() {
       navigator.serviceWorker.register("./sw.js").catch(function() {});
     });
   }
+</script>
+
+<script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const ADMIN_EMAIL = "engineeringcampus.in@gmail.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA32ThUl3UGZ0-rdBJH8y9hHQTRY3BnDBs",
+    authDomain: "engineering-campus-f5bf5.firebaseapp.com",
+    projectId: "engineering-campus-f5bf5",
+    storageBucket: "engineering-campus-f5bf5.firebasestorage.app",
+    messagingSenderId: "1022148364600",
+    appId: "1:1022148364600:web:37f6028a12be5a865c99cd",
+    measurementId: "G-4NL3J9P8BN"
+  };
+
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let savedFlowDoc = null;
+
+  function mergeBranchConfigsSafely(savedMap) {
+    const merged = JSON.parse(JSON.stringify(defaultBranchConfigs));
+    if (!savedMap || typeof savedMap !== "object") return merged;
+
+    Object.entries(savedMap).forEach(([key, cfg]) => {
+      if (!cfg || !cfg.name) return;
+      const base = merged[key] || {};
+      const savedSems = Array.isArray(cfg.semesters) && cfg.semesters.length
+        ? cfg.semesters
+        : (base.semesters || []);
+
+      merged[key] = {
+        ...base,
+        ...cfg,
+        semesters: savedSems
+      };
+    });
+    return merged;
+  }
+
+  async function loadSavedFlow() {
+    try {
+      const snap = await getDoc(doc(db, "app_config", "diploma_courses_flow"));
+      if (snap.exists() && snap.data()?.flow) {
+        savedFlowDoc = snap.data().flow;
+        if (savedFlowDoc.diplomaPageHeader?.title) {
+          headerConfig = { ...headerConfig, ...savedFlowDoc.diplomaPageHeader };
+          applyHeaderText();
+        }
+        if (savedFlowDoc.diplomaBranchConfigs && typeof savedFlowDoc.diplomaBranchConfigs === "object") {
+          branchConfigs = mergeBranchConfigsSafely(savedFlowDoc.diplomaBranchConfigs);
+          renderBranchesGrid();
+        }
+      }
+    } catch (e) {}
+  }
+
+  async function persistDiplomaPageChanges() {
+    const nextFlow = savedFlowDoc ? JSON.parse(JSON.stringify(savedFlowDoc)) : {};
+    nextFlow.diplomaPageHeader = headerConfig;
+    nextFlow.diplomaBranchConfigs = branchConfigs;
+    savedFlowDoc = nextFlow;
+    try {
+      await setDoc(
+        doc(db, "app_config", "diploma_courses_flow"),
+        { flow: nextFlow, updatedAt: serverTimestamp() },
+        { merge: true }
+      );
+    } catch (e) {}
+  }
+
+  window.editMainHeaderInline = function () {
+    openInlineEditorModal({
+      title: "Edit Header",
+      fields: [
+        { id: "hdrTitle", label: "Title", value: headerConfig.title, required: true },
+        { id: "hdrSub", label: "Subtitle", value: headerConfig.sub, required: true }
+      ],
+      onSave: async (vals) => {
+        headerConfig.title = vals.hdrTitle.trim();
+        headerConfig.sub = vals.hdrSub.trim();
+        applyHeaderText();
+        await persistDiplomaPageChanges();
+      }
+    });
+  };
+
+  window.addBranchInline = function () {
+    openInlineEditorModal({
+      title: "Add Branch",
+      fields: [
+        { id: "brName", label: "Branch Name", placeholder: "e.g., Civil Engineering", required: true },
+        { id: "brShort", label: "Short Name", placeholder: "e.g., Civil Engg.", required: true }
+      ],
+      onSave: async (vals) => {
+        const key = vals.brName.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString().slice(-3);
+        branchConfigs[key] = {
+          name: vals.brName.trim(),
+          shortName: vals.brShort.trim() || vals.brName.trim(),
+          colorClass: "bg-civil",
+          semesters: []
+        };
+        renderBranchesGrid();
+        await persistDiplomaPageChanges();
+      }
+    });
+  };
+
+  window.editBranchInline = function (branchKey) {
+    const cfg = branchConfigs[branchKey];
+    if (!cfg) return;
+    openInlineEditorModal({
+      title: "Edit Branch",
+      fields: [
+        { id: "brName", label: "Branch Name", value: cfg.name, required: true },
+        { id: "brShort", label: "Short Name", value: cfg.shortName || cfg.name, required: true }
+      ],
+      onSave: async (vals) => {
+        cfg.name = vals.brName.trim();
+        cfg.shortName = vals.brShort.trim() || vals.brName.trim();
+        renderBranchesGrid();
+        await persistDiplomaPageChanges();
+      }
+    });
+  };
+
+  window.addSemesterInline = function () {
+    if (!currentBranchKey || !branchConfigs[currentBranchKey]) return;
+    openInlineEditorModal({
+      title: "Add Semester",
+      fields: [
+        { id: "semLabel", label: "Semester Name", placeholder: "e.g., 7th Sem", required: true },
+        { id: "semImg", label: "Poster Image URL (optional)", placeholder: "https://..." },
+        { id: "semLink", label: "Page Link (optional)", placeholder: "./..." }
+      ],
+      onSave: async (vals) => {
+        branchConfigs[currentBranchKey].semesters = branchConfigs[currentBranchKey].semesters || [];
+        branchConfigs[currentBranchKey].semesters.push({
+          sem: vals.semLabel.trim(),
+          icon: "📘",
+          img: vals.semImg.trim(),
+          link: vals.semLink.trim()
+        });
+        openSemesters(currentBranchKey);
+        await persistDiplomaPageChanges();
+      }
+    });
+  };
+
+  window.editSemesterInline = function (branchKey, semIndex) {
+    const semObj = branchConfigs[branchKey]?.semesters?.[semIndex];
+    if (!semObj) return;
+    openInlineEditorModal({
+      title: "Edit Semester",
+      fields: [
+        { id: "semLabel", label: "Semester Name", value: semObj.sem, required: true },
+        { id: "semImg", label: "Poster Image URL", value: semObj.img || "" },
+        { id: "semLink", label: "Page Link", value: semObj.link || "" }
+      ],
+      onSave: async (vals) => {
+        semObj.sem = vals.semLabel.trim();
+        semObj.img = vals.semImg.trim();
+        semObj.link = vals.semLink.trim();
+        openSemesters(branchKey);
+        await persistDiplomaPageChanges();
+      }
+    });
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    const isAdmin = !!(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    syncAdminControlsVisibility(isAdmin);
+  });
+
+  loadSavedFlow();
 </script>
 </body>
 </html>
