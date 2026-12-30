@@ -282,6 +282,7 @@
     letter-spacing: 0.4px;
     cursor: pointer;
     text-decoration: none;
+    touch-action: manipulation;
     box-shadow: 0 4px 10px rgba(15, 41, 74, 0.16);
   }
   .view-course-btn:active { transform: scale(0.98); }
@@ -747,7 +748,7 @@
         : "";
 
       const footerBtnHtml = needsEnroll
-        ? `<button type="button" class="view-course-btn vc-${idx} enroll-course-btn" onclick="handleEnrollClick(event, '${branchKey}', ${index}, '${safeTitle}', this)">Enroll Now</button>`
+        ? `<button type="button" class="view-course-btn vc-${idx} enroll-course-btn" data-enroll-branch="${branchKey}" data-enroll-index="${index}" data-enroll-title="${safeTitle}">Enroll Now</button>`
         : (item.link
             ? `<a href="${item.link}" class="view-course-btn vc-${idx}">View Courses</a>`
             : `<button type="button" class="view-course-btn vc-${idx}" onclick="showCS('${item.icon || "⏳"}', '${safeTitle}')">View Courses</button>`);
@@ -769,7 +770,18 @@
       `;
     });
 
-    document.getElementById('semCardsContainer').innerHTML = cardsHtml;
+    const semContainer = document.getElementById('semCardsContainer');
+    semContainer.innerHTML = cardsHtml;
+
+    semContainer.querySelectorAll(".enroll-course-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const bKey = btn.getAttribute("data-enroll-branch");
+        const sIdx = Number(btn.getAttribute("data-enroll-index"));
+        const cTitle = btn.getAttribute("data-enroll-title") || "";
+        handleEnrollClick(e, bKey, sIdx, cTitle, btn);
+      });
+    });
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
