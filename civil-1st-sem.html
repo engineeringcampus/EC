@@ -15,7 +15,7 @@
     --orange: #E99A24;
     --white: #FFFFFF;
   }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing: border-box; font-family: "Inter", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
   html, body {
     margin: 0 !important;
     padding: 8px 10px 28px 10px !important;
@@ -24,7 +24,7 @@
     width: 100%;
     min-height: 100%;
     overflow-x: hidden;
-    color: #0F294A;
+    color: var(--navy);
   }
 
   /* Top App Header */
@@ -501,6 +501,7 @@
 
   const defaultSubjectData = {
     math: {
+      order: 1,
       name: "Basic Engineering Mathematics",
       icon: "📐",
       sylPdf: "",
@@ -599,6 +600,7 @@
       ]
     },
     chem: {
+      order: 2,
       name: "Applied Chemistry - A",
       icon: "🧪",
       sylPdf: "",
@@ -694,6 +696,7 @@
       ]
     },
     comm: {
+      order: 3,
       name: "Communication Skills (English)",
       icon: "🗣️",
       sylPdf: "",
@@ -727,6 +730,7 @@
       ]
     },
     mech: {
+      order: 4,
       name: "Fundamentals of Mechanical Engineering",
       icon: "⚙️",
       sylPdf: "",
@@ -766,7 +770,7 @@
   let subjectData = JSON.parse(JSON.stringify(defaultSubjectData));
   let currentSubKey = "";
   let currentUnitIndex = -1;
-  let currentListType = ""; // "topics" | "pyq" | "imp" | "test"
+  let currentListType = "";
   let isAdminActive = false;
   let loggedInStudent = { name: "", email: "", branch: "Civil Engineering" };
 
@@ -781,9 +785,22 @@
   let activeHistoryList = [];
   let selectedHistoryIdx = 0;
 
-  let historyStack = [
-    { id: 'screen-main', title: pageMeta.title, sub: pageMeta.sub }
-  ];
+  let historyStack = [{ id: 'screen-main', title: pageMeta.title, sub: pageMeta.sub }];
+
+  function normalizeSubjectsOrder(rawMap) {
+    const baseOrderMap = { math: 1, chem: 2, comm: 3, mech: 4 };
+    const entries = Object.entries(rawMap || {});
+    let nextCustomOrder = 100;
+    entries.forEach(([key, sub]) => {
+      if (!sub || typeof sub !== "object") return;
+      if (typeof sub.order !== "number") {
+        sub.order = Object.prototype.hasOwnProperty.call(baseOrderMap, key)
+          ? baseOrderMap[key]
+          : (nextCustomOrder++);
+      }
+    });
+    return entries.sort((a, b) => (a[1]?.order ?? 999) - (b[1]?.order ?? 999));
+  }
 
   function applyGlobalMetaUI() {
     document.getElementById("pageTitle").innerText = pageMeta.title;
@@ -808,7 +825,7 @@
     const subClasses = ["sb-1", "sb-2", "sb-3", "sb-4"];
     let html = "";
 
-    Object.entries(subjectData).forEach(([key, sub], idx) => {
+    normalizeSubjectsOrder(subjectData).forEach(([key, sub], idx) => {
       const sqClass = subClasses[idx % subClasses.length];
       const admBtns = isAdminActive
         ? `<div class="adm-mini-actions visible" onclick="event.stopPropagation();">
@@ -885,9 +902,7 @@
     document.getElementById('pageTitle').innerText = title;
     document.getElementById('pageSub').innerText = sub;
 
-    if (pushHistory) {
-      historyStack.push({ id: screenId, title: title, sub: sub });
-    }
+    if (pushHistory) historyStack.push({ id: screenId, title, sub });
 
     const coursesBtn = document.getElementById('coursesLinkBtn');
     const backBtn = document.getElementById('backBtn');
@@ -1119,7 +1134,6 @@
     }
   }
 
-  // --- TEST SERIES ENGINE (NO GOOGLE SCRIPT, AUTO LOGIN DETAIL, RANK CARD + RE-ATTEMPT) ---
   function getAttemptStorageKey(testId, email) {
     return `EC_CIV1_ATT_${String(testId || "").trim()}_${String(email || loggedInStudent.email || "guest").trim().toLowerCase()}`;
   }
@@ -1633,6 +1647,7 @@
   };
 
   window.addSubjectModal = function () {
+    const maxOrder = Math.max(4, ...Object.values(subjectData || {}).map(x => typeof x?.order === "number" ? x.order : 0));
     openSemEditorModal({
       title: "Add New Subject",
       fields: [
@@ -1643,6 +1658,7 @@
       onSave: async (vals) => {
         const key = vals.sName.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString().slice(-3);
         subjectData[key] = {
+          order: maxOrder + 1,
           name: vals.sName.trim(),
           icon: vals.sIcon.trim() || "📘",
           sylPdf: vals.sSylPdf.trim(),
@@ -1863,7 +1879,6 @@
     await persistAllSemFlow();
   };
 
-  // --- TEST ADMIN: ADD / EDIT TIME & TITLE / ADD, EDIT, DELETE, INSERT BELOW & BULK QUESTIONS ---
   function parseBulkQuestionsText(rawText) {
     const lines = String(rawText || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     const out = [];
