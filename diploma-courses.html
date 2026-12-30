@@ -267,8 +267,15 @@
     text-align: center;
   }
 
-  .poster-footer { padding: 0 14px 14px 14px; background: #ffffff; }
+  .poster-footer {
+    position: relative;
+    z-index: 5;
+    padding: 0 14px 14px 14px;
+    background: #ffffff;
+  }
   .view-course-btn {
+    position: relative;
+    z-index: 6;
     width: 100%;
     padding: 13px 16px;
     border-radius: 12px;
@@ -701,7 +708,7 @@
       const effectiveValidUntil = enrollRec?.validUntil ?? item.validUntil ?? "2027-05-31";
       const isExpired = isValidityExpired(effectiveValidUntil);
       const isEnrolled = !!enrollRec && !isExpired;
-      const needsEnroll = !!item.requireEnroll && !isEnrolled;
+      const needsEnroll = (item.requireEnroll !== false) && !isEnrolled;
 
       const mediaContent = item.img
         ? `<img class="poster-img" src="${item.img}" alt="${(data.shortName || cleanName)} - ${item.sem}">`
@@ -717,13 +724,13 @@
            </div>`
         : "";
 
+      const footerBtnHtml = needsEnroll
+        ? `<button type="button" class="view-course-btn vc-${idx} enroll-course-btn" onmousedown="event.stopPropagation();" ontouchstart="event.stopPropagation();" onclick="handleEnrollClick(event, '${branchKey}', ${index}, '${safeTitle}', this)">Enroll Now</button>`
+        : `<div class="view-course-btn vc-${idx}">View Courses</div>`;
+
       const validBadgeHtml = isEnrolled
         ? `<div class="valid-until-label">Valid until ${validLabelText}</div>`
         : "";
-
-      const footerBtnHtml = needsEnroll
-        ? `<button type="button" class="view-course-btn vc-${idx} enroll-course-btn" onclick="handleEnrollClick(event, '${branchKey}', ${index}, '${safeTitle}')">Enroll Now</button>`
-        : `<div class="view-course-btn vc-${idx}">View Courses</div>`;
 
       const cardClickAttr = needsEnroll
         ? `onclick="handleEnrollClick(event, '${branchKey}', ${index}, '${safeTitle}')"`
@@ -752,7 +759,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  async function handleEnrollClick(event, branchKey, index, title) {
+  async function handleEnrollClick(event, branchKey, index, title, btnEl) {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
@@ -760,6 +767,11 @@
     const branchCfg = branchConfigs[branchKey];
     const item = branchCfg?.semesters?.[index];
     if (!item) return;
+
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = "Enrolling...";
+    }
 
     const courseId = getSemesterCourseId(branchKey, index, item);
     const courseTitle = normalizeDisplayTitle(title || ((branchCfg?.shortName || branchCfg?.name || "") + " - " + (item.sem || "")));
@@ -783,7 +795,13 @@
       if (ok) {
         activeEnrollmentMap.set(courseId, record);
         openSemesters(branchKey);
+        return;
       }
+    }
+
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = "Enroll Now";
     }
   }
 
