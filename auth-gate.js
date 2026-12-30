@@ -34,6 +34,25 @@ const YOUTUBE_URL =
 const SESSION_FLAG_KEY = "ec_auth_session_active";
 const CACHED_NAME_KEY = "ec_cached_first_name";
 
+const KNOWN_COURSE_META = {
+  "Civil Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/Picsart_26-12-19_11-31-20-138.png", link: "./civil-1st-sem.html", icon: "📐" },
+  "Civil Engg. - 2nd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a2a8820a97d1939b9a612573.png", link: "./civil-2nd-sem.html", icon: "🧱" },
+  "Civil Engg. - 3rd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_000000003e6c820a991265c815acefe8.png", link: "./civil-3rd-sem.html", icon: "🧭" },
+  "Civil Engg. - 4th Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000f2908210849f566c661c01c3.png", link: "./civil-4th-sem.html", icon: "🌉" },
+  "Civil Engg. - 5th Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000ab44820a87638034f4cdc4c4.png", link: "./civil-5th-sem.html", icon: "🏗️" },
+  "Civil Engg. - 6th Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a1e88210b4f4c49be1c996c2.png", link: "./civil-6th-sem.html", icon: "🏛️" },
+  "Electrical Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000002fc820a8a3528ffda587eb4.png", link: "./elec-1st-sem.html", icon: "🔋" },
+  "Electrical Engg. - 2nd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000096c882109120577732408c93.png", link: "./elec-2nd-sem.html", icon: "💡" },
+  "Mech. Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d3f0820aa18336b4a4415560.png", link: "./mech-1st-sem.html", icon: "📏" },
+  "Mech. Engg. - 2nd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000e384820a96bef08a0bd62ffa.png", link: "./mech-2nd-sem.html", icon: "🔩" },
+  "Electronics Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d4688210a43b45ff7d8ae2c0.png", link: "./ece-1st-sem.html", icon: "🔬" },
+  "Electronics Engg. - 2nd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000080448210bb269aed35193655.png", link: "./ece-2nd-sem.html", icon: "🎛️" },
+  "Computer Science & Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000dca4820aac500c8d0ec5130b.png", link: "./cse-1st-sem.html", icon: "🖥️" },
+  "Computer Science & Engg. - 2nd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000130c8210a11bb0142b6b0f38.png", link: "./cse-2nd-sem.html", icon: "⌨️" },
+  "Automobile Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a4e8820abd18bb703daf94e0.png", link: "./auto-1st-sem.html", icon: "🔧" },
+  "Automobile Engg. - 2nd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000422c82108e88e3aa7f5cc13d.png", link: "./auto-2nd-sem.html", icon: "🛞" }
+};
+
 const firebaseConfig = {
   apiKey: "AIzaSyA32ThUl3UGZ0-rdBJH8y9hHQTRY3BnDBs",
   authDomain: "engineering-campus-f5bf5.firebaseapp.com",
@@ -395,6 +414,44 @@ function subpageHeaderHtml(title) {
   `;
 }
 
+function buildEnrolledCourseItems(profile) {
+  const myCourses = Array.isArray(profile?.myCourses) ? profile.myCourses : [];
+  const enrollments = Array.isArray(profile?.enrollments) ? profile.enrollments : [];
+  const items = [];
+  const seenTitles = new Set();
+
+  enrollments.forEach((en) => {
+    if (!en || typeof en !== "object") return;
+    const title = (en.courseTitle || en.title || en.courseId || "").trim();
+    if (!title) return;
+    const known = KNOWN_COURSE_META[title] || {};
+    items.push({
+      title,
+      link: en.link || known.link || "./diploma-courses.html",
+      img: en.img || known.img || "",
+      icon: en.icon || known.icon || "📘"
+    });
+    seenTitles.add(title);
+  });
+
+  myCourses.forEach((entry) => {
+    const title = typeof entry === "string"
+      ? entry.trim()
+      : ((entry?.courseTitle || entry?.title || entry?.courseId || "").trim());
+    if (!title || seenTitles.has(title)) return;
+    const known = KNOWN_COURSE_META[title] || {};
+    items.push({
+      title,
+      link: (typeof entry === "object" && entry?.link) || known.link || "./diploma-courses.html",
+      img: (typeof entry === "object" && entry?.img) || known.img || "",
+      icon: (typeof entry === "object" && entry?.icon) || known.icon || "📘"
+    });
+    seenTitles.add(title);
+  });
+
+  return items;
+}
+
 function openSubpage(type) {
   const subpage = document.getElementById("ecSubpageOverlay");
   const wrap = document.getElementById("ecSubpageWrap");
@@ -418,13 +475,24 @@ function openSubpage(type) {
   }
 
   if (type === "courses") {
-    const list =
-      currentProfile && Array.isArray(currentProfile.myCourses) ? currentProfile.myCourses : [];
+    const items = buildEnrolledCourseItems(currentProfile);
     wrap.innerHTML = `
       ${subpageHeaderHtml("My Courses")}
       ${
-        list.length
-          ? list.map((c) => `<div class="ec-2d-box"><div class="ec-2d-v">${c}</div></div>`).join("")
+        items.length
+          ? items.map((c) => `
+              <a href="${c.link}" style="display:block;text-decoration:none;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:0 5px 14px rgba(15,41,74,0.08);">
+                ${
+                  c.img
+                    ? `<div style="width:100%;aspect-ratio:16/9;overflow:hidden;background:#0F294A;"><img src="${c.img}" alt="${c.title}" style="width:100%;height:100%;object-fit:fill;display:block;"></div>`
+                    : `<div style="padding:14px 16px 4px 16px;font-size:24px;">${c.icon}</div>`
+                }
+                <div style="padding:12px 16px 8px 16px;font-size:15.5px;font-weight:900;color:#0F294A;">${c.title}</div>
+                <div style="padding:0 14px 14px 14px;">
+                  <div style="width:100%;padding:11px 14px;border-radius:11px;background:linear-gradient(135deg,#1D4ED8,#1E40AF);color:#ffffff;font-size:14px;font-weight:900;text-align:center;">View Courses</div>
+                </div>
+              </a>
+            `).join("")
           : `<div class="ec-2d-box"><div class="ec-2d-v" style="font-weight:600;color:#475569;">No courses enrolled yet.</div></div>`
       }
     `;
