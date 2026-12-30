@@ -837,14 +837,14 @@
     sems.forEach((item, index) => {
       const idx = (index % 6) + 1;
       const courseId = getSemesterCourseId(branchKey, index, item);
-      const isEnrolled = enrolledCourseIds.has(courseId);
+      const displayTitle = normalizeDisplayTitle(item.courseTitle || ((data.shortName || cleanName) + " - " + item.sem));
+      const isEnrolled = enrolledCourseIds.has(courseId) || (window.ecIsCourseEnrolled ? window.ecIsCourseEnrolled(displayTitle) : false);
       const needsEnroll = !!item.requireEnroll && !isEnrolled;
 
       const mediaContent = item.img
         ? `<img class="poster-img" src="${item.img}" alt="${(data.shortName || cleanName)} - ${item.sem}">`
         : `<div class="pm-icon-wrap">${item.icon || "📘"}</div><div class="pm-badge">SBTE Bihar • ${item.sem}</div>`;
 
-      const displayTitle = normalizeDisplayTitle(item.courseTitle || ((data.shortName || cleanName) + " - " + item.sem));
       const safeTitle = displayTitle.replace(/'/g, "\\'");
 
       const editSemBtn = isAdminActive
@@ -884,24 +884,11 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function saveEnrollmentToLocalStorage(courseObj) {
-    const keysToSync = ["ec_my_courses", "ec_enrolled_courses", "myCourses", "enrolledCourses"];
-    keysToSync.forEach((k) => {
-      try {
-        const existing = JSON.parse(localStorage.getItem(k) || "[]");
-        const arr = Array.isArray(existing) ? existing : [];
-        const exists = arr.some(x => (typeof x === "string" ? x : (x?.courseId || x?.id)) === courseObj.courseId);
-        if (!exists) {
-          arr.push(courseObj);
-          localStorage.setItem(k, JSON.stringify(arr));
-        }
-      } catch (e) {}
-    });
-
+  function saveEnrollmentToLocalStorage(courseId) {
     try {
       const idArr = JSON.parse(localStorage.getItem("ec_my_courses_ids") || "[]");
-      if (!idArr.includes(courseObj.courseId)) {
-        idArr.push(courseObj.courseId);
+      if (!idArr.includes(courseId)) {
+        idArr.push(courseId);
         localStorage.setItem("ec_my_courses_ids", JSON.stringify(idArr));
       }
     } catch (e) {}
@@ -917,22 +904,16 @@
     if (!item) return;
 
     const courseId = getSemesterCourseId(branchKey, index, item);
-    const courseObj = {
-      courseId,
-      id: courseId,
-      branchKey,
-      branchName: normalizeDisplayTitle(branchCfg?.shortName || branchCfg?.name || ""),
-      semester: item.sem || "",
-      title: normalizeDisplayTitle(title || ((branchCfg?.shortName || branchCfg?.name || "") + " - " + (item.sem || ""))),
-      img: item.img || "",
-      icon: item.icon || "📘",
-      link: item.link || "",
-      enrolledAt: Date.now()
-    };
+    const courseTitle = normalizeDisplayTitle(title || ((branchCfg?.shortName || branchCfg?.name || "") + " - " + (item.sem || "")));
 
     enrolledCourseIds.add(courseId);
-    saveEnrollmentToLocalStorage(courseObj);
-    await window.ecPersistEnrollment?.(courseObj);
+    saveEnrollmentToLocalStorage(courseId);
+
+    if (typeof window.ecEnrollCourse === "function") {
+      await window.ecEnrollCourse({ courseId, courseTitle });
+    } else {
+      await window.ecPersistStudentEnrollment?.({ courseId, courseTitle });
+    }
 
     openSemesters(branchKey);
   }
@@ -1100,24 +1081,17 @@
     return merged;
   }
 
-  async function loadUserEnrollments(uid) {
+  async function loadStudentEnrollmentsFromDb(uid) {
     if (!uid) return;
     try {
-      const uSnap = await getDoc(doc(db, "users", uid));
-      if (!uSnap.exists()) return;
-      const data = uSnap.data() || {};
-      const lists = [data.enrolledCourses, data.enrolled_courses, data.myCourses];
-      lists.forEach((arr) => {
-        if (Array.isArray(arr)) {
-          arr.forEach(entry => {
-            const cid = typeof entry === "string" ? entry : (entry?.courseId || entry?.id);
-            if (cid) {
-              enrolledCourseIds.add(cid);
-              if (typeof entry === "object" && entry) {
-                saveEnrollmentToLocalStorage({ ...entry, courseId: cid });
-              }
-            }
-          });
+      const snap = await getDoc(doc(db, "students", uid));
+      if (!snap.exists()) return;
+      const d = snap.data() || {};
+      const enrolls = Array.isArray(d.enrollments) ? d.enrollments : [];
+      enrolls.forEach(entry => {
+        if (entry && entry.courseId) {
+          enrolledCourseIds.add(entry.courseId);
+          saveEnrollmentToLocalStorage(entry.courseId);
         }
       });
       if (currentBranchKey && document.getElementById("semView").style.display === "block") {
@@ -1126,30 +1100,33 @@
     } catch (e) {}
   }
 
-  window.ecPersistEnrollment = async function (courseObj) {
-    if (!courseObj?.courseId || !currentUid) return;
+  window.ecPersistStudentEnrollment = async function ({ courseId, courseTitle }) {
+    if (!currentUid || !courseId) return;
     try {
-      const userRef = doc(db, "users", currentUid);
-      const snap = await getDoc(userRef);
-      const uData = snap.exists() ? (snap.data() || {}) : {};
-      const existing = Array.isArray(uData.enrolledCourses) ? uData.enrolledCourses : [];
-      const already = existing.some(x => (typeof x === "string" ? x : (x?.courseId || x?.id)) === courseObj.courseId);
-      const nextList = already ? existing : [...existing, courseObj];
+      const studentRef = doc(db, "students", currentUid);
+      const snap = await getDoc(studentRef);
+      const d = snap.exists() ? (snap.data() || {}) : {};
+      const myCourses = Array.isArray(d.myCourses) ? [...d.myCourses] : [];
+      const enrollments = Array.isArray(d.enrollments) ? [...d.enrollments] : [];
+
+      if (courseTitle && !myCourses.includes(courseTitle)) {
+        myCourses.push(courseTitle);
+      }
+      if (!enrollments.some(x => x && x.courseId === courseId)) {
+        enrollments.push({
+          courseId,
+          courseTitle: courseTitle || courseId,
+          enrolledAt: new Date().toISOString()
+        });
+      }
 
       await setDoc(
-        userRef,
+        studentRef,
         {
-          enrolledCourses: nextList,
-          enrolled_courses: nextList,
-          myCourses: nextList,
+          myCourses,
+          enrollments,
           updatedAt: serverTimestamp()
         },
-        { merge: true }
-      );
-
-      await setDoc(
-        doc(db, "users", currentUid, "enrolled_courses", courseObj.courseId),
-        { ...courseObj, updatedAt: serverTimestamp() },
         { merge: true }
       );
     } catch (e) {}
@@ -1434,7 +1411,7 @@
     const isAdmin = !!(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
     syncAdminControlsVisibility(isAdmin);
     if (currentUid) {
-      await loadUserEnrollments(currentUid);
+      await loadStudentEnrollmentsFromDb(currentUid);
     }
   });
 
