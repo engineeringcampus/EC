@@ -30,43 +30,9 @@
     border-bottom: 4px solid #EA580C;
     box-shadow: 0 8px 18px rgba(15, 41, 74, 0.22);
   }
-  .bar-title-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
   .bar-title { font-size: 17px; font-weight: 900; line-height: 1.25; }
   .bar-sub { font-size: 12px; color: #FACC15; font-weight: 700; margin-top: 2px; }
 
-  .unread-red-dot {
-    display: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 999px;
-    background: #EF4444;
-    box-shadow: 0 0 0 2px rgba(255,255,255,0.9);
-    flex-shrink: 0;
-  }
-  .unread-red-dot.active { display: inline-block; }
-
-  .item-red-dot {
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    border-radius: 999px;
-    background: #EF4444;
-    margin-left: 6px;
-    vertical-align: middle;
-    flex-shrink: 0;
-  }
-
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
   .home-btn {
     background: #ffffff;
     color: #0F294A;
@@ -137,7 +103,6 @@
     align-items: center;
     gap: 10px;
     margin-bottom: 8px;
-    cursor: pointer;
   }
   .notice-logo {
     width: 36px;
@@ -155,6 +120,18 @@
     color: #0F294A;
     line-height: 1.3;
   }
+  .welcome-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 900;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #F59E0B;
+    vertical-align: middle;
+  }
 
   .notice-text {
     font-size: 14px;
@@ -163,7 +140,6 @@
     line-height: 1.55;
     margin-bottom: 10px;
     white-space: pre-line;
-    cursor: pointer;
   }
 
   .notice-photo-box {
@@ -231,7 +207,6 @@
     color: #475569;
   }
 
-  /* In-App Viewer Modal (For PDF & Full Photo) */
   .viewer-backdrop {
     display: none;
     position: fixed;
@@ -275,7 +250,6 @@
     background: #f8fafc;
   }
 
-  /* Admin Notice Editor Modal */
   .adm-modal-bg {
     display: none;
     position: fixed;
@@ -322,6 +296,17 @@
     background: #ffffff;
   }
   .adm-field textarea { min-height: 90px; }
+  .chk-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0F294A;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .chk-line input { width: auto; transform: scale(1.15); }
   .adm-modal-foot { display: flex; gap: 8px; margin-top: 12px; }
   .adm-save-btn {
     flex: 1;
@@ -340,15 +325,10 @@
 
   <div class="top-bar">
     <div>
-      <div class="bar-title-wrap">
-        <div class="bar-title">Notice Board</div>
-        <span id="headerUnreadDot" class="unread-red-dot" title="Unread Notice"></span>
-      </div>
+      <div class="bar-title">Notice Board</div>
       <div class="bar-sub">Engineering Campus • Latest Notices</div>
     </div>
-    <div class="header-right">
-      <a href="./index.html" class="home-btn">← Home</a>
-    </div>
+    <a href="./index.html" class="home-btn" onclick="markNoticeBoardVisited()">← Home</a>
   </div>
 
   <div id="noticeAdminToolbar" class="adm-toolbar">
@@ -361,7 +341,6 @@
     </div>
   </div>
 
-  <!-- In-App Viewer for PDF & Full Photo -->
   <div id="inAppViewer" class="viewer-backdrop">
     <div class="viewer-bar">
       <div id="viewerTitle" class="viewer-title">Document Viewer</div>
@@ -370,18 +349,46 @@
     <iframe id="viewerFrame" class="viewer-frame" src=""></iframe>
   </div>
 
-  <!-- Admin Add/Edit Notice Modal -->
   <div id="admNoticeModalBg" class="adm-modal-bg">
     <div id="admNoticeModalCard" class="adm-modal-card"></div>
   </div>
 
 <script>
   const NOTICE_LOGO_URL = "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/78f831422932839b641f901d784fa7538b3e21dd/file_00000000eaa471fdbc971d9038773ad3.png";
-  const SEEN_NOTICE_IDS_KEY = "ec_seen_notice_ids";
-  const UNREAD_FLAG_KEY = "ec_has_unread_notice";
+  const USER_FIRST_OPEN_KEY = "ec_user_first_open_ts";
+  const WELCOME_SEEN_KEY = "ec_welcome_notice_seen";
+  const SEEN_LATEST_NOTICE_TS_KEY = "ec_seen_latest_notice_ts";
+  const NOTICE_ICON_DOT_KEY = "ec_notice_icon_red_dot";
 
-  let currentNotices = [];
+  let allNotices = [];
   let isAdminActive = false;
+
+  function getUserJoinTimestamp() {
+    try {
+      let ts = Number(localStorage.getItem(USER_FIRST_OPEN_KEY) || 0);
+      if (!ts) {
+        ts = Date.now();
+        localStorage.setItem(USER_FIRST_OPEN_KEY, String(ts));
+      }
+      return ts;
+    } catch (e) {
+      return Date.now();
+    }
+  }
+
+  function hasSeenWelcomeNotice() {
+    try {
+      return localStorage.getItem(WELCOME_SEEN_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function markWelcomeNoticeSeen() {
+    try {
+      localStorage.setItem(WELCOME_SEEN_KEY, "1");
+    } catch (e) {}
+  }
 
   function escapeHtml(str) {
     return String(str || "")
@@ -402,72 +409,75 @@
     const u = String(rawUrl || "").trim();
     if (!u) return "";
     const id = extractDriveId(u);
-    if (id) {
-      return "https://drive.google.com/thumbnail?id=" + id + "&sz=w1200";
-    }
-    return u;
+    return id ? ("https://drive.google.com/thumbnail?id=" + id + "&sz=w1200") : u;
   }
 
   function resolveEmbedPreviewUrl(rawUrl) {
     const u = String(rawUrl || "").trim();
     if (!u) return "";
     const id = extractDriveId(u);
-    if (id) {
-      return "https://drive.google.com/file/d/" + id + "/preview";
+    return id ? ("https://drive.google.com/file/d/" + id + "/preview") : u;
+  }
+
+  function getVisibleNoticesForUser(notices) {
+    const sorted = (Array.isArray(notices) ? notices.slice() : []).sort(
+      (a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0)
+    );
+
+    // Admin sees all notices so they can manage them
+    if (isAdminActive) return sorted;
+
+    const joinTs = getUserJoinTimestamp();
+    const welcomeSeen = hasSeenWelcomeNotice();
+    const welcomeNotices = sorted.filter(n => !!n.welcomeOnly);
+
+    // First-time user who hasn't viewed the welcome notice yet sees the latest welcome notice first
+    if (welcomeNotices.length > 0 && !welcomeSeen) {
+      return [welcomeNotices[0]];
     }
-    return u;
+
+    // After welcome notice is seen, show only notices created after the user first opened the app
+    return sorted.filter(n => !n.welcomeOnly && Number(n.createdAt || 0) >= joinTs);
   }
 
-  function getSeenNoticeIds() {
-    try {
-      const raw = localStorage.getItem(SEEN_NOTICE_IDS_KEY);
-      const arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr.map(String) : [];
-    } catch (e) {
-      return [];
-    }
-  }
+  function syncIconRedDot(notices = allNotices) {
+    const visible = getVisibleNoticesForUser(notices);
+    const latestTs = visible.length ? Number(visible[0].createdAt || 0) : 0;
+    let seenLatestTs = 0;
+    try { seenLatestTs = Number(localStorage.getItem(SEEN_LATEST_NOTICE_TS_KEY) || 0); } catch (e) {}
 
-  function saveSeenNoticeIds(ids) {
+    const showDot = latestTs > 0 && latestTs > seenLatestTs;
     try {
-      localStorage.setItem(SEEN_NOTICE_IDS_KEY, JSON.stringify(Array.from(new Set(ids.map(String)))));
+      localStorage.setItem(NOTICE_ICON_DOT_KEY, showDot ? "1" : "0");
     } catch (e) {}
-  }
-
-  function isNoticeUnread(noticeId) {
-    if (!noticeId) return false;
-    return !getSeenNoticeIds().includes(String(noticeId));
-  }
-
-  function syncUnreadDotState(notices = currentNotices) {
-    const list = Array.isArray(notices) ? notices : [];
-    const hasUnread = list.some(n => n && n.id && isNoticeUnread(n.id));
-    try {
-      localStorage.setItem(UNREAD_FLAG_KEY, hasUnread ? "1" : "0");
-    } catch (e) {}
-
-    const dot = document.getElementById("headerUnreadDot");
-    if (dot) dot.classList.toggle("active", hasUnread);
 
     try {
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: "EC_NOTICE_UNREAD_STATE", hasUnread }, "*");
+        window.parent.postMessage({ type: "EC_NOTICE_ICON_DOT", showDot }, "*");
       }
     } catch (e) {}
   }
 
-  window.markNoticeAsRead = function (noticeId) {
-    if (!noticeId) return;
-    const seen = getSeenNoticeIds();
-    if (!seen.includes(String(noticeId))) {
-      seen.push(String(noticeId));
-      saveSeenNoticeIds(seen);
-      renderNoticePage(currentNotices);
+  window.markNoticeBoardVisited = function () {
+    const visible = getVisibleNoticesForUser(allNotices);
+    if (visible.length > 0) {
+      const latestTs = Number(visible[0].createdAt || Date.now());
+      try {
+        localStorage.setItem(SEEN_LATEST_NOTICE_TS_KEY, String(latestTs));
+        localStorage.setItem(NOTICE_ICON_DOT_KEY, "0");
+      } catch (e) {}
+      if (visible[0].welcomeOnly) {
+        markWelcomeNoticeSeen();
+      }
     }
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "EC_NOTICE_ICON_DOT", showDot: false }, "*");
+      }
+    } catch (e) {}
   };
 
-  function openInAppViewer(url, title, noticeId = "") {
-    if (noticeId) window.markNoticeAsRead(noticeId);
+  function openInAppViewer(url, title) {
     if (!url) return;
     document.getElementById("viewerTitle").innerText = title || "Viewer";
     document.getElementById("viewerFrame").src = url;
@@ -480,32 +490,31 @@
   }
 
   function renderNoticePage(notices) {
-    currentNotices = Array.isArray(notices) ? notices : [];
+    allNotices = Array.isArray(notices) ? notices : [];
     const wrap = document.getElementById("noticePageList");
     document.getElementById("noticeAdminToolbar").classList.toggle("visible", isAdminActive);
 
-    if (!currentNotices.length) {
+    const listToShow = getVisibleNoticesForUser(allNotices);
+    syncIconRedDot(allNotices);
+
+    if (!listToShow.length) {
       wrap.innerHTML = `<div class="empty-box">No notices available right now.</div>`;
-      syncUnreadDotState([]);
       return;
     }
 
-    const orderedNotices = currentNotices.slice().reverse();
-
-    wrap.innerHTML = orderedNotices.map((n, idx) => {
-      const actualIdx = currentNotices.length - 1 - idx;
-      const nId = String(n.id || `notice_${actualIdx}`);
-      const unread = isNoticeUnread(nId);
+    wrap.innerHTML = listToShow.map((n) => {
+      const actualIdx = allNotices.findIndex(x => x.id === n.id);
       const heading = escapeHtml(n.Title || "Notice");
       const msg = escapeHtml(n.Message || "");
       const rawPhoto = String(n.PhotoLink || n.ImageLink || "").trim();
       const photoPreview = resolvePhotoPreview(rawPhoto);
       const photoEmbedUrl = resolveEmbedPreviewUrl(rawPhoto);
-      const dt = escapeHtml(n.DateTime || n.Timestamp || "");
+      const dt = escapeHtml(n.DateTime || "");
       const rawPdf = String(n.PdfLink || n.FileLink || "").trim();
       const pdfEmbedUrl = resolveEmbedPreviewUrl(rawPdf);
+      const wBadge = (isAdminActive && n.welcomeOnly) ? `<span class="welcome-tag">NEW USER ONLY</span>` : ``;
 
-      const admBtns = isAdminActive
+      const admBtns = isAdminActive && actualIdx >= 0
         ? `<div class="adm-actions visible">
              <button type="button" class="adm-chip adm-edit" onclick="openEditNoticeModal(${actualIdx})">Edit Notice</button>
              <button type="button" class="adm-chip adm-del" onclick="deleteNoticeAt(${actualIdx})">Delete</button>
@@ -513,16 +522,16 @@
         : "";
 
       return `
-        <div class="notice-item" onclick="window.markNoticeAsRead('${escapeHtml(nId)}')">
-          <div class="notice-head" onclick="window.markNoticeAsRead('${escapeHtml(nId)}')">
+        <div class="notice-item">
+          <div class="notice-head">
             <img src="${escapeHtml(NOTICE_LOGO_URL)}" alt="Engineering Campus Logo" class="notice-logo" onerror="this.style.display='none'">
-            <div class="notice-heading">${heading}${unread ? `<span class="item-red-dot" title="New Notice"></span>` : ``}</div>
+            <div class="notice-heading">${heading}${wBadge}</div>
           </div>
 
-          ${msg ? `<div class="notice-text" onclick="window.markNoticeAsRead('${escapeHtml(nId)}')">${msg}</div>` : ``}
+          ${msg ? `<div class="notice-text">${msg}</div>` : ``}
 
           ${photoPreview ? `
-            <div class="notice-photo-box" title="Tap to view photo" onclick="event.stopPropagation(); openInAppViewer('${escapeHtml(photoEmbedUrl)}', 'Notice Photo', '${escapeHtml(nId)}')">
+            <div class="notice-photo-box" title="Tap to view photo" onclick="openInAppViewer('${escapeHtml(photoEmbedUrl)}', 'Notice Photo')">
               <img src="${escapeHtml(NOTICE_LOGO_URL)}" alt="Engineering Campus Logo Watermark" class="notice-bg-watermark-logo" onerror="this.style.display='none'">
               <img src="${escapeHtml(photoPreview)}" alt="Notice Photo" class="notice-photo-img" onerror="this.style.display='none'">
             </div>
@@ -530,14 +539,12 @@
 
           ${dt ? `<div class="notice-dt-blue">${dt}</div>` : ``}
 
-          ${rawPdf ? `<button type="button" class="pdf-full-btn" onclick="event.stopPropagation(); openInAppViewer('${escapeHtml(pdfEmbedUrl)}', 'Notice PDF', '${escapeHtml(nId)}')">Open PDF</button>` : ``}
+          ${rawPdf ? `<button type="button" class="pdf-full-btn" onclick="openInAppViewer('${escapeHtml(pdfEmbedUrl)}', 'Notice PDF')">Open PDF</button>` : ``}
 
           ${admBtns}
         </div>
       `;
     }).join("");
-
-    syncUnreadDotState(currentNotices);
   }
 
   window.setNoticesFromCloud = function (notices) {
@@ -546,7 +553,7 @@
 
   window.setAdminModeForNotices = function (flag) {
     isAdminActive = !!flag;
-    renderNoticePage(currentNotices);
+    renderNoticePage(allNotices);
   };
 
   function openNoticeEditorModal({ title, initial = {}, onSave }) {
@@ -566,17 +573,21 @@
           <textarea id="nMsgInp" placeholder="Write notice text...">${escapeHtml(initial.Message || "")}</textarea>
         </div>
         <div class="adm-field">
-          <label for="nPhotoInp">Photo URL (Google Drive or Direct Image Link - Optional)</label>
+          <label for="nPhotoInp">Photo URL (Optional)</label>
           <input type="text" id="nPhotoInp" value="${escapeHtml(initial.PhotoLink || "")}" placeholder="https://...">
         </div>
         <div class="adm-field">
-          <label for="nPdfInp">PDF Link URL (Google Drive or Direct PDF Link - Optional)</label>
+          <label for="nPdfInp">PDF Link URL (Optional)</label>
           <input type="text" id="nPdfInp" value="${escapeHtml(initial.PdfLink || "")}" placeholder="https://drive.google.com/...">
         </div>
         <div class="adm-field">
           <label for="nDtInp">Date &amp; Time</label>
           <input type="text" id="nDtInp" value="${escapeHtml(initial.DateTime || defaultDt)}">
         </div>
+        <label class="chk-line">
+          <input type="checkbox" id="nWelcomeOnlyInp" ${initial.welcomeOnly ? "checked" : ""}>
+          <span>Show only to new users first (then show only notices posted after they open app)</span>
+        </label>
         <div class="adm-modal-foot">
           <button type="submit" class="adm-save-btn">Save Notice</button>
           <button type="button" id="admNoticeCancel" class="adm-chip adm-edit" style="padding:0 14px;">Cancel</button>
@@ -590,13 +601,16 @@
 
     card.querySelector("#admNoticeForm").onsubmit = async (e) => {
       e.preventDefault();
+      const nowTs = Date.now();
       const payload = {
-        id: initial.id || ("ntc_" + Date.now() + "_" + Math.floor(Math.random() * 1000)),
+        id: initial.id || ("ntc_" + nowTs + "_" + Math.floor(Math.random() * 1000)),
+        createdAt: Number(initial.createdAt || nowTs),
         Title: card.querySelector("#nTitleInp").value.trim(),
         Message: card.querySelector("#nMsgInp").value.trim(),
         PhotoLink: card.querySelector("#nPhotoInp").value.trim(),
         PdfLink: card.querySelector("#nPdfInp").value.trim(),
-        DateTime: card.querySelector("#nDtInp").value.trim() || defaultDt
+        DateTime: card.querySelector("#nDtInp").value.trim() || defaultDt,
+        welcomeOnly: !!card.querySelector("#nWelcomeOnlyInp").checked
       };
       if (typeof onSave === "function") await onSave(payload);
       closeM();
@@ -607,40 +621,42 @@
     openNoticeEditorModal({
       title: "Add New Notice",
       onSave: async (payload) => {
-        currentNotices.push(payload);
-        renderNoticePage(currentNotices);
+        allNotices.push(payload);
+        renderNoticePage(allNotices);
         if (typeof window.ecSaveNoticesToCloud === "function") {
-          await window.ecSaveNoticesToCloud(currentNotices);
+          await window.ecSaveNoticesToCloud(allNotices);
         }
       }
     });
   };
 
   window.openEditNoticeModal = function (idx) {
-    const target = currentNotices[idx];
+    const target = allNotices[idx];
     if (!target) return;
     openNoticeEditorModal({
       title: "Edit Notice",
       initial: target,
       onSave: async (payload) => {
-        currentNotices[idx] = payload;
-        renderNoticePage(currentNotices);
+        allNotices[idx] = payload;
+        renderNoticePage(allNotices);
         if (typeof window.ecSaveNoticesToCloud === "function") {
-          await window.ecSaveNoticesToCloud(currentNotices);
+          await window.ecSaveNoticesToCloud(allNotices);
         }
       }
     });
   };
 
   window.deleteNoticeAt = async function (idx) {
-    if (!currentNotices[idx]) return;
+    if (!allNotices[idx]) return;
     if (!confirm("Delete this notice?")) return;
-    currentNotices.splice(idx, 1);
-    renderNoticePage(currentNotices);
+    allNotices.splice(idx, 1);
+    renderNoticePage(allNotices);
     if (typeof window.ecSaveNoticesToCloud === "function") {
-      await window.ecSaveNoticesToCloud(currentNotices);
+      await window.ecSaveNoticesToCloud(allNotices);
     }
   };
+
+  getUserJoinTimestamp();
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function() {
@@ -694,7 +710,8 @@
         const d = snap.data() || {};
         const list = Array.isArray(d.notices) ? d.notices.map((item, i) => ({
           ...item,
-          id: String(item.id || ("ntc_doc_" + i))
+          id: String(item.id || ("ntc_doc_" + i)),
+          createdAt: Number(item.createdAt || (Date.now() - (d.notices.length - i) * 1000))
         })) : [];
         window.setNoticesFromCloud(list);
         return;
