@@ -65,145 +65,29 @@ function injectAdminStyles() {
   const style = document.createElement("style");
   style.id = "ecAdminPanelStyles";
   style.textContent = `
-    .ec-adm-wrap {
-      padding-bottom: 24px;
-    }
-    .ec-adm-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .ec-adm-kpi {
-      background: #F8FAFC;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 14px;
-      padding: 12px;
-    }
-    .ec-adm-kpi-num {
-      font-size: 20px;
-      font-weight: 900;
-      color: #0F294A;
-    }
-    .ec-adm-kpi-lbl {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #475569;
-      margin-top: 2px;
-    }
-    .ec-adm-card {
-      background: #FFFFFF;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 14px;
-      box-shadow: 0 3px 10px rgba(15, 41, 74, 0.05);
-    }
-    .ec-adm-card-title {
-      font-size: 13.5px;
-      font-weight: 900;
-      color: #0F294A;
-      margin-bottom: 8px;
-    }
-    .ec-adm-bar-row {
-      display: grid;
-      grid-template-columns: 84px 1fr 36px;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 7px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #0F294A;
-    }
-    .ec-adm-bar-track {
-      height: 12px;
-      background: #E2E8F0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .ec-adm-bar-fill-enroll {
-      height: 100%;
-      background: linear-gradient(90deg, #1E40AF, #0EA5E9);
-      border-radius: 999px;
-    }
-    .ec-adm-bar-fill-login {
-      height: 100%;
-      background: linear-gradient(90deg, #EA580C, #F59E0B);
-      border-radius: 999px;
-    }
-    .ec-adm-bar-fill-course {
-      height: 100%;
-      background: linear-gradient(90deg, #047857, #10B981);
-      border-radius: 999px;
-    }
-    .ec-adm-filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .ec-adm-search {
-      flex: 1;
-      min-width: 180px;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #0F294A;
-    }
-    .ec-adm-select {
-      border: 1.5px solid #CBD5E1;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #0F294A;
-      background: #FFFFFF;
-    }
-    .ec-adm-table-wrap {
-      overflow-x: auto;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 12px;
-      background: #FFFFFF;
-    }
-    .ec-adm-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11.5px;
-      min-width: 900px;
-      text-align: left;
-    }
-    .ec-adm-table th {
-      background: #0F294A;
-      color: #FFFFFF;
-      padding: 9px 7px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .ec-adm-table td {
-      padding: 8px 7px;
-      border-bottom: 1px solid #E2E8F0;
-      vertical-align: top;
-      color: #0F294A;
-    }
-    .ec-adm-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 800;
-    }
+    .ec-adm-wrap { padding-bottom: 24px; }
+    .ec-adm-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .ec-adm-kpi { background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 12px; }
+    .ec-adm-kpi-num { font-size: 20px; font-weight: 900; color: #0F294A; }
+    .ec-adm-kpi-lbl { font-size: 11.5px; font-weight: 800; color: #475569; margin-top: 2px; }
+    .ec-adm-card { background: #FFFFFF; border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 12px; margin-bottom: 14px; box-shadow: 0 3px 10px rgba(15, 41, 74, 0.05); }
+    .ec-adm-card-title { font-size: 13.5px; font-weight: 900; color: #0F294A; margin-bottom: 8px; }
+    .ec-adm-bar-row { display: grid; grid-template-columns: 84px 1fr 36px; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 11.5px; font-weight: 800; color: #0F294A; }
+    .ec-adm-bar-track { height: 12px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .ec-adm-bar-fill-enroll { height: 100%; background: linear-gradient(90deg, #1E40AF, #0EA5E9); border-radius: 999px; }
+    .ec-adm-bar-fill-login { height: 100%; background: linear-gradient(90deg, #EA580C, #F59E0B); border-radius: 999px; }
+    .ec-adm-bar-fill-course { height: 100%; background: linear-gradient(90deg, #047857, #10B981); border-radius: 999px; }
+    .ec-adm-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .ec-adm-search { flex: 1; min-width: 180px; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; color: #0F294A; }
+    .ec-adm-select { border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 800; color: #0F294A; background: #FFFFFF; }
+    .ec-adm-table-wrap { overflow-x: auto; border: 1.5px solid #CBD5E1; border-radius: 12px; background: #FFFFFF; }
+    .ec-adm-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 900px; text-align: left; }
+    .ec-adm-table th { background: #0F294A; color: #FFFFFF; padding: 9px 7px; font-weight: 800; white-space: nowrap; }
+    .ec-adm-table td { padding: 8px 7px; border-bottom: 1px solid #E2E8F0; vertical-align: top; color: #0F294A; }
+    .ec-adm-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
     .ec-adm-pill-ok { background: #DCFCE7; color: #166534; }
     .ec-adm-pill-blk { background: #FEE2E2; color: #991B1B; }
-    .ec-adm-btn {
-      border: none;
-      border-radius: 7px;
-      padding: 4px 8px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .ec-adm-btn { border: none; border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
     .ec-adm-btn-warn { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
     .ec-adm-btn-ok { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
     .ec-adm-btn-del { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
@@ -278,27 +162,15 @@ export async function renderAdminPanel({ db, wrap, headerHtml, onClose }) {
       });
     });
 
-    const enrollByDate = Array.from(enrollByDateMap.entries())
-      .sort((a, b) => b[0].localeCompare(a[0]))
-      .map(([label, count]) => ({ label, count }));
-
-    const loginByDate = Array.from(loginByDateMap.entries())
-      .sort((a, b) => b[0].localeCompare(a[0]))
-      .map(([label, count]) => ({ label, count }));
-
-    const topCourses = Array.from(courseCountMap.entries())
-      .sort((a, b) => b[1] - a[1])
-      .map(([label, count]) => ({ label, count }));
-
     return {
       totalStudents: students.length,
       activeStudents: Math.max(0, students.length - blockedCount),
       blockedCount,
       totalEnrollments,
       expiringSoonCount,
-      enrollByDate,
-      loginByDate,
-      topCourses
+      enrollByDate: Array.from(enrollByDateMap.entries()).sort((a, b) => b[0].localeCompare(a[0])).map(([label, count]) => ({ label, count })),
+      loginByDate: Array.from(loginByDateMap.entries()).sort((a, b) => b[0].localeCompare(a[0])).map(([label, count]) => ({ label, count })),
+      topCourses: Array.from(courseCountMap.entries()).sort((a, b) => b[1] - a[1]).map(([label, count]) => ({ label, count }))
     };
   }
 
@@ -318,9 +190,7 @@ export async function renderAdminPanel({ db, wrap, headerHtml, onClose }) {
         st.email || "",
         st.mobile || "",
         ...enrolls.map((e) => e.courseTitle || e.title || e.courseId || "")
-      ]
-        .join(" ")
-        .toLowerCase();
+      ].join(" ").toLowerCase();
       return hay.includes(q);
     });
   }
@@ -329,50 +199,46 @@ export async function renderAdminPanel({ db, wrap, headerHtml, onClose }) {
     const stats = computeAnalytics();
     const filtered = getFilteredStudents();
 
-    const rowsHtml = filtered
-      .map((st, i) => {
-        const enrolls = Array.isArray(st.enrollments) ? st.enrollments : [];
-        const enrollListHtml = enrolls.length
-          ? enrolls
-              .map((en) => {
-                const cTitle = en.courseTitle || en.title || en.courseId || "Course";
-                const eDate = fmtDate(en.enrolledAt);
-                const vLabel = en.validUntilLabel || en.validUntil || "-";
-                return `
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:7px;padding:4px 6px;">
-                    <span>
-                      <b>${escapeHtml(cTitle)}</b><br>
-                      <small style="color:#475569;">Enrolled: ${eDate} • Valid: ${escapeHtml(vLabel)}</small>
-                    </span>
-                    <button type="button" class="ec-adm-btn ec-adm-btn-del" data-rem-uid="${escapeHtml(st.uid)}" data-rem-cid="${escapeHtml(en.courseId || "")}" data-rem-title="${escapeHtml(cTitle)}">Remove</button>
-                  </div>
-                `;
-              })
-              .join("")
-          : `<span style="color:#64748B;font-weight:700;">No courses</span>`;
+    const rowsHtml = filtered.map((st, i) => {
+      const enrolls = Array.isArray(st.enrollments) ? st.enrollments : [];
+      const enrollListHtml = enrolls.length
+        ? enrolls.map((en) => {
+            const cTitle = en.courseTitle || en.title || en.courseId || "Course";
+            const eDate = fmtDate(en.enrolledAt);
+            const vLabel = en.validUntilLabel || en.validUntil || "-";
+            return `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;background:#F8FAFC;border:1px solid #CBD5E1;border-radius:7px;padding:4px 6px;">
+                <span>
+                  <b>${escapeHtml(cTitle)}</b><br>
+                  <small style="color:#475569;">Enrolled: ${eDate} • Valid: ${escapeHtml(vLabel)}</small>
+                </span>
+                <button type="button" class="ec-adm-btn ec-adm-btn-del" data-rem-uid="${escapeHtml(st.uid)}" data-rem-cid="${escapeHtml(en.courseId || "")}" data-rem-title="${escapeHtml(cTitle)}">Remove</button>
+              </div>
+            `;
+          }).join("")
+        : `<span style="color:#64748B;font-weight:700;">No courses</span>`;
 
-        const isBlocked = st.blocked === true;
+      const isBlocked = st.blocked === true;
 
-        return `
-          <tr>
-            <td style="font-weight:800;">${i + 1}</td>
-            <td style="font-weight:800;white-space:nowrap;">${escapeHtml(st.name || "-")}</td>
-            <td style="white-space:nowrap;">${escapeHtml(st.email || "-")}</td>
-            <td style="white-space:nowrap;">${st.mobile ? "+91 " + escapeHtml(st.mobile) : "-"}</td>
-            <td style="white-space:nowrap;">${fmtDate(st.createdAt)}</td>
-            <td style="white-space:nowrap;">${fmtDate(st.lastLoginAt)}</td>
-            <td style="white-space:nowrap;">
-              <span class="ec-adm-pill ${isBlocked ? "ec-adm-pill-blk" : "ec-adm-pill-ok"}">${isBlocked ? "Blocked" : "Active"}</span>
-            </td>
-            <td style="min-width:220px;">${enrollListHtml}</td>
-            <td style="white-space:nowrap;">
-              <button type="button" class="ec-adm-btn ${isBlocked ? "ec-adm-btn-ok" : "ec-adm-btn-warn"}" data-blk-uid="${escapeHtml(st.uid)}" data-blk-next="${isBlocked ? "0" : "1"}" style="margin-right:4px;">${isBlocked ? "Unblock" : "Block"}</button>
-              <button type="button" class="ec-adm-btn ec-adm-btn-del" data-del-uid="${escapeHtml(st.uid)}">Delete</button>
-            </td>
-          </tr>
-        `;
-      })
-      .join("");
+      return `
+        <tr>
+          <td style="font-weight:800;">${i + 1}</td>
+          <td style="font-weight:800;white-space:nowrap;">${escapeHtml(st.name || "-")}</td>
+          <td style="white-space:nowrap;">${escapeHtml(st.email || "-")}</td>
+          <td style="white-space:nowrap;">${st.mobile ? "+91 " + escapeHtml(st.mobile) : "-"}</td>
+          <td style="white-space:nowrap;">${fmtDate(st.createdAt)}</td>
+          <td style="white-space:nowrap;">${fmtDate(st.lastLoginAt)}</td>
+          <td style="white-space:nowrap;">
+            <span class="ec-adm-pill ${isBlocked ? "ec-adm-pill-blk" : "ec-adm-pill-ok"}">${isBlocked ? "Blocked" : "Active"}</span>
+          </td>
+          <td style="min-width:220px;">${enrollListHtml}</td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="ec-adm-btn ${isBlocked ? "ec-adm-btn-ok" : "ec-adm-btn-warn"}" data-blk-uid="${escapeHtml(st.uid)}" data-blk-next="${isBlocked ? "0" : "1"}" style="margin-right:4px;">${isBlocked ? "Unblock" : "Block"}</button>
+            <button type="button" class="ec-adm-btn ec-adm-btn-del" data-del-uid="${escapeHtml(st.uid)}">Delete</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
 
     wrap.innerHTML = `
       ${headerHtml("Admin Dashboard")}
@@ -450,30 +316,16 @@ export async function renderAdminPanel({ db, wrap, headerHtml, onClose }) {
     wrap.querySelector("#ecSubpageRightBtn").onclick = onClose;
 
     const searchInput = wrap.querySelector("#admStudentSearch");
-    if (searchInput) {
-      searchInput.oninput = (e) => {
-        searchQuery = e.target.value;
-        draw();
-      };
-    }
+    if (searchInput) searchInput.oninput = (e) => { searchQuery = e.target.value; draw(); };
 
     const filterSelect = wrap.querySelector("#admStudentFilter");
-    if (filterSelect) {
-      filterSelect.onchange = (e) => {
-        statusFilter = e.target.value;
-        draw();
-      };
-    }
+    if (filterSelect) filterSelect.onchange = (e) => { statusFilter = e.target.value; draw(); };
 
     wrap.querySelectorAll("[data-blk-uid]").forEach((btn) => {
       btn.onclick = async () => {
         const uid = btn.getAttribute("data-blk-uid");
         const nextBlocked = btn.getAttribute("data-blk-next") === "1";
-        await setDoc(
-          doc(db, "students", uid),
-          { blocked: nextBlocked, updatedAt: serverTimestamp() },
-          { merge: true }
-        );
+        await setDoc(doc(db, "students", uid), { blocked: nextBlocked, updatedAt: serverTimestamp() }, { merge: true });
         await loadStudents();
         draw();
       };
@@ -509,11 +361,7 @@ export async function renderAdminPanel({ db, wrap, headerHtml, onClose }) {
         });
         const nextMyCourses = nextEnrolls.map((e) => e.courseTitle || e.courseId);
 
-        await setDoc(
-          ref,
-          { enrollments: nextEnrolls, myCourses: nextMyCourses, updatedAt: serverTimestamp() },
-          { merge: true }
-        );
+        await setDoc(ref, { enrollments: nextEnrolls, myCourses: nextMyCourses, updatedAt: serverTimestamp() }, { merge: true });
         await loadStudents();
         draw();
       };
@@ -526,37 +374,4 @@ export async function renderAdminPanel({ db, wrap, headerHtml, onClose }) {
 
   await loadStudents();
   draw();
-}
-
-export async function recordCourseEnrollment({ db, user, courseId, courseTitle }) {
-  if (!user || !courseId) return false;
-  const ref = doc(db, "students", user.uid);
-  const existingSnap = await getDoc(ref);
-  const data = existingSnap.exists() ? existingSnap.data() : {};
-  const myCourses = Array.isArray(data.myCourses) ? [...data.myCourses] : [];
-  const enrollments = Array.isArray(data.enrollments) ? [...data.enrollments] : [];
-  const label = courseTitle || courseId;
-
-  if (!myCourses.includes(label)) {
-    myCourses.push(label);
-  }
-  const alreadyLogged = enrollments.some((x) => x.courseId === courseId);
-  if (!alreadyLogged) {
-    enrollments.push({
-      courseId,
-      courseTitle: label,
-      enrolledAt: new Date().toISOString()
-    });
-  }
-
-  await setDoc(
-    ref,
-    {
-      myCourses,
-      enrollments,
-      updatedAt: serverTimestamp()
-    },
-    { merge: true }
-  );
-  return true;
 }
