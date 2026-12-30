@@ -5,7 +5,17 @@
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#ffffff">
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  :root {
+    --navy: #142D59;
+    --royal: #2455B4;
+    --sky: #EAF3FF;
+    --gold: #D5A51B;
+    --green: #159653;
+    --red: #E53935;
+    --orange: #E99A24;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; font-family: "Inter", "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
   html, body {
     margin: 0 !important;
     padding: 8px 10px 28px 10px !important;
@@ -14,10 +24,9 @@
     width: 100%;
     min-height: 100%;
     overflow-x: hidden;
-    color: #0F294A;
+    color: var(--navy);
   }
 
-  /* Top App Header */
   .top-bar {
     background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
     color: #fff; padding: 15px 14px; border-radius: 16px; margin-bottom: 12px;
@@ -33,79 +42,51 @@
     padding: 8px 12px; border-radius: 12px; font-size: 12px; font-weight: 900;
     cursor: pointer; text-decoration: none; flex-shrink: 0;
     display: inline-flex; align-items: center; gap: 4px;
-    -webkit-tap-highlight-color: transparent;
   }
   .back-btn:active { transform: scale(0.95); background: #eff6ff; }
+  .timer-badge { background: var(--gold); color: var(--navy); font-size: 12px; font-weight: 900; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
 
-  /* Admin Controls */
-  .adm-bar {
-    display: none; align-items: center; justify-content: space-between;
-    gap: 8px; margin-bottom: 4px; flex-wrap: wrap;
-  }
+  .adm-bar { display: none; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
   .adm-bar.visible { display: flex; }
-  .adm-chip {
-    display: inline-flex; align-items: center; gap: 4px;
-    border: none; border-radius: 8px; padding: 5px 9px;
-    font-size: 11px; font-weight: 800; cursor: pointer;
-  }
+  .adm-chip { display: inline-flex; align-items: center; gap: 4px; border: none; border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .adm-add { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
   .adm-edit { background: #E0F2FE; color: #071F59; border: 1px solid #93C5FD; }
   .adm-del { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
-  .adm-mini-actions {
-    display: none; align-items: center; gap: 4px; flex-wrap: wrap;
-  }
+  .adm-mini-actions { display: none; align-items: center; gap: 4px; flex-wrap: wrap; }
   .adm-mini-actions.visible { display: inline-flex; }
 
-  /* Screen Management */
   .screen { display: none; flex-direction: column; gap: 11px; padding-bottom: 8px; }
   .screen.active { display: flex; }
 
-  .sec-head-wrap {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    margin: 4px 2px 0 2px;
-  }
-  .sec-head {
-    font-size: 12px; font-weight: 900; text-transform: uppercase;
-    color: #0F294A; letter-spacing: 0.4px;
-  }
+  .sec-head-wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 2px 0 2px; }
+  .sec-head { font-size: 12px; font-weight: 900; text-transform: uppercase; color: #0F294A; letter-spacing: 0.4px; }
 
-  /* Wide Official Syllabus Banner */
-  .syl-banner-wrap {
-    display: flex; flex-direction: column; gap: 6px;
-  }
+  .syl-banner-wrap { display: flex; flex-direction: column; gap: 6px; }
   .syl-banner {
     display: flex; align-items: center; gap: 14px;
     background: linear-gradient(135deg, #047857 0%, #10B981 100%);
     color: #fff; padding: 16px 15px; border-radius: 16px; text-decoration: none;
-    box-shadow: 0 5px 12px rgba(4,120,87,0.2);
-    border-bottom: 3px solid rgba(0,0,0,0.18);
-    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 5px 12px rgba(4,120,87,0.2); border-bottom: 3px solid rgba(0,0,0,0.18); cursor: pointer;
   }
-  .syl-banner:active { transform: scale(0.98); }
   .syl-icon-sq {
     width: 52px; height: 52px; border-radius: 14px;
     background: rgba(255,255,255,0.22); border: 1.5px solid rgba(255,255,255,0.45);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 28px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;
   }
   .syl-text-main { font-size: 14.5px; font-weight: 900; line-height: 1.3; flex: 1; }
 
-  /* GRID 1: Subject Cards */
   .sub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .sub-card {
     background: #ffffff; border: 1.5px solid #93C5FD; border-radius: 18px;
     padding: 14px 10px; display: flex; flex-direction: column; align-items: center;
-    justify-content: space-between; text-align: center; text-decoration: none; color: #0F294A;
+    justify-content: space-between; text-align: center; color: #0F294A;
     min-height: 154px; box-shadow: 0 4px 10px rgba(15,41,74,0.06); cursor: pointer;
-    -webkit-tap-highlight-color: transparent; transition: transform 0.14s;
   }
-  .sub-card:active { transform: scale(0.96); background: #eff6ff; border-color: #1E40AF; }
   .sub-card-body { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; }
   .sub-sq-icon {
     width: 64px; height: 64px; border-radius: 16px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 34px; margin-bottom: 10px; color: #fff;
-    box-shadow: 0 4px 10px rgba(15,41,74,0.16);
+    font-size: 34px; margin-bottom: 10px; color: #fff; box-shadow: 0 4px 10px rgba(15,41,74,0.16);
   }
   .sb-1 { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
   .sb-2 { background: linear-gradient(135deg, #0D9488, #0F766E); }
@@ -113,22 +94,17 @@
   .sb-4 { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
   .sub-only-name { font-size: 13.5px; font-weight: 900; color: #0F294A; line-height: 1.3; }
 
-  /* GRID 2: 4-Card Grid inside Subject */
   .four-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .four-card {
     background: #ffffff; border: 1.5px solid #93C5FD; border-radius: 18px;
-    padding: 16px 10px; text-align: center; text-decoration: none;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-    min-height: 150px; cursor: pointer;
+    padding: 16px 10px; text-align: center; display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between; min-height: 150px; cursor: pointer;
     box-shadow: 0 5px 12px rgba(15,41,74,0.07);
-    -webkit-tap-highlight-color: transparent; transition: transform 0.14s;
   }
-  .four-card:active { transform: scale(0.96); background: #eff6ff; border-color: #1E40AF; }
   .four-sq {
     width: 60px; height: 60px; border-radius: 16px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 32px; margin-bottom: 10px; color: #fff;
-    box-shadow: 0 4px 10px rgba(15,41,74,0.15);
+    font-size: 32px; margin-bottom: 10px; color: #fff; box-shadow: 0 4px 10px rgba(15,41,74,0.15);
   }
   .fc-unit { background: linear-gradient(135deg, #2563EB, #1E40AF); }
   .fc-pyq  { background: linear-gradient(135deg, #0D9488, #0F766E); }
@@ -136,60 +112,44 @@
   .fc-test { background: linear-gradient(135deg, #7C3AED, #5B21B6); }
   .four-title { font-size: 13.5px; font-weight: 900; color: #0F294A; line-height: 1.25; }
 
-  /* FULL-WIDTH UNIT NAME ROWS */
   .unit-row {
     width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 15px;
     padding: 14px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     color: #0F294A; font-size: 14px; font-weight: 900; line-height: 1.35;
     box-shadow: 0 3px 8px rgba(15,41,74,0.05); cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
   }
   .unit-row-left { display: flex; align-items: center; gap: 12px; flex: 1; }
-  .unit-row:active { transform: scale(0.98); background: #eff6ff; border-color: #1E40AF; }
   .unit-badge {
     width: 38px; height: 38px; border-radius: 10px;
     background: #eff6ff; color: #1E40AF; font-size: 19px;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
 
-  /* FULL-WIDTH HORIZONTAL CARDS */
   .horiz-list { display: flex; flex-direction: column; gap: 11px; width: 100%; }
-
   .horiz-item {
     width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px;
-    padding: 12px; box-shadow: 0 3px 8px rgba(15,41,74,0.06);
-    display: flex; flex-direction: column; gap: 10px;
+    padding: 12px; box-shadow: 0 3px 8px rgba(15,41,74,0.06); display: flex; flex-direction: column; gap: 10px;
   }
   .horiz-top { display: flex; align-items: center; gap: 12px; width: 100%; }
   .mini-16-9 {
-    width: 96px; height: 54px; aspect-ratio: 16 / 9; border-radius: 11px;
-    flex-shrink: 0; overflow: hidden; position: relative;
-    display: flex; align-items: center; justify-content: center;
-    color: #ffffff; font-size: 24px; font-weight: 900;
-    box-shadow: 0 2px 6px rgba(15,41,74,0.14);
+    width: 96px; height: 54px; aspect-ratio: 16 / 9; border-radius: 11px; flex-shrink: 0; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; color: #ffffff; font-size: 24px; font-weight: 900;
   }
   .mini-16-9 img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .direct-card {
     width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px;
-    padding: 13px; box-shadow: 0 4px 10px rgba(15,41,74,0.06);
-    display: flex; flex-direction: column; gap: 10px;
-    color: #0F294A;
+    padding: 13px; box-shadow: 0 4px 10px rgba(15,41,74,0.06); display: flex; flex-direction: column; gap: 10px; color: #0F294A;
   }
-  .direct-card-main {
-    display: flex; align-items: center; gap: 13px; text-decoration: none; color: #0F294A; cursor: pointer;
-  }
+  .direct-card-main { display: flex; align-items: center; gap: 13px; text-decoration: none; color: #0F294A; cursor: pointer; flex: 1; }
   .poster-lg-box {
-    width: 116px; height: 66px; aspect-ratio: 16 / 9; border-radius: 12px;
-    flex-shrink: 0; overflow: hidden; position: relative;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: #ffffff; box-shadow: 0 3px 8px rgba(15,41,74,0.16);
+    width: 116px; height: 66px; aspect-ratio: 16 / 9; border-radius: 12px; flex-shrink: 0; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffffff;
   }
   .poster-lg-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .poster-lg-tag {
     font-size: 9.5px; font-weight: 900; letter-spacing: 0.5px;
-    background: rgba(0,0,0,0.28); color: #FACC15; padding: 1px 7px;
-    border-radius: 6px; margin-top: 3px; text-transform: uppercase;
+    background: rgba(0,0,0,0.28); color: #FACC15; padding: 1px 7px; border-radius: 6px; margin-top: 3px; text-transform: uppercase;
   }
 
   .bg-t1 { background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); }
@@ -200,77 +160,119 @@
   .bg-t6 { background: linear-gradient(135deg, #15803D 0%, #22C55E 100%); }
 
   .horiz-title { font-size: 14px; font-weight: 800; color: #0F294A; line-height: 1.35; flex: 1; }
-
   .horiz-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
   .act-btn {
     padding: 10px 8px; border-radius: 10px; font-size: 12.5px; font-weight: 900;
     text-align: center; text-decoration: none; color: #ffffff;
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    cursor: pointer; border: none; -webkit-tap-highlight-color: transparent;
+    display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; border: none;
   }
-  .act-btn:active { transform: scale(0.97); }
   .btn-yt  { background: linear-gradient(135deg, #DC2626, #B91C1C); }
   .btn-pdf { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
 
-  /* Coming Soon Popup Modal */
-  .cs-overlay {
-    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(15, 41, 74, 0.72); z-index: 99999;
-    align-items: center; justify-content: center; padding: 16px;
-  }
-  .cs-box {
-    background: #ffffff; border-radius: 18px; padding: 20px 16px;
-    max-width: 340px; width: 100%; text-align: center;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-  }
+  /* Quiz & Rank Card Styles */
+  .quiz-card { background: var(--white); border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 14px; margin-bottom: 11px; box-shadow: 0 4px 10px rgba(20,45,89,0.06); }
+  .q-progress-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12.5px; font-weight: 800; color: var(--royal); background: var(--sky); padding: 8px 12px; border-radius: 10px; }
+  .q-title { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 10px; line-height: 1.45; }
+  .q-input { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: var(--navy); margin-bottom: 9px; outline: none; }
+  .rules-box { background: #fffbeb; border: 1.5px solid var(--gold); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; font-size: 13px; color: var(--navy); line-height: 1.55; }
+  .rules-box ul { margin: 5px 0 0 0; padding-left: 18px; }
+  .decl-row { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 10px; cursor: pointer; }
+  .decl-row input { margin-top: 3px; transform: scale(1.15); flex-shrink: 0; }
+
+  .opt-row { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 11px; margin-bottom: 8px; cursor: pointer; background: #f8fafc; font-size: 14px; font-weight: 600; color: var(--navy); }
+  .opt-row.selected { background: var(--sky); border-color: var(--royal); font-weight: 800; }
+  .opt-row input { transform: scale(1.15); flex-shrink: 0; }
+
+  .q-nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .btn-prev { width: 100%; padding: 11px 8px; border-radius: 11px; border: 1.5px solid var(--navy); background: var(--white); color: var(--navy); font-size: 13px; font-weight: 800; cursor: pointer; }
+  .btn-prev:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-skip { width: 100%; padding: 11px 8px; border-radius: 11px; border: none; background: var(--orange); color: var(--white); font-size: 13px; font-weight: 900; cursor: pointer; }
+  .btn-next { width: 100%; padding: 11px 8px; border-radius: 11px; border: none; background: linear-gradient(135deg, var(--navy), var(--royal)); color: var(--white); font-size: 13px; font-weight: 900; cursor: pointer; }
+
+  .btn-submit { width: 100%; padding: 12px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--green), #0f7642); color: var(--white); font-size: 14px; font-weight: 900; cursor: pointer; }
+  .btn-start { width: 100%; padding: 13px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--navy), var(--royal)); color: var(--white); font-size: 14px; font-weight: 900; cursor: pointer; }
+  .btn-reattempt { width: 100%; padding: 12px; border-radius: 12px; border: none; background: linear-gradient(135deg, var(--orange), #c97d0e); color: var(--white); font-size: 13.5px; font-weight: 900; cursor: pointer; margin-top: 10px; }
+
+  .history-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 10px 0; scrollbar-width: none; }
+  .h-tab { border: 1.5px solid #cbd5e1; background: var(--white); color: var(--navy); padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .h-tab.active { background: var(--royal); color: var(--white); border-color: var(--royal); }
+
+  .rep-card { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--sky) 0%, var(--white) 28%, var(--white) 100%); border: 2.5px solid var(--navy); border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(20,45,89,0.14); }
+  .rep-wm { position: absolute; top: 50%; left: 50%; width: 66%; max-width: 380px; transform: translate(-50%, -50%); opacity: 0.08; pointer-events: none; z-index: 0; }
+  .rep-inner { position: relative; z-index: 1; }
+
+  .rep-hdr { background: linear-gradient(135deg, var(--navy) 0%, var(--royal) 100%); color: var(--white); border-radius: 14px; padding: 14px; text-align: center; border-bottom: 3px solid var(--gold); margin-bottom: 12px; }
+  .rep-logo { width: 52px; height: 52px; border-radius: 12px; background: var(--white); padding: 3px; object-fit: contain; border: 2px solid var(--gold); }
+  .rep-brand { font-size: 19px; font-weight: 900; color: var(--gold); margin-top: 6px; letter-spacing: 0.4px; }
+  .rep-tag { font-size: 10.5px; font-weight: 800; color: #dbeafe; letter-spacing: 1px; margin-top: 2px; }
+  .rep-doc-title { font-size: 14.5px; font-weight: 900; color: var(--white); margin-top: 6px; text-transform: uppercase; }
+  .rep-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .rep-badge { background: rgba(255,255,255,0.14); border: 1px solid var(--gold); color: var(--gold); font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+
+  .rep-sec-title { font-size: 12px; font-weight: 900; color: var(--navy); text-transform: uppercase; border-left: 4px solid var(--royal); padding-left: 8px; margin: 12px 0 8px 0; }
+  .profile-box { background: var(--sky); border: 1.5px solid #bfd7ff; border-radius: 12px; padding: 11px; }
+  .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 12.5px; line-height: 1.45; }
+
+  .score-hero { background: var(--white); border: 2px solid var(--royal); border-radius: 14px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .score-num { font-size: 26px; font-weight: 900; color: var(--navy); }
+  .score-rem { font-size: 13.5px; font-weight: 800; margin-top: 3px; }
+  .score-sub { font-size: 12px; color: #475569; margin-top: 3px; }
+
+  .stat-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .s-card { border-radius: 12px; padding: 10px 6px; text-align: center; color: var(--white); font-weight: 800; }
+  .s-card.ok { background: var(--green); }
+  .s-card.bad { background: var(--red); }
+  .s-card.skip { background: var(--orange); }
+  .s-card .lbl { font-size: 10px; text-transform: uppercase; opacity: 0.95; }
+  .s-card .val { font-size: 20px; font-weight: 900; margin-top: 2px; }
+
+  .dist-bar { height: 11px; width: 100%; border-radius: 999px; overflow: hidden; display: flex; background: #e2e8f0; margin: 8px 0; }
+  .rep-foot-note { text-align: center; font-size: 11px; color: #64748b; margin-top: 12px; padding-top: 10px; border-top: 1.5px solid #cbd5e1; }
+  .helper-note { font-size: 12px; font-weight: 600; color: #475569; margin-top: 8px; line-height: 1.45; text-align: center; }
+
+  .ans-box { border-radius: 12px; padding: 11px 12px; margin-bottom: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; line-height: 1.55; }
+  .ans-ok { background: #f0fdf4; border-color: var(--green); }
+  .ans-bad { background: #fef2f2; border-color: var(--red); }
+  .ans-skip { background: #fefce8; border-color: var(--orange); }
+  .exp-box { margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.92); border: 1px dashed #94a3b8; font-size: 13px; color: var(--navy); }
+
+  /* Coming Soon & Modal */
+  .cs-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 41, 74, 0.72); z-index: 99999; align-items: center; justify-content: center; padding: 16px; }
+  .cs-box { background: #ffffff; border-radius: 18px; padding: 20px 16px; max-width: 340px; width: 100%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
   .cs-icon { font-size: 36px; margin-bottom: 8px; }
   .cs-title { font-size: 16px; font-weight: 800; color: #0F294A; margin-bottom: 8px; }
   .cs-msg { font-size: 12.5px; color: #475569; line-height: 1.55; margin-bottom: 16px; }
-  .cs-yt-btn {
-    display: block; width: 100%; background: #dc2626; color: #ffffff; text-decoration: none;
-    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 8px;
-    border: none; cursor: pointer;
-  }
-  .cs-close-btn {
-    width: 100%; background: #e2e8f0; color: #0F294A; border: none;
-    padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-  }
+  .cs-yt-btn { display: block; width: 100%; background: #dc2626; color: #ffffff; text-decoration: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 8px; border: none; cursor: pointer; }
+  .cs-close-btn { width: 100%; background: #e2e8f0; color: #0F294A; border: none; padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
 
-  /* Admin Editor Modal */
-  .sem-modal-bg {
-    display: none; position: fixed; inset: 0; background: rgba(7, 31, 89, 0.65);
-    z-index: 99998; align-items: center; justify-content: center; padding: 16px;
-  }
+  .sem-modal-bg { display: none; position: fixed; inset: 0; background: rgba(7, 31, 89, 0.65); z-index: 99998; align-items: center; justify-content: center; padding: 16px; }
   .sem-modal-bg.open { display: flex; }
-  .sem-modal-card {
-    width: 100%; max-width: 400px; max-height: 88vh; overflow-y: auto;
-    background: #FFFFFF; border-radius: 16px; padding: 16px;
-    box-shadow: 0 12px 30px rgba(7, 31, 89, 0.3); border: 2px solid #1E40AF;
-  }
+  .sem-modal-card { width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; background: #FFFFFF; border-radius: 16px; padding: 16px; box-shadow: 0 12px 30px rgba(7, 31, 89, 0.3); border: 2px solid #1E40AF; }
   .sem-modal-title { font-size: 16px; font-weight: 900; color: #071F59; margin-bottom: 12px; }
   .sem-field { margin-bottom: 10px; }
   .sem-field label { display: block; font-size: 12px; font-weight: 800; color: #0F294A; margin-bottom: 4px; }
-  .sem-field input {
+  .sem-field input, .sem-field textarea {
     width: 100%; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 9px 10px;
-    font-size: 13px; color: #0F294A; background: #FFFFFF;
+    font-size: 12.5px; color: #0F294A; background: #FFFFFF;
   }
+  .sem-field textarea { min-height: 150px; font-family: monospace; }
   .sem-modal-foot { display: flex; gap: 8px; margin-top: 12px; }
-  .sem-save-btn {
-    flex: 1; height: 40px; border: none; border-radius: 10px;
-    background: linear-gradient(135deg, #0F294A, #1E40AF); color: #fff;
-    font-size: 13.5px; font-weight: 900; cursor: pointer;
-  }
+  .sem-save-btn { flex: 1; height: 40px; border: none; border-radius: 10px; background: linear-gradient(135deg, #0F294A, #1E40AF); color: #fff; font-size: 13.5px; font-weight: 900; cursor: pointer; }
+  .q-mgr-row { border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px; margin-bottom: 8px; background: #f8fafc; font-size: 12px; }
+
+  @media (max-width: 520px) { .profile-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body style="background: #ffffff !important; background-color: #ffffff !important;">
 
-  <!-- Dynamic Top Bar -->
+  <!-- Top App Header -->
   <div class="top-bar">
-    <div>
+    <div style="min-width:0;">
       <div class="bar-title" id="pageTitle">Civil Engineering • 1st Semester</div>
       <div class="bar-sub" id="pageSub">SBTE Bihar • Complete Study Kit</div>
     </div>
     <div class="header-right-group">
+      <span class="timer-badge" id="quizTimerBadge" style="display:none;">⏱ 00:00</span>
       <button type="button" class="back-btn" id="admEditHeaderBtn" style="display:none;" onclick="editTopHeaderModal()">Edit</button>
       <a href="./diploma-courses.html" class="back-btn" id="coursesLinkBtn">← Branches</a>
       <button type="button" class="back-btn" id="backBtn" style="display:none;" onclick="handleBack()">← Back</button>
@@ -323,6 +325,44 @@
     <div class="horiz-list" id="listContainer"></div>
   </div>
 
+  <!-- SCREEN 5: IN-PAGE TEST SERIES SCREEN -->
+  <div id="screen-quiz" class="screen">
+    <div id="preTestGate" class="quiz-card">
+      <div class="q-title" style="text-align:center;font-size:16px;color:var(--royal);">Student Details &amp; Declaration</div>
+      <input type="text" id="studentNameInput" class="q-input" placeholder="Student Full Name">
+      <input type="email" id="studentEmailInput" class="q-input" placeholder="Student Gmail ID">
+      <input type="text" id="studentBranchInput" class="q-input" placeholder="Branch (e.g. Civil Engineering)">
+
+      <div class="rules-box">
+        <strong>Test Rules:</strong>
+        <ul>
+          <li>No cheating, copying, or using Google Lens / external help.</li>
+          <li>Questions appear one by one with Prev, Skip, and Next buttons.</li>
+          <li>After submitting, see your Rank Card and Correct/Wrong explanation right here in the app.</li>
+        </ul>
+      </div>
+
+      <label class="decl-row">
+        <input type="checkbox" id="ruleAgreeBox">
+        <span>I agree to attempt this test honestly without unfair means.</span>
+      </label>
+
+      <button type="button" id="startTestBtn" class="btn-start" onclick="handleStartOrCheck()">Start Test / Check Rank</button>
+      <div class="helper-note" id="gateStatusNote">If you have already attempted this test, your saved Rank Card and review will open automatically.</div>
+    </div>
+
+    <div id="quizPlayArea" style="display:none;">
+      <form id="activeQuizForm">
+        <div id="singleQuestionStage"></div>
+        <div class="quiz-card">
+          <button type="submit" id="quizSubmitBtn" class="btn-submit">Submit Test</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="quizResultArea" style="display:none;"></div>
+  </div>
+
   <!-- Coming Soon Popup Modal -->
   <div class="cs-overlay" id="csModal" onclick="if(event.target.id==='csModal') closeCS()">
     <div class="cs-box">
@@ -343,6 +383,27 @@
   </div>
 
 <script>
+  const BRAND_NAME = "ENGINEERING CAMPUS";
+  const SEMESTER_LABEL = "Civil Engineering • 1st Semester";
+  const BRAND_LOGO_URL = "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/78f831422932839b641f901d784fa7538b3e21dd/file_00000000eaa471fdbc971d9038773ad3.png";
+
+  function stripLeadingNum(txt) {
+    return String(txt || "").replace(/^\s*(?:Q\s*)?\d+[\.\)\:]\s*/i, "").trim();
+  }
+
+  function normalizeQuestionList(list) {
+    return (Array.isArray(list) ? list : []).map((item, idx) => {
+      const opts = Array.isArray(item.opts) && item.opts.length ? item.opts : ["Option A", "Option B", "Option C", "Option D"];
+      const ans = Number.isInteger(item.ans) && item.ans >= 0 && item.ans < opts.length ? item.ans : 0;
+      return {
+        q: `Q${idx + 1}. ${stripLeadingNum(item.q || "Question")}`,
+        opts,
+        ans,
+        exp: item.exp || `${opts[ans]} is the correct answer.`
+      };
+    });
+  }
+
   const defaultPageMeta = {
     title: "Civil Engineering • 1st Semester",
     sub: "SBTE Bihar • Complete Study Kit",
@@ -357,103 +418,53 @@
     ]
   };
 
+  const sampleMathQuiz = normalizeQuestionList([
+    { q: "The value of determinant |1, -1; y, x| is:", opts: ["xy", "x - y", "x + y", "0"], ans: 2, exp: "Determinant = (1)(x) - (-1)(y) = x + y." },
+    { q: "If any two rows or columns of a determinant are identical, its value is:", opts: ["1", "0", "-1", "Infinite"], ans: 1, exp: "Identical rows or columns make determinant 0." },
+    { q: "If A is a square matrix of order 3 and |A| = 5, then |2A| is:", opts: ["10", "40", "20", "15"], ans: 1, exp: "|2A| = 2^3 * |A| = 8 * 5 = 40." },
+    { q: "By Cramer's rule, value of x is given by:", opts: ["Δ / Δx", "Δx / Δ", "Δy / Δ", "Δy / Δx"], ans: 1, exp: "x = Δx / Δ." },
+    { q: "Derivative of sin(2x) with respect to x is:", opts: ["cos(2x)", "2 cos(2x)", "-2 cos(2x)", "sin(2x)"], ans: 1, exp: "d/dx sin(2x) = 2 cos(2x)." }
+  ]);
+
+  const sampleChemQuiz = normalizeQuestionList([
+    { q: "The lightest fundamental particle is:", opts: ["Electron", "Proton", "Neutron", "Meson"], ans: 0, exp: "Electron has the smallest mass among fundamental particles." },
+    { q: "Temporary hardness of water is caused by:", opts: ["Bicarbonates", "Chlorides", "Sulphates", "Nitrates"], ans: 0, exp: "Bicarbonates of Ca and Mg cause temporary hardness." },
+    { q: "Bauxite is the principal ore of:", opts: ["Iron", "Aluminium", "Copper", "Zinc"], ans: 1, exp: "Bauxite (Al2O3.2H2O) is the main ore of Aluminium." }
+  ]);
+
+  const sampleCommQuiz = normalizeQuestionList([
+    { q: "Feedback is the ___ of the receiver.", opts: ["sender", "channel", "letter", "response"], ans: 3, exp: "Feedback is the receiver's response to the message." },
+    { q: "Proxemics primarily deals with the use of ___ in communication.", opts: ["time", "touch", "distance", "economics"], ans: 2, exp: "Proxemics studies physical distance/space." }
+  ]);
+
+  const sampleMechQuiz = normalizeQuestionList([
+    { q: "Which law of thermodynamics represents conservation of energy?", opts: ["Zeroth", "First", "Second", "Third"], ans: 1, exp: "First law states conservation of energy." },
+    { q: "Heat from the sun reaches the earth by:", opts: ["Conduction", "Convection", "Radiation", "None"], ans: 2, exp: "Radiation does not require a medium." }
+  ]);
+
   const defaultSubjectData = {
     math: {
       name: "Basic Engineering Mathematics",
       icon: "📐",
       sylPdf: "",
       units: [
-        {
-          title: "Unit - 1.0: Algebra",
-          topics: [
-            { name: "1.1 Concept and properties of determinant", yt: "", pdf: "", poster: "" },
-            { name: "1.2 Solutions of simultaneous equations by Cramer's rule", yt: "", pdf: "", poster: "" },
-            { name: "1.3 Algebra of matrices", yt: "", pdf: "", poster: "" },
-            { name: "1.4 Transpose, Adjoint and Inverse of Matrix", yt: "", pdf: "", poster: "" },
-            { name: "1.5 Solutions of simultaneous equations by Inversion method", yt: "", pdf: "", poster: "" },
-            { name: "1.6 Position vector", yt: "", pdf: "", poster: "" },
-            { name: "1.7 Algebra of Vectors", yt: "", pdf: "", poster: "" },
-            { name: "1.8 Scalar product", yt: "", pdf: "", poster: "" },
-            { name: "1.9 Vector product", yt: "", pdf: "", poster: "" },
-            { name: "1.10 Algebra in Indian Knowledge System (IKS)", yt: "", pdf: "", poster: "" }
-          ]
-        },
-        {
-          title: "Unit - 2.0: Differential Calculus",
-          topics: [
-            { name: "2.1 Concept of function", yt: "", pdf: "", poster: "" },
-            { name: "2.2 Different type of functions", yt: "", pdf: "", poster: "" },
-            { name: "2.3 Domain and Range of Function", yt: "", pdf: "", poster: "" },
-            { name: "2.4 Concept of Limits and its evaluation", yt: "", pdf: "", poster: "" },
-            { name: "2.5 Concept of continuity with simple problems", yt: "", pdf: "", poster: "" },
-            { name: "2.6 Differentiation by First Principle", yt: "", pdf: "", poster: "" },
-            { name: "2.7 Differentiation of Algebraic, trigonometric, Exponential & Logarithmic functions", yt: "", pdf: "", poster: "" },
-            { name: "2.8 Differentiation of sum, product, and quotient", yt: "", pdf: "", poster: "" },
-            { name: "2.9 Differentiation of composite functions by Chain Rule", yt: "", pdf: "", poster: "" },
-            { name: "2.10 Logarithmic differentiation", yt: "", pdf: "", poster: "" },
-            { name: "2.11 Implicit differentiation", yt: "", pdf: "", poster: "" },
-            { name: "2.12 Differentiation of Parametric Functions", yt: "", pdf: "", poster: "" },
-            { name: "2.13 Calculus in Indian Knowledge System (IKS)", yt: "", pdf: "", poster: "" }
-          ]
-        },
-        {
-          title: "Unit - 3.0: Application of Differential Calculus",
-          topics: [
-            { name: "3.1 Successive differentiation up to second order", yt: "", pdf: "", poster: "" },
-            { name: "3.2 Rolle's Theorem and Mean Value Theorem", yt: "", pdf: "", poster: "" },
-            { name: "3.3 Rate of change of quantities", yt: "", pdf: "", poster: "" },
-            { name: "3.4 Equation of Tangent and Normal", yt: "", pdf: "", poster: "" },
-            { name: "3.5 Maxima and Minima", yt: "", pdf: "", poster: "" },
-            { name: "3.6 Radius of curvature", yt: "", pdf: "", poster: "" }
-          ]
-        },
-        {
-          title: "Unit - 4.0: Co-ordinate Geometry",
-          topics: [
-            { name: "4.1 Introduction of Co-ordinate Systems", yt: "", pdf: "", poster: "" },
-            { name: "4.2 Slope of a line, angle between two lines", yt: "", pdf: "", poster: "" },
-            { name: "4.3 Various forms of Straight Lines", yt: "", pdf: "", poster: "" },
-            { name: "4.4 Perpendicular distance of a line", yt: "", pdf: "", poster: "" },
-            { name: "4.5 Geometry in Sulabasutras (IKS)", yt: "", pdf: "", poster: "" },
-            { name: "4.6 Introduction of Conic-Section", yt: "", pdf: "", poster: "" },
-            { name: "4.7 Equation of Circle in standard form", yt: "", pdf: "", poster: "" },
-            { name: "4.8 Standard equation of parabola, ellipse, and hyperbola", yt: "", pdf: "", poster: "" }
-          ]
-        },
-        {
-          title: "Unit - 5.0: Probability and Statistics",
-          topics: [
-            { name: "5.1 Concept of Probability", yt: "", pdf: "", poster: "" },
-            { name: "5.2 Addition and multiplication theorems of Probability", yt: "", pdf: "", poster: "" },
-            { name: "5.3 Mean, Median, Mode", yt: "", pdf: "", poster: "" },
-            { name: "5.4 Range, Variance, Standard Deviation", yt: "", pdf: "", poster: "" },
-            { name: "5.5 Coefficient of Variation", yt: "", pdf: "", poster: "" }
-          ]
-        }
+        { title: "Unit - 1.0: Algebra", topics: [{ name: "1.1 Determinants & Matrices", yt: "", pdf: "", poster: "" }] },
+        { title: "Unit - 2.0: Differential Calculus", topics: [{ name: "2.1 Limits & Differentiation", yt: "", pdf: "", poster: "" }] },
+        { title: "Unit - 3.0: Application of Differential Calculus", topics: [{ name: "3.1 Maxima & Minima", yt: "", pdf: "", poster: "" }] },
+        { title: "Unit - 4.0: Co-ordinate Geometry", topics: [{ name: "4.1 Straight Line & Circle", yt: "", pdf: "", poster: "" }] },
+        { title: "Unit - 5.0: Probability and Statistics", topics: [{ name: "5.1 Mean, Median, Mode", yt: "", pdf: "", poster: "" }] }
       ],
       pyq: [
         { name: "Basic Engg. Mathematics PYQ 2025 (Odd)", pdf: "https://drive.google.com/file/d/1_WcpVOPXjA3JyjLaj4QVsbrspkyzZvlz/preview", poster: "" },
         { name: "Basic Engg. Mathematics PYQ 2024 (Odd)", pdf: "https://drive.google.com/file/d/19Zr_2lJ4mpyR_4Rx0cGf_2DPitdHE4VS/preview", poster: "" }
       ],
-      impFull: [
-        { name: "Basic Engineering Mathematics All Units Important Questions", pdf: "https://drive.google.com/file/d/1jZvO_52SMlLj-cMhlZdYehSgRZAR9e0y/preview", poster: "" }
-      ],
-      impUnits: [
-        { name: "Unit - 1.0: Algebra", pdf: "", poster: "" },
-        { name: "Unit - 2.0: Differential Calculus", pdf: "", poster: "" },
-        { name: "Unit - 3.0: Application of Differential Calculus", pdf: "", poster: "" },
-        { name: "Unit - 4.0: Co-ordinate Geometry", pdf: "", poster: "" },
-        { name: "Unit - 5.0: Probability and Statistics", pdf: "", poster: "" }
-      ],
+      impFull: [{ name: "Basic Engineering Mathematics All Units Important Questions", pdf: "https://drive.google.com/file/d/1jZvO_52SMlLj-cMhlZdYehSgRZAR9e0y/preview", poster: "" }],
+      impUnits: [{ name: "Unit - 1.0: Algebra", pdf: "", poster: "" }],
       testFull: [
-        { name: "Basic Engineering Mathematics All Units Test Series", link: "", poster: "" }
+        { id: "math_all", name: "Basic Engg. Mathematics All Units Test Series", durationMin: 75, questions: sampleMathQuiz, poster: "" }
       ],
       testUnits: [
-        { name: "Unit - 1.0: Algebra", link: "", poster: "" },
-        { name: "Unit - 2.0: Differential Calculus", link: "", poster: "" },
-        { name: "Unit - 3.0: Application of Differential Calculus", link: "", poster: "" },
-        { name: "Unit - 4.0: Co-ordinate Geometry", link: "", poster: "" },
-        { name: "Unit - 5.0: Probability and Statistics", link: "", poster: "" }
+        { id: "math_u1", name: "Unit - 1.0: Algebra Test", durationMin: 30, questions: sampleMathQuiz.slice(0, 3), poster: "" }
       ]
     },
     chem: {
@@ -461,94 +472,22 @@
       icon: "🧪",
       sylPdf: "",
       units: [
-        {
-          title: "Unit - 1.0: Atomic Structure, Chemical Bonding & Solutions",
-          topics: [
-            { name: "1.1 Atoms and its fundamental particles", yt: "", pdf: "", poster: "" },
-            { name: "1.2 Rutherford Model of Atom", yt: "", pdf: "", poster: "" },
-            { name: "1.3 Bohr's Theory & Hydrogen spectrum", yt: "", pdf: "", poster: "" },
-            { name: "1.4 Wave Mechanical model, de Broglie & Heisenberg", yt: "", pdf: "", poster: "" },
-            { name: "1.5 Quantum Numbers, Shapes of Atomic Orbitals", yt: "", pdf: "", poster: "" },
-            { name: "1.6 Pauli's, Hund's & Aufbau Principle", yt: "", pdf: "", poster: "" },
-            { name: "1.7 Concept of Chemical bonding & Types of Bonds", yt: "", pdf: "", poster: "" },
-            { name: "1.8 Dipole Moment, Hydrogen bonding", yt: "", pdf: "", poster: "" },
-            { name: "1.9 Solution - Molarity, Normality, Molality", yt: "", pdf: "", poster: "" },
-            { name: "1.10 Indian Chemistry: Acharya Kanad (IKS)", yt: "", pdf: "", poster: "" }
-          ]
-        },
-        {
-          title: "Unit - 2.0: Water",
-          topics: [
-            { name: "2.1 Sources & Hardness of Water", yt: "", pdf: "", poster: "" },
-            { name: "2.2 Degree of Hardness & EDTA method", yt: "", pdf: "", poster: "" },
-            { name: "2.3 Municipal Water Treatment & Softening", yt: "", pdf: "", poster: "" },
-            { name: "2.4 Water Quality Index - BOD, COD, DO", yt: "", pdf: "", poster: "" },
-            { name: "2.5 Indian standard specification of drinking water", yt: "", pdf: "", poster: "" }
-          ]
-        },
-        {
-          title: "Unit - 3.0: Engineering Materials",
-          topics: [
-            { name: "3.1 Natural Occurrence of Metals - Minerals, ores", yt: "", pdf: "", poster: "" },
-            { name: "3.2 General principles of Metallurgy", yt: "", pdf: "", poster: "" },
-            { name: "3.3 Extraction of Aluminium, Iron and Copper", yt: "", pdf: "", poster: "" },
-            { name: "3.4 Alloys - Ferrous and Non-Ferrous Alloy", yt: "", pdf: "", poster: "" },
-            { name: "3.5 Ancient Indian Metallurgy (IKS)", yt: "", pdf: "", poster: "" },
-            { name: "3.6 Polymers & Polymerization", yt: "", pdf: "", poster: "" },
-            { name: "3.7 Polythene, PVC, Orlon, Terylene, Nylon, Bakelite", yt: "", pdf: "", poster: "" },
-            { name: "3.8 Natural Rubber and its vulcanization", yt: "", pdf: "", poster: "" },
-            { name: "3.9 Portland Cement & Setting of Cement", yt: "", pdf: "", poster: "" }
-          ]
-        },
-        {
-          title: "Unit - 4.0: Chemistry of Fuel and Lubricants",
-          topics: [
-            { name: "4.1 Fuels, Characteristics of an Ideal Fuel", yt: "", pdf: "", poster: "" },
-            { name: "4.2 Classification of Fuel & Calorific Values (HCV and LCV)", yt: "", pdf: "", poster: "" },
-            { name: "4.3 Petroleum and its fractional distillation", yt: "", pdf: "", poster: "" },
-            { name: "4.4 Cracking, knocking, Octane & Cetane Number", yt: "", pdf: "", poster: "" },
-            { name: "4.5 LPG, CNG and Biogas", yt: "", pdf: "", poster: "" },
-            { name: "4.6 Manures, NPK fertilizers", yt: "", pdf: "", poster: "" },
-            { name: "4.7 Fire Extinguishers and their types", yt: "", pdf: "", poster: "" },
-            { name: "4.8 Lubricants - Classification & Properties", yt: "", pdf: "", poster: "" },
-            { name: "4.9 Viscosity, Flash point, Fire point, Cloud & Pour point", yt: "", pdf: "", poster: "" }
-          ]
-        },
-        {
-          title: "Unit - 5.0: Electrochemistry",
-          topics: [
-            { name: "5.1 Electrolyte, Conduction & Electrolytic Conductance", yt: "", pdf: "", poster: "" },
-            { name: "5.2 Molar & Equivalent Conductivity, Kohlrausch's law", yt: "", pdf: "", poster: "" },
-            { name: "5.3 Faraday's Laws of Electrolysis", yt: "", pdf: "", poster: "" },
-            { name: "5.4 Galvanic Cell, SHE, EMF, Nernst Equation", yt: "", pdf: "", poster: "" },
-            { name: "5.5 Batteries - Dry cell, Lead storage battery, Fuel cells", yt: "", pdf: "", poster: "" },
-            { name: "5.6 Corrosion - Dry & Wet corrosion and prevention", yt: "", pdf: "", poster: "" }
-          ]
-        }
+        { title: "Unit - 1.0: Atomic Structure, Chemical Bonding & Solutions", topics: [{ name: "1.1 Atomic Structure", yt: "", pdf: "", poster: "" }] },
+        { title: "Unit - 2.0: Water", topics: [{ name: "2.1 Hardness of Water", yt: "", pdf: "", poster: "" }] },
+        { title: "Unit - 3.0: Engineering Materials", topics: [{ name: "3.1 Metallurgy & Polymers", yt: "", pdf: "", poster: "" }] },
+        { title: "Unit - 4.0: Chemistry of Fuel and Lubricants", topics: [{ name: "4.1 Fuels & Lubricants", yt: "", pdf: "", poster: "" }] },
+        { title: "Unit - 5.0: Electrochemistry", topics: [{ name: "5.1 Cells & Corrosion", yt: "", pdf: "", poster: "" }] }
       ],
       pyq: [
-        { name: "Applied Chemistry - A PYQ 2025 (Odd)", pdf: "https://drive.google.com/file/d/10VQvhzuSXhqhDJody1EuXenhV4ntL4Cg/preview", poster: "" },
-        { name: "Applied Chemistry - A PYQ 2024 (Odd)", pdf: "https://drive.google.com/file/d/1_dj6otWxXVVrSOM_WIvXp1WXJuTpVe-D/preview", poster: "" }
+        { name: "Applied Chemistry - A PYQ 2025 (Odd)", pdf: "https://drive.google.com/file/d/10VQvhzuSXhqhDJody1EuXenhV4ntL4Cg/preview", poster: "" }
       ],
-      impFull: [
-        { name: "Applied Chemistry - A All Units Important Questions", pdf: "https://drive.google.com/file/d/1DidK3K9Ntc3gnlRXdAQGpxzF_e6LfrPg/preview", poster: "" }
-      ],
-      impUnits: [
-        { name: "Unit - 1.0: Atomic Structure, Chemical Bonding & Solutions", pdf: "", poster: "" },
-        { name: "Unit - 2.0: Water", pdf: "", poster: "" },
-        { name: "Unit - 3.0: Engineering Materials", pdf: "", poster: "" },
-        { name: "Unit - 4.0: Chemistry of Fuel and Lubricants", pdf: "", poster: "" },
-        { name: "Unit - 5.0: Electrochemistry", pdf: "", poster: "" }
-      ],
+      impFull: [{ name: "Applied Chemistry - A All Units Important Questions", pdf: "https://drive.google.com/file/d/1DidK3K9Ntc3gnlRXdAQGpxzF_e6LfrPg/preview", poster: "" }],
+      impUnits: [{ name: "Unit - 1.0: Atomic Structure", pdf: "", poster: "" }],
       testFull: [
-        { name: "Applied Chemistry - A All Units Test Series", link: "", poster: "" }
+        { id: "chem_all", name: "Applied Chemistry - A All Units Test Series", durationMin: 60, questions: sampleChemQuiz, poster: "" }
       ],
       testUnits: [
-        { name: "Unit - 1.0: Atomic Structure, Chemical Bonding & Solutions", link: "", poster: "" },
-        { name: "Unit - 2.0: Water", link: "", poster: "" },
-        { name: "Unit - 3.0: Engineering Materials", link: "", poster: "" },
-        { name: "Unit - 4.0: Chemistry of Fuel and Lubricants", link: "", poster: "" },
-        { name: "Unit - 5.0: Electrochemistry", link: "", poster: "" }
+        { id: "chem_u1", name: "Unit - 1.0: Atomic Structure Test", durationMin: 30, questions: sampleChemQuiz, poster: "" }
       ]
     },
     comm: {
@@ -556,32 +495,18 @@
       icon: "🗣️",
       sylPdf: "",
       units: [
-        {
-          title: "Part - A • Unit - 1.0: Communication",
-          topics: [
-            { name: "1.1 Communication: Role, Relevance, Elements", yt: "", pdf: "", poster: "" },
-            { name: "1.2 Process / Stages of Communication", yt: "", pdf: "", poster: "" },
-            { name: "1.3 7 Cs / Principles of Effective Communication", yt: "", pdf: "", poster: "" },
-            { name: "1.4 Barriers to Communication", yt: "", pdf: "", poster: "" },
-            { name: "1.5 Case Studies: Bhagwat Geeta & Mahabharata (IKS)", yt: "", pdf: "", poster: "" }
-          ]
-        }
+        { title: "Part - A • Unit - 1.0: Communication", topics: [{ name: "1.1 Process & Barriers", yt: "", pdf: "", poster: "" }] }
       ],
       pyq: [
-        { name: "Communication Skills (English) PYQ 2025 (Odd)", pdf: "https://drive.google.com/file/d/1qzS0T3mTFBc0p_dOM08zQT_FtSuZSO8e/preview", poster: "" },
-        { name: "Communication Skills (English) PYQ 2024 (Odd)", pdf: "https://drive.google.com/file/d/1PvcJNCJALhmXOMpqr3J4dF7pP1eNvTUT/preview", poster: "" }
+        { name: "Communication Skills (English) PYQ 2025 (Odd)", pdf: "https://drive.google.com/file/d/1qzS0T3mTFBc0p_dOM08zQT_FtSuZSO8e/preview", poster: "" }
       ],
-      impFull: [
-        { name: "Communication Skills (English) All Units Important Questions", pdf: "https://drive.google.com/file/d/1GISwCLQoZufVIMkvJ8ahyqaB2sFbe0Uj/preview", poster: "" }
-      ],
-      impUnits: [
-        { name: "Part - A • Unit - 1.0: Communication", pdf: "", poster: "" }
-      ],
+      impFull: [{ name: "Communication Skills (English) All Units Important Questions", pdf: "https://drive.google.com/file/d/1GISwCLQoZufVIMkvJ8ahyqaB2sFbe0Uj/preview", poster: "" }],
+      impUnits: [{ name: "Part - A • Unit - 1.0: Communication", pdf: "", poster: "" }],
       testFull: [
-        { name: "Communication Skills (English) All Units Test Series", link: "", poster: "" }
+        { id: "comm_all", name: "Communication Skills (English) All Units Test Series", durationMin: 60, questions: sampleCommQuiz, poster: "" }
       ],
       testUnits: [
-        { name: "Part - A • Unit - 1.0: Communication", link: "", poster: "" }
+        { id: "comm_u1", name: "Part - A • Unit - 1.0: Communication Test", durationMin: 30, questions: sampleCommQuiz, poster: "" }
       ]
     },
     mech: {
@@ -589,33 +514,18 @@
       icon: "⚙️",
       sylPdf: "",
       units: [
-        {
-          title: "Unit - 1.0: Introduction to Thermodynamics",
-          topics: [
-            { name: "1.1 Role of thermodynamics in engineering and science", yt: "", pdf: "", poster: "" },
-            { name: "1.2 Types of thermodynamics systems", yt: "", pdf: "", poster: "" },
-            { name: "1.3 Specific volume, enthalpy, pressure, temperature & work", yt: "", pdf: "", poster: "" },
-            { name: "1.4 First law, second law and zeroth law of thermodynamics", yt: "", pdf: "", poster: "" },
-            { name: "1.5 Enthalpy of wet & superheated steam, dryness fraction", yt: "", pdf: "", poster: "" },
-            { name: "1.6 Modes of heat transfer: conduction, convection, radiation", yt: "", pdf: "", poster: "" }
-          ]
-        }
+        { title: "Unit - 1.0: Introduction to Thermodynamics", topics: [{ name: "1.1 Laws of Thermodynamics", yt: "", pdf: "", poster: "" }] }
       ],
       pyq: [
-        { name: "Fundamentals of Mechanical Engg. PYQ 2025 (Odd)", pdf: "https://drive.google.com/file/d/10MYw9Kcr9RruNjamr5F2FVOE8aWwTXwZ/preview", poster: "" },
-        { name: "Fundamentals of Mechanical Engg. PYQ 2024 (Odd)", pdf: "https://drive.google.com/file/d/1Whrj7rwMZCVOwIPvT-6rsEgXjSvde-24/preview", poster: "" }
+        { name: "Fundamentals of Mechanical Engg. PYQ 2025 (Odd)", pdf: "https://drive.google.com/file/d/10MYw9Kcr9RruNjamr5F2FVOE8aWwTXwZ/preview", poster: "" }
       ],
-      impFull: [
-        { name: "Fundamentals of Mechanical Engineering All Units Important Questions", pdf: "https://drive.google.com/file/d/1tQd6-lAcTNVBvuz4o4kGZIuhq1HqG9WF/preview", poster: "" }
-      ],
-      impUnits: [
-        { name: "Unit - 1.0: Introduction to Thermodynamics", pdf: "", poster: "" }
-      ],
+      impFull: [{ name: "Fundamentals of Mechanical Engineering All Units Important Questions", pdf: "https://drive.google.com/file/d/1tQd6-lAcTNVBvuz4o4kGZIuhq1HqG9WF/preview", poster: "" }],
+      impUnits: [{ name: "Unit - 1.0: Thermodynamics", pdf: "", poster: "" }],
       testFull: [
-        { name: "Fundamentals of Mechanical Engineering All Units Test Series", link: "", poster: "" }
+        { id: "mech_all", name: "Fundamentals of Mechanical Engineering All Units Test Series", durationMin: 75, questions: sampleMechQuiz, poster: "" }
       ],
       testUnits: [
-        { name: "Unit - 1.0: Introduction to Thermodynamics", link: "", poster: "" }
+        { id: "mech_u1", name: "Unit - 1.0: Thermodynamics Test", durationMin: 30, questions: sampleMechQuiz, poster: "" }
       ]
     }
   };
@@ -624,19 +534,28 @@
   let subjectData = JSON.parse(JSON.stringify(defaultSubjectData));
   let currentSubKey = "";
   let currentUnitIndex = -1;
-  let currentListType = ""; // "topics" | "pyq" | "imp" | "test"
+  let currentListType = "";
   let isAdminActive = false;
+  let loggedInStudent = { name: "", email: "", branch: "Civil Engineering" };
 
-  let historyStack = [
-    { id: 'screen-main', title: pageMeta.title, sub: pageMeta.sub }
-  ];
+  // Quiz runtime state
+  const memoryAttemptStore = {};
+  let activeTestRef = null; // { listKey, idx, testObj }
+  let currentQIndex = 0;
+  let selectedAnswers = {};
+  let timeLeft = 0;
+  let timerRef = null;
+  let submittedNow = false;
+  let activeHistoryList = [];
+  let selectedHistoryIdx = 0;
+
+  let historyStack = [{ id: 'screen-main', title: pageMeta.title, sub: pageMeta.sub }];
 
   function applyGlobalMetaUI() {
     document.getElementById("pageTitle").innerText = pageMeta.title;
     document.getElementById("pageSub").innerText = pageMeta.sub;
     document.getElementById("mainSyllabusTitle").innerText = pageMeta.mainSylTitle;
     document.getElementById("mainSubjectSecTitle").innerText = pageMeta.subjectSecTitle;
-
     const mainSyl = document.getElementById("mainSyllabusBanner");
     if (pageMeta.mainSylPdf) {
       mainSyl.href = pageMeta.mainSylPdf;
@@ -653,7 +572,6 @@
     const container = document.getElementById("subjectGridContainer");
     const subClasses = ["sb-1", "sb-2", "sb-3", "sb-4"];
     let html = "";
-
     Object.entries(subjectData).forEach(([key, sub], idx) => {
       const sqClass = subClasses[idx % subClasses.length];
       const admBtns = isAdminActive
@@ -662,7 +580,6 @@
              <button type="button" class="adm-chip adm-del" onclick="deleteSubjectItem('${key}')">Del</button>
            </div>`
         : "";
-
       html += `
         <div class="sub-card" onclick="openSubject('${key}')">
           <div class="sub-card-body">
@@ -670,33 +587,23 @@
             <div class="sub-only-name">${sub.name}</div>
           </div>
           ${admBtns}
-        </div>
-      `;
+        </div>`;
     });
-
     container.innerHTML = html;
   }
 
   function renderFourCardsGrid() {
     const container = document.getElementById("fourGridContainer");
-    const cards = Array.isArray(pageMeta.cardsMenu) && pageMeta.cardsMenu.length
-      ? pageMeta.cardsMenu
-      : defaultPageMeta.cardsMenu;
+    const cards = Array.isArray(pageMeta.cardsMenu) && pageMeta.cardsMenu.length ? pageMeta.cardsMenu : defaultPageMeta.cardsMenu;
     let html = "";
-
     cards.forEach((c, idx) => {
-      let clickHandler = "";
-      if (c.key === "unit") clickHandler = `openUnitsList()`;
-      else if (c.key === "pyq" || c.key === "imp" || c.key === "test") clickHandler = `openResourceList('${c.key}')`;
-      else clickHandler = `openCustomSection('${c.key}')`;
-
+      const clickHandler = (c.key === "unit") ? "openUnitsList()" : `openResourceList('${c.key}')`;
       const admBtns = isAdminActive
         ? `<div class="adm-mini-actions visible" onclick="event.stopPropagation();">
              <button type="button" class="adm-chip adm-edit" onclick="editMenuCardModal(${idx})">Edit</button>
              <button type="button" class="adm-chip adm-del" onclick="deleteMenuCardItem(${idx})">Del</button>
            </div>`
         : "";
-
       html += `
         <div class="four-card" onclick="${clickHandler}">
           <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;">
@@ -704,10 +611,8 @@
             <div class="four-title">${c.title}</div>
           </div>
           ${admBtns}
-        </div>
-      `;
+        </div>`;
     });
-
     container.innerHTML = html;
   }
 
@@ -722,18 +627,22 @@
       openUnitsList(false);
     } else if (document.getElementById("screen-list").classList.contains("active")) {
       refreshCurrentListScreen();
+    } else if (document.getElementById("screen-quiz").classList.contains("active") && activeTestRef) {
+      openTestScreen(activeTestRef.listKey, activeTestRef.idx, false);
     }
   }
 
   function showScreen(screenId, title, sub, pushHistory = true) {
+    if (screenId !== "screen-quiz") {
+      clearInterval(timerRef);
+      document.getElementById("quizTimerBadge").style.display = "none";
+    }
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById(screenId).classList.add('active');
     document.getElementById('pageTitle').innerText = title;
     document.getElementById('pageSub').innerText = sub;
 
-    if (pushHistory) {
-      historyStack.push({ id: screenId, title: title, sub: sub });
-    }
+    if (pushHistory) historyStack.push({ id: screenId, title, sub });
 
     const coursesBtn = document.getElementById('coursesLinkBtn');
     const backBtn = document.getElementById('backBtn');
@@ -759,7 +668,6 @@
     currentSubKey = subKey;
     const sub = subjectData[subKey];
     if (!sub) return;
-
     const sylBanner = document.getElementById('subSyllabusBanner');
     document.getElementById('subSyllabusTitle').innerText = sub.name + ' Syllabus';
     if (sub.sylPdf) {
@@ -771,7 +679,6 @@
       sylBanner.removeAttribute('href');
       sylBanner.onclick = () => showCS();
     }
-
     renderFourCardsGrid();
     showScreen('screen-subject-menu', sub.name, 'Select Study Section');
   }
@@ -780,12 +687,10 @@
     const sub = subjectData[currentSubKey];
     if (!sub) return;
     sub.units = sub.units || [];
-
     let html = "";
     if (isAdminActive) {
       html += `<div class="adm-bar visible"><button type="button" class="adm-chip adm-add" onclick="addUnitModal()">+ Add Unit</button></div>`;
     }
-
     sub.units.forEach((u, index) => {
       const admBtns = isAdminActive
         ? `<div class="adm-mini-actions visible" onclick="event.stopPropagation();">
@@ -793,7 +698,6 @@
              <button type="button" class="adm-chip adm-del" onclick="deleteUnitItem(${index})">Del</button>
            </div>`
         : "";
-
       html += `
         <div class="unit-row" onclick="openTopicList(${index})">
           <div class="unit-row-left">
@@ -801,10 +705,8 @@
             <div>${u.title}</div>
           </div>
           ${admBtns}
-        </div>
-      `;
+        </div>`;
     });
-
     document.getElementById('screen-units').innerHTML = html;
     showScreen('screen-units', sub.name, 'Select Unit', pushHistory);
   }
@@ -825,13 +727,11 @@
 
     const colors = ['bg-t1', 'bg-t2', 'bg-t3', 'bg-t4', 'bg-t5', 'bg-t6'];
     let html = '';
-
     unit.topics.forEach((item, idx) => {
       const bgClass = colors[idx % colors.length];
       const thumbContent = item.poster ? `<img src="${item.poster}" alt="${item.name}">` : `🎬`;
       const ytAction = item.yt ? `href="${item.yt}" target="_blank" rel="noopener noreferrer"` : `onclick="showCS()"`;
       const pdfAction = item.pdf ? `href="${item.pdf}" target="_blank" rel="noopener noreferrer"` : `onclick="showCS()"`;
-
       const admBtns = isAdminActive
         ? `<div class="adm-mini-actions visible">
              <button type="button" class="adm-chip adm-edit" onclick="editTopicModal(${unitIndex}, ${idx})">Edit Video/PDF/Text</button>
@@ -850,43 +750,48 @@
             <a ${ytAction} class="act-btn btn-yt">▶️ Watch Video</a>
             <a ${pdfAction} class="act-btn btn-pdf">📄 View PDF</a>
           </div>
-        </div>
-      `;
+        </div>`;
     });
 
     document.getElementById('listContainer').innerHTML = html;
     showScreen('screen-list', unit.title, 'Video Lectures & PDF Notes', pushHistory);
   }
 
-  function buildDirectCard(item, idx, badgeText, iconChar, linkField, listKey, itemIdx) {
+  function buildDirectCard(item, idx, badgeText, iconChar, linkField, listKey, itemIdx, isTestCard = false) {
     const colors = ['bg-t1', 'bg-t2', 'bg-t3', 'bg-t4', 'bg-t5', 'bg-t6'];
     const bgClass = colors[idx % colors.length];
-    const url = item[linkField];
-
     const posterContent = item.poster
       ? `<img src="${item.poster}" alt="${item.name}">`
       : `<div style="font-size:28px; line-height:1;">${iconChar}</div><div class="poster-lg-tag">${badgeText}</div>`;
 
-    const actionAttr = url
-      ? `href="${url}" target="_blank" rel="noopener noreferrer"`
-      : `onclick="showCS()"`;
+    const actionAttr = isTestCard
+      ? `onclick="openTestScreen('${listKey}', ${itemIdx})"`
+      : (item[linkField] ? `href="${item[linkField]}" target="_blank" rel="noopener noreferrer"` : `onclick="showCS()"`);
 
     const admBtns = isAdminActive
       ? `<div class="adm-mini-actions visible">
-           <button type="button" class="adm-chip adm-edit" onclick="editResourceModal('${listKey}', ${itemIdx})">Edit</button>
+           ${isTestCard
+             ? `<button type="button" class="adm-chip adm-edit" onclick="editTestMetaAndQuestionsModal('${listKey}', ${itemIdx})">Edit Time &amp; Qs</button>`
+             : `<button type="button" class="adm-chip adm-edit" onclick="editResourceModal('${listKey}', ${itemIdx})">Edit</button>`}
            <button type="button" class="adm-chip adm-del" onclick="deleteResourceItem('${listKey}', ${itemIdx})">Delete</button>
          </div>`
+      : "";
+
+    const subMetaText = isTestCard
+      ? `<div style="font-size:11.5px;color:#475569;font-weight:700;margin-top:2px;">${(item.questions || []).length} Questions • ${item.durationMin || 30} Mins</div>`
       : "";
 
     return `
       <div class="direct-card">
         <a ${actionAttr} class="direct-card-main">
           <div class="poster-lg-box ${bgClass}">${posterContent}</div>
-          <div class="horiz-title">${item.name}</div>
+          <div style="flex:1;">
+            <div class="horiz-title">${item.name}</div>
+            ${subMetaText}
+          </div>
         </a>
         ${admBtns}
-      </div>
-    `;
+      </div>`;
   }
 
   function openResourceList(type, pushHistory = true) {
@@ -901,16 +806,11 @@
 
     const toolbar = document.getElementById("listAdminToolbar");
     toolbar.classList.toggle("visible", isAdminActive);
-
     let html = '';
 
     if (type === 'pyq') {
-      toolbar.innerHTML = isAdminActive
-        ? `<button type="button" class="adm-chip adm-add" onclick="addResourceModal('pyq', 'pdf')">+ Add PYQ PDF</button>`
-        : "";
-      sub.pyq.forEach((item, idx) => {
-        html += buildDirectCard(item, idx, 'PDF', '📄', 'pdf', 'pyq', idx);
-      });
+      toolbar.innerHTML = isAdminActive ? `<button type="button" class="adm-chip adm-add" onclick="addResourceModal('pyq', 'pdf')">+ Add PYQ PDF</button>` : "";
+      sub.pyq.forEach((item, idx) => { html += buildDirectCard(item, idx, 'PDF', '📄', 'pdf', 'pyq', idx, false); });
       document.getElementById('listContainer').innerHTML = html;
       showScreen('screen-list', sub.name, 'Previous Year Questions (PYQ)', pushHistory);
     } else if (type === 'imp') {
@@ -921,110 +821,417 @@
            </div>`
         : "";
       html += `<div class="sec-head">⭐ All Units Important Questions</div>`;
-      sub.impFull.forEach((item, idx) => {
-        html += buildDirectCard(item, idx, 'PDF', '📄', 'pdf', 'impFull', idx);
-      });
+      sub.impFull.forEach((item, idx) => { html += buildDirectCard(item, idx, 'PDF', '📄', 'pdf', 'impFull', idx, false); });
       html += `<div class="sec-head">📚 Unit-Wise Important Questions</div>`;
-      sub.impUnits.forEach((item, idx) => {
-        html += buildDirectCard(item, idx + 1, 'PDF', '📄', 'pdf', 'impUnits', idx);
-      });
+      sub.impUnits.forEach((item, idx) => { html += buildDirectCard(item, idx + 1, 'PDF', '📄', 'pdf', 'impUnits', idx, false); });
       document.getElementById('listContainer').innerHTML = html;
       showScreen('screen-list', sub.name, 'Important Questions', pushHistory);
     } else if (type === 'test') {
       toolbar.innerHTML = isAdminActive
         ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
-             <button type="button" class="adm-chip adm-add" onclick="addResourceModal('testFull', 'link')">+ Add All Units Test</button>
-             <button type="button" class="adm-chip adm-add" onclick="addResourceModal('testUnits', 'link')">+ Add Unit Test</button>
+             <button type="button" class="adm-chip adm-add" onclick="addTestModal('testFull')">+ Add Full Test</button>
+             <button type="button" class="adm-chip adm-add" onclick="addTestModal('testUnits')">+ Add Unit Test</button>
            </div>`
         : "";
       html += `<div class="sec-head">🏆 All Units Test Series</div>`;
-      sub.testFull.forEach((item, idx) => {
-        html += buildDirectCard(item, idx, 'TEST', '📝', 'link', 'testFull', idx);
-      });
+      sub.testFull.forEach((item, idx) => { html += buildDirectCard(item, idx, 'TEST', '📝', 'link', 'testFull', idx, true); });
       html += `<div class="sec-head">📖 Unit-Wise Test Series</div>`;
-      sub.testUnits.forEach((item, idx) => {
-        html += buildDirectCard(item, idx + 1, 'TEST', '📝', 'link', 'testUnits', idx);
-      });
+      sub.testUnits.forEach((item, idx) => { html += buildDirectCard(item, idx + 1, 'TEST', '📝', 'link', 'testUnits', idx, true); });
       document.getElementById('listContainer').innerHTML = html;
       showScreen('screen-list', sub.name, 'Test Series', pushHistory);
     }
   }
 
   function refreshCurrentListScreen() {
-    if (currentListType === "topics" && currentUnitIndex >= 0) {
-      openTopicList(currentUnitIndex, false);
-    } else if (currentListType === "pyq" || currentListType === "imp" || currentListType === "test") {
-      openResourceList(currentListType, false);
+    if (currentListType === "topics" && currentUnitIndex >= 0) openTopicList(currentUnitIndex, false);
+    else if (currentListType === "pyq" || currentListType === "imp" || currentListType === "test") openResourceList(currentListType, false);
+  }
+
+  // --- TEST ENGINE (NO GOOGLE SCRIPT, AUTO LOGIN PROFILE + LOCAL/FIRESTORE RANK CARD) ---
+  function getAttemptStorageKey(testId, email) {
+    return `EC_CIV1_ATT_${String(testId || "").trim()}_${String(email || loggedInStudent.email || "guest").trim().toLowerCase()}`;
+  }
+
+  function readLocalAttempts(testId, email) {
+    const k = getAttemptStorageKey(testId, email);
+    if (Array.isArray(memoryAttemptStore[k])) return memoryAttemptStore[k];
+    try { const raw = localStorage.getItem(k); if (raw) return JSON.parse(raw); } catch (e) {}
+    return [];
+  }
+
+  function writeLocalAttempts(testId, email, list) {
+    const k = getAttemptStorageKey(testId, email);
+    memoryAttemptStore[k] = list;
+    try { localStorage.setItem(k, JSON.stringify(list)); } catch (e) {}
+  }
+
+  function openTestScreen(listKey, idx, pushHistory = true) {
+    const sub = subjectData[currentSubKey];
+    const testObj = sub?.[listKey]?.[idx];
+    if (!testObj) return;
+    testObj.questions = normalizeQuestionList(testObj.questions || []);
+    activeTestRef = { listKey, idx, testObj };
+    submittedNow = false;
+    currentQIndex = 0;
+    selectedAnswers = {};
+
+    const mins = Number(testObj.durationMin || 30);
+    const qCount = testObj.questions.length;
+
+    document.getElementById("studentNameInput").value = loggedInStudent.name || "";
+    document.getElementById("studentEmailInput").value = loggedInStudent.email || "";
+    document.getElementById("studentBranchInput").value = loggedInStudent.branch || "Civil Engineering";
+    document.getElementById("ruleAgreeBox").checked = false;
+    document.getElementById("preTestGate").style.display = "block";
+    document.getElementById("quizPlayArea").style.display = "none";
+    document.getElementById("quizResultArea").style.display = "none";
+    document.getElementById("gateStatusNote").innerText = "Saved Rank Card will open automatically if you have already attempted this test.";
+
+    showScreen("screen-quiz", testObj.name, `${qCount} Qs • ${mins} Mins`, pushHistory);
+  }
+
+  function handleStartOrCheck() {
+    const testObj = activeTestRef?.testObj;
+    if (!testObj) return;
+    if (!testObj.questions || !testObj.questions.length) {
+      document.getElementById("gateStatusNote").innerText = "No questions added in this test yet.";
+      return;
+    }
+    const agreed = document.getElementById("ruleAgreeBox").checked;
+    if (!agreed) {
+      document.getElementById("gateStatusNote").innerText = "Please check the declaration box first.";
+      return;
+    }
+
+    const name = document.getElementById("studentNameInput").value.trim() || loggedInStudent.name || "Student";
+    const email = document.getElementById("studentEmailInput").value.trim() || loggedInStudent.email || "student@app.local";
+    const branch = document.getElementById("studentBranchInput").value.trim() || "Civil Engineering";
+    loggedInStudent = { name, email, branch };
+
+    const history = readLocalAttempts(testObj.id || testObj.name, email);
+    if (history.length > 0) {
+      activeHistoryList = history;
+      selectedHistoryIdx = history.length - 1;
+      renderRankCardAndReview(activeHistoryList, selectedHistoryIdx);
+    } else {
+      startQuizQuestionsNow();
     }
   }
 
-  function openYT() {
-    window.open('https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM', '_blank', 'noopener,noreferrer');
+  function startQuizQuestionsNow() {
+    submittedNow = false;
+    currentQIndex = 0;
+    selectedAnswers = {};
+    const mins = Number(activeTestRef?.testObj?.durationMin || 30);
+    document.getElementById("preTestGate").style.display = "none";
+    document.getElementById("quizResultArea").style.display = "none";
+    document.getElementById("quizPlayArea").style.display = "block";
+    document.getElementById("quizTimerBadge").style.display = "inline-block";
+    renderSingleQuestionCard();
+    beginCountdown(mins * 60);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function showCS() {
-    document.getElementById('csModal').style.display = 'flex';
+  function renderSingleQuestionCard() {
+    const qList = activeTestRef?.testObj?.questions || [];
+    const total = qList.length;
+    if (!total) return;
+    const idx = Math.max(0, Math.min(total - 1, currentQIndex));
+    const item = qList[idx];
+    const chosenVal = selectedAnswers[idx];
+    const answeredCount = Object.keys(selectedAnswers).length;
+
+    const optsHtml = item.opts.map((op, oIdx) => {
+      const isSel = chosenVal === oIdx;
+      return `
+        <label class="opt-row ${isSel ? "selected" : ""}">
+          <input type="radio" name="single_q_opt" value="${oIdx}" ${isSel ? "checked" : ""} onchange="pickOption(${idx}, ${oIdx})">
+          <span>${op}</span>
+        </label>`;
+    }).join("");
+
+    const nextBtnHtml = (idx === total - 1)
+      ? `<button type="submit" class="btn-next">Submit</button>`
+      : `<button type="button" class="btn-next" onclick="goNextQuestion()">Next →</button>`;
+
+    document.getElementById("singleQuestionStage").innerHTML = `
+      <div class="quiz-card">
+        <div class="q-progress-bar">
+          <span>Question ${idx + 1} of ${total}</span>
+          <span>Answered: ${answeredCount}/${total}</span>
+        </div>
+        <div class="q-title">${item.q}</div>
+        ${optsHtml}
+        <div class="q-nav-grid">
+          <button type="button" class="btn-prev" onclick="goPrevQuestion()" ${idx === 0 ? "disabled" : ""}>← Prev</button>
+          <button type="button" class="btn-skip" onclick="skipCurrentQuestion()">Skip</button>
+          ${nextBtnHtml}
+        </div>
+      </div>`;
   }
 
-  function closeCS() {
-    document.getElementById('csModal').style.display = 'none';
+  function pickOption(qIdx, oIdx) { selectedAnswers[qIdx] = oIdx; renderSingleQuestionCard(); }
+  function goPrevQuestion() { if (currentQIndex > 0) { currentQIndex--; renderSingleQuestionCard(); } }
+  function goNextQuestion() { if (currentQIndex < (activeTestRef?.testObj?.questions?.length || 1) - 1) { currentQIndex++; renderSingleQuestionCard(); } }
+  function skipCurrentQuestion() {
+    delete selectedAnswers[currentQIndex];
+    if (currentQIndex < (activeTestRef?.testObj?.questions?.length || 1) - 1) currentQIndex++;
+    renderSingleQuestionCard();
   }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, sec);
+    return `⏱ ${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  function beginCountdown(sec) {
+    clearInterval(timerRef);
+    timeLeft = sec;
+    const badge = document.getElementById("quizTimerBadge");
+    badge.innerText = fmtTime(timeLeft);
+    timerRef = setInterval(() => {
+      if (submittedNow) { clearInterval(timerRef); return; }
+      timeLeft--;
+      badge.innerText = fmtTime(timeLeft);
+      if (timeLeft <= 0) { clearInterval(timerRef); submitQuizNow(); }
+    }, 1000);
+  }
+
+  function getTier(pct) {
+    if (pct >= 85) return { label: "Excellent Performance", color: "#159653" };
+    if (pct >= 70) return { label: "Very Good Performance", color: "#159653" };
+    if (pct >= 55) return { label: "Good Performance", color: "#2455B4" };
+    if (pct >= 40) return { label: "Average Performance", color: "#E99A24" };
+    return { label: "Needs Improvement", color: "#E53935" };
+  }
+
+  function submitQuizNow() {
+    if (submittedNow || !activeTestRef?.testObj) return;
+    submittedNow = true;
+    clearInterval(timerRef);
+    document.getElementById("quizTimerBadge").style.display = "none";
+
+    const testObj = activeTestRef.testObj;
+    const subName = subjectData[currentSubKey]?.name || "Subject";
+    let correct = 0, wrong = 0, unattempted = 0;
+
+    const items = testObj.questions.map((qObj, idx) => {
+      const chosen = Object.prototype.hasOwnProperty.call(selectedAnswers, idx) ? Number(selectedAnswers[idx]) : null;
+      let status = "unattempted";
+      if (chosen === null) unattempted++;
+      else if (chosen === qObj.ans) { correct++; status = "correct"; }
+      else { wrong++; status = "wrong"; }
+      return {
+        q: qObj.q,
+        yourAns: chosen !== null ? qObj.opts[chosen] : "Not Attempted",
+        correctAns: qObj.opts[qObj.ans],
+        exp: qObj.exp,
+        status
+      };
+    });
+
+    const total = testObj.questions.length;
+    const pct = total ? Math.round((correct / total) * 100) : 0;
+    const tId = testObj.id || testObj.name;
+    const existing = readLocalAttempts(tId, loggedInStudent.email);
+    const tier = getTier(pct);
+
+    const record = {
+      testId: tId,
+      testTitle: testObj.name,
+      subject: subName,
+      semester: SEMESTER_LABEL,
+      stName: loggedInStudent.name,
+      stEmail: loggedInStudent.email,
+      stBranch: loggedInStudent.branch,
+      correct, wrong, unattempted, total, pct,
+      remark: tier.label,
+      attemptNo: existing.length + 1,
+      submittedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      items
+    };
+
+    const nextList = [...existing, record];
+    writeLocalAttempts(tId, loggedInStudent.email, nextList);
+    if (typeof window.ecSaveTestAttemptToCloud === "function") {
+      window.ecSaveTestAttemptToCloud(record).catch(() => {});
+    }
+
+    activeHistoryList = nextList;
+    selectedHistoryIdx = nextList.length - 1;
+    renderRankCardAndReview(activeHistoryList, selectedHistoryIdx);
+  }
+
+  function selectHistoryAttempt(idx) {
+    selectedHistoryIdx = idx;
+    renderRankCardAndReview(activeHistoryList, selectedHistoryIdx);
+  }
+
+  function renderRankCardAndReview(historyList, idx) {
+    const r = historyList[idx] || historyList[historyList.length - 1];
+    if (!r) return;
+    document.getElementById("preTestGate").style.display = "none";
+    document.getElementById("quizPlayArea").style.display = "none";
+    document.getElementById("quizTimerBadge").style.display = "none";
+
+    const total = Math.max(1, Number(r.total || 0));
+    const ok = Number(r.correct || 0);
+    const bad = Number(r.wrong || 0);
+    const skip = Number(r.unattempted || 0);
+    const attempted = ok + bad;
+    const pct = Number(r.pct || Math.round((ok / total) * 100));
+    const okPct = Math.round((ok / total) * 100);
+    const badPct = Math.round((bad / total) * 100);
+    const skipPct = Math.max(0, 100 - okPct - badPct);
+    const accPct = attempted > 0 ? Math.round((ok / attempted) * 100) : 0;
+    const tier = getTier(pct);
+    const attNoStr = String(r.attemptNo || (idx + 1)).padStart(2, "0");
+    const circleDash = `${Math.min(100, Math.max(0, pct))}, 100`;
+
+    const tabsHtml = historyList.map((att, i) => `
+      <button type="button" class="h-tab ${i === idx ? "active" : ""}" onclick="selectHistoryAttempt(${i})">
+        Attempt #${String(att.attemptNo || (i + 1)).padStart(2, "0")} (${att.correct}/${att.total})
+      </button>`).join("");
+
+    const reviewListHtml = (Array.isArray(r.items) ? r.items : []).map(it => {
+      const cls = it.status === "correct" ? "ans-ok" : it.status === "wrong" ? "ans-bad" : "ans-skip";
+      const badge = it.status === "correct"
+        ? `<strong style="color:var(--green);">✔ CORRECT</strong>`
+        : it.status === "wrong"
+          ? `<strong style="color:var(--red);">✘ WRONG</strong>`
+          : `<strong style="color:var(--orange);">— UNATTEMPTED</strong>`;
+      return `
+        <div class="ans-box ${cls}">
+          <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;"><strong>${it.q}</strong>${badge}</div>
+          <div>Your Answer: <strong>${it.yourAns}</strong></div>
+          <div>Correct Answer: <strong style="color:var(--green);">${it.correctAns}</strong></div>
+          <div class="exp-box"><strong>Explanation:</strong> ${it.exp}</div>
+        </div>`;
+    }).join("");
+
+    const resArea = document.getElementById("quizResultArea");
+    resArea.style.display = "block";
+    resArea.innerHTML = `
+      <div class="rep-card">
+        <img src="${BRAND_LOGO_URL}" alt="" class="rep-wm">
+        <div class="rep-inner">
+          <div class="rep-hdr">
+            <img src="${BRAND_LOGO_URL}" alt="${BRAND_NAME}" class="rep-logo">
+            <div class="rep-brand">${BRAND_NAME}</div>
+            <div class="rep-tag">LEARN • PRACTICE • ACHIEVE</div>
+            <div class="rep-doc-title">STUDENT RANK CARD</div>
+            <div class="rep-badges">
+              <span class="rep-badge">ATTEMPT #${attNoStr}</span>
+              <span class="rep-badge">COMPLETED</span>
+            </div>
+          </div>
+
+          <div class="history-tabs">${tabsHtml}</div>
+
+          <div class="rep-sec-title">STUDENT DETAILS</div>
+          <div class="profile-box">
+            <div class="profile-grid">
+              <div><strong>Name:</strong> ${r.stName}</div>
+              <div><strong>Semester:</strong> ${r.semester}</div>
+              <div><strong>Branch:</strong> ${r.stBranch || "Civil Engineering"}</div>
+              <div><strong>Subject:</strong> ${r.subject}</div>
+              <div><strong>Test:</strong> ${r.testTitle}</div>
+              <div><strong>Date:</strong> ${r.submittedAt || ""}</div>
+            </div>
+          </div>
+
+          <div class="rep-sec-title">EXAMINATION SCORE</div>
+          <div class="score-hero">
+            <div>
+              <div class="score-num">${ok} / ${total} (${pct}%)</div>
+              <div class="score-rem" style="color:${tier.color};">${tier.label}</div>
+              <div class="score-sub">Attempted: ${attempted}/${total} • Accuracy: ${accPct}%</div>
+            </div>
+            <svg viewBox="0 0 36 36" width="76" height="76" style="flex-shrink:0;">
+              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e2e8f0" stroke-width="3.6"/>
+              <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="${tier.color}" stroke-width="3.6" stroke-dasharray="${circleDash}"/>
+              <text x="18" y="20.5" text-anchor="middle" fill="#142D59" font-size="8.5" font-weight="900">${pct}%</text>
+            </svg>
+          </div>
+
+          <div class="rep-sec-title">QUESTION SUMMARY</div>
+          <div class="stat-row-3">
+            <div class="s-card ok"><div class="lbl">CORRECT</div><div class="val">${ok}</div></div>
+            <div class="s-card bad"><div class="lbl">WRONG</div><div class="val">${bad}</div></div>
+            <div class="s-card skip"><div class="lbl">SKIPPED</div><div class="val">${skip}</div></div>
+          </div>
+
+          <div class="dist-bar">
+            <div style="width:${okPct}%;background:var(--green);"></div>
+            <div style="width:${badPct}%;background:var(--red);"></div>
+            <div style="width:${skipPct}%;background:var(--orange);"></div>
+          </div>
+
+          <button type="button" onclick="startQuizQuestionsNow()" class="btn-reattempt">Re-attempt Test</button>
+          <div class="rep-foot-note"><strong style="color:var(--navy);">${BRAND_NAME}</strong></div>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="q-title">Answer Review &amp; Explanation (Correct / Wrong / Skipped)</div>
+        ${reviewListHtml}
+      </div>`;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("activeQuizForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    submitQuizNow();
+  });
+
+  function openYT() { window.open('https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM', '_blank', 'noopener,noreferrer'); }
+  function showCS() { document.getElementById('csModal').style.display = 'flex'; }
+  function closeCS() { document.getElementById('csModal').style.display = 'none'; }
 
   function openSemEditorModal({ title, fields = [], onSave }) {
     const bg = document.getElementById("semModalBg");
     const card = document.getElementById("semModalCard");
-
     card.innerHTML = `
       <div class="sem-modal-title">${title}</div>
       <form id="semModalForm">
-        ${fields.map(f => `
-          <div class="sem-field">
-            <label for="${f.id}">${f.label}</label>
-            <input type="text" id="${f.id}" value="${String(f.value || "").replace(/"/g, "&quot;")}" placeholder="${f.placeholder || ""}" ${f.required ? "required" : ""}>
-          </div>
-        `).join("")}
+        ${fields.map(f => {
+          if (f.type === "textarea") {
+            return `<div class="sem-field"><label for="${f.id}">${f.label}</label><textarea id="${f.id}" placeholder="${f.placeholder || ""}">${String(f.value || "")}</textarea></div>`;
+          }
+          return `<div class="sem-field"><label for="${f.id}">${f.label}</label><input type="${f.inputType || "text"}" id="${f.id}" value="${String(f.value || "").replace(/"/g, "&quot;")}" placeholder="${f.placeholder || ""}" ${f.required ? "required" : ""}></div>`;
+        }).join("")}
         <div class="sem-modal-foot">
           <button type="submit" class="sem-save-btn">Save</button>
           <button type="button" id="semModalCancel" class="adm-chip adm-edit" style="padding:0 14px;">Cancel</button>
         </div>
-      </form>
-    `;
-
+      </form>`;
     bg.classList.add("open");
     const closeM = () => bg.classList.remove("open");
     card.querySelector("#semModalCancel").onclick = closeM;
-
     card.querySelector("#semModalForm").onsubmit = async (e) => {
       e.preventDefault();
       const vals = {};
-      fields.forEach(f => {
-        vals[f.id] = card.querySelector(`#${f.id}`)?.value || "";
-      });
+      fields.forEach(f => { vals[f.id] = card.querySelector(`#${f.id}`)?.value || ""; });
       if (typeof onSave === "function") await onSave(vals);
       closeM();
     };
   }
 
+  renderSubjectsGrid();
+  renderFourCardsGrid();
+
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function() {
-      navigator.serviceWorker.register("./sw.js").catch(function() {});
-    });
+    window.addEventListener("load", function() { navigator.serviceWorker.register("./sw.js").catch(function() {}); });
   }
 </script>
 
 <script type="module">
   import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-  import {
-    getFirestore,
-    doc,
-    getDoc,
-    setDoc,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
   const ADMIN_EMAIL = "engineeringcampus.in@gmail.com";
-  const FLOW_DOC_ID = "sem_flow_" + (window.location.pathname.split("/").pop() || "default").replace(/[^a-z0-9]+/gi, "_").toLowerCase();
+  const FLOW_DOC_ID = "sem_flow_civil_1st_sem";
 
   const firebaseConfig = {
     apiKey: "AIzaSyA32ThUl3UGZ0-rdBJH8y9hHQTRY3BnDBs",
@@ -1039,20 +1246,22 @@
   const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+  let activeUid = null;
 
   async function persistAllSemFlow() {
     try {
-      await setDoc(
-        doc(db, "app_config", FLOW_DOC_ID),
-        {
-          pageMeta,
-          subjectData,
-          updatedAt: serverTimestamp()
-        },
-        { merge: true }
-      );
+      await setDoc(doc(db, "app_config", FLOW_DOC_ID), { pageMeta, subjectData, updatedAt: serverTimestamp() }, { merge: true });
     } catch (e) {}
   }
+
+  window.ecSaveTestAttemptToCloud = async function (record) {
+    if (!activeUid) return;
+    const ref = doc(db, "students", activeUid);
+    const snap = await getDoc(ref);
+    const prev = snap.exists() && Array.isArray(snap.data()?.testAttempts) ? snap.data().testAttempts : [];
+    const next = [...prev.slice(-29), record];
+    await setDoc(ref, { testAttempts: next, updatedAt: serverTimestamp() }, { merge: true });
+  };
 
   async function loadSemFlowFromDb() {
     try {
@@ -1068,84 +1277,62 @@
     renderFourCardsGrid();
   }
 
-  window.editTopHeaderModal = function () {
-    openSemEditorModal({
-      title: "Edit Header Title & Subtitle",
-      fields: [
-        { id: "hTitle", label: "Header Title", value: pageMeta.title, required: true },
-        { id: "hSub", label: "Header Subtitle", value: pageMeta.sub, required: true },
-        { id: "secLbl", label: "Subjects Section Heading", value: pageMeta.subjectSecTitle, required: true }
-      ],
-      onSave: async (vals) => {
-        pageMeta.title = vals.hTitle.trim();
-        pageMeta.sub = vals.hSub.trim();
-        pageMeta.subjectSecTitle = vals.secLbl.trim();
-        applyGlobalMetaUI();
-        await persistAllSemFlow();
-      }
-    });
-  };
+  window.editTopHeaderModal = () => openSemEditorModal({
+    title: "Edit Header",
+    fields: [
+      { id: "hTitle", label: "Header Title", value: pageMeta.title, required: true },
+      { id: "hSub", label: "Header Subtitle", value: pageMeta.sub, required: true },
+      { id: "secLbl", label: "Subjects Section Heading", value: pageMeta.subjectSecTitle, required: true }
+    ],
+    onSave: async (vals) => {
+      pageMeta.title = vals.hTitle.trim();
+      pageMeta.sub = vals.hSub.trim();
+      pageMeta.subjectSecTitle = vals.secLbl.trim();
+      applyGlobalMetaUI();
+      await persistAllSemFlow();
+    }
+  });
 
-  window.editMainSyllabusModal = function () {
-    openSemEditorModal({
-      title: "Edit Main Syllabus Banner & PDF",
-      fields: [
-        { id: "msTitle", label: "Syllabus Text", value: pageMeta.mainSylTitle, required: true },
-        { id: "msPdf", label: "Syllabus PDF Link URL", value: pageMeta.mainSylPdf || "", placeholder: "https://drive.google.com/..." }
-      ],
-      onSave: async (vals) => {
-        pageMeta.mainSylTitle = vals.msTitle.trim();
-        pageMeta.mainSylPdf = vals.msPdf.trim();
-        applyGlobalMetaUI();
-        await persistAllSemFlow();
-      }
-    });
-  };
+  window.editMainSyllabusModal = () => openSemEditorModal({
+    title: "Edit Main Syllabus & PDF",
+    fields: [
+      { id: "msTitle", label: "Syllabus Text", value: pageMeta.mainSylTitle, required: true },
+      { id: "msPdf", label: "Syllabus PDF URL", value: pageMeta.mainSylPdf || "" }
+    ],
+    onSave: async (vals) => {
+      pageMeta.mainSylTitle = vals.msTitle.trim();
+      pageMeta.mainSylPdf = vals.msPdf.trim();
+      applyGlobalMetaUI();
+      await persistAllSemFlow();
+    }
+  });
 
-  window.editSubjectSyllabusModal = function () {
+  window.editSubjectSyllabusModal = () => {
     const sub = subjectData[currentSubKey];
     if (!sub) return;
     openSemEditorModal({
       title: "Edit Subject Syllabus PDF",
-      fields: [
-        { id: "subSylPdf", label: `${sub.name} Syllabus PDF Link`, value: sub.sylPdf || "", placeholder: "https://drive.google.com/..." }
-      ],
-      onSave: async (vals) => {
-        sub.sylPdf = vals.subSylPdf.trim();
-        openSubject(currentSubKey);
-        await persistAllSemFlow();
-      }
+      fields: [{ id: "subSylPdf", label: `${sub.name} Syllabus PDF URL`, value: sub.sylPdf || "" }],
+      onSave: async (vals) => { sub.sylPdf = vals.subSylPdf.trim(); openSubject(currentSubKey); await persistAllSemFlow(); }
     });
   };
 
-  window.addSubjectModal = function () {
-    openSemEditorModal({
-      title: "Add New Subject",
-      fields: [
-        { id: "sName", label: "Subject Name", placeholder: "e.g., Engineering Graphics", required: true },
-        { id: "sIcon", label: "Icon Emoji", value: "📘" },
-        { id: "sSylPdf", label: "Subject Syllabus PDF Link (optional)", placeholder: "https://..." }
-      ],
-      onSave: async (vals) => {
-        const key = vals.sName.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString().slice(-3);
-        subjectData[key] = {
-          name: vals.sName.trim(),
-          icon: vals.sIcon.trim() || "📘",
-          sylPdf: vals.sSylPdf.trim(),
-          units: [],
-          pyq: [],
-          impFull: [],
-          impUnits: [],
-          testFull: [],
-          testUnits: []
-        };
-        renderSubjectsGrid();
-        await persistAllSemFlow();
-      }
-    });
-  };
+  window.addSubjectModal = () => openSemEditorModal({
+    title: "Add New Subject",
+    fields: [
+      { id: "sName", label: "Subject Name", required: true },
+      { id: "sIcon", label: "Icon Emoji", value: "📘" },
+      { id: "sSylPdf", label: "Syllabus PDF URL (optional)", value: "" }
+    ],
+    onSave: async (vals) => {
+      const key = vals.sName.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString().slice(-3);
+      subjectData[key] = { name: vals.sName.trim(), icon: vals.sIcon.trim() || "📘", sylPdf: vals.sSylPdf.trim(), units: [], pyq: [], impFull: [], impUnits: [], testFull: [], testUnits: [] };
+      renderSubjectsGrid();
+      await persistAllSemFlow();
+    }
+  });
 
-  window.editSubjectModal = function (subKey) {
+  window.editSubjectModal = (subKey) => {
     const sub = subjectData[subKey];
     if (!sub) return;
     openSemEditorModal({
@@ -1153,204 +1340,312 @@
       fields: [
         { id: "sName", label: "Subject Name", value: sub.name, required: true },
         { id: "sIcon", label: "Icon Emoji", value: sub.icon || "📘" },
-        { id: "sSylPdf", label: "Subject Syllabus PDF Link", value: sub.sylPdf || "" }
+        { id: "sSylPdf", label: "Syllabus PDF URL", value: sub.sylPdf || "" }
       ],
-      onSave: async (vals) => {
-        sub.name = vals.sName.trim();
-        sub.icon = vals.sIcon.trim() || "📘";
-        sub.sylPdf = vals.sSylPdf.trim();
-        renderSubjectsGrid();
-        await persistAllSemFlow();
-      }
+      onSave: async (vals) => { sub.name = vals.sName.trim(); sub.icon = vals.sIcon.trim() || "📘"; sub.sylPdf = vals.sSylPdf.trim(); renderSubjectsGrid(); await persistAllSemFlow(); }
     });
   };
 
-  window.deleteSubjectItem = async function (subKey) {
-    if (!subjectData[subKey]) return;
+  window.deleteSubjectItem = async (subKey) => {
     if (!confirm("Delete this subject?")) return;
     delete subjectData[subKey];
     renderSubjectsGrid();
     await persistAllSemFlow();
   };
 
-  window.editMenuCardModal = function (idx) {
+  window.editMenuCardModal = (idx) => {
     const c = pageMeta.cardsMenu?.[idx];
     if (!c) return;
     openSemEditorModal({
       title: "Edit Section Card",
-      fields: [
-        { id: "cTitle", label: "Card Title", value: c.title, required: true },
-        { id: "cIcon", label: "Icon Emoji", value: c.icon || "📘" }
-      ],
-      onSave: async (vals) => {
-        c.title = vals.cTitle.trim();
-        c.icon = vals.cIcon.trim() || "📘";
-        renderFourCardsGrid();
-        await persistAllSemFlow();
-      }
+      fields: [{ id: "cTitle", label: "Card Title", value: c.title, required: true }, { id: "cIcon", label: "Icon Emoji", value: c.icon || "📘" }],
+      onSave: async (vals) => { c.title = vals.cTitle.trim(); c.icon = vals.cIcon.trim() || "📘"; renderFourCardsGrid(); await persistAllSemFlow(); }
     });
   };
 
-  window.deleteMenuCardItem = async function (idx) {
-    if (!pageMeta.cardsMenu?.[idx]) return;
+  window.deleteMenuCardItem = async (idx) => {
     if (!confirm("Delete this card?")) return;
     pageMeta.cardsMenu.splice(idx, 1);
     renderFourCardsGrid();
     await persistAllSemFlow();
   };
 
-  window.addUnitModal = function () {
-    const sub = subjectData[currentSubKey];
-    if (!sub) return;
-    openSemEditorModal({
-      title: "Add New Unit",
-      fields: [
-        { id: "uTitle", label: "Unit Name", placeholder: "e.g., Unit - 6.0: Matrices", required: true }
-      ],
-      onSave: async (vals) => {
-        sub.units = sub.units || [];
-        sub.units.push({ title: vals.uTitle.trim(), topics: [] });
-        openUnitsList(false);
-        await persistAllSemFlow();
-      }
-    });
-  };
+  window.addUnitModal = () => openSemEditorModal({
+    title: "Add New Unit",
+    fields: [{ id: "uTitle", label: "Unit Name", required: true }],
+    onSave: async (vals) => { subjectData[currentSubKey].units.push({ title: vals.uTitle.trim(), topics: [] }); openUnitsList(false); await persistAllSemFlow(); }
+  });
 
-  window.editUnitModal = function (unitIdx) {
-    const unit = subjectData[currentSubKey]?.units?.[unitIdx];
-    if (!unit) return;
+  window.editUnitModal = (uIdx) => {
+    const u = subjectData[currentSubKey]?.units?.[uIdx];
+    if (!u) return;
     openSemEditorModal({
       title: "Edit Unit Name",
-      fields: [
-        { id: "uTitle", label: "Unit Name", value: unit.title, required: true }
-      ],
-      onSave: async (vals) => {
-        unit.title = vals.uTitle.trim();
-        openUnitsList(false);
-        await persistAllSemFlow();
-      }
+      fields: [{ id: "uTitle", label: "Unit Name", value: u.title, required: true }],
+      onSave: async (vals) => { u.title = vals.uTitle.trim(); openUnitsList(false); await persistAllSemFlow(); }
     });
   };
 
-  window.deleteUnitItem = async function (unitIdx) {
-    const units = subjectData[currentSubKey]?.units;
-    if (!Array.isArray(units) || !units[unitIdx]) return;
+  window.deleteUnitItem = async (uIdx) => {
     if (!confirm("Delete this unit?")) return;
-    units.splice(unitIdx, 1);
+    subjectData[currentSubKey].units.splice(uIdx, 1);
     openUnitsList(false);
     await persistAllSemFlow();
   };
 
-  window.addTopicModal = function (unitIdx) {
-    const unit = subjectData[currentSubKey]?.units?.[unitIdx];
-    if (!unit) return;
-    openSemEditorModal({
-      title: "Add Topic (Video & PDF)",
-      fields: [
-        { id: "tName", label: "Topic Title", placeholder: "e.g., 1.11 Inverse Matrix", required: true },
-        { id: "tYt", label: "YouTube Video Link URL", placeholder: "https://youtube.com/..." },
-        { id: "tPdf", label: "PDF Notes Link URL", placeholder: "https://drive.google.com/..." },
-        { id: "tPoster", label: "Poster Image URL (optional)", placeholder: "https://..." }
-      ],
-      onSave: async (vals) => {
-        unit.topics = unit.topics || [];
-        unit.topics.push({
-          name: vals.tName.trim(),
-          yt: vals.tYt.trim(),
-          pdf: vals.tPdf.trim(),
-          poster: vals.tPoster.trim()
-        });
-        openTopicList(unitIdx, false);
-        await persistAllSemFlow();
-      }
-    });
-  };
+  window.addTopicModal = (uIdx) => openSemEditorModal({
+    title: "Add Topic (Video & PDF)",
+    fields: [
+      { id: "tName", label: "Topic Title", required: true },
+      { id: "tYt", label: "YouTube Video Link URL" },
+      { id: "tPdf", label: "PDF Link URL" },
+      { id: "tPoster", label: "Poster Image URL (optional)" }
+    ],
+    onSave: async (vals) => {
+      subjectData[currentSubKey].units[uIdx].topics.push({ name: vals.tName.trim(), yt: vals.tYt.trim(), pdf: vals.tPdf.trim(), poster: vals.tPoster.trim() });
+      openTopicList(uIdx, false);
+      await persistAllSemFlow();
+    }
+  });
 
-  window.editTopicModal = function (unitIdx, topicIdx) {
-    const item = subjectData[currentSubKey]?.units?.[unitIdx]?.topics?.[topicIdx];
+  window.editTopicModal = (uIdx, tIdx) => {
+    const item = subjectData[currentSubKey]?.units?.[uIdx]?.topics?.[tIdx];
     if (!item) return;
     openSemEditorModal({
       title: "Edit Topic / Video / PDF",
       fields: [
         { id: "tName", label: "Topic Title", value: item.name, required: true },
         { id: "tYt", label: "YouTube Video Link URL", value: item.yt || "" },
-        { id: "tPdf", label: "PDF Notes Link URL", value: item.pdf || "" },
+        { id: "tPdf", label: "PDF Link URL", value: item.pdf || "" },
         { id: "tPoster", label: "Poster Image URL (optional)", value: item.poster || "" }
       ],
-      onSave: async (vals) => {
-        item.name = vals.tName.trim();
-        item.yt = vals.tYt.trim();
-        item.pdf = vals.tPdf.trim();
-        item.poster = vals.tPoster.trim();
-        openTopicList(unitIdx, false);
-        await persistAllSemFlow();
-      }
+      onSave: async (vals) => { item.name = vals.tName.trim(); item.yt = vals.tYt.trim(); item.pdf = vals.tPdf.trim(); item.poster = vals.tPoster.trim(); openTopicList(uIdx, false); await persistAllSemFlow(); }
     });
   };
 
-  window.deleteTopicItem = async function (unitIdx, topicIdx) {
-    const topics = subjectData[currentSubKey]?.units?.[unitIdx]?.topics;
-    if (!Array.isArray(topics) || !topics[topicIdx]) return;
+  window.deleteTopicItem = async (uIdx, tIdx) => {
     if (!confirm("Delete this topic?")) return;
-    topics.splice(topicIdx, 1);
-    openTopicList(unitIdx, false);
+    subjectData[currentSubKey].units[uIdx].topics.splice(tIdx, 1);
+    openTopicList(uIdx, false);
     await persistAllSemFlow();
   };
 
-  window.addResourceModal = function (listKey, urlField) {
-    const sub = subjectData[currentSubKey];
-    if (!sub) return;
-    openSemEditorModal({
-      title: `Add ${listKey.toUpperCase()} Item`,
-      fields: [
-        { id: "rName", label: "Title", placeholder: "Enter title", required: true },
-        { id: "rUrl", label: urlField === "pdf" ? "PDF Link URL" : "Test Link URL", placeholder: "https://..." },
-        { id: "rPoster", label: "Poster Image URL (optional)", placeholder: "https://..." }
-      ],
-      onSave: async (vals) => {
-        sub[listKey] = sub[listKey] || [];
-        const obj = { name: vals.rName.trim(), poster: vals.rPoster.trim() };
-        obj[urlField] = vals.rUrl.trim();
-        sub[listKey].push(obj);
-        openResourceList(currentListType, false);
-        await persistAllSemFlow();
-      }
-    });
-  };
+  window.addResourceModal = (listKey, urlField) => openSemEditorModal({
+    title: `Add ${listKey.toUpperCase()} Item`,
+    fields: [{ id: "rName", label: "Title", required: true }, { id: "rUrl", label: "PDF Link URL" }, { id: "rPoster", label: "Poster Image URL (optional)" }],
+    onSave: async (vals) => {
+      const obj = { name: vals.rName.trim(), poster: vals.rPoster.trim() };
+      obj[urlField] = vals.rUrl.trim();
+      subjectData[currentSubKey][listKey].push(obj);
+      openResourceList(currentListType, false);
+      await persistAllSemFlow();
+    }
+  });
 
-  window.editResourceModal = function (listKey, idx) {
-    const arr = subjectData[currentSubKey]?.[listKey];
-    const item = Array.isArray(arr) ? arr[idx] : null;
+  window.editResourceModal = (listKey, idx) => {
+    const item = subjectData[currentSubKey]?.[listKey]?.[idx];
     if (!item) return;
-    const urlField = Object.prototype.hasOwnProperty.call(item, "link") ? "link" : "pdf";
     openSemEditorModal({
       title: "Edit Item",
-      fields: [
-        { id: "rName", label: "Title", value: item.name, required: true },
-        { id: "rUrl", label: urlField === "pdf" ? "PDF Link URL" : "Test Link URL", value: item[urlField] || "" },
-        { id: "rPoster", label: "Poster Image URL (optional)", value: item.poster || "" }
-      ],
-      onSave: async (vals) => {
-        item.name = vals.rName.trim();
-        item[urlField] = vals.rUrl.trim();
-        item.poster = vals.rPoster.trim();
-        openResourceList(currentListType, false);
-        await persistAllSemFlow();
-      }
+      fields: [{ id: "rName", label: "Title", value: item.name, required: true }, { id: "rUrl", label: "PDF Link URL", value: item.pdf || "" }, { id: "rPoster", label: "Poster Image URL (optional)", value: item.poster || "" }],
+      onSave: async (vals) => { item.name = vals.rName.trim(); item.pdf = vals.rUrl.trim(); item.poster = vals.rPoster.trim(); openResourceList(currentListType, false); await persistAllSemFlow(); }
     });
   };
 
-  window.deleteResourceItem = async function (listKey, idx) {
-    const arr = subjectData[currentSubKey]?.[listKey];
-    if (!Array.isArray(arr) || !arr[idx]) return;
+  window.deleteResourceItem = async (listKey, idx) => {
     if (!confirm("Delete this item?")) return;
-    arr.splice(idx, 1);
+    subjectData[currentSubKey][listKey].splice(idx, 1);
     openResourceList(currentListType, false);
     await persistAllSemFlow();
   };
 
-  onAuthStateChanged(auth, (user) => {
+  // --- TEST ADMIN: TIME + SINGLE ADD/EDIT/DELETE/INSERT + BULK QUESTIONS ---
+  window.addTestModal = (listKey) => openSemEditorModal({
+    title: "Add New Test",
+    fields: [
+      { id: "tName", label: "Test Title", required: true },
+      { id: "tMins", label: "Duration (Minutes)", inputType: "number", value: "30", required: true },
+      { id: "tBulk", label: "Questions (Format: Question | Opt1 | Opt2 | Opt3 | Opt4 | CorrectIndex 0-3 | Explanation — one per line)", type: "textarea", placeholder: "2 + 2 = ? | 3 | 4 | 5 | 6 | 1 | 2+2 is 4" }
+    ],
+    onSave: async (vals) => {
+      const parsedQs = parseBulkQuestionsText(vals.tBulk);
+      subjectData[currentSubKey][listKey].push({
+        id: "t_" + Date.now(),
+        name: vals.tName.trim(),
+        durationMin: Math.max(1, Number(vals.tMins || 30)),
+        questions: parsedQs,
+        poster: ""
+      });
+      openResourceList("test", false);
+      await persistAllSemFlow();
+    }
+  });
+
+  function parseBulkQuestionsText(rawText) {
+    const lines = String(rawText || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const out = [];
+    lines.forEach((line) => {
+      const parts = line.split("|").map(p => p.trim());
+      if (parts.length >= 6) {
+        const q = parts[0];
+        const opts = [parts[1], parts[2], parts[3], parts[4]].filter(Boolean);
+        const ans = Math.max(0, Math.min(opts.length - 1, Number(parts[5] || 0)));
+        const exp = parts[6] || `${opts[ans]} is the correct answer.`;
+        if (q && opts.length >= 2) out.push({ q, opts, ans, exp });
+      }
+    });
+    return normalizeQuestionList(out);
+  }
+
+  function formatQuestionsToBulkText(qs = []) {
+    return qs.map(item => {
+      const cleanQ = stripLeadingNum(item.q);
+      const opts = [...(item.opts || [])];
+      while (opts.length < 4) opts.push("Option");
+      return `${cleanQ} | ${opts[0]} | ${opts[1]} | ${opts[2]} | ${opts[3]} | ${item.ans || 0} | ${item.exp || ""}`;
+    }).join("\n");
+  }
+
+  window.editTestMetaAndQuestionsModal = (listKey, idx) => {
+    const testObj = subjectData[currentSubKey]?.[listKey]?.[idx];
+    if (!testObj) return;
+    testObj.questions = normalizeQuestionList(testObj.questions || []);
+
+    const bg = document.getElementById("semModalBg");
+    const card = document.getElementById("semModalCard");
+
+    const drawEditor = () => {
+      const qRows = testObj.questions.map((qItem, qIdx) => `
+        <div class="q-mgr-row">
+          <div style="font-weight:800;margin-bottom:4px;">${qItem.q}</div>
+          <div style="color:#475569;margin-bottom:6px;">Ans: <b>${qItem.opts[qItem.ans]}</b></div>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button type="button" class="adm-chip adm-edit" data-q-edit="${qIdx}">Edit</button>
+            <button type="button" class="adm-chip adm-add" data-q-ins="${qIdx}">+ Insert Below</button>
+            <button type="button" class="adm-chip adm-del" data-q-del="${qIdx}">Delete</button>
+          </div>
+        </div>`).join("");
+
+      card.innerHTML = `
+        <div class="sem-modal-title">Edit Test Time &amp; Questions</div>
+        <div class="sem-field"><label>Test Title</label><input type="text" id="edTestTitle" value="${String(testObj.name || "").replace(/"/g, "&quot;")}"></div>
+        <div class="sem-field"><label>Duration (Minutes)</label><input type="number" id="edTestMins" value="${Number(testObj.durationMin || 30)}" min="1"></div>
+        <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+          <button type="button" class="adm-chip adm-add" id="btnAddOneQ">+ Add Question</button>
+          <button type="button" class="adm-chip adm-edit" id="btnBulkEditQ">Bulk Edit All Questions</button>
+        </div>
+        <div style="max-height:220px;overflow-y:auto;margin-bottom:10px;">${qRows || `<div class="helper-note">No questions yet.</div>`}</div>
+        <div class="sem-modal-foot">
+          <button type="button" class="sem-save-btn" id="btnSaveTestAll">Save Test</button>
+          <button type="button" class="adm-chip adm-edit" id="btnCloseTestMgr" style="padding:0 14px;">Close</button>
+        </div>`;
+
+      card.querySelector("#btnCloseTestMgr").onclick = () => bg.classList.remove("open");
+
+      const openSingleQForm = (existingQ, insertAtIndex) => {
+        const qCard = document.createElement("div");
+        qCard.style.cssText = "border:1.5px solid #2455B4;border-radius:12px;padding:10px;margin-top:10px;background:#EAF3FF;";
+        const opts = existingQ ? existingQ.opts : ["", "", "", ""];
+        qCard.innerHTML = `
+          <div style="font-weight:900;font-size:13px;margin-bottom:6px;">${existingQ ? "Edit Question" : "New Question"}</div>
+          <div class="sem-field"><label>Question</label><input type="text" id="sqText" value="${String(existingQ ? stripLeadingNum(existingQ.q) : "").replace(/"/g, "&quot;")}"></div>
+          <div class="sem-field"><label>Option 1</label><input type="text" id="sqO0" value="${String(opts[0] || "").replace(/"/g, "&quot;")}"></div>
+          <div class="sem-field"><label>Option 2</label><input type="text" id="sqO1" value="${String(opts[1] || "").replace(/"/g, "&quot;")}"></div>
+          <div class="sem-field"><label>Option 3</label><input type="text" id="sqO2" value="${String(opts[2] || "").replace(/"/g, "&quot;")}"></div>
+          <div class="sem-field"><label>Option 4</label><input type="text" id="sqO3" value="${String(opts[3] || "").replace(/"/g, "&quot;")}"></div>
+          <div class="sem-field"><label>Correct Option Index (0=Opt1, 1=Opt2, 2=Opt3, 3=Opt4)</label><input type="number" id="sqAns" min="0" max="3" value="${existingQ ? existingQ.ans : 0}"></div>
+          <div class="sem-field"><label>Explanation</label><input type="text" id="sqExp" value="${String(existingQ?.exp || "").replace(/"/g, "&quot;")}"></div>
+          <button type="button" class="adm-chip adm-add" id="sqSaveBtn">Apply Question</button>
+        `;
+        card.appendChild(qCard);
+        qCard.querySelector("#sqSaveBtn").onclick = () => {
+          const newObj = {
+            q: qCard.querySelector("#sqText").value.trim(),
+            opts: [0, 1, 2, 3].map(i => qCard.querySelector(`#sqO${i}`).value.trim()).filter(Boolean),
+            ans: Number(qCard.querySelector("#sqAns").value || 0),
+            exp: qCard.querySelector("#sqExp").value.trim()
+          };
+          if (!newObj.q || newObj.opts.length < 2) return;
+          if (existingQ) {
+            testObj.questions[insertAtIndex] = newObj;
+          } else {
+            testObj.questions.splice(insertAtIndex, 0, newObj);
+          }
+          testObj.questions = normalizeQuestionList(testObj.questions);
+          drawEditor();
+        };
+      };
+
+      card.querySelector("#btnAddOneQ").onclick = () => openSingleQForm(null, testObj.questions.length);
+
+      card.querySelector("#btnBulkEditQ").onclick = () => {
+        const bulkBox = document.createElement("div");
+        bulkBox.style.cssText = "border:1.5px solid #047857;border-radius:12px;padding:10px;margin-top:10px;background:#F0FDF4;";
+        bulkBox.innerHTML = `
+          <div style="font-weight:900;font-size:13px;margin-bottom:6px;">Bulk Questions (Question | Opt1 | Opt2 | Opt3 | Opt4 | CorrectIndex | Explanation)</div>
+          <textarea id="bulkTa" style="width:100%;min-height:140px;border:1px solid #86EFAC;border-radius:8px;padding:8px;font-size:12px;">${formatQuestionsToBulkText(testObj.questions)}</textarea>
+          <button type="button" class="adm-chip adm-add" id="applyBulkBtn" style="margin-top:6px;">Apply Bulk Questions</button>
+        `;
+        card.appendChild(bulkBox);
+        bulkBox.querySelector("#applyBulkBtn").onclick = () => {
+          testObj.questions = parseBulkQuestionsText(bulkBox.querySelector("#bulkTa").value);
+          drawEditor();
+        };
+      };
+
+      card.querySelectorAll("[data-q-edit]").forEach(btn => {
+        btn.onclick = () => {
+          const qIdx = Number(btn.getAttribute("data-q-edit"));
+          openSingleQForm(testObj.questions[qIdx], qIdx);
+        };
+      });
+
+      card.querySelectorAll("[data-q-ins]").forEach(btn => {
+        btn.onclick = () => {
+          const qIdx = Number(btn.getAttribute("data-q-ins"));
+          openSingleQForm(null, qIdx + 1);
+        };
+      });
+
+      card.querySelectorAll("[data-q-del]").forEach(btn => {
+        btn.onclick = () => {
+          const qIdx = Number(btn.getAttribute("data-q-del"));
+          testObj.questions.splice(qIdx, 1);
+          testObj.questions = normalizeQuestionList(testObj.questions);
+          drawEditor();
+        };
+      });
+
+      card.querySelector("#btnSaveTestAll").onclick = async () => {
+        testObj.name = card.querySelector("#edTestTitle").value.trim() || testObj.name;
+        testObj.durationMin = Math.max(1, Number(card.querySelector("#edTestMins").value || 30));
+        bg.classList.remove("open");
+        openResourceList("test", false);
+        await persistAllSemFlow();
+      };
+    };
+
+    drawEditor();
+    bg.classList.add("open");
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    activeUid = user?.uid || null;
     isAdminActive = !!(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    if (user) {
+      loggedInStudent.email = user.email || "";
+      loggedInStudent.name = user.displayName || "";
+      try {
+        const snap = await getDoc(doc(db, "students", user.uid));
+        if (snap.exists()) {
+          const d = snap.data() || {};
+          if (d.name) loggedInStudent.name = d.name;
+          if (d.email) loggedInStudent.email = d.email;
+        }
+      } catch (e) {}
+      document.getElementById("studentNameInput").value = loggedInStudent.name || "";
+      document.getElementById("studentEmailInput").value = loggedInStudent.email || "";
+    }
     syncAdminVisibilityUI();
   });
 
