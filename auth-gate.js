@@ -25,7 +25,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 import { AppRouter } from "./router.js";
 import { LOGO_ASSET_PATH, createPrimaryButton } from "./components.js";
-import { isAdminUser, renderAdminPanel, recordCourseEnrollment } from "./admin-panel.js";
+import { isAdminUser, renderAdminPanel } from "./admin-panel.js";
 
 const WHATSAPP_URL =
   "https://whatsapp.com/channel/0029Vb7v3gu5q08cBnGgwW3Z";
@@ -40,17 +40,7 @@ const KNOWN_COURSE_META = {
   "Civil Engg. - 3rd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_000000003e6c820a991265c815acefe8.png", link: "./civil-3rd-sem.html", icon: "🧭" },
   "Civil Engg. - 4th Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000f2908210849f566c661c01c3.png", link: "./civil-4th-sem.html", icon: "🌉" },
   "Civil Engg. - 5th Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000ab44820a87638034f4cdc4c4.png", link: "./civil-5th-sem.html", icon: "🏗️" },
-  "Civil Engg. - 6th Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a1e88210b4f4c49be1c996c2.png", link: "./civil-6th-sem.html", icon: "🏛️" },
-  "Electrical Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000002fc820a8a3528ffda587eb4.png", link: "./elec-1st-sem.html", icon: "🔋" },
-  "Electrical Engg. - 2nd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000096c882109120577732408c93.png", link: "./elec-2nd-sem.html", icon: "💡" },
-  "Mech. Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d3f0820aa18336b4a4415560.png", link: "./mech-1st-sem.html", icon: "📏" },
-  "Mech. Engg. - 2nd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000e384820a96bef08a0bd62ffa.png", link: "./mech-2nd-sem.html", icon: "🔩" },
-  "Electronics Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d4688210a43b45ff7d8ae2c0.png", link: "./ece-1st-sem.html", icon: "🔬" },
-  "Electronics Engg. - 2nd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000080448210bb269aed35193655.png", link: "./ece-2nd-sem.html", icon: "🎛️" },
-  "Computer Science & Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000dca4820aac500c8d0ec5130b.png", link: "./cse-1st-sem.html", icon: "🖥️" },
-  "Computer Science & Engg. - 2nd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000130c8210a11bb0142b6b0f38.png", link: "./cse-2nd-sem.html", icon: "⌨️" },
-  "Automobile Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a4e8820abd18bb703daf94e0.png", link: "./auto-1st-sem.html", icon: "🔧" },
-  "Automobile Engg. - 2nd Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000422c82108e88e3aa7f5cc13d.png", link: "./auto-2nd-sem.html", icon: "🛞" }
+  "Civil Engg. - 6th Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a1e88210b4f4c49be1c996c2.png", link: "./civil-6th-sem.html", icon: "🏛️" }
 };
 
 const firebaseConfig = {
@@ -70,6 +60,61 @@ const db = getFirestore(app);
 let router = null;
 let currentUser = null;
 let currentProfile = null;
+
+function isEnrollmentExpired(validUntilStr) {
+  if (!validUntilStr) return false;
+  const end = new Date(`${String(validUntilStr).trim()}T23:59:59`);
+  if (Number.isNaN(end.getTime())) return false;
+  return Date.now() > end.getTime();
+}
+
+function formatValidUntilText(validUntilStr, customLabel) {
+  if (customLabel && String(customLabel).trim()) return String(customLabel).trim();
+  if (!validUntilStr) return "31 May 2027";
+  const dt = new Date(`${String(validUntilStr).trim()}T00:00:00`);
+  if (Number.isNaN(dt.getTime())) return String(validUntilStr).trim();
+  return dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function getActiveEnrollments(profile) {
+  const enrollments = Array.isArray(profile?.enrollments) ? profile.enrollments : [];
+  const myCourses = Array.isArray(profile?.myCourses) ? profile.myCourses : [];
+  const activeMap = new Map();
+
+  enrollments.forEach((en) => {
+    if (!en || typeof en !== "object") return;
+    if (isEnrollmentExpired(en.validUntil)) return;
+    const title = (en.courseTitle || en.title || en.courseId || "").trim();
+    if (!title) return;
+    const known = KNOWN_COURSE_META[title] || {};
+    activeMap.set(title, {
+      courseId: en.courseId || title,
+      title,
+      link: en.link || known.link || "./diploma-courses.html",
+      img: en.img || known.img || "",
+      icon: en.icon || known.icon || "📘",
+      validUntil: en.validUntil || "2027-05-31",
+      validUntilLabel: formatValidUntilText(en.validUntil, en.validUntilLabel)
+    });
+  });
+
+  myCourses.forEach((c) => {
+    const title = typeof c === "string" ? c.trim() : ((c?.courseTitle || c?.title || "").trim());
+    if (!title || activeMap.has(title)) return;
+    const known = KNOWN_COURSE_META[title] || {};
+    activeMap.set(title, {
+      courseId: (typeof c === "object" && c?.courseId) || title,
+      title,
+      link: (typeof c === "object" && c?.link) || known.link || "./diploma-courses.html",
+      img: (typeof c === "object" && c?.img) || known.img || "",
+      icon: (typeof c === "object" && c?.icon) || known.icon || "📘",
+      validUntil: (typeof c === "object" && c?.validUntil) || "2027-05-31",
+      validUntilLabel: formatValidUntilText(c?.validUntil, c?.validUntilLabel)
+    });
+  });
+
+  return Array.from(activeMap.values());
+}
 
 function toFriendlyError(err, fallbackMsg) {
   const code = (err && err.code) || "";
@@ -414,44 +459,6 @@ function subpageHeaderHtml(title) {
   `;
 }
 
-function buildEnrolledCourseItems(profile) {
-  const myCourses = Array.isArray(profile?.myCourses) ? profile.myCourses : [];
-  const enrollments = Array.isArray(profile?.enrollments) ? profile.enrollments : [];
-  const items = [];
-  const seenTitles = new Set();
-
-  enrollments.forEach((en) => {
-    if (!en || typeof en !== "object") return;
-    const title = (en.courseTitle || en.title || en.courseId || "").trim();
-    if (!title) return;
-    const known = KNOWN_COURSE_META[title] || {};
-    items.push({
-      title,
-      link: en.link || known.link || "./diploma-courses.html",
-      img: en.img || known.img || "",
-      icon: en.icon || known.icon || "📘"
-    });
-    seenTitles.add(title);
-  });
-
-  myCourses.forEach((entry) => {
-    const title = typeof entry === "string"
-      ? entry.trim()
-      : ((entry?.courseTitle || entry?.title || entry?.courseId || "").trim());
-    if (!title || seenTitles.has(title)) return;
-    const known = KNOWN_COURSE_META[title] || {};
-    items.push({
-      title,
-      link: (typeof entry === "object" && entry?.link) || known.link || "./diploma-courses.html",
-      img: (typeof entry === "object" && entry?.img) || known.img || "",
-      icon: (typeof entry === "object" && entry?.icon) || known.icon || "📘"
-    });
-    seenTitles.add(title);
-  });
-
-  return items;
-}
-
 function openSubpage(type) {
   const subpage = document.getElementById("ecSubpageOverlay");
   const wrap = document.getElementById("ecSubpageWrap");
@@ -475,7 +482,7 @@ function openSubpage(type) {
   }
 
   if (type === "courses") {
-    const items = buildEnrolledCourseItems(currentProfile);
+    const items = getActiveEnrollments(currentProfile);
     wrap.innerHTML = `
       ${subpageHeaderHtml("My Courses")}
       ${
@@ -487,13 +494,14 @@ function openSubpage(type) {
                     ? `<div style="width:100%;aspect-ratio:16/9;overflow:hidden;background:#0F294A;"><img src="${c.img}" alt="${c.title}" style="width:100%;height:100%;object-fit:fill;display:block;"></div>`
                     : `<div style="padding:14px 16px 4px 16px;font-size:24px;">${c.icon}</div>`
                 }
-                <div style="padding:12px 16px 8px 16px;font-size:15.5px;font-weight:900;color:#0F294A;">${c.title}</div>
+                <div style="padding:12px 16px 6px 16px;font-size:15.5px;font-weight:900;color:#0F294A;">${c.title}</div>
+                <div style="margin:0 14px 8px 14px;padding:6px 10px;border-radius:8px;background:#F0FDF4;border:1px solid #86EFAC;color:#166534;font-size:12px;font-weight:800;text-align:center;">Valid until ${c.validUntilLabel}</div>
                 <div style="padding:0 14px 14px 14px;">
                   <div style="width:100%;padding:11px 14px;border-radius:11px;background:linear-gradient(135deg,#1D4ED8,#1E40AF);color:#ffffff;font-size:14px;font-weight:900;text-align:center;">View Courses</div>
                 </div>
               </a>
             `).join("")
-          : `<div class="ec-2d-box"><div class="ec-2d-v" style="font-weight:600;color:#475569;">No courses enrolled yet.</div></div>`
+          : `<div class="ec-2d-box"><div class="ec-2d-v" style="font-weight:600;color:#475569;">No active courses enrolled.</div></div>`
       }
     `;
     subpage.classList.add("open");
@@ -643,38 +651,92 @@ window.ecOpenSubpage = openSubpage;
 
 window.ecIsCourseEnrolled = function (courseKey) {
   if (!currentProfile || !courseKey) return false;
-  const list = Array.isArray(currentProfile.myCourses) ? currentProfile.myCourses : [];
-  const enrolls = Array.isArray(currentProfile.enrollments) ? currentProfile.enrollments : [];
-  return list.includes(courseKey) || enrolls.some((e) => e.courseId === courseKey || e.courseTitle === courseKey);
+  const active = getActiveEnrollments(currentProfile);
+  return active.some((e) => e.courseId === courseKey || e.title === courseKey);
 };
 
-window.ecEnrollCourse = async function ({ courseId, courseTitle }) {
+window.ecEnrollCourse = async function ({ courseId, courseTitle, link = "", img = "", icon = "📘", validUntil = "2027-05-31", validUntilLabel = "31 May 2027" }) {
   if (!currentUser) {
     ensureRouter("signin");
     return false;
   }
-  const ok = await recordCourseEnrollment({ db, user: currentUser, courseId, courseTitle });
-  if (ok) {
-    currentProfile = currentProfile || {};
-    currentProfile.myCourses = Array.isArray(currentProfile.myCourses)
-      ? [...currentProfile.myCourses]
-      : [];
-    currentProfile.enrollments = Array.isArray(currentProfile.enrollments)
-      ? [...currentProfile.enrollments]
-      : [];
-    const label = courseTitle || courseId;
-    if (!currentProfile.myCourses.includes(label)) {
-      currentProfile.myCourses.push(label);
-    }
-    if (!currentProfile.enrollments.some((e) => e.courseId === courseId)) {
-      currentProfile.enrollments.push({
-        courseId,
-        courseTitle: label,
-        enrolledAt: new Date().toISOString()
-      });
-    }
+  const studentRef = doc(db, "students", currentUser.uid);
+  const snap = await getDoc(studentRef);
+  const d = snap.exists() ? (snap.data() || {}) : {};
+  const existingEnrolls = Array.isArray(d.enrollments) ? d.enrollments.filter((e) => e && !isEnrollmentExpired(e.validUntil)) : [];
+
+  const filteredEnrolls = existingEnrolls.filter((e) => e.courseId !== courseId && e.courseTitle !== courseTitle);
+  const newEntry = {
+    courseId,
+    courseTitle,
+    link,
+    img,
+    icon,
+    validUntil,
+    validUntilLabel: formatValidUntilText(validUntil, validUntilLabel),
+    enrolledAt: new Date().toISOString()
+  };
+  filteredEnrolls.push(newEntry);
+  const nextMyCourses = filteredEnrolls.map((e) => e.courseTitle || e.courseId);
+
+  await setDoc(
+    studentRef,
+    {
+      enrollments: filteredEnrolls,
+      myCourses: nextMyCourses,
+      updatedAt: serverTimestamp()
+    },
+    { merge: true }
+  );
+
+  currentProfile = {
+    ...(currentProfile || {}),
+    enrollments: filteredEnrolls,
+    myCourses: nextMyCourses
+  };
+  return true;
+};
+
+// Admin helper: remove a course from a specific student's My Courses anytime
+window.ecRemoveStudentCourse = async function ({ uid, courseId, courseTitle }) {
+  if (!currentUser || !isAdminUser(currentUser) || !uid) return false;
+  const studentRef = doc(db, "students", uid);
+  const snap = await getDoc(studentRef);
+  if (!snap.exists()) return false;
+
+  const d = snap.data() || {};
+  const nextEnrolls = (Array.isArray(d.enrollments) ? d.enrollments : []).filter((e) => {
+    if (!e) return false;
+    if (courseId && e.courseId === courseId) return false;
+    if (courseTitle && (e.courseTitle === courseTitle || e.title === courseTitle)) return false;
+    return true;
+  });
+
+  const nextMyCourses = (Array.isArray(d.myCourses) ? d.myCourses : []).filter((item) => {
+    const label = typeof item === "string" ? item : (item?.courseTitle || item?.title || "");
+    if (courseTitle && label === courseTitle) return false;
+    if (courseId && typeof item === "object" && item?.courseId === courseId) return false;
+    return true;
+  });
+
+  await setDoc(
+    studentRef,
+    {
+      enrollments: nextEnrolls,
+      myCourses: nextMyCourses,
+      updatedAt: serverTimestamp()
+    },
+    { merge: true }
+  );
+
+  if (currentUser.uid === uid) {
+    currentProfile = {
+      ...(currentProfile || {}),
+      enrollments: nextEnrolls,
+      myCourses: nextMyCourses
+    };
   }
-  return ok;
+  return true;
 };
 
 function updateHeaderUI(user, profile) {
@@ -724,7 +786,7 @@ onAuthStateChanged(auth, async (user) => {
 
     try {
       const snap = await getDoc(doc(db, "students", user.uid));
-      currentProfile = snap.exists()
+      const rawProfile = snap.exists()
         ? snap.data()
         : {
             uid: user.uid,
@@ -733,6 +795,31 @@ onAuthStateChanged(auth, async (user) => {
             myCourses: [],
             enrollments: []
           };
+
+      const activeList = getActiveEnrollments(rawProfile);
+      const activeTitles = activeList.map((x) => x.title);
+      currentProfile = {
+        ...rawProfile,
+        enrollments: activeList.map((x) => ({
+          courseId: x.courseId,
+          courseTitle: x.title,
+          link: x.link,
+          img: x.img,
+          icon: x.icon,
+          validUntil: x.validUntil,
+          validUntilLabel: x.validUntilLabel
+        })),
+        myCourses: activeTitles
+      };
+
+      if (snap.exists() && Array.isArray(rawProfile.myCourses) && rawProfile.myCourses.length !== activeTitles.length) {
+        await setDoc(
+          doc(db, "students", user.uid),
+          { myCourses: activeTitles, enrollments: currentProfile.enrollments },
+          { merge: true }
+        ).catch(() => {});
+      }
+
       updateHeaderUI(user, currentProfile);
     } catch (e) {
       currentProfile = {
