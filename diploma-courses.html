@@ -91,6 +91,11 @@
     color: #071F59;
     border: 1px solid #93C5FD;
   }
+  .ec-inline-del {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+  }
 
   /* 2-Column Wide Grid for Branches and Special Exam Cards */
   .branch-grid {
@@ -102,17 +107,24 @@
   }
 
   /* Special Section Header / Divider */
-  .special-section-title {
-    font-size: 13px;
-    font-weight: 900;
-    color: #0F294A;
+  .special-section-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     background: #E2E8F0;
     padding: 9px 14px;
     border-radius: 12px;
     margin: 14px 0 10px 0;
     border-left: 5px solid #1E40AF;
+  }
+  .special-section-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: #0F294A;
     text-transform: uppercase;
     letter-spacing: 0.3px;
+    flex: 1;
   }
 
   .b-card {
@@ -151,7 +163,13 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 6px;
+    gap: 4px;
+  }
+  .b-card-adm-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
   }
 
   /* Vibrant 3D Gradients */
@@ -203,7 +221,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     box-shadow: 0 5px 14px rgba(15, 41, 74, 0.18);
+  }
+  .sem-banner-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .sem-list {
@@ -289,6 +314,7 @@
     font-weight: 900;
     color: #0F294A;
     line-height: 1.3;
+    flex: 1;
   }
 
   .poster-footer {
@@ -299,6 +325,7 @@
     width: 100%;
     padding: 13px 16px;
     border-radius: 12px;
+    border: none;
     color: #ffffff;
     font-size: 15.5px;
     font-weight: 900;
@@ -306,7 +333,11 @@
     align-items: center;
     justify-content: center;
     letter-spacing: 0.4px;
+    cursor: pointer;
     box-shadow: 0 4px 10px rgba(15, 41, 74, 0.16);
+  }
+  .enroll-course-btn {
+    background: linear-gradient(135deg, #EA580C, #C2410C) !important;
   }
   .vc-1 { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
   .vc-2 { background: linear-gradient(135deg, #0D9488, #0F766E); }
@@ -357,6 +388,11 @@
     width: 100%; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 9px 10px;
     font-size: 13px; color: #0F294A; background: #FFFFFF;
   }
+  .ec-inline-check-row {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+    font-size: 12.5px; font-weight: 800; color: #0F294A;
+  }
+  .ec-inline-check-row input { width: auto; }
   .ec-inline-modal-foot { display: flex; gap: 8px; margin-top: 12px; }
   .ec-inline-save-btn {
     flex: 1; height: 40px; border: none; border-radius: 10px;
@@ -388,42 +424,29 @@
     <div class="branch-grid" id="branchCardsContainer"></div>
 
     <!-- SBTE Bihar 1st & 2nd Sem All Subject Header -->
-    <div class="special-section-title">SBTE Bihar 1st &amp; 2nd Sem All Subject</div>
-
-    <!-- Two Special Exam Cards Placed in 2-Column Grid -->
-    <div class="branch-grid">
-      <!-- First Sem All Subject -->
-      <a href="./1st-sem-all-subjects.html" class="b-card bg-spec1">
-        <div class="b-title">First Sem All Subject</div>
-        <div class="b-bottom">
-          <div class="b-arrow">➔</div>
-          <div class="b-icon-circle" style="background: rgba(255,255,255,0.2); box-shadow: none;">
-            <span style="font-size: 28px;">📚</span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Second Sem All Subject -->
-      <a href="./2nd-sem-all-subjects.html" class="b-card bg-spec2">
-        <div class="b-title">Second Sem All Subject</div>
-        <div class="b-bottom">
-          <div class="b-arrow">➔</div>
-          <div class="b-icon-circle" style="background: rgba(255,255,255,0.2); box-shadow: none;">
-            <span style="font-size: 28px;">📖</span>
-          </div>
-        </div>
-      </a>
+    <div class="special-section-wrap">
+      <div class="special-section-title" id="specialSectionTitleText">SBTE Bihar 1st &amp; 2nd Sem All Subject</div>
+      <div class="b-card-adm-btns" id="specialSectionAdmBtns" style="display:none;">
+        <button type="button" class="ec-inline-btn ec-inline-edit" onclick="editSpecialSectionTitle()">Edit</button>
+        <button type="button" class="ec-inline-btn ec-inline-add" onclick="addSpecialCardInline()">+ Card</button>
+      </div>
     </div>
+
+    <!-- Special Exam Cards Placed in 2-Column Grid -->
+    <div class="branch-grid" id="specialCardsContainer"></div>
   </div>
 
   <!-- STEP 2: 16:9 POSTER STYLE SEMESTER CARDS -->
   <div id="semView">
     <div id="semBanner" class="sem-banner bg-civil">
       <div>
-        <div style="font-size:10px; font-weight:800; text-transform:uppercase; color:#FEF08A;">Selected Branch</div>
+        <div id="semBannerHeading" style="font-size:10px; font-weight:800; text-transform:uppercase; color:#FEF08A;">Selected Branch</div>
         <div id="selectedBranchTitle" style="font-size:15.5px; font-weight:900; margin-top:2px;">Civil Engineering</div>
       </div>
-      <button type="button" onclick="backToBranches()" class="nav-pill-btn">← Branches</button>
+      <div class="sem-banner-right">
+        <button type="button" class="ec-inline-btn ec-inline-edit" id="adminEditBranchBannerBtn" style="display:none;" onclick="editCurrentBranchBannerInline()">Edit</button>
+        <button type="button" onclick="backToBranches()" class="nav-pill-btn">← Branches</button>
+      </div>
     </div>
 
     <div class="admin-toolbar-row" id="semAdminBar">
@@ -455,170 +478,220 @@
 <script>
   const defaultBranchConfigs = {
     civil: {
-      name: "Civil Engineering",
+      name: "Civil\nEngineering",
       shortName: "Civil Engg.",
+      bannerHeading: "Selected Branch",
+      bannerSub: "Civil Engg. • Select Semester",
       colorClass: "bg-civil",
       semesters: [
         {
           sem: "1st Sem",
           icon: "📐",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/Picsart_26-12-19_11-31-20-138.png",
-          link: "./civil-1st-sem.html"
+          link: "./civil-1st-sem.html",
+          requireEnroll: false
         },
         {
           sem: "2nd Sem",
           icon: "🧱",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a2a8820a97d1939b9a612573.png",
-          link: "./civil-2nd-sem.html"
+          link: "./civil-2nd-sem.html",
+          requireEnroll: false
         },
         {
           sem: "3rd Sem",
           icon: "🧭",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_000000003e6c820a991265c815acefe8.png",
-          link: "./civil-3rd-sem.html"
+          link: "./civil-3rd-sem.html",
+          requireEnroll: false
         },
         {
           sem: "4th Sem",
           icon: "🌉",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000f2908210849f566c661c01c3.png",
-          link: "./civil-4th-sem.html"
+          link: "./civil-4th-sem.html",
+          requireEnroll: false
         },
         {
           sem: "5th Sem",
           icon: "🏗️",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000ab44820a87638034f4cdc4c4.png",
-          link: "./civil-5th-sem.html"
+          link: "./civil-5th-sem.html",
+          requireEnroll: false
         },
         {
           sem: "6th Sem",
           icon: "🏛️",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a1e88210b4f4c49be1c996c2.png",
-          link: "./civil-6th-sem.html"
+          link: "./civil-6th-sem.html",
+          requireEnroll: false
         }
       ]
     },
     mech: {
-      name: "Mechanical Engineering",
+      name: "Mechanical\nEngineering",
       shortName: "Mech. Engg.",
+      bannerHeading: "Selected Branch",
+      bannerSub: "Mech. Engg. • Select Semester",
       colorClass: "bg-mech",
       semesters: [
         {
           sem: "1st Sem",
           icon: "📏",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d3f0820aa18336b4a4415560.png",
-          link: "./mech-1st-sem.html"
+          link: "./mech-1st-sem.html",
+          requireEnroll: false
         },
         {
           sem: "2nd Sem",
           icon: "🔩",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000e384820a96bef08a0bd62ffa.png",
-          link: "./mech-2nd-sem.html"
+          link: "./mech-2nd-sem.html",
+          requireEnroll: false
         },
-        { sem: "3rd Sem", icon: "⚙️", link: "./mech-3rd-sem.html" },
-        { sem: "4th Sem", icon: "🔥", link: "./mech-4th-sem.html" },
-        { sem: "5th Sem", icon: "🛠️", link: "./mech-5th-sem.html" },
-        { sem: "6th Sem", icon: "🏭", link: "./mech-6th-sem.html" }
+        { sem: "3rd Sem", icon: "⚙️", link: "./mech-3rd-sem.html", requireEnroll: false },
+        { sem: "4th Sem", icon: "🔥", link: "./mech-4th-sem.html", requireEnroll: false },
+        { sem: "5th Sem", icon: "🛠️", link: "./mech-5th-sem.html", requireEnroll: false },
+        { sem: "6th Sem", icon: "🏭", link: "./mech-6th-sem.html", requireEnroll: false }
       ]
     },
     elec: {
-      name: "Electrical Engineering",
+      name: "Electrical\nEngineering",
       shortName: "Electrical Engg.",
+      bannerHeading: "Selected Branch",
+      bannerSub: "Electrical Engg. • Select Semester",
       colorClass: "bg-elec",
       semesters: [
         {
           sem: "1st Sem",
           icon: "🔋",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000002fc820a8a3528ffda587eb4.png",
-          link: "./elec-1st-sem.html"
+          link: "./elec-1st-sem.html",
+          requireEnroll: false
         },
         {
           sem: "2nd Sem",
           icon: "💡",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000096c882109120577732408c93.png",
-          link: "./elec-2nd-sem.html"
+          link: "./elec-2nd-sem.html",
+          requireEnroll: false
         },
-        { sem: "3rd Sem", icon: "⚡", link: "./elec-3rd-sem.html" },
-        { sem: "4th Sem", icon: "🧲", link: "./elec-4th-sem.html" },
-        { sem: "5th Sem", icon: "🔌", link: "./elec-5th-sem.html" },
-        { sem: "6th Sem", icon: "🗼", link: "./elec-6th-sem.html" }
+        { sem: "3rd Sem", icon: "⚡", link: "./elec-3rd-sem.html", requireEnroll: false },
+        { sem: "4th Sem", icon: "🧲", link: "./elec-4th-sem.html", requireEnroll: false },
+        { sem: "5th Sem", icon: "🔌", link: "./elec-5th-sem.html", requireEnroll: false },
+        { sem: "6th Sem", icon: "🗼", link: "./elec-6th-sem.html", requireEnroll: false }
       ]
     },
     ece: {
-      name: "Electronics Engineering",
+      name: "Electronics\nEngineering",
       shortName: "Electronics Engg.",
+      bannerHeading: "Selected Branch",
+      bannerSub: "Electronics Engg. • Select Semester",
       colorClass: "bg-ece",
       semesters: [
         {
           sem: "1st Sem",
           icon: "🔬",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d4688210a43b45ff7d8ae2c0.png",
-          link: "./ece-1st-sem.html"
+          link: "./ece-1st-sem.html",
+          requireEnroll: false
         },
         {
           sem: "2nd Sem",
           icon: "🎛️",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000080448210bb269aed35193655.png",
-          link: "./ece-2nd-sem.html"
+          link: "./ece-2nd-sem.html",
+          requireEnroll: false
         },
-        { sem: "3rd Sem", icon: "📟", link: "./ece-3rd-sem.html" },
-        { sem: "4th Sem", icon: "📡", link: "./ece-4th-sem.html" },
-        { sem: "5th Sem", icon: "📻", link: "./ece-5th-sem.html" },
-        { sem: "6th Sem", icon: "🛰️", link: "./ece-6th-sem.html" }
+        { sem: "3rd Sem", icon: "📟", link: "./ece-3rd-sem.html", requireEnroll: false },
+        { sem: "4th Sem", icon: "📡", link: "./ece-4th-sem.html", requireEnroll: false },
+        { sem: "5th Sem", icon: "📻", link: "./ece-5th-sem.html", requireEnroll: false },
+        { sem: "6th Sem", icon: "🛰️", link: "./ece-6th-sem.html", requireEnroll: false }
       ]
     },
     cse: {
-      name: "Computer Science & Engineering",
+      name: "Computer Science\n& Engineering",
       shortName: "Computer Science & Engg.",
+      bannerHeading: "Selected Branch",
+      bannerSub: "Computer Science & Engg. • Select Semester",
       colorClass: "bg-cse",
       semesters: [
         {
           sem: "1st Sem",
           icon: "🖥️",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000dca4820aac500c8d0ec5130b.png",
-          link: "./cse-1st-sem.html"
+          link: "./cse-1st-sem.html",
+          requireEnroll: false
         },
         {
           sem: "2nd Sem",
           icon: "⌨️",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000130c8210a11bb0142b6b0f38.png",
-          link: "./cse-2nd-sem.html"
+          link: "./cse-2nd-sem.html",
+          requireEnroll: false
         },
-        { sem: "3rd Sem", icon: "💻", link: "./cse-3rd-sem.html" },
-        { sem: "4th Sem", icon: "🗄️", link: "./cse-4th-sem.html" },
-        { sem: "5th Sem", icon: "🌐", link: "./cse-5th-sem.html" },
-        { sem: "6th Sem", icon: "🤖", link: "./cse-6th-sem.html" }
+        { sem: "3rd Sem", icon: "💻", link: "./cse-3rd-sem.html", requireEnroll: false },
+        { sem: "4th Sem", icon: "🗄️", link: "./cse-4th-sem.html", requireEnroll: false },
+        { sem: "5th Sem", icon: "🌐", link: "./cse-5th-sem.html", requireEnroll: false },
+        { sem: "6th Sem", icon: "🤖", link: "./cse-6th-sem.html", requireEnroll: false }
       ]
     },
     auto: {
-      name: "Automobile Engineering",
+      name: "Automobile\nEngineering",
       shortName: "Automobile Engg.",
+      bannerHeading: "Selected Branch",
+      bannerSub: "Automobile Engg. • Select Semester",
       colorClass: "bg-auto",
       semesters: [
         {
           sem: "1st Sem",
           icon: "🔧",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a4e8820abd18bb703daf94e0.png",
-          link: "./auto-1st-sem.html"
+          link: "./auto-1st-sem.html",
+          requireEnroll: false
         },
         {
           sem: "2nd Sem",
           icon: "🛞",
           img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000422c82108e88e3aa7f5cc13d.png",
-          link: "./auto-2nd-sem.html"
+          link: "./auto-2nd-sem.html",
+          requireEnroll: false
         },
-        { sem: "3rd Sem", icon: "⛽", link: "./auto-3rd-sem.html" },
-        { sem: "4th Sem", icon: "🚘", link: "./auto-4th-sem.html" },
-        { sem: "5th Sem", icon: "🏎️", link: "./auto-5th-sem.html" },
-        { sem: "6th Sem", icon: "🏁", link: "./auto-6th-sem.html" }
+        { sem: "3rd Sem", icon: "⛽", link: "./auto-3rd-sem.html", requireEnroll: false },
+        { sem: "4th Sem", icon: "🚘", link: "./auto-4th-sem.html", requireEnroll: false },
+        { sem: "5th Sem", icon: "🏎️", link: "./auto-5th-sem.html", requireEnroll: false },
+        { sem: "6th Sem", icon: "🏁", link: "./auto-6th-sem.html", requireEnroll: false }
       ]
     }
   };
 
+  const defaultSpecialSection = {
+    title: "SBTE Bihar 1st & 2nd Sem All Subject",
+    cards: [
+      { id: "spec_1", title: "First Sem All Subject", link: "./1st-sem-all-subjects.html", icon: "📚", colorClass: "bg-spec1" },
+      { id: "spec_2", title: "Second Sem All Subject", link: "./2nd-sem-all-subjects.html", icon: "📖", colorClass: "bg-spec2" }
+    ]
+  };
+
+  function createSixDefaultSemesters(branchName, shortName) {
+    const labelBase = shortName || branchName || "Branch";
+    return [
+      { sem: "1st Sem", icon: "📐", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 1st Sem` },
+      { sem: "2nd Sem", icon: "🧱", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 2nd Sem` },
+      { sem: "3rd Sem", icon: "🧭", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 3rd Sem` },
+      { sem: "4th Sem", icon: "🌉", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 4th Sem` },
+      { sem: "5th Sem", icon: "🏗️", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 5th Sem` },
+      { sem: "6th Sem", icon: "🏛️", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 6th Sem` }
+    ];
+  }
+
   let branchConfigs = JSON.parse(JSON.stringify(defaultBranchConfigs));
+  let specialSection = JSON.parse(JSON.stringify(defaultSpecialSection));
   let headerConfig = {
     title: "SBTE Bihar Diploma Courses",
     sub: "Complete Study Kit • Notes, PYQ, VVI & Mock Tests"
   };
+  let enrolledCourseIds = new Set();
   let currentBranchKey = null;
   let isAdminActive = false;
 
@@ -651,15 +724,18 @@
       if (!cfg || !cfg.name) return;
       const colorClass = cfg.colorClass || colorCycle[i % colorCycle.length];
       const iconHtml = branchIconSvgs[key] || `<span style="font-size:28px;">📘</span>`;
-      const editBtn = isAdminActive
-        ? `<button type="button" class="ec-inline-btn ec-inline-edit" onclick="event.stopPropagation(); editBranchInline('${key}')">Edit</button>`
+      const admBtns = isAdminActive
+        ? `<div class="b-card-adm-btns" onclick="event.stopPropagation();">
+             <button type="button" class="ec-inline-btn ec-inline-edit" onclick="editBranchInline('${key}')">Edit</button>
+             <button type="button" class="ec-inline-btn ec-inline-del" onclick="deleteBranchInline('${key}')">Del</button>
+           </div>`
         : "";
 
       html += `
         <div class="b-card ${colorClass}" onclick="openSemesters('${key}')">
           <div class="b-card-top-row">
             <div class="b-title">${formatMultilineTitle(cfg.name)}</div>
-            ${editBtn}
+            ${admBtns}
           </div>
           <div class="b-bottom">
             <div class="b-arrow">➔</div>
@@ -672,16 +748,62 @@
     container.innerHTML = html;
   }
 
+  function renderSpecialSection() {
+    document.getElementById("specialSectionTitleText").innerText = specialSection.title || "SBTE Bihar 1st & 2nd Sem All Subject";
+    document.getElementById("specialSectionAdmBtns").style.display = isAdminActive ? "inline-flex" : "none";
+
+    const container = document.getElementById("specialCardsContainer");
+    const specBgCycle = ["bg-spec1", "bg-spec2", "bg-civil", "bg-mech", "bg-elec", "bg-ece"];
+    let html = "";
+
+    (specialSection.cards || []).forEach((card, idx) => {
+      const bg = card.colorClass || specBgCycle[idx % specBgCycle.length];
+      const hrefAttr = card.link ? `href="${card.link}"` : `onclick="showCS('${card.icon || "📚"}', '${String(card.title || "Special").replace(/'/g, "\\'")}')"`;
+      const admBtns = isAdminActive
+        ? `<div class="b-card-adm-btns" onclick="event.preventDefault(); event.stopPropagation();">
+             <button type="button" class="ec-inline-btn ec-inline-edit" onclick="editSpecialCardInline(${idx})">Edit</button>
+             <button type="button" class="ec-inline-btn ec-inline-del" onclick="deleteSpecialCardInline(${idx})">Del</button>
+           </div>`
+        : "";
+
+      html += `
+        <a ${hrefAttr} class="b-card ${bg}">
+          <div class="b-card-top-row">
+            <div class="b-title">${formatMultilineTitle(card.title)}</div>
+            ${admBtns}
+          </div>
+          <div class="b-bottom">
+            <div class="b-arrow">➔</div>
+            <div class="b-icon-circle" style="background: rgba(255,255,255,0.2); box-shadow: none;">
+              <span style="font-size: 28px;">${card.icon || "📚"}</span>
+            </div>
+          </div>
+        </a>
+      `;
+    });
+
+    container.innerHTML = html;
+  }
+
+  function getSemesterCourseId(branchKey, index, item) {
+    return `${branchKey}__${index}__${item.sem || "sem"}`;
+  }
+
   function openSemesters(branchKey) {
     const data = branchConfigs[branchKey];
     if (!data) return;
     currentBranchKey = branchKey;
 
+    const cleanName = data.name.replace(/\n/g, " ");
+    const subText = data.bannerSub || ((data.shortName || cleanName) + ' • Select Semester');
+
     document.getElementById('branchView').style.display = 'none';
     document.getElementById('semView').style.display = 'block';
-    document.getElementById('selectedBranchTitle').innerText = data.name.replace(/\n/g, " ");
-    document.getElementById('headerSub').innerText = (data.shortName || data.name) + ' • Select Semester';
+    document.getElementById('semBannerHeading').innerText = data.bannerHeading || 'Selected Branch';
+    document.getElementById('selectedBranchTitle').innerText = cleanName;
+    document.getElementById('headerSub').innerText = subText;
     document.getElementById('semBanner').className = 'sem-banner ' + (data.colorClass || 'bg-civil');
+    document.getElementById('adminEditBranchBannerBtn').style.display = isAdminActive ? 'inline-flex' : 'none';
 
     let cardsHtml = '';
     const sems = (Array.isArray(data.semesters) && data.semesters.length)
@@ -690,30 +812,45 @@
 
     sems.forEach((item, index) => {
       const idx = (index % 6) + 1;
+      const courseId = getSemesterCourseId(branchKey, index, item);
+      const isEnrolled = enrolledCourseIds.has(courseId);
+      const needsEnroll = !!item.requireEnroll && !isEnrolled;
+
       const mediaContent = item.img
-        ? `<img class="poster-img" src="${item.img}" alt="${(data.shortName || data.name)} - ${item.sem}">`
+        ? `<img class="poster-img" src="${item.img}" alt="${(data.shortName || cleanName)} - ${item.sem}">`
         : `<div class="pm-icon-wrap">${item.icon || "📘"}</div><div class="pm-badge">SBTE Bihar • ${item.sem}</div>`;
 
-      const safeTitle = ((data.shortName || data.name) + " - " + item.sem).replace(/'/g, "\\'");
-      const cardAttr = item.link
-        ? `href="${item.link}"`
-        : `onclick="showCS('${item.icon || "⏳"}', '${safeTitle}')"`;
+      const displayTitle = item.courseTitle || ((data.shortName || cleanName) + " - " + item.sem);
+      const safeTitle = displayTitle.replace(/'/g, "\\'");
 
       const editSemBtn = isAdminActive
-        ? `<button type="button" class="ec-inline-btn ec-inline-edit" onclick="event.preventDefault(); event.stopPropagation(); editSemesterInline('${branchKey}', ${index})">Edit</button>`
+        ? `<div class="b-card-adm-btns" onclick="event.preventDefault(); event.stopPropagation();">
+             <button type="button" class="ec-inline-btn ec-inline-edit" onclick="editSemesterInline('${branchKey}', ${index})">Edit</button>
+             <button type="button" class="ec-inline-btn ec-inline-del" onclick="deleteSemesterInline('${branchKey}', ${index})">Del</button>
+           </div>`
         : "";
 
+      const footerBtnHtml = needsEnroll
+        ? `<button type="button" class="view-course-btn vc-${idx} enroll-course-btn" onclick="handleEnrollClick(event, '${branchKey}', ${index}, '${safeTitle}')">Enroll Now</button>`
+        : `<div class="view-course-btn vc-${idx}">${isEnrolled ? "View Courses (My Courses)" : "View Courses"}</div>`;
+
+      const cardClickAttr = needsEnroll
+        ? `onclick="handleEnrollClick(event, '${branchKey}', ${index}, '${safeTitle}')"`
+        : (item.link
+            ? `href="${item.link}"`
+            : `onclick="showCS('${item.icon || "⏳"}', '${safeTitle}')"`);
+
       cardsHtml += `
-        <a ${cardAttr} class="poster-card">
+        <a ${cardClickAttr} class="poster-card">
           <div class="poster-media pm-${idx}">
             ${mediaContent}
           </div>
           <div class="poster-white-body">
-            <div class="poster-course-title">${(data.shortName || data.name)} - ${item.sem}</div>
+            <div class="poster-course-title">${displayTitle}</div>
             ${editSemBtn}
           </div>
           <div class="poster-footer">
-            <div class="view-course-btn vc-${idx}">View Courses</div>
+            ${footerBtnHtml}
           </div>
         </a>
       `;
@@ -721,6 +858,36 @@
 
     document.getElementById('semCardsContainer').innerHTML = cardsHtml;
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function handleEnrollClick(event, branchKey, index, title) {
+    if (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    const item = branchConfigs[branchKey]?.semesters?.[index];
+    if (!item) return;
+
+    const courseId = getSemesterCourseId(branchKey, index, item);
+    enrolledCourseIds.add(courseId);
+
+    try {
+      const localArr = JSON.parse(localStorage.getItem("ec_my_courses_ids") || "[]");
+      if (!localArr.includes(courseId)) {
+        localArr.push(courseId);
+        localStorage.setItem("ec_my_courses_ids", JSON.stringify(localArr));
+      }
+    } catch (e) {}
+
+    await window.ecPersistEnrollment?.({
+      courseId,
+      branchKey,
+      semester: item.sem || "",
+      title: title || ((branchConfigs[branchKey]?.shortName || branchConfigs[branchKey]?.name || "") + " - " + (item.sem || "")),
+      link: item.link || ""
+    });
+
+    openSemesters(branchKey);
   }
 
   function backToBranches() {
@@ -752,12 +919,22 @@
     card.innerHTML = `
       <div class="ec-inline-modal-title">${title}</div>
       <form id="ecInlineModalForm">
-        ${fields.map(f => `
-          <div class="ec-inline-field">
-            <label for="${f.id}">${f.label}</label>
-            <input type="${f.type || "text"}" id="${f.id}" value="${String(f.value || "").replace(/"/g, "&quot;")}" placeholder="${f.placeholder || ""}" ${f.required ? "required" : ""}>
-          </div>
-        `).join("")}
+        ${fields.map(f => {
+          if (f.type === "checkbox") {
+            return `
+              <label class="ec-inline-check-row">
+                <input type="checkbox" id="${f.id}" ${f.value ? "checked" : ""}>
+                <span>${f.label}</span>
+              </label>
+            `;
+          }
+          return `
+            <div class="ec-inline-field">
+              <label for="${f.id}">${f.label}</label>
+              <input type="${f.type || "text"}" id="${f.id}" value="${String(f.value || "").replace(/"/g, "&quot;")}" placeholder="${f.placeholder || ""}" ${f.required ? "required" : ""}>
+            </div>
+          `;
+        }).join("")}
         <div class="ec-inline-modal-foot">
           <button type="submit" class="ec-inline-save-btn">Save</button>
           <button type="button" id="ecInlineCancelBtn" class="ec-inline-btn ec-inline-edit" style="padding:0 14px;">Cancel</button>
@@ -774,7 +951,7 @@
       const values = {};
       for (const f of fields) {
         const el = card.querySelector(`#${f.id}`);
-        values[f.id] = el ? el.value : "";
+        values[f.id] = f.type === "checkbox" ? !!el?.checked : (el ? el.value : "");
       }
       if (typeof onSave === "function") {
         await onSave(values);
@@ -788,13 +965,23 @@
     document.getElementById("adminEditHeaderBtn").style.display = isAdminActive ? "inline-flex" : "none";
     document.getElementById("branchAdminBar").classList.toggle("visible", isAdminActive);
     document.getElementById("semAdminBar").classList.toggle("visible", isAdminActive);
+    document.getElementById("adminEditBranchBannerBtn").style.display = isAdminActive ? "inline-flex" : "none";
     renderBranchesGrid();
+    renderSpecialSection();
     if (currentBranchKey && document.getElementById("semView").style.display === "block") {
       openSemesters(currentBranchKey);
     }
   }
 
+  try {
+    const savedLocalEnrolls = JSON.parse(localStorage.getItem("ec_my_courses_ids") || "[]");
+    if (Array.isArray(savedLocalEnrolls)) {
+      savedLocalEnrolls.forEach(id => enrolledCourseIds.add(id));
+    }
+  } catch (e) {}
+
   renderBranchesGrid();
+  renderSpecialSection();
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function() {
@@ -831,15 +1018,17 @@
   const db = getFirestore(app);
 
   let savedFlowDoc = null;
+  let currentUid = null;
 
   function mergeBranchConfigsSafely(savedMap) {
-    const merged = JSON.parse(JSON.stringify(defaultBranchConfigs));
-    if (!savedMap || typeof savedMap !== "object") return merged;
-
+    if (!savedMap || typeof savedMap !== "object") {
+      return JSON.parse(JSON.stringify(defaultBranchConfigs));
+    }
+    const merged = {};
     Object.entries(savedMap).forEach(([key, cfg]) => {
-      if (!cfg || !cfg.name) return;
-      const base = merged[key] || {};
-      const savedSems = Array.isArray(cfg.semesters) && cfg.semesters.length
+      if (!cfg || cfg.deleted === true || !cfg.name) return;
+      const base = defaultBranchConfigs[key] || {};
+      const savedSems = Array.isArray(cfg.semesters)
         ? cfg.semesters
         : (base.semesters || []);
 
@@ -851,6 +1040,36 @@
     });
     return merged;
   }
+
+  async function loadUserEnrollments(uid) {
+    if (!uid) return;
+    try {
+      const uSnap = await getDoc(doc(db, "users", uid));
+      if (uSnap.exists() && Array.isArray(uSnap.data()?.enrolledCourses)) {
+        uSnap.data().enrolledCourses.forEach(entry => {
+          const cid = typeof entry === "string" ? entry : entry?.courseId;
+          if (cid) enrolledCourseIds.add(cid);
+        });
+        if (currentBranchKey && document.getElementById("semView").style.display === "block") {
+          openSemesters(currentBranchKey);
+        }
+      }
+    } catch (e) {}
+  }
+
+  window.ecPersistEnrollment = async function (courseMeta) {
+    if (!currentUid || !courseMeta?.courseId) return;
+    try {
+      const userRef = doc(db, "users", currentUid);
+      const snap = await getDoc(userRef);
+      const existing = snap.exists() && Array.isArray(snap.data()?.enrolledCourses)
+        ? snap.data().enrolledCourses
+        : [];
+      const already = existing.some(x => (typeof x === "string" ? x : x?.courseId) === courseMeta.courseId);
+      const nextList = already ? existing : [...existing, { ...courseMeta, enrolledAt: Date.now() }];
+      await setDoc(userRef, { enrolledCourses: nextList, updatedAt: serverTimestamp() }, { merge: true });
+    } catch (e) {}
+  };
 
   async function loadSavedFlow() {
     try {
@@ -865,6 +1084,15 @@
           branchConfigs = mergeBranchConfigsSafely(savedFlowDoc.diplomaBranchConfigs);
           renderBranchesGrid();
         }
+        if (savedFlowDoc.diplomaSpecialSection && typeof savedFlowDoc.diplomaSpecialSection === "object") {
+          specialSection = {
+            title: savedFlowDoc.diplomaSpecialSection.title || defaultSpecialSection.title,
+            cards: Array.isArray(savedFlowDoc.diplomaSpecialSection.cards)
+              ? savedFlowDoc.diplomaSpecialSection.cards
+              : defaultSpecialSection.cards
+          };
+          renderSpecialSection();
+        }
       }
     } catch (e) {}
   }
@@ -873,6 +1101,7 @@
     const nextFlow = savedFlowDoc ? JSON.parse(JSON.stringify(savedFlowDoc)) : {};
     nextFlow.diplomaPageHeader = headerConfig;
     nextFlow.diplomaBranchConfigs = branchConfigs;
+    nextFlow.diplomaSpecialSection = specialSection;
     savedFlowDoc = nextFlow;
     try {
       await setDoc(
@@ -901,18 +1130,22 @@
 
   window.addBranchInline = function () {
     openInlineEditorModal({
-      title: "Add Branch",
+      title: "Add Branch (Auto 6 Semesters)",
       fields: [
         { id: "brName", label: "Branch Name", placeholder: "e.g., Civil Engineering", required: true },
         { id: "brShort", label: "Short Name", placeholder: "e.g., Civil Engg.", required: true }
       ],
       onSave: async (vals) => {
-        const key = vals.brName.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString().slice(-3);
+        const cleanName = vals.brName.trim();
+        const shortName = vals.brShort.trim() || cleanName;
+        const key = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString().slice(-3);
         branchConfigs[key] = {
-          name: vals.brName.trim(),
-          shortName: vals.brShort.trim() || vals.brName.trim(),
+          name: cleanName,
+          shortName: shortName,
+          bannerHeading: "Selected Branch",
+          bannerSub: `${shortName} • Select Semester`,
           colorClass: "bg-civil",
-          semesters: []
+          semesters: createSixDefaultSemesters(cleanName, shortName)
         };
         renderBranchesGrid();
         await persistDiplomaPageChanges();
@@ -926,34 +1159,134 @@
     openInlineEditorModal({
       title: "Edit Branch",
       fields: [
-        { id: "brName", label: "Branch Name", value: cfg.name, required: true },
-        { id: "brShort", label: "Short Name", value: cfg.shortName || cfg.name, required: true }
+        { id: "brName", label: "Branch Name", value: cfg.name.replace(/\n/g, " "), required: true },
+        { id: "brShort", label: "Short Name", value: cfg.shortName || cfg.name.replace(/\n/g, " "), required: true }
       ],
       onSave: async (vals) => {
         cfg.name = vals.brName.trim();
-        cfg.shortName = vals.brShort.trim() || vals.brName.trim();
+        cfg.shortName = vals.brShort.trim() || cfg.name;
         renderBranchesGrid();
         await persistDiplomaPageChanges();
       }
     });
   };
 
+  window.deleteBranchInline = async function (branchKey) {
+    if (!branchConfigs[branchKey]) return;
+    if (!confirm("Delete this branch?")) return;
+    delete branchConfigs[branchKey];
+    if (currentBranchKey === branchKey) backToBranches();
+    renderBranchesGrid();
+    await persistDiplomaPageChanges();
+  };
+
+  window.editCurrentBranchBannerInline = function () {
+    if (!currentBranchKey || !branchConfigs[currentBranchKey]) return;
+    const cfg = branchConfigs[currentBranchKey];
+    openInlineEditorModal({
+      title: "Edit Branch Banner & Subheading",
+      fields: [
+        { id: "bnHeading", label: "Banner Heading", value: cfg.bannerHeading || "Selected Branch", required: true },
+        { id: "bnTitle", label: "Branch Title", value: cfg.name.replace(/\n/g, " "), required: true },
+        { id: "bnSub", label: "Top Subheading", value: cfg.bannerSub || ((cfg.shortName || cfg.name) + " • Select Semester"), required: true }
+      ],
+      onSave: async (vals) => {
+        cfg.bannerHeading = vals.bnHeading.trim();
+        cfg.name = vals.bnTitle.trim();
+        cfg.bannerSub = vals.bnSub.trim();
+        openSemesters(currentBranchKey);
+        await persistDiplomaPageChanges();
+      }
+    });
+  };
+
+  window.editSpecialSectionTitle = function () {
+    openInlineEditorModal({
+      title: "Edit Special Section Title",
+      fields: [
+        { id: "secTitle", label: "Section Title", value: specialSection.title, required: true }
+      ],
+      onSave: async (vals) => {
+        specialSection.title = vals.secTitle.trim();
+        renderSpecialSection();
+        await persistDiplomaPageChanges();
+      }
+    });
+  };
+
+  window.addSpecialCardInline = function () {
+    openInlineEditorModal({
+      title: "Add Special Card",
+      fields: [
+        { id: "spTitle", label: "Card Text / Title", placeholder: "e.g., Third Sem All Subject", required: true },
+        { id: "spIcon", label: "Icon Emoji", value: "📘" },
+        { id: "spLink", label: "Page Link (optional)", placeholder: "./..." }
+      ],
+      onSave: async (vals) => {
+        specialSection.cards = specialSection.cards || [];
+        specialSection.cards.push({
+          id: "spec_" + Date.now(),
+          title: vals.spTitle.trim(),
+          icon: vals.spIcon.trim() || "📘",
+          link: vals.spLink.trim(),
+          colorClass: "bg-spec1"
+        });
+        renderSpecialSection();
+        await persistDiplomaPageChanges();
+      }
+    });
+  };
+
+  window.editSpecialCardInline = function (idx) {
+    const card = specialSection.cards?.[idx];
+    if (!card) return;
+    openInlineEditorModal({
+      title: "Edit Special Card",
+      fields: [
+        { id: "spTitle", label: "Card Text / Title", value: card.title, required: true },
+        { id: "spIcon", label: "Icon Emoji", value: card.icon || "📘" },
+        { id: "spLink", label: "Page Link (leave blank to delete link)", value: card.link || "" }
+      ],
+      onSave: async (vals) => {
+        card.title = vals.spTitle.trim();
+        card.icon = vals.spIcon.trim() || "📘";
+        card.link = vals.spLink.trim();
+        renderSpecialSection();
+        await persistDiplomaPageChanges();
+      }
+    });
+  };
+
+  window.deleteSpecialCardInline = async function (idx) {
+    if (!specialSection.cards?.[idx]) return;
+    if (!confirm("Delete this card?")) return;
+    specialSection.cards.splice(idx, 1);
+    renderSpecialSection();
+    await persistDiplomaPageChanges();
+  };
+
   window.addSemesterInline = function () {
     if (!currentBranchKey || !branchConfigs[currentBranchKey]) return;
+    const baseName = branchConfigs[currentBranchKey].shortName || branchConfigs[currentBranchKey].name.replace(/\n/g, " ");
     openInlineEditorModal({
-      title: "Add Semester",
+      title: "Add Semester Card",
       fields: [
-        { id: "semLabel", label: "Semester Name", placeholder: "e.g., 7th Sem", required: true },
+        { id: "semLabel", label: "Semester Tag", placeholder: "e.g., 7th Sem", required: true },
+        { id: "semCourseTitle", label: "Card Text", placeholder: `${baseName} - 7th Sem` },
         { id: "semImg", label: "Poster Image URL (optional)", placeholder: "https://..." },
-        { id: "semLink", label: "Page Link (optional)", placeholder: "./..." }
+        { id: "semLink", label: "Page Link (optional)", placeholder: "./..." },
+        { id: "semEnroll", label: "Require 'Enroll Now' before 'View Courses'", value: true, type: "checkbox" }
       ],
       onSave: async (vals) => {
         branchConfigs[currentBranchKey].semesters = branchConfigs[currentBranchKey].semesters || [];
+        const semTag = vals.semLabel.trim();
         branchConfigs[currentBranchKey].semesters.push({
-          sem: vals.semLabel.trim(),
+          sem: semTag,
+          courseTitle: vals.semCourseTitle.trim() || `${baseName} - ${semTag}`,
           icon: "📘",
           img: vals.semImg.trim(),
-          link: vals.semLink.trim()
+          link: vals.semLink.trim(),
+          requireEnroll: !!vals.semEnroll
         });
         openSemesters(currentBranchKey);
         await persistDiplomaPageChanges();
@@ -964,26 +1297,44 @@
   window.editSemesterInline = function (branchKey, semIndex) {
     const semObj = branchConfigs[branchKey]?.semesters?.[semIndex];
     if (!semObj) return;
+    const baseName = branchConfigs[branchKey].shortName || branchConfigs[branchKey].name.replace(/\n/g, " ");
     openInlineEditorModal({
-      title: "Edit Semester",
+      title: "Edit Semester Poster / Text / Link",
       fields: [
-        { id: "semLabel", label: "Semester Name", value: semObj.sem, required: true },
-        { id: "semImg", label: "Poster Image URL", value: semObj.img || "" },
-        { id: "semLink", label: "Page Link", value: semObj.link || "" }
+        { id: "semLabel", label: "Semester Tag", value: semObj.sem, required: true },
+        { id: "semCourseTitle", label: "Card Text (leave blank to use default)", value: semObj.courseTitle || `${baseName} - ${semObj.sem}` },
+        { id: "semImg", label: "Poster Image URL (leave blank to clear poster)", value: semObj.img || "" },
+        { id: "semLink", label: "Page Link (leave blank to clear link)", value: semObj.link || "" },
+        { id: "semEnroll", label: "Require 'Enroll Now' before 'View Courses'", value: !!semObj.requireEnroll, type: "checkbox" }
       ],
       onSave: async (vals) => {
         semObj.sem = vals.semLabel.trim();
+        semObj.courseTitle = vals.semCourseTitle.trim();
         semObj.img = vals.semImg.trim();
         semObj.link = vals.semLink.trim();
+        semObj.requireEnroll = !!vals.semEnroll;
         openSemesters(branchKey);
         await persistDiplomaPageChanges();
       }
     });
   };
 
-  onAuthStateChanged(auth, (user) => {
+  window.deleteSemesterInline = async function (branchKey, semIndex) {
+    const list = branchConfigs[branchKey]?.semesters;
+    if (!Array.isArray(list) || !list[semIndex]) return;
+    if (!confirm("Delete this semester card?")) return;
+    list.splice(semIndex, 1);
+    openSemesters(branchKey);
+    await persistDiplomaPageChanges();
+  };
+
+  onAuthStateChanged(auth, async (user) => {
+    currentUid = user ? user.uid : null;
     const isAdmin = !!(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
     syncAdminControlsVisibility(isAdmin);
+    if (currentUid) {
+      await loadUserEnrollments(currentUid);
+    }
   });
 
   loadSavedFlow();
