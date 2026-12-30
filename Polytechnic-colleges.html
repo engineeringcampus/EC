@@ -25,7 +25,10 @@
     border-bottom: 3px solid #EA580C;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .main-header h1 { font-size: 15.5px; font-weight: 900; margin: 0; letter-spacing: 0.3px; text-transform: uppercase; line-height: 1.3; text-align: left; }
+  .main-header h1 { font-size: 15px; font-weight: 900; margin: 0; letter-spacing: 0.3px; text-transform: uppercase; line-height: 1.3; text-align: left; }
+  .header-right {
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  }
   .back-link {
     background: #ffffff;
     color: #0F294A;
@@ -37,7 +40,34 @@
     border: 1.5px solid #cbd5e1;
     white-space: nowrap;
     flex-shrink: 0;
+    cursor: pointer;
   }
+  .adm-add-btn {
+    display: none;
+    background: #FACC15;
+    color: #0F294A;
+    border: none;
+    padding: 8px 11px;
+    border-radius: 11px;
+    font-size: 11.5px;
+    font-weight: 900;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .adm-add-btn.visible { display: inline-flex; align-items: center; gap: 4px; }
+  .adm-edit-mini {
+    display: none;
+    background: #EFF6FF;
+    color: #1E40AF;
+    border: 1.5px solid #93C5FD;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .adm-edit-mini.visible { display: inline-flex; align-items: center; }
 
   /* Summary Cards Grid */
   .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
@@ -59,23 +89,24 @@
   }
   .search-input:focus { border-color: #1E40AF; box-shadow: 0 0 0 3px rgba(30,64,175,0.15); }
 
-  /* College Card Item (Big Cards with Icon/Logo) */
+  /* College Card Item */
   .college-card {
     background: #ffffff; border: 1.5px solid #CBD5E1; border-radius: 18px;
     padding: 16px; margin-bottom: 12px; display: flex; align-items: center;
-    justify-content: space-between; gap: 14px; box-shadow: 0 4px 12px rgba(15,41,74,0.06);
+    justify-content: space-between; gap: 10px; box-shadow: 0 4px 12px rgba(15,41,74,0.06);
     cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
     -webkit-tap-highlight-color: transparent;
   }
   .college-card:active { transform: scale(0.98); background: #F8FAFC; border-color: #1E40AF; }
 
-  .c-left { display: flex; align-items: center; gap: 14px; flex: 1; }
+  .c-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
   .c-logo-box {
     width: 48px; height: 48px; border-radius: 14px; object-fit: cover;
     background: #EFF6FF; display: flex; align-items: center; justify-content: center;
     flex-shrink: 0; border: 1.5px solid #93C5FD; font-size: 22px;
   }
   .c-name { font-size: 14px; font-weight: 900; color: #0F294A; line-height: 1.35; flex: 1; }
+  .c-right-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .c-arrow {
     font-size: 18px; font-weight: 900; color: #ffffff; background: #1E40AF;
     width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center;
@@ -84,9 +115,10 @@
 
   /* Detail View Container */
   #detailView { display: none; background: #ffffff; border-radius: 20px; padding: 18px; box-shadow: 0 6px 20px rgba(15,41,74,0.1); border: 1.5px solid #CBD5E1; }
+  .detail-top-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
   .back-btn {
     background: #0F294A; color: #fff; border: none; padding: 10px 16px; border-radius: 12px;
-    font-size: 12px; font-weight: 800; cursor: pointer; margin-bottom: 16px; display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
   }
   .back-btn:active { background: #1E40AF; }
 
@@ -172,6 +204,26 @@
     border-radius: 12px; font-size: 13px; font-weight: 800; border: none; cursor: pointer; box-shadow: 0 4px 10px rgba(30,64,175,0.3);
   }
   .modal-btn:active { background: #0F294A; transform: scale(0.98); }
+
+  /* Admin Form Modal (Same GP Chhapra Format) */
+  .adm-form-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(15, 41, 74, 0.75);
+    z-index: 100000; align-items: center; justify-content: center; padding: 12px;
+  }
+  .adm-form-overlay.open { display: flex; }
+  .adm-form-card {
+    background: #ffffff; border-radius: 18px; padding: 16px; max-width: 420px;
+    width: 100%; max-height: 90vh; overflow-y: auto; border: 2px solid #1E40AF;
+  }
+  .adm-f-title { font-size: 15px; font-weight: 900; color: #0F294A; margin-bottom: 10px; }
+  .adm-f-lbl { display: block; font-size: 11.5px; font-weight: 800; color: #0F294A; margin-bottom: 3px; }
+  .adm-f-in, .adm-f-ta {
+    width: 100%; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 8px 10px;
+    font-size: 12.5px; color: #0F294A; margin-bottom: 9px; font-weight: 600;
+  }
+  .adm-f-ta { min-height: 62px; resize: vertical; }
+  .adm-f-status { font-size: 12px; font-weight: 800; margin-bottom: 8px; color: #1E40AF; }
+  .adm-f-btns { display: flex; gap: 8px; margin-top: 6px; }
 </style>
 </head>
 <body style="background: #ffffff !important; background-color: #ffffff !important;">
@@ -179,13 +231,16 @@
   <!-- Top Main Header -->
   <div class="main-header" id="topHeader">
     <h1>ALL GOVERNMENT POLYTECHNIC COLLEGES OF BIHAR</h1>
-    <a href="./index.html" class="back-link">← Home</a>
+    <div class="header-right">
+      <button type="button" class="adm-add-btn" id="admAddCollegeBtn" onclick="openCollegeEditor(null)">+ Add College</button>
+      <a href="./index.html" class="back-link">← Home</a>
+    </div>
   </div>
 
   <!-- Summary Cards -->
   <div class="summary-grid" id="summaryGrid">
     <div class="sum-card">
-      <div class="sum-num">46</div>
+      <div class="sum-num" id="sumTotalColleges">46</div>
       <div class="sum-lbl">Total Colleges</div>
     </div>
     <div class="sum-card">
@@ -209,13 +264,16 @@
   <!-- Branch Availability View -->
   <div id="branchView">
     <button class="back-btn" onclick="showListView()">← Back to Colleges List</button>
-    <div style="font-size:16px; font-weight:900; color:#0F294A; margin-bottom:14px;">Available Branches &amp; Seats Summary</div>
+    <div style="font-size:16px; font-weight:900; color:#0F294A; margin-bottom:14px;">Available Branches & Seats Summary</div>
     <div id="branchListContent"></div>
   </div>
 
   <!-- Detailed College View -->
   <div id="detailView">
-    <button class="back-btn" onclick="showListView()">← Back to Colleges List</button>
+    <div class="detail-top-actions">
+      <button class="back-btn" style="margin-bottom:0;" onclick="showListView()">← Back to Colleges List</button>
+      <button type="button" class="adm-edit-mini" id="admDetailEditBtn" onclick="editCurrentDetailCollege()">Edit College</button>
+    </div>
     <div id="detailContent"></div>
   </div>
 
@@ -232,11 +290,73 @@
     </div>
   </div>
 
+  <!-- Admin Add/Edit Modal (GP Chhapra Format) -->
+  <div class="adm-form-overlay" id="admCollegeModal">
+    <div class="adm-form-card">
+      <div class="adm-f-title" id="admCollegeModalTitle">Add / Edit College (GP Chhapra Format)</div>
+      <div class="adm-f-status" id="admCollegeFormStatus"></div>
+      <form id="admCollegeModalForm">
+        <label class="adm-f-lbl">College Name</label>
+        <input type="text" id="fColName" class="adm-f-in" required>
+
+        <label class="adm-f-lbl">Established Year & College Code</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="text" id="fColEstd" class="adm-f-in" placeholder="e.g. 1994">
+          <input type="text" id="fColCode" class="adm-f-in" placeholder="e.g. 113">
+        </div>
+
+        <label class="adm-f-lbl">Logo URL & Total Seats</label>
+        <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px;">
+          <input type="text" id="fColLogo" class="adm-f-in" placeholder="https://... or 🏛️">
+          <input type="text" id="fColTotalSeats" class="adm-f-in" placeholder="e.g. 360">
+        </div>
+
+        <label class="adm-f-lbl">Principal Name & Photo URL</label>
+        <input type="text" id="fColPrincipal" class="adm-f-in" placeholder="Principal Name">
+        <input type="text" id="fColPrincipalPhoto" class="adm-f-in" placeholder="Principal Photo URL">
+
+        <label class="adm-f-lbl">Admission Fee</label>
+        <input type="text" id="fColAdmFee" class="adm-f-in" placeholder="Approx ₹2,500 Per Year">
+
+        <label class="adm-f-lbl">Hostel Charge</label>
+        <input type="text" id="fColHostelFee" class="adm-f-in" placeholder="₹1,500 + ₹4,500...">
+
+        <label class="adm-f-lbl">Mess Charge</label>
+        <input type="text" id="fColMessFee" class="adm-f-in" placeholder="Approx ₹3,000 Per Month">
+
+        <label class="adm-f-lbl">AICTE EOA No & SBTE Affiliation Letter</label>
+        <input type="text" id="fColEoa" class="adm-f-in" placeholder="F.No. ...">
+        <input type="text" id="fColSbte" class="adm-f-in" placeholder="18762184">
+
+        <label class="adm-f-lbl">External Exam Centre & Map URL</label>
+        <input type="text" id="fColExamCentre" class="adm-f-in" placeholder="Exam centre address">
+        <input type="text" id="fColMapCentre" class="adm-f-in" placeholder="https://www.google.com/maps/...">
+
+        <label class="adm-f-lbl">Institute Address & Map URL</label>
+        <input type="text" id="fColLocation" class="adm-f-in" placeholder="Full address">
+        <input type="text" id="fColMapLoc" class="adm-f-in" placeholder="https://www.google.com/maps/...">
+
+        <label class="adm-f-lbl">Official Website, Email & Helpline</label>
+        <input type="text" id="fColWeb" class="adm-f-in" placeholder="https://...">
+        <input type="text" id="fColEmail" class="adm-f-in" placeholder="college@gmail.com">
+        <input type="text" id="fColHelpline" class="adm-f-in" placeholder="+91 ...">
+
+        <label class="adm-f-lbl">Branches (One per line: Branch Name | Seats | 25 Open | 25 Close | 26 Open | 26 Close | 27 Open | 27 Close)</label>
+        <textarea id="fColBranches" class="adm-f-ta" placeholder="Civil Engineering | 60 | 17 | 4753 | 530 | 3994 | - | -"></textarea>
+
+        <div class="adm-f-btns">
+          <button type="submit" class="modal-btn" style="flex:1;">Save College</button>
+          <button type="button" class="back-btn" style="margin-bottom:0;" onclick="closeCollegeEditor()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
 <script>
   const mapSvgIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#EA4335"/><circle cx="12" cy="9" r="2.8" fill="#FFFFFF"/></svg>`;
   const collegeSvgIcon = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 10h.01"/><path d="M15 10h.01"/></svg>`;
 
-  const colleges = [
+  const defaultColleges = [
     { id: 1, hasData: false, name: "New Government Polytechnic, Patna-13", logo: "🏛️" },
     { id: 2, hasData: false, name: "Government Polytechnic, Patna-7", logo: "🏛️" },
     { id: 3, hasData: false, name: "Government Polytechnic, Muzaffarpur", logo: "🏛️" },
@@ -345,22 +465,41 @@
     { name: "Garment Technology", seats: "45" }
   ];
 
+  let colleges = JSON.parse(JSON.stringify(defaultColleges));
+  let isAdminMode = false;
+  let activeDetailId = null;
+  let editingCollegeObjId = null;
+
+  function isImageUrl(val = "") {
+    return /^https?:\/\//i.test(String(val).trim());
+  }
+
   function renderColleges(data) {
     const listEl = document.getElementById('listView');
-    if(data.length === 0) {
+    if (data.length === 0) {
       listEl.innerHTML = '<div style="text-align:center; padding:20px; color:#64748b; font-size:13px; font-weight:800;">No college found.</div>';
       return;
     }
     let html = '';
     data.forEach(c => {
-      let logoDisplay = c.hasData ? `<img src="${c.logo}" style="width:100%; height:100%; border-radius:12px; object-fit:cover;">` : c.logo;
+      const logoDisplay = (c.hasData && isImageUrl(c.logo))
+        ? `<img src="${c.logo}" style="width:100%; height:100%; border-radius:12px; object-fit:cover;">`
+        : (c.logo || "🏛️");
+
+      const editCardBtn = isAdminMode
+        ? `<button type="button" class="adm-edit-mini visible" onclick="event.stopPropagation(); openCollegeEditor(${c.id})">Edit</button>`
+        : "";
+
       html += `
         <div class="college-card" onclick="handleCollegeClick(${c.id})">
           <div class="c-left">
             <div class="c-logo-box">${logoDisplay}</div>
             <div class="c-name">${c.name}</div>
           </div>
-          <div class="c-arrow">›</div>
+          <div class="c-right-group">
+            ${editCardBtn}
+            <div class="c-arrow">›</div>
+          </div>
         </div>
       `;
     });
@@ -369,7 +508,7 @@
 
   function handleCollegeClick(id) {
     const c = colleges.find(item => item.id === id);
-    if(!c) return;
+    if (!c) return;
     if (c.hasData) {
       openDetail(id);
     } else {
@@ -394,7 +533,7 @@
     document.getElementById('searchBox').style.display = 'none';
     document.getElementById('listView').style.display = 'none';
     document.getElementById('detailView').style.display = 'none';
-    
+
     let html = '';
     branchesData.forEach((b, i) => {
       html += `
@@ -415,12 +554,13 @@
     `;
     document.getElementById('branchListContent').innerHTML = html;
     document.getElementById('branchView').style.display = 'block';
-    window.scrollTo({top:0, behavior:'smooth'});
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function openDetail(id) {
     const c = colleges.find(item => item.id === id);
-    if(!c || !c.hasData) return;
+    if (!c || !c.hasData) return;
+    activeDetailId = id;
 
     document.getElementById('topHeader').style.display = 'none';
     document.getElementById('summaryGrid').style.display = 'none';
@@ -428,47 +568,53 @@
     document.getElementById('listView').style.display = 'none';
     document.getElementById('branchView').style.display = 'none';
 
+    const detailEditBtn = document.getElementById('admDetailEditBtn');
+    detailEditBtn.classList.toggle('visible', isAdminMode);
+
     let branchRows = '';
-    c.branches.forEach(b => {
+    (c.branches || []).forEach(b => {
       branchRows += `
         <tr>
           <td style="text-align:left; padding-left:6px;"><b>${b.name}</b></td>
-          <td>${b.o25}</td>
-          <td>${b.c25}</td>
-          <td>${b.o26}</td>
-          <td>${b.c26}</td>
-          <td>${b.o27}</td>
-          <td>${b.c27}</td>
+          <td>${b.o25 || "-"}</td>
+          <td>${b.c25 || "-"}</td>
+          <td>${b.o26 || "-"}</td>
+          <td>${b.c26 || "-"}</td>
+          <td>${b.o27 || "-"}</td>
+          <td>${b.c27 || "-"}</td>
         </tr>`;
     });
 
+    const webHref = c.web || "#";
+    const webLabel = (c.web || "").replace(/^https?:\/\//i, "").replace(/\/$/, "") || "Official Website";
+
     let html = `
       <div class="profile-hero">
-        <img src="${c.logo}" alt="Logo" class="college-logo-lg">
+        <img src="${c.logo || "https://i.ibb.co/QjbhzRjX/IMG-20251002-WA0002.jpg"}" alt="Logo" class="college-logo-lg">
         <div class="hero-text">
           <h2>${c.name}</h2>
           <div class="hero-aff">SBTE Bihar • AICTE Approved</div>
           <div class="hero-badges">
-            <span class="h-badge">🏛️ Estd. ${c.estd}</span>
-            <span class="h-badge">${collegeSvgIcon} Code: ${c.code}</span>
+            <span class="h-badge">🏛️ Estd. ${c.estd || "-"}</span>
+            <span class="h-badge">${collegeSvgIcon} Code: ${c.code || "-"}</span>
           </div>
         </div>
       </div>
 
       <div class="principal-card">
-        <img src="${c.principalPhoto}" alt="Principal" class="principal-img">
+        <img src="${c.principalPhoto || "https://i.ibb.co/FqyFfZhh/IMG-20261126-125832.jpg"}" alt="Principal" class="principal-img">
         <div>
           <div style="font-size:10.5px; font-weight:800; color:#1E40AF; text-transform:uppercase;">Principal</div>
-          <div style="font-size:15px; font-weight:900; color:#0F294A; margin-top:2px;">${c.principal}</div>
+          <div style="font-size:15px; font-weight:900; color:#0F294A; margin-top:2px;">${c.principal || "-"}</div>
         </div>
       </div>
 
       <div class="detail-block">
-        <div class="detail-label">📚 Available Branches (Total: ${c.totalSeats} Seats)</div>
-        ${c.branches.map(b => `
+        <div class="detail-label">📚 Available Branches (Total: ${c.totalSeats || "-"} Seats)</div>
+        ${(c.branches || []).map(b => `
           <div class="b-pill-row">
             <span style="font-weight:900; color:#0F294A;">${b.name}</span>
-            <span class="b-seat-tag">${b.seats} Seats</span>
+            <span class="b-seat-tag">${b.seats || 60} Seats</span>
           </div>
         `).join('')}
       </div>
@@ -476,60 +622,60 @@
       <div class="fee-stack">
         <div class="fee-box fb-1">
           <div class="fb-title">💰 Admission Fee</div>
-          <div class="fb-val">${c.admissionFee}</div>
+          <div class="fb-val">${c.admissionFee || "-"}</div>
         </div>
         <div class="fee-box fb-2">
           <div class="fb-title">🏠 Hostel Charge</div>
-          <div class="fb-val">${c.hostelFee}</div>
+          <div class="fb-val">${c.hostelFee || "-"}</div>
         </div>
         <div class="fee-box fb-3">
           <div class="fb-title">🍽️ Mess Charge</div>
-          <div class="fb-val">${c.messFee}</div>
+          <div class="fb-val">${c.messFee || "-"}</div>
         </div>
       </div>
 
       <div class="detail-block">
-        <div class="detail-label">📜 Affiliation &amp; Approval</div>
+        <div class="detail-label">📜 Affiliation & Approval</div>
         <div class="detail-val">
-          • <b>AICTE EOA No:</b> ${c.eoa}<br>
-          • <b>SBTE Affiliation Letter:</b> ${c.sbteLetter}
+- <b>AICTE EOA No:</b> ${c.eoa || "-"}<br>
+- <b>SBTE Affiliation Letter:</b> ${c.sbteLetter || "-"}
         </div>
       </div>
 
       <div class="detail-block">
         <div class="detail-label">🏫 External Exam Centre</div>
         <div class="detail-val inline-flex">
-          <span>${c.examCentre}</span>
-          <a href="${c.mapQueryCentre}" target="_blank" rel="noopener noreferrer" class="map-btn">${mapSvgIcon} Map</a>
+          <span>${c.examCentre || "-"}</span>
+          ${c.mapQueryCentre ? `<a href="${c.mapQueryCentre}" target="_blank" rel="noopener noreferrer" class="map-btn">${mapSvgIcon} Map</a>` : ""}
         </div>
       </div>
 
       <div class="detail-block">
         <div class="detail-label">🧭 Institute Address</div>
         <div class="detail-val inline-flex">
-          <span>${c.location}</span>
-          <a href="${c.mapQueryLoc}" target="_blank" rel="noopener noreferrer" class="map-btn">${mapSvgIcon} Map</a>
+          <span>${c.location || "-"}</span>
+          ${c.mapQueryLoc ? `<a href="${c.mapQueryLoc}" target="_blank" rel="noopener noreferrer" class="map-btn">${mapSvgIcon} Map</a>` : ""}
         </div>
       </div>
 
       <div class="detail-block">
         <div class="detail-label">🌐 Official Website</div>
         <div class="detail-val inline-flex">
-          <a href="${c.web}" target="_blank" rel="noopener noreferrer" style="color:#1E40AF; text-decoration:underline; word-break:break-all;">www.gpchhapra.org.in</a>
-          <a href="${c.web}" target="_blank" rel="noopener noreferrer" class="visit-btn">↗ Visit</a>
+          <a href="${webHref}" target="_blank" rel="noopener noreferrer" style="color:#1E40AF; text-decoration:underline; word-break:break-all;">${webLabel}</a>
+          <a href="${webHref}" target="_blank" rel="noopener noreferrer" class="visit-btn">↗ Visit</a>
         </div>
       </div>
 
       <div class="detail-block">
-        <div class="detail-label">☎️ Help &amp; Support</div>
+        <div class="detail-label">☎️ Help & Support</div>
         <div class="detail-val">
-          • <b>Email:</b> ${c.email}<br>
-          • <b>Helpline:</b> ${c.helpline}
+- <b>Email:</b> ${c.email || "-"}<br>
+- <b>Helpline:</b> ${c.helpline || "-"}
         </div>
       </div>
 
       <div class="detail-block">
-        <div class="detail-label">📊 UR Opening &amp; Closing Rank (2025 – 2027)</div>
+        <div class="detail-label">📊 UR Opening & Closing Rank (2025 – 2027)</div>
         <div class="table-wrap">
           <table class="cut-table">
             <tr>
@@ -547,24 +693,104 @@
           </table>
         </div>
         <div class="note-box">
-          <b>Note:</b> This cut-off ranking data covers the combined First and Second Round allocations for 2025 &amp; 2026 (UR Category). Subsequent Mop-up rounds are not included.
+          <b>Note:</b> This cut-off ranking data covers the combined First and Second Round allocations for 2025 & 2026 (UR Category). Subsequent Mop-up rounds are not included.
         </div>
       </div>
     `;
 
     document.getElementById('detailContent').innerHTML = html;
     document.getElementById('detailView').style.display = 'block';
-    window.scrollTo({top:0, behavior:'smooth'});
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function showListView() {
+    activeDetailId = null;
     document.getElementById('topHeader').style.display = 'flex';
     document.getElementById('summaryGrid').style.display = 'grid';
     document.getElementById('searchBox').style.display = 'block';
     document.getElementById('listView').style.display = 'block';
     document.getElementById('detailView').style.display = 'none';
     document.getElementById('branchView').style.display = 'none';
-    window.scrollTo({top:0, behavior:'smooth'});
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function serializeBranches(branches = []) {
+    return (branches || []).map(b =>
+      [b.name || "", b.seats ?? 60, b.o25 || "-", b.c25 || "-", b.o26 || "-", b.c26 || "-", b.o27 || "-", b.c27 || "-"].join(" | ")
+    ).join("\n");
+  }
+
+  function parseBranches(text = "") {
+    return String(text || "")
+      .split("\n")
+      .map(line => line.trim())
+      .filter(Boolean)
+      .map(line => {
+        const parts = line.split("|").map(p => p.trim());
+        return {
+          name: parts[0] || "Branch",
+          seats: Number(parts[1] || 60),
+          o25: parts[2] || "-",
+          c25: parts[3] || "-",
+          o26: parts[4] || "-",
+          c26: parts[5] || "-",
+          o27: parts[6] || "-",
+          c27: parts[7] || "-"
+        };
+      });
+  }
+
+  function openCollegeEditor(id) {
+    if (!isAdminMode) return;
+    const existing = id ? colleges.find(x => x.id === id) : null;
+    editingCollegeObjId = existing ? existing.id : null;
+
+    document.getElementById('admCollegeModalTitle').innerText = existing
+      ? `Edit College: ${existing.name}`
+      : "Add New College (GP Chhapra Format)";
+    document.getElementById('admCollegeFormStatus').innerText = "";
+
+    document.getElementById('fColName').value = existing?.name || "";
+    document.getElementById('fColEstd').value = existing?.estd || "";
+    document.getElementById('fColCode').value = existing?.code || "";
+    document.getElementById('fColLogo').value = existing?.logo || "https://i.ibb.co/QjbhzRjX/IMG-20251002-WA0002.jpg";
+    document.getElementById('fColTotalSeats').value = existing?.totalSeats || "360";
+    document.getElementById('fColPrincipal').value = existing?.principal || "";
+    document.getElementById('fColPrincipalPhoto').value = existing?.principalPhoto || "";
+    document.getElementById('fColAdmFee').value = existing?.admissionFee || "Approx ₹2,500 Per Year";
+    document.getElementById('fColHostelFee').value = existing?.hostelFee || "₹1,500 (One-Time Registration) + ₹4,500 (For 6 Months)";
+    document.getElementById('fColMessFee').value = existing?.messFee || "Approx ₹3,000 Per Month";
+    document.getElementById('fColEoa').value = existing?.eoa || "";
+    document.getElementById('fColSbte').value = existing?.sbteLetter || "";
+    document.getElementById('fColExamCentre').value = existing?.examCentre || "";
+    document.getElementById('fColMapCentre').value = existing?.mapQueryCentre || "";
+    document.getElementById('fColLocation').value = existing?.location || "";
+    document.getElementById('fColMapLoc').value = existing?.mapQueryLoc || "";
+    document.getElementById('fColWeb').value = existing?.web || "";
+    document.getElementById('fColEmail').value = existing?.email || "";
+    document.getElementById('fColHelpline').value = existing?.helpline || "";
+    document.getElementById('fColBranches').value = serializeBranches(existing?.branches || []);
+
+    document.getElementById('admCollegeModal').classList.add('open');
+  }
+
+  function closeCollegeEditor() {
+    document.getElementById('admCollegeModal').classList.remove('open');
+    editingCollegeObjId = null;
+  }
+
+  function editCurrentDetailCollege() {
+    if (!isAdminMode || !activeDetailId) return;
+    openCollegeEditor(activeDetailId);
+  }
+
+  function applyAdminUiState(flag) {
+    isAdminMode = !!flag;
+    document.getElementById('admAddCollegeBtn').classList.toggle('visible', isAdminMode);
+    if (activeDetailId && document.getElementById('detailView').style.display === 'block') {
+      document.getElementById('admDetailEditBtn').classList.toggle('visible', isAdminMode);
+    }
+    searchColleges();
   }
 
   renderColleges(colleges);
@@ -574,6 +800,140 @@
       navigator.serviceWorker.register("./sw.js").catch(function() {});
     });
   }
+</script>
+
+<script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import {
+    getFirestore,
+    collection,
+    getDocs,
+    doc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  import { ADMIN_EMAIL } from "./admin-panel.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA32ThUl3UGZ0-rdBJH8y9hHQTRY3BnDBs",
+    authDomain: "engineering-campus-f5bf5.firebaseapp.com",
+    projectId: "engineering-campus-f5bf5",
+    storageBucket: "engineering-campus-f5bf5.firebasestorage.app",
+    messagingSenderId: "1022148364600",
+    appId: "1:1022148364600:web:37f6028a12be5a865c99cd",
+    measurementId: "G-4NL3J9P8BN"
+  };
+
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  async function syncCollegesFromDb() {
+    try {
+      const snap = await getDocs(collection(db, "polytechnic_colleges"));
+      if (snap.empty) return;
+
+      const merged = JSON.parse(JSON.stringify(defaultColleges));
+      snap.forEach(docSnap => {
+        const d = docSnap.data() || {};
+        const numericId = Number(d.id || docSnap.id);
+        const targetIdx = Number.isFinite(numericId)
+          ? merged.findIndex(item => item.id === numericId)
+          : -1;
+
+        const record = {
+          ...(targetIdx >= 0 ? merged[targetIdx] : {}),
+          id: targetIdx >= 0 ? merged[targetIdx].id : (Number.isFinite(numericId) && numericId > 0 ? numericId : Date.now()),
+          hasData: true,
+          name: d.name || (targetIdx >= 0 ? merged[targetIdx].name : "Government Polytechnic"),
+          estd: d.estd ?? (targetIdx >= 0 ? merged[targetIdx].estd : ""),
+          code: d.code ?? (targetIdx >= 0 ? merged[targetIdx].code : ""),
+          logo: d.logo ?? (targetIdx >= 0 ? merged[targetIdx].logo : "🏛️"),
+          principal: d.principal ?? "",
+          principalPhoto: d.principalPhoto ?? "",
+          totalSeats: d.totalSeats ?? "",
+          admissionFee: d.admissionFee ?? "",
+          hostelFee: d.hostelFee ?? "",
+          messFee: d.messFee ?? "",
+          eoa: d.eoa ?? "",
+          sbteLetter: d.sbteLetter ?? "",
+          location: d.location ?? "",
+          mapQueryLoc: d.mapQueryLoc ?? "",
+          examCentre: d.examCentre ?? "",
+          mapQueryCentre: d.mapQueryCentre ?? "",
+          web: d.web ?? "",
+          email: d.email ?? "",
+          helpline: d.helpline ?? "",
+          branches: Array.isArray(d.branches) ? d.branches : (targetIdx >= 0 ? merged[targetIdx].branches || [] : [])
+        };
+
+        if (targetIdx >= 0) {
+          merged[targetIdx] = record;
+        } else {
+          merged.push(record);
+        }
+      });
+
+      colleges = merged;
+      document.getElementById("sumTotalColleges").innerText = String(colleges.length);
+      searchColleges();
+      if (activeDetailId && document.getElementById("detailView").style.display === "block") {
+        openDetail(activeDetailId);
+      }
+    } catch (e) {}
+  }
+
+  document.getElementById("admCollegeModalForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const statusEl = document.getElementById("admCollegeFormStatus");
+    const targetId = editingCollegeObjId || (Math.max(46, ...colleges.map(x => Number(x.id) || 0)) + 1);
+
+    const payload = {
+      id: targetId,
+      hasData: true,
+      name: document.getElementById("fColName").value.trim(),
+      estd: document.getElementById("fColEstd").value.trim(),
+      code: document.getElementById("fColCode").value.trim(),
+      logo: document.getElementById("fColLogo").value.trim() || "🏛️",
+      totalSeats: document.getElementById("fColTotalSeats").value.trim(),
+      principal: document.getElementById("fColPrincipal").value.trim(),
+      principalPhoto: document.getElementById("fColPrincipalPhoto").value.trim(),
+      admissionFee: document.getElementById("fColAdmFee").value.trim(),
+      hostelFee: document.getElementById("fColHostelFee").value.trim(),
+      messFee: document.getElementById("fColMessFee").value.trim(),
+      eoa: document.getElementById("fColEoa").value.trim(),
+      sbteLetter: document.getElementById("fColSbte").value.trim(),
+      examCentre: document.getElementById("fColExamCentre").value.trim(),
+      mapQueryCentre: document.getElementById("fColMapCentre").value.trim(),
+      location: document.getElementById("fColLocation").value.trim(),
+      mapQueryLoc: document.getElementById("fColMapLoc").value.trim(),
+      web: document.getElementById("fColWeb").value.trim(),
+      email: document.getElementById("fColEmail").value.trim(),
+      helpline: document.getElementById("fColHelpline").value.trim(),
+      branches: parseBranches(document.getElementById("fColBranches").value),
+      updatedAt: serverTimestamp()
+    };
+
+    try {
+      statusEl.innerText = "Saving...";
+      await setDoc(doc(db, "polytechnic_colleges", String(targetId)), payload, { merge: true });
+      await syncCollegesFromDb();
+      closeCollegeEditor();
+      if (activeDetailId === targetId) {
+        openDetail(targetId);
+      }
+    } catch (err) {
+      statusEl.innerText = "Could not save right now. Please check your connection.";
+    }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    const isAdmin = !!(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    applyAdminUiState(isAdmin);
+  });
+
+  syncCollegesFromDb();
 </script>
 </body>
 </html>
