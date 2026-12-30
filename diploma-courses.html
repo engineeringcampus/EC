@@ -476,6 +476,9 @@
   </div>
 
 <script>
+  // Fixed canonical order: Civil, Electrical, Mechanical, Electronics, Computer Science, Automobile
+  const FIXED_BRANCH_ORDER = ["civil", "elec", "mech", "ece", "cse", "auto"];
+
   const defaultBranchConfigs = {
     civil: {
       name: "Civil\nEngineering",
@@ -528,33 +531,6 @@
         }
       ]
     },
-    mech: {
-      name: "Mechanical\nEngineering",
-      shortName: "Mech. Engg.",
-      bannerHeading: "Selected Branch",
-      bannerSub: "Mech. Engg. • Select Semester",
-      colorClass: "bg-mech",
-      semesters: [
-        {
-          sem: "1st Sem",
-          icon: "📏",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d3f0820aa18336b4a4415560.png",
-          link: "./mech-1st-sem.html",
-          requireEnroll: false
-        },
-        {
-          sem: "2nd Sem",
-          icon: "🔩",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000e384820a96bef08a0bd62ffa.png",
-          link: "./mech-2nd-sem.html",
-          requireEnroll: false
-        },
-        { sem: "3rd Sem", icon: "⚙️", link: "./mech-3rd-sem.html", requireEnroll: false },
-        { sem: "4th Sem", icon: "🔥", link: "./mech-4th-sem.html", requireEnroll: false },
-        { sem: "5th Sem", icon: "🛠️", link: "./mech-5th-sem.html", requireEnroll: false },
-        { sem: "6th Sem", icon: "🏭", link: "./mech-6th-sem.html", requireEnroll: false }
-      ]
-    },
     elec: {
       name: "Electrical\nEngineering",
       shortName: "Electrical Engg.",
@@ -580,6 +556,33 @@
         { sem: "4th Sem", icon: "🧲", link: "./elec-4th-sem.html", requireEnroll: false },
         { sem: "5th Sem", icon: "🔌", link: "./elec-5th-sem.html", requireEnroll: false },
         { sem: "6th Sem", icon: "🗼", link: "./elec-6th-sem.html", requireEnroll: false }
+      ]
+    },
+    mech: {
+      name: "Mechanical\nEngineering",
+      shortName: "Mech. Engg.",
+      bannerHeading: "Selected Branch",
+      bannerSub: "Mech. Engg. • Select Semester",
+      colorClass: "bg-mech",
+      semesters: [
+        {
+          sem: "1st Sem",
+          icon: "📏",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d3f0820aa18336b4a4415560.png",
+          link: "./mech-1st-sem.html",
+          requireEnroll: false
+        },
+        {
+          sem: "2nd Sem",
+          icon: "🔩",
+          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000e384820a96bef08a0bd62ffa.png",
+          link: "./mech-2nd-sem.html",
+          requireEnroll: false
+        },
+        { sem: "3rd Sem", icon: "⚙️", link: "./mech-3rd-sem.html", requireEnroll: false },
+        { sem: "4th Sem", icon: "🔥", link: "./mech-4th-sem.html", requireEnroll: false },
+        { sem: "5th Sem", icon: "🛠️", link: "./mech-5th-sem.html", requireEnroll: false },
+        { sem: "6th Sem", icon: "🏭", link: "./mech-6th-sem.html", requireEnroll: false }
       ]
     },
     ece: {
@@ -697,12 +700,32 @@
 
   const branchIconSvgs = {
     civil: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M24 23c-6.6 0-12 5.4-12 12 0 1.7.4 3.3 1 4.8l-2.8 2.8 3.8 3.8 2.8-2.8c1.5.6 3.1 1 4.8 1h4.8c1.7 0 3.3-.4 4.8-1l2.8 2.8 3.8-3.8-2.8-2.8c.6-1.5 1-3.1 1-4.8 0-6.6-5.4-12-12-12z" fill="#2563EB"/><circle cx="24" cy="35" r="5.2" fill="#FFFFFF"/><path d="M9 22.5C9 14.2 15.7 7.5 24 7.5s15 6.7 15 15v2.5H9v-2.5z" fill="#FACC15"/><path d="M20.5 7.8h7V24h-7V7.8z" fill="#F59E0B"/><rect x="5.5" y="23.5" width="37" height="4.2" rx="2.1" fill="#EA580C"/></svg>`,
-    mech: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M28 5h-8l-1 5c-1.6.5-3.1 1.2-4.4 2.2l-4.8-2-4 6.9 3.9 3.2c-.2 1-.4 2-.4 3.1s.2 2.1.4 3.1l-3.9 3.2 4 6.9 4.8-2c1.3 1 2.8 1.7 4.4 2.2l1 5h8l1-5c1.6-.5 3.1-1.2 4.4-2.2l4.8 2 4-6.9-3.9-3.2c.2-1 .4-2 .4-3.1s-.2-2.1-.4-3.1l3.9-3.2-4-6.9-4.8 2c-1.3-1-2.8-1.7-4.4-2.2L28 5z" fill="#1E293B"/><circle cx="24" cy="24" r="11.5" fill="#FFFFFF"/><circle cx="24" cy="24" r="8.8" fill="#FACC15"/><path d="M20.2 19v10M24 19v10M27.8 19v10" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/><circle cx="20.2" cy="22" r="1.8" fill="#0F172A"/><circle cx="24" cy="26" r="1.8" fill="#0F172A"/><circle cx="27.8" cy="21.5" r="1.8" fill="#0F172A"/></svg>`,
     elec: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M14 25v-8l-4-4M19 25V11M24 25V9M29 25V11M34 25v-8l4-4" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="13" r="2.3" fill="#F59E0B"/><circle cx="19" cy="11" r="2.3" fill="#F59E0B"/><circle cx="24" cy="9" r="2.3" fill="#F59E0B"/><circle cx="29" cy="11" r="2.3" fill="#F59E0B"/><circle cx="38" cy="13" r="2.3" fill="#F59E0B"/><rect x="8" y="25" width="29" height="16" rx="3.2" fill="#16A34A"/><rect x="37" y="29.5" width="4" height="7" rx="1.5" fill="#64748B"/><polygon points="24.5,27 18.5,33.5 23,33.5 21.5,39 27.5,32.5 23,32.5" fill="#FACC15"/></svg>`,
-    cse: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M19 36h10l2 5H17l2-5z" fill="#475569"/><rect x="13" y="40" width="22" height="3" rx="1.5" fill="#1E293B"/><rect x="5" y="8" width="38" height="28" rx="3.8" fill="#1D4ED8"/><rect x="8" y="11" width="32" height="20" rx="2" fill="#EFF6FF"/><rect x="8" y="11" width="32" height="5" fill="#0284C7"/><circle cx="11" cy="13.5" r="1.1" fill="#EF4444"/><circle cx="14" cy="13.5" r="1.1" fill="#FACC15"/><circle cx="17" cy="13.5" r="1.1" fill="#22C55E"/><path d="M15 21l-3 3 3 3M21 21l3 3-3 3" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="24" r="5.5" fill="#F59E0B"/><circle cx="31" cy="24" r="2.3" fill="#FFFFFF"/></svg>`,
+    mech: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M28 5h-8l-1 5c-1.6.5-3.1 1.2-4.4 2.2l-4.8-2-4 6.9 3.9 3.2c-.2 1-.4 2-.4 3.1s.2 2.1.4 3.1l-3.9 3.2 4 6.9 4.8-2c1.3 1 2.8 1.7 4.4 2.2l1 5h8l1-5c1.6-.5 3.1-1.2 4.4-2.2l4.8 2 4-6.9-3.9-3.2c.2-1 .4-2 .4-3.1s-.2-2.1-.4-3.1l3.9-3.2-4-6.9-4.8 2c-1.3-1-2.8-1.7-4.4-2.2L28 5z" fill="#1E293B"/><circle cx="24" cy="24" r="11.5" fill="#FFFFFF"/><circle cx="24" cy="24" r="8.8" fill="#FACC15"/><path d="M20.2 19v10M24 19v10M27.8 19v10" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round"/><circle cx="20.2" cy="22" r="1.8" fill="#0F172A"/><circle cx="24" cy="26" r="1.8" fill="#0F172A"/><circle cx="27.8" cy="21.5" r="1.8" fill="#0F172A"/></svg>`,
     ece: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M16 13V8M21 13V8M26 13V8M16 35v5M21 35v5M26 35v5M13 19H8M13 24H8M13 29H8M30 19h6l4-4M30 24h9M30 29h6l4 4" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/><circle cx="41" cy="14" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/><circle cx="41" cy="24" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/><circle cx="41" cy="34" r="2.5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/><rect x="13" y="13" width="17" height="22" rx="3" fill="#7C3AED" stroke="#1E293B" stroke-width="2.2"/><circle cx="21.5" cy="24" r="5" fill="#FACC15" stroke="#1E293B" stroke-width="1.8"/></svg>`,
+    cse: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><path d="M19 36h10l2 5H17l2-5z" fill="#475569"/><rect x="13" y="40" width="22" height="3" rx="1.5" fill="#1E293B"/><rect x="5" y="8" width="38" height="28" rx="3.8" fill="#1D4ED8"/><rect x="8" y="11" width="32" height="20" rx="2" fill="#EFF6FF"/><rect x="8" y="11" width="32" height="5" fill="#0284C7"/><circle cx="11" cy="13.5" r="1.1" fill="#EF4444"/><circle cx="14" cy="13.5" r="1.1" fill="#FACC15"/><circle cx="17" cy="13.5" r="1.1" fill="#22C55E"/><path d="M15 21l-3 3 3 3M21 21l3 3-3 3" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="24" r="5.5" fill="#F59E0B"/><circle cx="31" cy="24" r="2.3" fill="#FFFFFF"/></svg>`,
     auto: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><circle cx="33" cy="16" r="9" fill="#3B82F6"/><circle cx="33" cy="16" r="3.8" fill="#FFFFFF"/><path d="M8 25l4.5-9h19l4.5 9v9h-4v-3H12v3H8v-9z" fill="#0F766E"/><path d="M14.5 18h15l2.8 5.5H11.7L14.5 18z" fill="#CCFBF1"/><rect x="9.5" y="26.5" width="3.5" height="2.2" rx="1" fill="#FACC15"/><rect x="31" y="26.5" width="3.5" height="2.2" rx="1" fill="#FACC15"/><circle cx="15" cy="34" r="4.8" fill="#0F172A"/><circle cx="15" cy="34" r="2" fill="#FACC15"/><circle cx="31" cy="34" r="4.8" fill="#0F172A"/><circle cx="31" cy="34" r="2" fill="#FACC15"/></svg>`
   };
+
+  function getOrderedBranchEntries() {
+    const entries = [];
+    FIXED_BRANCH_ORDER.forEach((key) => {
+      if (branchConfigs[key] && branchConfigs[key].name) {
+        entries.push([key, branchConfigs[key], false]);
+      }
+    });
+    Object.entries(branchConfigs).forEach(([key, cfg]) => {
+      if (!FIXED_BRANCH_ORDER.includes(key) && cfg && cfg.name) {
+        entries.push([key, cfg, true]);
+      }
+    });
+    entries.sort((a, b) => {
+      if (a[2] !== b[2]) return a[2] ? 1 : -1;
+      if (a[2] && b[2]) return (a[1].createdAt || 0) - (b[1].createdAt || 0);
+      return 0;
+    });
+    return entries;
+  }
 
   function formatMultilineTitle(title) {
     return String(title || "").replace(/\n/g, "<br>");
@@ -717,12 +740,13 @@
 
   function renderBranchesGrid() {
     const container = document.getElementById("branchCardsContainer");
-    const colorCycle = ["bg-civil", "bg-mech", "bg-elec", "bg-ece", "bg-cse", "bg-auto"];
+    const colorCycle = ["bg-civil", "bg-elec", "bg-mech", "bg-ece", "bg-cse", "bg-auto"];
     let html = "";
 
-    Object.entries(branchConfigs).forEach(([key, cfg], i) => {
-      if (!cfg || !cfg.name) return;
-      const colorClass = cfg.colorClass || colorCycle[i % colorCycle.length];
+    getOrderedBranchEntries().forEach(([key, cfg], i) => {
+      const colorClass = FIXED_BRANCH_ORDER.includes(key)
+        ? (defaultBranchConfigs[key]?.colorClass || colorCycle[i % colorCycle.length])
+        : (cfg.colorClass || colorCycle[i % colorCycle.length]);
       const iconHtml = branchIconSvgs[key] || `<span style="font-size:28px;">📘</span>`;
       const admBtns = isAdminActive
         ? `<div class="b-card-adm-btns" onclick="event.stopPropagation();">
@@ -832,7 +856,7 @@
 
       const footerBtnHtml = needsEnroll
         ? `<button type="button" class="view-course-btn vc-${idx} enroll-course-btn" onclick="handleEnrollClick(event, '${branchKey}', ${index}, '${safeTitle}')">Enroll Now</button>`
-        : `<div class="view-course-btn vc-${idx}">${isEnrolled ? "View Courses (My Courses)" : "View Courses"}</div>`;
+        : `<div class="view-course-btn vc-${idx}">View Courses</div>`;
 
       const cardClickAttr = needsEnroll
         ? `onclick="handleEnrollClick(event, '${branchKey}', ${index}, '${safeTitle}')"`
@@ -860,32 +884,55 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function saveEnrollmentToLocalStorage(courseObj) {
+    const keysToSync = ["ec_my_courses", "ec_enrolled_courses", "myCourses", "enrolledCourses"];
+    keysToSync.forEach((k) => {
+      try {
+        const existing = JSON.parse(localStorage.getItem(k) || "[]");
+        const arr = Array.isArray(existing) ? existing : [];
+        const exists = arr.some(x => (typeof x === "string" ? x : x?.courseId) === courseObj.courseId);
+        if (!exists) {
+          arr.push(courseObj);
+          localStorage.setItem(k, JSON.stringify(arr));
+        }
+      } catch (e) {}
+    });
+
+    try {
+      const idArr = JSON.parse(localStorage.getItem("ec_my_courses_ids") || "[]");
+      if (!idArr.includes(courseObj.courseId)) {
+        idArr.push(courseObj.courseId);
+        localStorage.setItem("ec_my_courses_ids", JSON.stringify(idArr));
+      }
+    } catch (e) {}
+  }
+
   async function handleEnrollClick(event, branchKey, index, title) {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
     }
-    const item = branchConfigs[branchKey]?.semesters?.[index];
+    const branchCfg = branchConfigs[branchKey];
+    const item = branchCfg?.semesters?.[index];
     if (!item) return;
 
     const courseId = getSemesterCourseId(branchKey, index, item);
-    enrolledCourseIds.add(courseId);
-
-    try {
-      const localArr = JSON.parse(localStorage.getItem("ec_my_courses_ids") || "[]");
-      if (!localArr.includes(courseId)) {
-        localArr.push(courseId);
-        localStorage.setItem("ec_my_courses_ids", JSON.stringify(localArr));
-      }
-    } catch (e) {}
-
-    await window.ecPersistEnrollment?.({
+    const courseObj = {
       courseId,
+      id: courseId,
       branchKey,
+      branchName: (branchCfg?.shortName || branchCfg?.name || "").replace(/\n/g, " "),
       semester: item.sem || "",
-      title: title || ((branchConfigs[branchKey]?.shortName || branchConfigs[branchKey]?.name || "") + " - " + (item.sem || "")),
-      link: item.link || ""
-    });
+      title: title || ((branchCfg?.shortName || branchCfg?.name || "") + " - " + (item.sem || "")),
+      img: item.img || "",
+      icon: item.icon || "📘",
+      link: item.link || "",
+      enrolledAt: Date.now()
+    };
+
+    enrolledCourseIds.add(courseId);
+    saveEnrollmentToLocalStorage(courseObj);
+    await window.ecPersistEnrollment?.(courseObj);
 
     openSemesters(branchKey);
   }
@@ -1021,23 +1068,31 @@
   let currentUid = null;
 
   function mergeBranchConfigsSafely(savedMap) {
-    if (!savedMap || typeof savedMap !== "object") {
-      return JSON.parse(JSON.stringify(defaultBranchConfigs));
-    }
     const merged = {};
-    Object.entries(savedMap).forEach(([key, cfg]) => {
-      if (!cfg || cfg.deleted === true || !cfg.name) return;
-      const base = defaultBranchConfigs[key] || {};
-      const savedSems = Array.isArray(cfg.semesters)
-        ? cfg.semesters
-        : (base.semesters || []);
-
+    FIXED_BRANCH_ORDER.forEach((key) => {
+      const base = defaultBranchConfigs[key];
+      const saved = savedMap && typeof savedMap === "object" ? savedMap[key] : null;
+      if (saved && saved.deleted === true) return;
       merged[key] = {
         ...base,
-        ...cfg,
-        semesters: savedSems
+        ...(saved && saved.name ? saved : {}),
+        semesters: Array.isArray(saved?.semesters) && saved.semesters.length
+          ? saved.semesters
+          : base.semesters
       };
     });
+
+    if (savedMap && typeof savedMap === "object") {
+      Object.entries(savedMap).forEach(([key, cfg], idx) => {
+        if (FIXED_BRANCH_ORDER.includes(key)) return;
+        if (!cfg || cfg.deleted === true || !cfg.name) return;
+        merged[key] = {
+          ...cfg,
+          createdAt: cfg.createdAt || (1700000000000 + idx),
+          semesters: Array.isArray(cfg.semesters) ? cfg.semesters : []
+        };
+      });
+    }
     return merged;
   }
 
@@ -1045,29 +1100,55 @@
     if (!uid) return;
     try {
       const uSnap = await getDoc(doc(db, "users", uid));
-      if (uSnap.exists() && Array.isArray(uSnap.data()?.enrolledCourses)) {
-        uSnap.data().enrolledCourses.forEach(entry => {
-          const cid = typeof entry === "string" ? entry : entry?.courseId;
-          if (cid) enrolledCourseIds.add(cid);
-        });
-        if (currentBranchKey && document.getElementById("semView").style.display === "block") {
-          openSemesters(currentBranchKey);
+      if (!uSnap.exists()) return;
+      const data = uSnap.data() || {};
+      const lists = [data.enrolledCourses, data.enrolled_courses, data.myCourses];
+      lists.forEach((arr) => {
+        if (Array.isArray(arr)) {
+          arr.forEach(entry => {
+            const cid = typeof entry === "string" ? entry : (entry?.courseId || entry?.id);
+            if (cid) {
+              enrolledCourseIds.add(cid);
+              if (typeof entry === "object" && entry) {
+                saveEnrollmentToLocalStorage({ ...entry, courseId: cid });
+              }
+            }
+          });
         }
+      });
+      if (currentBranchKey && document.getElementById("semView").style.display === "block") {
+        openSemesters(currentBranchKey);
       }
     } catch (e) {}
   }
 
-  window.ecPersistEnrollment = async function (courseMeta) {
-    if (!currentUid || !courseMeta?.courseId) return;
+  window.ecPersistEnrollment = async function (courseObj) {
+    if (!courseObj?.courseId) return;
+    if (!currentUid) return;
     try {
       const userRef = doc(db, "users", currentUid);
       const snap = await getDoc(userRef);
-      const existing = snap.exists() && Array.isArray(snap.data()?.enrolledCourses)
-        ? snap.data().enrolledCourses
-        : [];
-      const already = existing.some(x => (typeof x === "string" ? x : x?.courseId) === courseMeta.courseId);
-      const nextList = already ? existing : [...existing, { ...courseMeta, enrolledAt: Date.now() }];
-      await setDoc(userRef, { enrolledCourses: nextList, updatedAt: serverTimestamp() }, { merge: true });
+      const uData = snap.exists() ? (snap.data() || {}) : {};
+      const existing = Array.isArray(uData.enrolledCourses) ? uData.enrolledCourses : [];
+      const already = existing.some(x => (typeof x === "string" ? x : x?.courseId) === courseObj.courseId);
+      const nextList = already ? existing : [...existing, courseObj];
+
+      await setDoc(
+        userRef,
+        {
+          enrolledCourses: nextList,
+          enrolled_courses: nextList,
+          myCourses: nextList,
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+
+      await setDoc(
+        doc(db, "users", currentUid, "enrolled_courses", courseObj.courseId),
+        { ...courseObj, updatedAt: serverTimestamp() },
+        { merge: true }
+      );
     } catch (e) {}
   };
 
@@ -1145,6 +1226,7 @@
           bannerHeading: "Selected Branch",
           bannerSub: `${shortName} • Select Semester`,
           colorClass: "bg-civil",
+          createdAt: Date.now(),
           semesters: createSixDefaultSemesters(cleanName, shortName)
         };
         renderBranchesGrid();
