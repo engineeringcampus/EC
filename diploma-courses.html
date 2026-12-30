@@ -401,11 +401,11 @@
     <div class="cs-box">
       <div class="cs-icon" id="csIcon">⏳</div>
       <div class="cs-title" id="csTitle">Coming Soon!</div>
-      <div class="cs-msg">
+      <div class="cs-msg" id="csMsgText">
         Study material for this section is currently being prepared and will be updated soon.<br><br>
         Please comment on any video on our <b>YouTube Channel</b> for the <b>Notes, PYQ, or Video Lectures</b> you need, and we will try to add them to the app as soon as possible!
       </div>
-      <button type="button" class="cs-yt-btn" onclick="openYT()">▶️ Visit YouTube Channel</button>
+      <button type="button" class="cs-yt-btn" id="csPrimaryActionBtn" onclick="openYT()">▶️ Visit YouTube Channel</button>
       <button type="button" class="cs-close-btn" onclick="closeCS()">Close</button>
     </div>
   </div>
@@ -817,12 +817,14 @@
     };
 
     if (typeof window.ecEnrollCourse === "function") {
-      const ok = await window.ecEnrollCourse(record);
-      if (ok) {
-        activeEnrollmentMap.set(courseId, record);
-        openSemesters(branchKey);
-        return;
-      }
+      try {
+        const ok = await window.ecEnrollCourse(record);
+        if (ok) {
+          activeEnrollmentMap.set(courseId, record);
+          openSemesters(branchKey);
+          return;
+        }
+      } catch (e) {}
     }
 
     if (btnEl) {
