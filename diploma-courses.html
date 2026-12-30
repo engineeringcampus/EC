@@ -187,7 +187,8 @@
     z-index: 2;
     font-size: 13.5px;
     font-weight: 900;
-    line-height: 1.25;
+    line-height: 1.3;
+    min-height: 36px;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
   }
   .b-bottom {
@@ -480,7 +481,7 @@
 
   const defaultBranchConfigs = {
     civil: {
-      name: "Civil\nEngineering",
+      name: "Civil Engineering",
       shortName: "Civil Engg.",
       bannerHeading: "Selected Branch",
       bannerSub: "Civil Engg. • Select Semester",
@@ -531,7 +532,7 @@
       ]
     },
     elec: {
-      name: "Electrical\nEngineering",
+      name: "Electrical Engineering",
       shortName: "Electrical Engg.",
       bannerHeading: "Selected Branch",
       bannerSub: "Electrical Engg. • Select Semester",
@@ -558,7 +559,7 @@
       ]
     },
     mech: {
-      name: "Mechanical\nEngineering",
+      name: "Mechanical Engineering",
       shortName: "Mech. Engg.",
       bannerHeading: "Selected Branch",
       bannerSub: "Mech. Engg. • Select Semester",
@@ -585,7 +586,7 @@
       ]
     },
     ece: {
-      name: "Electronics\nEngineering",
+      name: "Electronics Engineering",
       shortName: "Electronics Engg.",
       bannerHeading: "Selected Branch",
       bannerSub: "Electronics Engg. • Select Semester",
@@ -612,7 +613,7 @@
       ]
     },
     cse: {
-      name: "Computer Science\n& Engineering",
+      name: "Computer Science & Engineering",
       shortName: "Computer Science & Engg.",
       bannerHeading: "Selected Branch",
       bannerSub: "Computer Science & Engg. • Select Semester",
@@ -639,7 +640,7 @@
       ]
     },
     auto: {
-      name: "Automobile\nEngineering",
+      name: "Automobile Engineering",
       shortName: "Automobile Engg.",
       bannerHeading: "Selected Branch",
       bannerSub: "Automobile Engg. • Select Semester",
@@ -706,6 +707,10 @@
     auto: `<svg width="44" height="44" viewBox="0 0 48 48" fill="none"><circle cx="33" cy="16" r="9" fill="#3B82F6"/><circle cx="33" cy="16" r="3.8" fill="#FFFFFF"/><path d="M8 25l4.5-9h19l4.5 9v9h-4v-3H12v3H8v-9z" fill="#0F766E"/><path d="M14.5 18h15l2.8 5.5H11.7L14.5 18z" fill="#CCFBF1"/><rect x="9.5" y="26.5" width="3.5" height="2.2" rx="1" fill="#FACC15"/><rect x="31" y="26.5" width="3.5" height="2.2" rx="1" fill="#FACC15"/><circle cx="15" cy="34" r="4.8" fill="#0F172A"/><circle cx="15" cy="34" r="2" fill="#FACC15"/><circle cx="31" cy="34" r="4.8" fill="#0F172A"/><circle cx="31" cy="34" r="2" fill="#FACC15"/></svg>`
   };
 
+  function normalizeDisplayTitle(title) {
+    return String(title || "").replace(/\n+/g, " ").trim();
+  }
+
   function getOrderedBranchEntries() {
     const entries = [];
     FIXED_BRANCH_ORDER.forEach((key) => {
@@ -724,10 +729,6 @@
       return 0;
     });
     return entries;
-  }
-
-  function formatMultilineTitle(title) {
-    return String(title || "").replace(/\n/g, "<br>");
   }
 
   function applyHeaderText() {
@@ -757,7 +758,7 @@
       html += `
         <div class="b-card ${colorClass}" onclick="openSemesters('${key}')">
           <div class="b-card-top-row">
-            <div class="b-title">${formatMultilineTitle(cfg.name)}</div>
+            <div class="b-title">${normalizeDisplayTitle(cfg.name)}</div>
             ${admBtns}
           </div>
           <div class="b-bottom">
@@ -781,7 +782,7 @@
 
     (specialSection.cards || []).forEach((card, idx) => {
       const bg = card.colorClass || specBgCycle[idx % specBgCycle.length];
-      const hrefAttr = card.link ? `href="${card.link}"` : `onclick="showCS('${card.icon || "📚"}', '${String(card.title || "Special").replace(/'/g, "\\'")}')"`;
+      const hrefAttr = card.link ? `href="${card.link}"` : `onclick="showCS('${card.icon || "📚"}', '${normalizeDisplayTitle(card.title || "Special").replace(/'/g, "\\'")}')"`;
       const admBtns = isAdminActive
         ? `<div class="b-card-adm-btns" onclick="event.preventDefault(); event.stopPropagation();">
              <button type="button" class="ec-inline-btn ec-inline-edit" onclick="editSpecialCardInline(${idx})">Edit</button>
@@ -792,7 +793,7 @@
       html += `
         <a ${hrefAttr} class="b-card ${bg}">
           <div class="b-card-top-row">
-            <div class="b-title">${formatMultilineTitle(card.title)}</div>
+            <div class="b-title">${normalizeDisplayTitle(card.title)}</div>
             ${admBtns}
           </div>
           <div class="b-bottom">
@@ -817,7 +818,7 @@
     if (!data || data.deleted === true) return;
     currentBranchKey = branchKey;
 
-    const cleanName = data.name.replace(/\n/g, " ");
+    const cleanName = normalizeDisplayTitle(data.name);
     const subText = data.bannerSub || ((data.shortName || cleanName) + ' • Select Semester');
 
     document.getElementById('branchView').style.display = 'none';
@@ -843,7 +844,7 @@
         ? `<img class="poster-img" src="${item.img}" alt="${(data.shortName || cleanName)} - ${item.sem}">`
         : `<div class="pm-icon-wrap">${item.icon || "📘"}</div><div class="pm-badge">SBTE Bihar • ${item.sem}</div>`;
 
-      const displayTitle = item.courseTitle || ((data.shortName || cleanName) + " - " + item.sem);
+      const displayTitle = normalizeDisplayTitle(item.courseTitle || ((data.shortName || cleanName) + " - " + item.sem));
       const safeTitle = displayTitle.replace(/'/g, "\\'");
 
       const editSemBtn = isAdminActive
@@ -920,9 +921,9 @@
       courseId,
       id: courseId,
       branchKey,
-      branchName: (branchCfg?.shortName || branchCfg?.name || "").replace(/\n/g, " "),
+      branchName: normalizeDisplayTitle(branchCfg?.shortName || branchCfg?.name || ""),
       semester: item.sem || "",
-      title: title || ((branchCfg?.shortName || branchCfg?.name || "") + " - " + (item.sem || "")),
+      title: normalizeDisplayTitle(title || ((branchCfg?.shortName || branchCfg?.name || "") + " - " + (item.sem || ""))),
       img: item.img || "",
       icon: item.icon || "📘",
       link: item.link || "",
@@ -1075,6 +1076,7 @@
       merged[key] = {
         ...base,
         ...(saved && saved.name ? saved : {}),
+        name: normalizeDisplayTitle((saved && saved.name) || base.name),
         deleted: false,
         semesters: Array.isArray(saved?.semesters) && saved.semesters.length
           ? saved.semesters
@@ -1088,6 +1090,7 @@
         if (!cfg || cfg.deleted === true || !cfg.name) return;
         merged[key] = {
           ...cfg,
+          name: normalizeDisplayTitle(cfg.name),
           deleted: false,
           createdAt: cfg.createdAt || (1700000000000 + idx),
           semesters: Array.isArray(cfg.semesters) ? cfg.semesters : []
@@ -1182,7 +1185,7 @@
     const cleanBranchMap = {};
     Object.entries(branchConfigs).forEach(([k, v]) => {
       if (v && v.deleted !== true) {
-        cleanBranchMap[k] = { ...v, deleted: false };
+        cleanBranchMap[k] = { ...v, name: normalizeDisplayTitle(v.name), deleted: false };
       }
     });
     if (deletedKey) {
@@ -1232,8 +1235,8 @@
         { id: "brShort", label: "Short Name", placeholder: "e.g., Civil Engg.", required: true }
       ],
       onSave: async (vals) => {
-        const cleanName = vals.brName.trim();
-        const shortName = vals.brShort.trim() || cleanName;
+        const cleanName = normalizeDisplayTitle(vals.brName);
+        const shortName = normalizeDisplayTitle(vals.brShort) || cleanName;
         const key = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, "_") + "_" + Date.now().toString().slice(-3);
         branchConfigs[key] = {
           name: cleanName,
@@ -1257,12 +1260,12 @@
     openInlineEditorModal({
       title: "Edit Branch",
       fields: [
-        { id: "brName", label: "Branch Name", value: cfg.name.replace(/\n/g, " "), required: true },
-        { id: "brShort", label: "Short Name", value: cfg.shortName || cfg.name.replace(/\n/g, " "), required: true }
+        { id: "brName", label: "Branch Name", value: normalizeDisplayTitle(cfg.name), required: true },
+        { id: "brShort", label: "Short Name", value: normalizeDisplayTitle(cfg.shortName || cfg.name), required: true }
       ],
       onSave: async (vals) => {
-        cfg.name = vals.brName.trim();
-        cfg.shortName = vals.brShort.trim() || cfg.name;
+        cfg.name = normalizeDisplayTitle(vals.brName);
+        cfg.shortName = normalizeDisplayTitle(vals.brShort) || cfg.name;
         renderBranchesGrid();
         await persistDiplomaPageChanges();
       }
@@ -1285,12 +1288,12 @@
       title: "Edit Branch Banner & Subheading",
       fields: [
         { id: "bnHeading", label: "Banner Heading", value: cfg.bannerHeading || "Selected Branch", required: true },
-        { id: "bnTitle", label: "Branch Title", value: cfg.name.replace(/\n/g, " "), required: true },
-        { id: "bnSub", label: "Top Subheading", value: cfg.bannerSub || ((cfg.shortName || cfg.name) + " • Select Semester"), required: true }
+        { id: "bnTitle", label: "Branch Title", value: normalizeDisplayTitle(cfg.name), required: true },
+        { id: "bnSub", label: "Top Subheading", value: cfg.bannerSub || ((cfg.shortName || normalizeDisplayTitle(cfg.name)) + " • Select Semester"), required: true }
       ],
       onSave: async (vals) => {
         cfg.bannerHeading = vals.bnHeading.trim();
-        cfg.name = vals.bnTitle.trim();
+        cfg.name = normalizeDisplayTitle(vals.bnTitle);
         cfg.bannerSub = vals.bnSub.trim();
         openSemesters(currentBranchKey);
         await persistDiplomaPageChanges();
@@ -1324,7 +1327,7 @@
         specialSection.cards = specialSection.cards || [];
         specialSection.cards.push({
           id: "spec_" + Date.now(),
-          title: vals.spTitle.trim(),
+          title: normalizeDisplayTitle(vals.spTitle),
           icon: vals.spIcon.trim() || "📘",
           link: vals.spLink.trim(),
           colorClass: "bg-spec1"
@@ -1341,12 +1344,12 @@
     openInlineEditorModal({
       title: "Edit Special Card",
       fields: [
-        { id: "spTitle", label: "Card Text / Title", value: card.title, required: true },
+        { id: "spTitle", label: "Card Text / Title", value: normalizeDisplayTitle(card.title), required: true },
         { id: "spIcon", label: "Icon Emoji", value: card.icon || "📘" },
         { id: "spLink", label: "Page Link (leave blank to delete link)", value: card.link || "" }
       ],
       onSave: async (vals) => {
-        card.title = vals.spTitle.trim();
+        card.title = normalizeDisplayTitle(vals.spTitle);
         card.icon = vals.spIcon.trim() || "📘";
         card.link = vals.spLink.trim();
         renderSpecialSection();
@@ -1365,7 +1368,7 @@
 
   window.addSemesterInline = function () {
     if (!currentBranchKey || !branchConfigs[currentBranchKey]) return;
-    const baseName = branchConfigs[currentBranchKey].shortName || branchConfigs[currentBranchKey].name.replace(/\n/g, " ");
+    const baseName = normalizeDisplayTitle(branchConfigs[currentBranchKey].shortName || branchConfigs[currentBranchKey].name);
     openInlineEditorModal({
       title: "Add Semester Card",
       fields: [
@@ -1380,7 +1383,7 @@
         const semTag = vals.semLabel.trim();
         branchConfigs[currentBranchKey].semesters.push({
           sem: semTag,
-          courseTitle: vals.semCourseTitle.trim() || `${baseName} - ${semTag}`,
+          courseTitle: normalizeDisplayTitle(vals.semCourseTitle) || `${baseName} - ${semTag}`,
           icon: "📘",
           img: vals.semImg.trim(),
           link: vals.semLink.trim(),
@@ -1395,7 +1398,7 @@
   window.editSemesterInline = function (branchKey, semIndex) {
     const semObj = branchConfigs[branchKey]?.semesters?.[semIndex];
     if (!semObj) return;
-    const baseName = branchConfigs[branchKey].shortName || branchConfigs[branchKey].name.replace(/\n/g, " ");
+    const baseName = normalizeDisplayTitle(branchConfigs[branchKey].shortName || branchConfigs[branchKey].name);
     openInlineEditorModal({
       title: "Edit Semester Poster / Text / Link",
       fields: [
@@ -1407,7 +1410,7 @@
       ],
       onSave: async (vals) => {
         semObj.sem = vals.semLabel.trim();
-        semObj.courseTitle = vals.semCourseTitle.trim();
+        semObj.courseTitle = normalizeDisplayTitle(vals.semCourseTitle);
         semObj.img = vals.semImg.trim();
         semObj.link = vals.semLink.trim();
         semObj.requireEnroll = !!vals.semEnroll;
