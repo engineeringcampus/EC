@@ -54,6 +54,67 @@
     overflow-x: hidden;
   }
 
+  /* Top Strip Row: "Hello, Engineer" Left + Compact Bell & Download Folder Icons Right */
+  .top-utility-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 4px 10px 4px;
+  }
+  .top-utility-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .top-utility-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F294A;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-utility-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .mini-icon-btn {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0;
+    box-shadow: 0 2px 6px rgba(15, 41, 74, 0.06);
+  }
+  .mini-icon-btn:active {
+    transform: scale(0.95);
+    background: #f8fafc;
+  }
+  .mini-red-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #EF4444;
+    border: 1.5px solid #ffffff;
+    display: none;
+    z-index: 5;
+  }
+
   /* 1. App Top Header Bar */
   .app-header {
     background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
@@ -61,28 +122,11 @@
     padding: 15px;
     border-radius: 16px;
     margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    text-align: left;
     box-shadow: 0 6px 14px rgba(15, 41, 74, 0.2);
     border-bottom: 2.5px solid rgba(250, 204, 21, 0.55);
   }
-  .app-header-left {
-    min-width: 0;
-    flex: 1;
-    text-align: left;
-  }
-  .app-title {
-    font-size: 18px;
-    font-weight: 800;
-    margin: 0 0 8px 0;
-    color: #ffffff;
-    letter-spacing: 0.2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .app-title { font-size: 18px; font-weight: 800; margin: 0 0 8px 0; color: #ffffff; letter-spacing: 0.2px; }
   .founder-badge {
     display: inline-block;
     background: rgba(250, 204, 21, 0.16);
@@ -93,45 +137,6 @@
     font-size: 11.5px;
     font-weight: 700;
     letter-spacing: 0.2px;
-  }
-  .header-icon-actions {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    flex-shrink: 0;
-  }
-  .hdr-icon-btn {
-    position: relative;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    border: 1.5px solid rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 19px;
-    text-decoration: none;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-  .hdr-icon-btn:active {
-    transform: scale(0.95);
-    background: rgba(255, 255, 255, 0.24);
-  }
-  .hdr-red-dot {
-    position: absolute;
-    top: 4px;
-    right: 4px;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #EF4444;
-    border: 1.5px solid #0F294A;
-    box-shadow: 0 0 6px rgba(239, 68, 68, 0.8);
-    display: none;
-    z-index: 6;
   }
 
   /* 2. Scrolling Notice Ticker */
@@ -307,51 +312,37 @@
     width: 100%; background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%); color: #ffffff; border: none;
     padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
   }
-
-  /* Download Choice Sheet Modal (Videos / PDFs) */
-  .dl-choice-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .dl-choice-btn {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 12px;
-    border: 1.5px solid #93C5FD;
-    background: #eff6ff;
-    color: #0F294A;
-    font-size: 13.5px;
-    font-weight: 800;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .dl-choice-btn:active {
-    transform: scale(0.98);
-    background: #dbeafe;
-  }
 </style>
 </head>
 <body style="background: #ffffff !important; background-color: #ffffff !important;">
 
-  <!-- 1. App Style Header -->
-  <div class="app-header">
-    <div class="app-header-left">
-      <div class="app-title" id="ecWelcomeGreeting">Welcome to Engineering Campus 👋</div>
-      <div class="founder-badge">By - Rishu Raj</div>
+  <!-- Top Strip Row: "Hello, Engineer" Left + Compact Bell & Download Folder Icons Right -->
+  <div class="top-utility-strip">
+    <div class="top-utility-left">
+      <div class="top-utility-title" id="ecTopUserGreeting">Hello, Engineer</div>
     </div>
-    <div class="header-icon-actions">
-      <a href="./notices.html" id="headerNoticeBellBtn" class="hdr-icon-btn" title="Notice Board" onclick="handleNoticeRedDotClear()">
-        <span id="nbRedDot" class="hdr-red-dot"></span>
-        <span>🔔</span>
+    <div class="top-utility-icons">
+      <a href="./notices.html" id="headerNoticeBellBtn" class="mini-icon-btn" title="Notice Board" onclick="handleNoticeRedDotClear()">
+        <span id="nbRedDot" class="mini-red-dot"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3C8.7 3 6 5.6 6 8.8V13.5L4 16.2V17H20V16.2L18 13.5V8.8C18 5.6 15.3 3 12 3Z" fill="#111827"/>
+          <path d="M9.5 18C9.5 19.4 10.6 20.5 12 20.5C13.4 20.5 14.5 19.4 14.5 18H9.5Z" fill="#2563EB"/>
+        </svg>
       </a>
-      <button type="button" id="headerDownloadBtn" class="hdr-icon-btn" title="Downloads" onclick="openDownloadModal()">
-        <span>⬇️</span>
-      </button>
+      <a href="./downloads.html" id="headerDownloadBtn" class="mini-icon-btn" title="Downloads">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+          <path d="M3 6.5C3 5.1 4.1 4 5.5 4H9.6L11.4 6.2H18.5C19.9 6.2 21 7.3 21 8.7V10H3V6.5Z" fill="#2563EB"/>
+          <path d="M3 10.5H21V18.5C21 19.9 19.9 21 18.5 21H5.5C4.1 21 3 19.9 3 18.5V10.5Z" fill="#111827"/>
+          <path d="M12 12.2V17.4M12 17.4L9.7 15.1M12 17.4L14.3 15.1" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
     </div>
+  </div>
+
+  <!-- 1. App Style Header (Clean Welcome Title) -->
+  <div class="app-header">
+    <div class="app-title" id="ecWelcomeGreeting">Welcome to Engineering Campus</div>
+    <div class="founder-badge">By - Rishu Raj</div>
   </div>
 
   <!-- 2. Latest Update Ticker -->
@@ -495,26 +486,6 @@
     </div>
   </div>
 
-  <!-- Download Choice Modal (Videos / PDFs) -->
-  <div class="cs-overlay" id="dlChoiceModal" onclick="if(event.target.id==='dlChoiceModal') closeDownloadModal()">
-    <div class="cs-box">
-      <div class="cs-icon">⬇️</div>
-      <div class="cs-title">Downloads</div>
-      <div class="cs-msg">Choose what you want to open:</div>
-      <div class="dl-choice-list">
-        <button type="button" class="dl-choice-btn" onclick="handleDownloadChoice('videos')">
-          <span>🎬 Videos</span>
-          <span>→</span>
-        </button>
-        <button type="button" class="dl-choice-btn" onclick="handleDownloadChoice('pdfs')">
-          <span>📄 PDFs</span>
-          <span>→</span>
-        </button>
-      </div>
-      <button type="button" class="cs-close-btn" onclick="closeDownloadModal()">Close</button>
-    </div>
-  </div>
-
   <!-- 6. Dynamic Coming Soon Popup Modal -->
   <div class="cs-overlay" id="csModal" onclick="if(event.target.id==='csModal') closeCS()">
     <div class="cs-box">
@@ -561,31 +532,6 @@
 
   function closeCS() {
     document.getElementById('csModal').style.display = 'none';
-  }
-
-  function openDownloadModal() {
-    document.getElementById('dlChoiceModal').style.display = 'flex';
-  }
-
-  function closeDownloadModal() {
-    document.getElementById('dlChoiceModal').style.display = 'none';
-  }
-
-  function handleDownloadChoice(type) {
-    closeDownloadModal();
-    if (type === 'videos') {
-      if (typeof window.ecOpenDownloads === 'function') {
-        window.ecOpenDownloads('videos');
-      } else {
-        showCS('🎬', 'Downloaded Videos', 'Your saved video lessons will appear here.');
-      }
-    } else {
-      if (typeof window.ecOpenDownloads === 'function') {
-        window.ecOpenDownloads('pdfs');
-      } else {
-        showCS('📄', 'Downloaded PDFs', 'Your saved PDF notes will appear here.');
-      }
-    }
   }
 
   function setNoticeDotState(visible) {
@@ -658,7 +604,6 @@
         localStorage.setItem("ec_user_first_open_ts", String(joinTs));
       }
 
-      // 1. Notice Board Red Dot
       const nSnap = await getDoc(doc(db, "app_config", "notice_board"));
       if (nSnap.exists()) {
         const nList = Array.isArray(nSnap.data()?.notices) ? nSnap.data().notices : [];
@@ -673,7 +618,6 @@
         setNoticeDotState(latestNTs > 0 && latestNTs > seenLatestNoticeTs);
       }
 
-      // 2. Government Job Updates Red Dot
       const jSnap = await getDoc(doc(db, "app_config", "gov_job_updates"));
       if (jSnap.exists()) {
         const jList = Array.isArray(jSnap.data()?.jobs) ? jSnap.data().jobs : [];
