@@ -54,14 +54,20 @@
     overflow-x: hidden;
   }
 
-  /* Lower Menu Row: Menu + "Hello, UserName" (max 12 chars) + Right-Aligned Boxless Icons */
+  /* Single Menu Row: Menu + "Hello, UserName" (max 12 chars) + Right Corner Boxless Icons */
   .menu-greeting-row {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
     gap: 8px;
     padding: 4px 2px 10px 2px;
     width: 100%;
+  }
+  .menu-left-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
   }
   .menu-trigger-btn {
     border: none;
@@ -70,25 +76,27 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 23px;
     font-weight: 800;
     padding: 2px 4px;
     cursor: pointer;
     flex-shrink: 0;
   }
+  .menu-trigger-btn:active {
+    transform: scale(0.95);
+  }
   .menu-user-hello {
-    font-size: 13.5px;
+    font-size: 16px;
     font-weight: 800;
     color: #0F294A;
     line-height: 1.2;
-    letter-spacing: -0.1px;
+    letter-spacing: -0.2px;
     white-space: nowrap;
   }
   .menu-right-icons {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin-left: auto;
+    gap: 12px;
     flex-shrink: 0;
   }
   .plain-icon-link {
@@ -112,8 +120,8 @@
     position: absolute;
     top: 0px;
     right: -1px;
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: #EF4444;
     border: 1.5px solid #ffffff;
@@ -322,20 +330,22 @@
 </head>
 <body style="background: #ffffff !important; background-color: #ffffff !important;">
 
-  <!-- Lower Menu Row Only: Menu + "Hello, User Name" (max 12 chars) + Right-Aligned Boxless Icons -->
-  <div class="menu-greeting-row" id="ecLowerMenuRow">
-    <button type="button" id="ecMenuTriggerBtn" class="menu-trigger-btn" title="Menu" onclick="window.ecOpenMenuDrawer && window.ecOpenMenuDrawer()">☰</button>
-    <span class="menu-user-hello" id="ecMenuHelloText">Hello, Engineer</span>
+  <!-- Single Menu Row: Menu + "Hello, UserName" (max 12 chars) + Right Corner Boxless Icons -->
+  <div class="menu-greeting-row" id="ecPrimaryMenuRow">
+    <div class="menu-left-group">
+      <button type="button" id="ecMenuTriggerBtn" class="menu-trigger-btn" title="Menu" onclick="window.ecOpenMenuDrawer && window.ecOpenMenuDrawer()">☰</button>
+      <span class="menu-user-hello" id="ecMenuHelloText">Hello, Engineer</span>
+    </div>
     <div class="menu-right-icons">
       <a href="./notices.html" id="headerNoticeBellBtn" class="plain-icon-link" title="Notice Board" onclick="handleNoticeRedDotClear()">
         <span id="nbRedDot" class="plain-red-dot"></span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
           <path d="M12 3.2C8.7 3.2 6.2 5.7 6.2 8.9V13.4L4.2 16V16.8H19.8V16L17.8 13.4V8.9C17.8 5.7 15.3 3.2 12 3.2Z" fill="#1D4ED8"/>
           <path d="M9.6 17.8C9.6 19.1 10.7 20.2 12 20.2C13.3 20.2 14.4 19.1 14.4 17.8H9.6Z" fill="#F59E0B"/>
         </svg>
       </a>
       <a href="./downloads.html" id="headerDownloadBtn" class="plain-icon-link" title="Downloads">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
           <path d="M3 6.5C3 5.2 4.1 4.1 5.4 4.1H9.4L11.2 6.3H18.6C19.9 6.3 21 7.4 21 8.7V10H3V6.5Z" fill="#0F766E"/>
           <path d="M3 10.5H21V18.5C21 19.8 19.9 20.9 18.6 20.9H5.4C4.1 20.9 3 19.8 3 18.5V10.5Z" fill="#047857"/>
           <path d="M12 12.2V17.3M12 17.3L9.7 15M12 17.3L14.3 15" stroke="#FACC15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -535,7 +545,6 @@
     document.getElementById('csModal').style.display = 'none';
   }
 
-  /* Enforce max 12 characters for username in lower menu row */
   window.ecSetMenuUserName = function (rawName) {
     var el = document.getElementById("ecMenuHelloText");
     if (!el) return;
@@ -551,23 +560,24 @@
     } catch (e) {}
   })();
 
-  /* Remove any duplicate top header bar if injected by external script/CSS */
-  (function hideDuplicateTopBar() {
-    var observer = new MutationObserver(function () {
-      var lowerRow = document.getElementById("ecLowerMenuRow");
-      if (!lowerRow) return;
-      var prev = lowerRow.previousElementSibling;
-      while (prev) {
-        if (prev.tagName !== "SCRIPT" && prev.tagName !== "STYLE" && prev.id !== "ecGateOverlay") {
-          var txt = (prev.innerText || "").trim();
-          if (txt.indexOf("Hello,") === 0 && txt.length < 40) {
-            prev.style.display = "none";
-          }
+  /* Remove duplicate "Hello, ..." row if auth-gate.js / styles.css injects one */
+  (function removeDuplicateGreetingRows() {
+    function pruneDuplicates() {
+      var primary = document.getElementById("ecPrimaryMenuRow");
+      if (!primary) return;
+      var kids = Array.prototype.slice.call(document.body.children);
+      for (var i = 0; i < kids.length; i++) {
+        var el = kids[i];
+        if (el === primary || el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.id === "ecGateOverlay") continue;
+        var text = (el.textContent || "").trim();
+        if (/^☰?\s*Hello,\s*/i.test(text) && text.length < 40) {
+          el.remove();
         }
-        prev = prev.previousElementSibling;
       }
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
+    }
+    pruneDuplicates();
+    var obs = new MutationObserver(pruneDuplicates);
+    obs.observe(document.body, { childList: true, subtree: false });
   })();
 
   function setNoticeDotState(visible) {
