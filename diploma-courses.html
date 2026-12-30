@@ -17,7 +17,6 @@
     color: #0F294A;
   }
 
-  /* Top Header Bar */
   .top-bar {
     background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
     color: #fff;
@@ -33,12 +32,7 @@
   }
   .bar-title { font-size: 15.5px; font-weight: 900; letter-spacing: 0.2px; line-height: 1.25; }
   .bar-sub { font-size: 10.5px; color: #FACC15; font-weight: 700; margin-top: 3px; line-height: 1.3; }
-  .top-bar-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
+  .top-bar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .nav-pill-btn {
     background: #ffffff;
     border: 1.5px solid #cbd5e1;
@@ -65,9 +59,7 @@
     margin-bottom: 10px;
     flex-wrap: wrap;
   }
-  .admin-toolbar-row.visible {
-    display: flex;
-  }
+  .admin-toolbar-row.visible { display: flex; }
 
   .ec-inline-btn {
     display: inline-flex;
@@ -81,23 +73,10 @@
     cursor: pointer;
     z-index: 5;
   }
-  .ec-inline-add {
-    background: #DCFCE7;
-    color: #166534;
-    border: 1px solid #86EFAC;
-  }
-  .ec-inline-edit {
-    background: #E0F2FE;
-    color: #071F59;
-    border: 1px solid #93C5FD;
-  }
-  .ec-inline-del {
-    background: #FEE2E2;
-    color: #991B1B;
-    border: 1px solid #FCA5A5;
-  }
+  .ec-inline-add { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+  .ec-inline-edit { background: #E0F2FE; color: #071F59; border: 1px solid #93C5FD; }
+  .ec-inline-del { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
 
-  /* 2-Column Wide Grid for Branches and Special Exam Cards */
   .branch-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -106,7 +85,6 @@
     margin-bottom: 12px;
   }
 
-  /* Special Section Header / Divider */
   .special-section-wrap {
     display: flex;
     align-items: center;
@@ -165,14 +143,8 @@
     justify-content: space-between;
     gap: 4px;
   }
-  .b-card-adm-btns {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    flex-shrink: 0;
-  }
+  .b-card-adm-btns { display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
 
-  /* Vibrant 3D Gradients */
   .bg-civil { background: linear-gradient(135deg, #B45309 0%, #F97316 100%); }
   .bg-mech  { background: linear-gradient(135deg, #0369A1 0%, #06B6D4 100%); }
   .bg-elec  { background: linear-gradient(135deg, #047857 0%, #10B981 100%); }
@@ -212,7 +184,6 @@
     flex-shrink: 0;
   }
 
-  /* STEP 2: Full-Width Poster Style Semester Cards */
   #semView { display: none; }
   .sem-banner {
     border-radius: 16px;
@@ -225,19 +196,9 @@
     gap: 8px;
     box-shadow: 0 5px 14px rgba(15, 41, 74, 0.18);
   }
-  .sem-banner-right {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
+  .sem-banner-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
-  .sem-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    width: 100%;
-  }
+  .sem-list { display: flex; flex-direction: column; gap: 14px; width: 100%; }
 
   .poster-card {
     background: #ffffff;
@@ -264,12 +225,7 @@
     color: #ffffff;
     overflow: hidden;
   }
-  .poster-media img.poster-img {
-    width: 100%;
-    height: 100%;
-    object-fit: fill;
-    display: block;
-  }
+  .poster-media img.poster-img { width: 100%; height: 100%; object-fit: fill; display: block; }
   .pm-1 { background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%); }
   .pm-2 { background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%); }
   .pm-3 { background: linear-gradient(135deg, #B45309 0%, #F59E0B 100%); }
@@ -278,50 +234,40 @@
   .pm-6 { background: linear-gradient(135deg, #15803D 0%, #22C55E 100%); }
 
   .pm-icon-wrap {
-    width: 96px;
-    height: 96px;
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.22);
-    border: 2.5px solid rgba(255, 255, 255, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 54px;
-    margin-bottom: 10px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    width: 96px; height: 96px; border-radius: 24px;
+    background: rgba(255, 255, 255, 0.22); border: 2.5px solid rgba(255, 255, 255, 0.5);
+    display: flex; align-items: center; justify-content: center; font-size: 54px;
+    margin-bottom: 10px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
   }
   .pm-badge {
-    background: rgba(0, 0, 0, 0.3);
-    color: #FACC15;
-    font-size: 11.5px;
-    font-weight: 800;
-    padding: 4px 14px;
-    border-radius: 20px;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
+    background: rgba(0, 0, 0, 0.3); color: #FACC15; font-size: 11.5px; font-weight: 800;
+    padding: 4px 14px; border-radius: 20px; letter-spacing: 0.4px; text-transform: uppercase;
   }
 
   .poster-white-body {
     background: #ffffff;
-    padding: 14px 16px 10px 16px;
+    padding: 14px 16px 8px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     text-align: left;
   }
-  .poster-course-title {
-    font-size: 16.5px;
-    font-weight: 900;
-    color: #0F294A;
-    line-height: 1.3;
-    flex: 1;
+  .poster-course-title { font-size: 16.5px; font-weight: 900; color: #0F294A; line-height: 1.3; flex: 1; }
+
+  .valid-until-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #166534;
+    background: #F0FDF4;
+    border: 1px solid #86EFAC;
+    border-radius: 8px;
+    padding: 6px 10px;
+    margin: 0 14px 8px 14px;
+    text-align: center;
   }
 
-  .poster-footer {
-    padding: 0 14px 14px 14px;
-    background: #ffffff;
-  }
+  .poster-footer { padding: 0 14px 14px 14px; background: #ffffff; }
   .view-course-btn {
     width: 100%;
     padding: 13px 16px;
@@ -337,9 +283,7 @@
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(15, 41, 74, 0.16);
   }
-  .enroll-course-btn {
-    background: linear-gradient(135deg, #EA580C, #C2410C) !important;
-  }
+  .enroll-course-btn { background: linear-gradient(135deg, #EA580C, #C2410C) !important; }
   .vc-1 { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
   .vc-2 { background: linear-gradient(135deg, #0D9488, #0F766E); }
   .vc-3 { background: linear-gradient(135deg, #D97706, #B45309); }
@@ -347,7 +291,6 @@
   .vc-5 { background: linear-gradient(135deg, #E11D48, #BE123C); }
   .vc-6 { background: linear-gradient(135deg, #16A34A, #15803D); }
 
-  /* Coming Soon Popup Modal */
   .cs-overlay {
     display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(15, 41, 74, 0.72); z-index: 99999;
@@ -371,7 +314,6 @@
     padding: 10px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
 
-  /* Inline Admin Modal */
   .ec-inline-modal-bg {
     display: none; position: fixed; inset: 0; background: rgba(7, 31, 89, 0.65);
     z-index: 99998; align-items: center; justify-content: center; padding: 16px;
@@ -404,7 +346,6 @@
 </head>
 <body style="background: #ffffff !important; background-color: #ffffff !important;">
 
-  <!-- Main Header -->
   <div class="top-bar">
     <div>
       <div class="bar-title" id="mainHeaderTitle">SBTE Bihar Diploma Courses</div>
@@ -416,7 +357,6 @@
     </div>
   </div>
 
-  <!-- STEP 1: BRANCH SELECTION VIEW -->
   <div id="branchView">
     <div class="admin-toolbar-row" id="branchAdminBar">
       <button type="button" class="ec-inline-btn ec-inline-add" onclick="addBranchInline()">+ Add Branch</button>
@@ -424,7 +364,6 @@
 
     <div class="branch-grid" id="branchCardsContainer"></div>
 
-    <!-- SBTE Bihar 1st & 2nd Sem All Subject Header -->
     <div class="special-section-wrap">
       <div class="special-section-title" id="specialSectionTitleText">SBTE Bihar 1st &amp; 2nd Sem All Subject</div>
       <div class="b-card-adm-btns" id="specialSectionAdmBtns" style="display:none;">
@@ -433,11 +372,9 @@
       </div>
     </div>
 
-    <!-- Special Exam Cards Placed in 2-Column Grid -->
     <div class="branch-grid" id="specialCardsContainer"></div>
   </div>
 
-  <!-- STEP 2: 16:9 POSTER STYLE SEMESTER CARDS -->
   <div id="semView">
     <div id="semBanner" class="sem-banner bg-civil">
       <div>
@@ -457,7 +394,6 @@
     <div class="sem-list" id="semCardsContainer"></div>
   </div>
 
-  <!-- Coming Soon Popup Modal -->
   <div class="cs-overlay" id="csModal" onclick="if(event.target.id==='csModal') closeCS()">
     <div class="cs-box">
       <div class="cs-icon" id="csIcon">⏳</div>
@@ -471,7 +407,6 @@
     </div>
   </div>
 
-  <!-- Inline Editor Modal -->
   <div class="ec-inline-modal-bg" id="ecInlineModalBg">
     <div class="ec-inline-modal-card" id="ecInlineModalCard"></div>
   </div>
@@ -487,48 +422,12 @@
       bannerSub: "Civil Engg. • Select Semester",
       colorClass: "bg-civil",
       semesters: [
-        {
-          sem: "1st Sem",
-          icon: "📐",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/Picsart_26-12-19_11-31-20-138.png",
-          link: "./civil-1st-sem.html",
-          requireEnroll: true
-        },
-        {
-          sem: "2nd Sem",
-          icon: "🧱",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a2a8820a97d1939b9a612573.png",
-          link: "./civil-2nd-sem.html",
-          requireEnroll: true
-        },
-        {
-          sem: "3rd Sem",
-          icon: "🧭",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_000000003e6c820a991265c815acefe8.png",
-          link: "./civil-3rd-sem.html",
-          requireEnroll: true
-        },
-        {
-          sem: "4th Sem",
-          icon: "🌉",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000f2908210849f566c661c01c3.png",
-          link: "./civil-4th-sem.html",
-          requireEnroll: true
-        },
-        {
-          sem: "5th Sem",
-          icon: "🏗️",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000ab44820a87638034f4cdc4c4.png",
-          link: "./civil-5th-sem.html",
-          requireEnroll: true
-        },
-        {
-          sem: "6th Sem",
-          icon: "🏛️",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a1e88210b4f4c49be1c996c2.png",
-          link: "./civil-6th-sem.html",
-          requireEnroll: true
-        }
+        { sem: "1st Sem", icon: "📐", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/Picsart_26-12-19_11-31-20-138.png", link: "./civil-1st-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "2nd Sem", icon: "🧱", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a2a8820a97d1939b9a612573.png", link: "./civil-2nd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "3rd Sem", icon: "🧭", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_000000003e6c820a991265c815acefe8.png", link: "./civil-3rd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "4th Sem", icon: "🌉", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000f2908210849f566c661c01c3.png", link: "./civil-4th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "5th Sem", icon: "🏗️", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000ab44820a87638034f4cdc4c4.png", link: "./civil-5th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "6th Sem", icon: "🏛️", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a1e88210b4f4c49be1c996c2.png", link: "./civil-6th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" }
       ]
     },
     elec: {
@@ -538,24 +437,12 @@
       bannerSub: "Electrical Engg. • Select Semester",
       colorClass: "bg-elec",
       semesters: [
-        {
-          sem: "1st Sem",
-          icon: "🔋",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000002fc820a8a3528ffda587eb4.png",
-          link: "./elec-1st-sem.html",
-          requireEnroll: true
-        },
-        {
-          sem: "2nd Sem",
-          icon: "💡",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000096c882109120577732408c93.png",
-          link: "./elec-2nd-sem.html",
-          requireEnroll: true
-        },
-        { sem: "3rd Sem", icon: "⚡", link: "./elec-3rd-sem.html", requireEnroll: true },
-        { sem: "4th Sem", icon: "🧲", link: "./elec-4th-sem.html", requireEnroll: true },
-        { sem: "5th Sem", icon: "🔌", link: "./elec-5th-sem.html", requireEnroll: true },
-        { sem: "6th Sem", icon: "🗼", link: "./elec-6th-sem.html", requireEnroll: true }
+        { sem: "1st Sem", icon: "🔋", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000002fc820a8a3528ffda587eb4.png", link: "./elec-1st-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "2nd Sem", icon: "💡", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000096c882109120577732408c93.png", link: "./elec-2nd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "3rd Sem", icon: "⚡", link: "./elec-3rd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "4th Sem", icon: "🧲", link: "./elec-4th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "5th Sem", icon: "🔌", link: "./elec-5th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "6th Sem", icon: "🗼", link: "./elec-6th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" }
       ]
     },
     mech: {
@@ -565,24 +452,12 @@
       bannerSub: "Mech. Engg. • Select Semester",
       colorClass: "bg-mech",
       semesters: [
-        {
-          sem: "1st Sem",
-          icon: "📏",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d3f0820aa18336b4a4415560.png",
-          link: "./mech-1st-sem.html",
-          requireEnroll: true
-        },
-        {
-          sem: "2nd Sem",
-          icon: "🔩",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000e384820a96bef08a0bd62ffa.png",
-          link: "./mech-2nd-sem.html",
-          requireEnroll: true
-        },
-        { sem: "3rd Sem", icon: "⚙️", link: "./mech-3rd-sem.html", requireEnroll: true },
-        { sem: "4th Sem", icon: "🔥", link: "./mech-4th-sem.html", requireEnroll: true },
-        { sem: "5th Sem", icon: "🛠️", link: "./mech-5th-sem.html", requireEnroll: true },
-        { sem: "6th Sem", icon: "🏭", link: "./mech-6th-sem.html", requireEnroll: true }
+        { sem: "1st Sem", icon: "📏", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d3f0820aa18336b4a4415560.png", link: "./mech-1st-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "2nd Sem", icon: "🔩", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000e384820a96bef08a0bd62ffa.png", link: "./mech-2nd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "3rd Sem", icon: "⚙️", link: "./mech-3rd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "4th Sem", icon: "🔥", link: "./mech-4th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "5th Sem", icon: "🛠️", link: "./mech-5th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "6th Sem", icon: "🏭", link: "./mech-6th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" }
       ]
     },
     ece: {
@@ -592,24 +467,12 @@
       bannerSub: "Electronics Engg. • Select Semester",
       colorClass: "bg-ece",
       semesters: [
-        {
-          sem: "1st Sem",
-          icon: "🔬",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d4688210a43b45ff7d8ae2c0.png",
-          link: "./ece-1st-sem.html",
-          requireEnroll: true
-        },
-        {
-          sem: "2nd Sem",
-          icon: "🎛️",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000080448210bb269aed35193655.png",
-          link: "./ece-2nd-sem.html",
-          requireEnroll: true
-        },
-        { sem: "3rd Sem", icon: "📟", link: "./ece-3rd-sem.html", requireEnroll: true },
-        { sem: "4th Sem", icon: "📡", link: "./ece-4th-sem.html", requireEnroll: true },
-        { sem: "5th Sem", icon: "📻", link: "./ece-5th-sem.html", requireEnroll: true },
-        { sem: "6th Sem", icon: "🛰️", link: "./ece-6th-sem.html", requireEnroll: true }
+        { sem: "1st Sem", icon: "🔬", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000d4688210a43b45ff7d8ae2c0.png", link: "./ece-1st-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "2nd Sem", icon: "🎛️", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_0000000080448210bb269aed35193655.png", link: "./ece-2nd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "3rd Sem", icon: "📟", link: "./ece-3rd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "4th Sem", icon: "📡", link: "./ece-4th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "5th Sem", icon: "📻", link: "./ece-5th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "6th Sem", icon: "🛰️", link: "./ece-6th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" }
       ]
     },
     cse: {
@@ -619,24 +482,12 @@
       bannerSub: "Computer Science & Engg. • Select Semester",
       colorClass: "bg-cse",
       semesters: [
-        {
-          sem: "1st Sem",
-          icon: "🖥️",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000dca4820aac500c8d0ec5130b.png",
-          link: "./cse-1st-sem.html",
-          requireEnroll: true
-        },
-        {
-          sem: "2nd Sem",
-          icon: "⌨️",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000130c8210a11bb0142b6b0f38.png",
-          link: "./cse-2nd-sem.html",
-          requireEnroll: true
-        },
-        { sem: "3rd Sem", icon: "💻", link: "./cse-3rd-sem.html", requireEnroll: true },
-        { sem: "4th Sem", icon: "🗄️", link: "./cse-4th-sem.html", requireEnroll: true },
-        { sem: "5th Sem", icon: "🌐", link: "./cse-5th-sem.html", requireEnroll: true },
-        { sem: "6th Sem", icon: "🤖", link: "./cse-6th-sem.html", requireEnroll: true }
+        { sem: "1st Sem", icon: "🖥️", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000dca4820aac500c8d0ec5130b.png", link: "./cse-1st-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "2nd Sem", icon: "⌨️", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000130c8210a11bb0142b6b0f38.png", link: "./cse-2nd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "3rd Sem", icon: "💻", link: "./cse-3rd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "4th Sem", icon: "🗄️", link: "./cse-4th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "5th Sem", icon: "🌐", link: "./cse-5th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "6th Sem", icon: "🤖", link: "./cse-6th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" }
       ]
     },
     auto: {
@@ -646,24 +497,12 @@
       bannerSub: "Automobile Engg. • Select Semester",
       colorClass: "bg-auto",
       semesters: [
-        {
-          sem: "1st Sem",
-          icon: "🔧",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a4e8820abd18bb703daf94e0.png",
-          link: "./auto-1st-sem.html",
-          requireEnroll: true
-        },
-        {
-          sem: "2nd Sem",
-          icon: "🛞",
-          img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000422c82108e88e3aa7f5cc13d.png",
-          link: "./auto-2nd-sem.html",
-          requireEnroll: true
-        },
-        { sem: "3rd Sem", icon: "⛽", link: "./auto-3rd-sem.html", requireEnroll: true },
-        { sem: "4th Sem", icon: "🚘", link: "./auto-4th-sem.html", requireEnroll: true },
-        { sem: "5th Sem", icon: "🏎️", link: "./auto-5th-sem.html", requireEnroll: true },
-        { sem: "6th Sem", icon: "🏁", link: "./auto-6th-sem.html", requireEnroll: true }
+        { sem: "1st Sem", icon: "🔧", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000a4e8820abd18bb703daf94e0.png", link: "./auto-1st-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "2nd Sem", icon: "🛞", img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/file_00000000422c82108e88e3aa7f5cc13d.png", link: "./auto-2nd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "3rd Sem", icon: "⛽", link: "./auto-3rd-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "4th Sem", icon: "🚘", link: "./auto-4th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "5th Sem", icon: "🏎️", link: "./auto-5th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" },
+        { sem: "6th Sem", icon: "🏁", link: "./auto-6th-sem.html", requireEnroll: true, validUntil: "2027-05-31", validUntilLabel: "31 May 2027" }
       ]
     }
   };
@@ -678,14 +517,19 @@
 
   function createSixDefaultSemesters(branchName, shortName) {
     const labelBase = shortName || branchName || "Branch";
-    return [
-      { sem: "1st Sem", icon: "📐", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 1st Sem` },
-      { sem: "2nd Sem", icon: "🧱", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 2nd Sem` },
-      { sem: "3rd Sem", icon: "🧭", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 3rd Sem` },
-      { sem: "4th Sem", icon: "🌉", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 4th Sem` },
-      { sem: "5th Sem", icon: "🏗️", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 5th Sem` },
-      { sem: "6th Sem", icon: "🏛️", img: "", link: "", requireEnroll: true, courseTitle: `${labelBase} - 6th Sem` }
-    ];
+    return ["1st Sem", "2nd Sem", "3rd Sem", "4th Sem", "5th Sem", "6th Sem"].map((sem, i) => {
+      const icons = ["📐", "🧱", "🧭", "🌉", "🏗️", "🏛️"];
+      return {
+        sem,
+        courseTitle: `${labelBase} - ${sem}`,
+        icon: icons[i] || "📘",
+        img: "",
+        link: "",
+        requireEnroll: true,
+        validUntil: "2027-05-31",
+        validUntilLabel: "31 May 2027"
+      };
+    });
   }
 
   let branchConfigs = JSON.parse(JSON.stringify(defaultBranchConfigs));
@@ -694,7 +538,7 @@
     title: "SBTE Bihar Diploma Courses",
     sub: "Complete Study Kit • Notes, PYQ, VVI & Mock Tests"
   };
-  let enrolledCourseIds = new Set();
+  let activeEnrollmentMap = new Map(); // courseId -> enrollment object
   let currentBranchKey = null;
   let isAdminActive = false;
 
@@ -709,6 +553,23 @@
 
   function normalizeDisplayTitle(title) {
     return String(title || "").replace(/\n+/g, " ").trim();
+  }
+
+  function isValidityExpired(validUntilStr) {
+    if (!validUntilStr) return false;
+    const end = new Date(`${String(validUntilStr).trim()}T23:59:59`);
+    if (Number.isNaN(end.getTime())) return false;
+    return Date.now() > end.getTime();
+  }
+
+  function formatValidUntilLabel(validUntilStr, customLabel) {
+    if (customLabel && String(customLabel).trim()) {
+      return String(customLabel).trim();
+    }
+    if (!validUntilStr) return "31 May 2027";
+    const dt = new Date(`${String(validUntilStr).trim()}T00:00:00`);
+    if (Number.isNaN(dt.getTime())) return String(validUntilStr).trim();
+    return dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
 
   function getOrderedBranchEntries() {
@@ -838,7 +699,10 @@
       const idx = (index % 6) + 1;
       const courseId = getSemesterCourseId(branchKey, index, item);
       const displayTitle = normalizeDisplayTitle(item.courseTitle || ((data.shortName || cleanName) + " - " + item.sem));
-      const isEnrolled = enrolledCourseIds.has(courseId) || (window.ecIsCourseEnrolled ? window.ecIsCourseEnrolled(displayTitle) : false);
+      const enrollRec = activeEnrollmentMap.get(courseId);
+      const effectiveValidUntil = enrollRec?.validUntil ?? item.validUntil ?? "2027-05-31";
+      const isExpired = isValidityExpired(effectiveValidUntil);
+      const isEnrolled = !!enrollRec && !isExpired;
       const needsEnroll = !!item.requireEnroll && !isEnrolled;
 
       const mediaContent = item.img
@@ -846,12 +710,17 @@
         : `<div class="pm-icon-wrap">${item.icon || "📘"}</div><div class="pm-badge">SBTE Bihar • ${item.sem}</div>`;
 
       const safeTitle = displayTitle.replace(/'/g, "\\'");
+      const validLabelText = formatValidUntilLabel(effectiveValidUntil, enrollRec?.validUntilLabel || item.validUntilLabel);
 
       const editSemBtn = isAdminActive
         ? `<div class="b-card-adm-btns" onclick="event.preventDefault(); event.stopPropagation();">
              <button type="button" class="ec-inline-btn ec-inline-edit" onclick="editSemesterInline('${branchKey}', ${index})">Edit</button>
              <button type="button" class="ec-inline-btn ec-inline-del" onclick="deleteSemesterInline('${branchKey}', ${index})">Del</button>
            </div>`
+        : "";
+
+      const validBadgeHtml = isEnrolled
+        ? `<div class="valid-until-label">Valid until ${validLabelText}</div>`
         : "";
 
       const footerBtnHtml = needsEnroll
@@ -873,6 +742,7 @@
             <div class="poster-course-title">${displayTitle}</div>
             ${editSemBtn}
           </div>
+          ${validBadgeHtml}
           <div class="poster-footer">
             ${footerBtnHtml}
           </div>
@@ -882,16 +752,6 @@
 
     document.getElementById('semCardsContainer').innerHTML = cardsHtml;
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function saveEnrollmentToLocalStorage(courseId) {
-    try {
-      const idArr = JSON.parse(localStorage.getItem("ec_my_courses_ids") || "[]");
-      if (!idArr.includes(courseId)) {
-        idArr.push(courseId);
-        localStorage.setItem("ec_my_courses_ids", JSON.stringify(idArr));
-      }
-    } catch (e) {}
   }
 
   async function handleEnrollClick(event, branchKey, index, title) {
@@ -905,17 +765,25 @@
 
     const courseId = getSemesterCourseId(branchKey, index, item);
     const courseTitle = normalizeDisplayTitle(title || ((branchCfg?.shortName || branchCfg?.name || "") + " - " + (item.sem || "")));
+    const validUntil = item.validUntil || "2027-05-31";
+    const validUntilLabel = formatValidUntilLabel(validUntil, item.validUntilLabel);
 
-    enrolledCourseIds.add(courseId);
-    saveEnrollmentToLocalStorage(courseId);
+    const record = {
+      courseId,
+      courseTitle,
+      link: item.link || "",
+      img: item.img || "",
+      icon: item.icon || "📘",
+      validUntil,
+      validUntilLabel,
+      enrolledAt: new Date().toISOString()
+    };
 
-    if (typeof window.ecEnrollCourse === "function") {
-      await window.ecEnrollCourse({ courseId, courseTitle });
-    } else {
-      await window.ecPersistStudentEnrollment?.({ courseId, courseTitle });
+    const ok = await window.ecEnrollCourse?.(record);
+    if (ok !== false) {
+      activeEnrollmentMap.set(courseId, record);
+      openSemesters(branchKey);
     }
-
-    openSemesters(branchKey);
   }
 
   function backToBranches() {
@@ -1001,13 +869,6 @@
     }
   }
 
-  try {
-    const savedLocalEnrolls = JSON.parse(localStorage.getItem("ec_my_courses_ids") || "[]");
-    if (Array.isArray(savedLocalEnrolls)) {
-      savedLocalEnrolls.forEach(id => enrolledCourseIds.add(id));
-    }
-  } catch (e) {}
-
   renderBranchesGrid();
   renderSpecialSection();
 
@@ -1046,7 +907,6 @@
   const db = getFirestore(app);
 
   let savedFlowDoc = null;
-  let currentUid = null;
 
   function mergeBranchConfigsSafely(savedMap) {
     const merged = {};
@@ -1081,17 +941,17 @@
     return merged;
   }
 
-  async function loadStudentEnrollmentsFromDb(uid) {
+  async function syncEnrollmentsFromStudentDoc(uid) {
     if (!uid) return;
     try {
       const snap = await getDoc(doc(db, "students", uid));
+      activeEnrollmentMap.clear();
       if (!snap.exists()) return;
       const d = snap.data() || {};
-      const enrolls = Array.isArray(d.enrollments) ? d.enrollments : [];
-      enrolls.forEach(entry => {
-        if (entry && entry.courseId) {
-          enrolledCourseIds.add(entry.courseId);
-          saveEnrollmentToLocalStorage(entry.courseId);
+      const list = Array.isArray(d.enrollments) ? d.enrollments : [];
+      list.forEach((en) => {
+        if (en && en.courseId && !isValidityExpired(en.validUntil)) {
+          activeEnrollmentMap.set(en.courseId, en);
         }
       });
       if (currentBranchKey && document.getElementById("semView").style.display === "block") {
@@ -1099,38 +959,6 @@
       }
     } catch (e) {}
   }
-
-  window.ecPersistStudentEnrollment = async function ({ courseId, courseTitle }) {
-    if (!currentUid || !courseId) return;
-    try {
-      const studentRef = doc(db, "students", currentUid);
-      const snap = await getDoc(studentRef);
-      const d = snap.exists() ? (snap.data() || {}) : {};
-      const myCourses = Array.isArray(d.myCourses) ? [...d.myCourses] : [];
-      const enrollments = Array.isArray(d.enrollments) ? [...d.enrollments] : [];
-
-      if (courseTitle && !myCourses.includes(courseTitle)) {
-        myCourses.push(courseTitle);
-      }
-      if (!enrollments.some(x => x && x.courseId === courseId)) {
-        enrollments.push({
-          courseId,
-          courseTitle: courseTitle || courseId,
-          enrolledAt: new Date().toISOString()
-        });
-      }
-
-      await setDoc(
-        studentRef,
-        {
-          myCourses,
-          enrollments,
-          updatedAt: serverTimestamp()
-        },
-        { merge: true }
-      );
-    } catch (e) {}
-  };
 
   async function loadSavedFlow() {
     try {
@@ -1353,17 +1181,22 @@
         { id: "semCourseTitle", label: "Card Text", placeholder: `${baseName} - 7th Sem` },
         { id: "semImg", label: "Poster Image URL (optional)", placeholder: "https://..." },
         { id: "semLink", label: "Page Link (optional)", placeholder: "./..." },
+        { id: "semValidDate", label: "Validity End Date (YYYY-MM-DD)", value: "2027-05-31", placeholder: "2027-05-31" },
+        { id: "semValidLabel", label: "Valid Until Text", value: "31 May 2027", placeholder: "31 May 2027" },
         { id: "semEnroll", label: "Require 'Enroll Now' before 'View Courses'", value: true, type: "checkbox" }
       ],
       onSave: async (vals) => {
         branchConfigs[currentBranchKey].semesters = branchConfigs[currentBranchKey].semesters || [];
         const semTag = vals.semLabel.trim();
+        const validUntil = (vals.semValidDate || "2027-05-31").trim();
         branchConfigs[currentBranchKey].semesters.push({
           sem: semTag,
           courseTitle: normalizeDisplayTitle(vals.semCourseTitle) || `${baseName} - ${semTag}`,
           icon: "📘",
           img: vals.semImg.trim(),
           link: vals.semLink.trim(),
+          validUntil,
+          validUntilLabel: formatValidUntilLabel(validUntil, vals.semValidLabel),
           requireEnroll: !!vals.semEnroll
         });
         openSemesters(currentBranchKey);
@@ -1377,19 +1210,24 @@
     if (!semObj) return;
     const baseName = normalizeDisplayTitle(branchConfigs[branchKey].shortName || branchConfigs[branchKey].name);
     openInlineEditorModal({
-      title: "Edit Semester Poster / Text / Link",
+      title: "Edit Semester Poster / Text / Link / Validity",
       fields: [
         { id: "semLabel", label: "Semester Tag", value: semObj.sem, required: true },
         { id: "semCourseTitle", label: "Card Text (leave blank to use default)", value: semObj.courseTitle || `${baseName} - ${semObj.sem}` },
         { id: "semImg", label: "Poster Image URL (leave blank to clear poster)", value: semObj.img || "" },
         { id: "semLink", label: "Page Link (leave blank to clear link)", value: semObj.link || "" },
+        { id: "semValidDate", label: "Validity End Date (YYYY-MM-DD)", value: semObj.validUntil || "2027-05-31", placeholder: "2027-05-31" },
+        { id: "semValidLabel", label: "Valid Until Text", value: semObj.validUntilLabel || "31 May 2027", placeholder: "31 May 2027" },
         { id: "semEnroll", label: "Require 'Enroll Now' before 'View Courses'", value: !!semObj.requireEnroll, type: "checkbox" }
       ],
       onSave: async (vals) => {
+        const validUntil = (vals.semValidDate || "2027-05-31").trim();
         semObj.sem = vals.semLabel.trim();
         semObj.courseTitle = normalizeDisplayTitle(vals.semCourseTitle);
         semObj.img = vals.semImg.trim();
         semObj.link = vals.semLink.trim();
+        semObj.validUntil = validUntil;
+        semObj.validUntilLabel = formatValidUntilLabel(validUntil, vals.semValidLabel);
         semObj.requireEnroll = !!vals.semEnroll;
         openSemesters(branchKey);
         await persistDiplomaPageChanges();
@@ -1407,11 +1245,15 @@
   };
 
   onAuthStateChanged(auth, async (user) => {
-    currentUid = user ? user.uid : null;
     const isAdmin = !!(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
     syncAdminControlsVisibility(isAdmin);
-    if (currentUid) {
-      await loadStudentEnrollmentsFromDb(currentUid);
+    if (user) {
+      await syncEnrollmentsFromStudentDoc(user.uid);
+    } else {
+      activeEnrollmentMap.clear();
+      if (currentBranchKey && document.getElementById("semView").style.display === "block") {
+        openSemesters(currentBranchKey);
+      }
     }
   });
 
