@@ -79,7 +79,6 @@
   }
   .adm-actions.visible { display: flex; }
 
-  /* Separate Box Per Notice (No Lining Between Notices) */
   .notice-list-wrap {
     display: flex;
     flex-direction: column;
@@ -235,38 +234,40 @@
     color: #475569;
   }
 
-  /* Black Background In-App Viewer Modal */
+  /* White Top Bar + White Viewer Area + Colored Back Button */
   .viewer-backdrop {
     display: none;
     position: fixed;
     inset: 0;
-    background: #000000;
+    background: #ffffff;
     z-index: 99999;
     flex-direction: column;
   }
   .viewer-backdrop.open { display: flex; }
   .viewer-bar {
-    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
-    color: #ffffff;
+    background: #ffffff;
+    color: #0F294A;
     padding: 12px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    border-bottom: 1.5px solid #e2e8f0;
   }
   .viewer-title {
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 900;
+    color: #0F294A;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .viewer-close-btn {
-    background: #ffffff;
-    color: #0F294A;
+    background: linear-gradient(135deg, #1E40AF, #0F294A);
+    color: #ffffff;
     border: none;
-    padding: 7px 13px;
-    border-radius: 9px;
+    padding: 8px 13px;
+    border-radius: 10px;
     font-size: 12px;
     font-weight: 900;
     cursor: pointer;
@@ -276,7 +277,7 @@
     width: 100%;
     flex: 1;
     border: none;
-    background: #000000;
+    background: #ffffff;
   }
 
   .adm-modal-bg {
