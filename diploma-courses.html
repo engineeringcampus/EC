@@ -643,6 +643,7 @@
     let html = "";
 
     Object.entries(branchConfigs).forEach(([key, cfg], i) => {
+      if (!cfg || !cfg.name) return;
       const colorClass = cfg.colorClass || colorCycle[i % colorCycle.length];
       const iconHtml = branchIconSvgs[key] || `<span style="font-size:28px;">📘</span>`;
       const editBtn = isAdminActive
@@ -678,7 +679,11 @@
     document.getElementById('semBanner').className = 'sem-banner ' + (data.colorClass || 'bg-civil');
 
     let cardsHtml = '';
-    (data.semesters || []).forEach((item, index) => {
+    const sems = (Array.isArray(data.semesters) && data.semesters.length)
+      ? data.semesters
+      : (defaultBranchConfigs[branchKey]?.semesters || []);
+
+    sems.forEach((item, index) => {
       const idx = (index % 6) + 1;
       const mediaContent = item.img
         ? `<img class="poster-img" src="${item.img}" alt="${(data.shortName || data.name)} - ${item.sem}">`
@@ -822,17 +827,37 @@
 
   let savedFlowDoc = null;
 
+  function mergeBranchConfigsSafely(savedMap) {
+    const merged = JSON.parse(JSON.stringify(defaultBranchConfigs));
+    if (!savedMap || typeof savedMap !== "object") return merged;
+
+    Object.entries(savedMap).forEach(([key, cfg]) => {
+      if (!cfg || !cfg.name) return;
+      const base = merged[key] || {};
+      const savedSems = Array.isArray(cfg.semesters) && cfg.semesters.length
+        ? cfg.semesters
+        : (base.semesters || []);
+
+      merged[key] = {
+        ...base,
+        ...cfg,
+        semesters: savedSems
+      };
+    });
+    return merged;
+  }
+
   async function loadSavedFlow() {
     try {
       const snap = await getDoc(doc(db, "app_config", "diploma_courses_flow"));
       if (snap.exists() && snap.data()?.flow) {
         savedFlowDoc = snap.data().flow;
-        if (savedFlowDoc.diplomaPageHeader) {
+        if (savedFlowDoc.diplomaPageHeader?.title) {
           headerConfig = { ...headerConfig, ...savedFlowDoc.diplomaPageHeader };
           applyHeaderText();
         }
         if (savedFlowDoc.diplomaBranchConfigs && typeof savedFlowDoc.diplomaBranchConfigs === "object") {
-          branchConfigs = { ...defaultBranchConfigs, ...savedFlowDoc.diplomaBranchConfigs };
+          branchConfigs = mergeBranchConfigsSafely(savedFlowDoc.diplomaBranchConfigs);
           renderBranchesGrid();
         }
       }
