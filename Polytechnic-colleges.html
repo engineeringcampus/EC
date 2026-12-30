@@ -25,9 +25,9 @@
     border-bottom: 3px solid #EA580C;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .main-header h1 { font-size: 15px; font-weight: 900; margin: 0; letter-spacing: 0.3px; text-transform: uppercase; line-height: 1.3; text-align: left; }
+  .main-header h1 { font-size: 15px; font-weight: 900; margin: 0; letter-spacing: 0.3px; text-transform: uppercase; line-height: 1.3; text-align: left; flex: 1; }
   .header-right {
-    display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+    display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end;
   }
   .back-link {
     background: #ffffff;
@@ -47,27 +47,51 @@
     background: #FACC15;
     color: #0F294A;
     border: none;
-    padding: 8px 11px;
+    padding: 8px 10px;
     border-radius: 11px;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 900;
     white-space: nowrap;
     cursor: pointer;
   }
   .adm-add-btn.visible { display: inline-flex; align-items: center; gap: 4px; }
-  .adm-edit-mini {
+
+  .adm-act-group {
     display: none;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .adm-act-group.visible { display: inline-flex; }
+
+  .adm-edit-mini {
     background: #EFF6FF;
     color: #1E40AF;
     border: 1.5px solid #93C5FD;
-    padding: 5px 9px;
+    padding: 5px 8px;
     border-radius: 8px;
     font-size: 11px;
     font-weight: 900;
     cursor: pointer;
     flex-shrink: 0;
   }
-  .adm-edit-mini.visible { display: inline-flex; align-items: center; }
+  .adm-del-mini {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border: 1.5px solid #FCA5A5;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .adm-sum-edit-row {
+    display: none;
+    justify-content: flex-end;
+    margin: -6px 0 8px 0;
+  }
+  .adm-sum-edit-row.visible { display: flex; }
 
   /* Summary Cards Grid */
   .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
@@ -115,7 +139,7 @@
 
   /* Detail View Container */
   #detailView { display: none; background: #ffffff; border-radius: 20px; padding: 18px; box-shadow: 0 6px 20px rgba(15,41,74,0.1); border: 1.5px solid #CBD5E1; }
-  .detail-top-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+  .detail-top-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
   .back-btn {
     background: #0F294A; color: #fff; border: none; padding: 10px 16px; border-radius: 12px;
     font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
@@ -185,7 +209,9 @@
 
   /* Branch List View */
   #branchView { display: none; background: #ffffff; border-radius: 20px; padding: 18px; box-shadow: 0 6px 20px rgba(15,41,74,0.1); border: 1.5px solid #CBD5E1; }
-  .branch-item { padding: 12px 0; border-bottom: 1.5px solid #E2E8F0; display: flex; align-items: flex-start; gap: 12px; }
+  .branch-view-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .branch-item { padding: 12px 0; border-bottom: 1.5px solid #E2E8F0; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .branch-item-left { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 0; }
   .s-no { background: #EFF6FF; color: #1E40AF; font-size: 12px; font-weight: 900; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
   /* Coming Soon Modal */
@@ -205,23 +231,24 @@
   }
   .modal-btn:active { background: #0F294A; transform: scale(0.98); }
 
-  /* Admin Form Modal (Same GP Chhapra Format) */
+  /* Admin Form Modal */
   .adm-form-overlay {
     display: none; position: fixed; inset: 0; background: rgba(15, 41, 74, 0.75);
     z-index: 100000; align-items: center; justify-content: center; padding: 12px;
   }
   .adm-form-overlay.open { display: flex; }
   .adm-form-card {
-    background: #ffffff; border-radius: 18px; padding: 16px; max-width: 420px;
+    background: #ffffff; border-radius: 18px; padding: 16px; max-width: 430px;
     width: 100%; max-height: 90vh; overflow-y: auto; border: 2px solid #1E40AF;
   }
   .adm-f-title { font-size: 15px; font-weight: 900; color: #0F294A; margin-bottom: 10px; }
   .adm-f-lbl { display: block; font-size: 11.5px; font-weight: 800; color: #0F294A; margin-bottom: 3px; }
+  .adm-f-hint { font-size: 10.5px; color: #64748B; margin: -5px 0 8px 0; font-weight: 600; }
   .adm-f-in, .adm-f-ta {
     width: 100%; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 8px 10px;
     font-size: 12.5px; color: #0F294A; margin-bottom: 9px; font-weight: 600;
   }
-  .adm-f-ta { min-height: 62px; resize: vertical; }
+  .adm-f-ta { min-height: 76px; resize: vertical; }
   .adm-f-status { font-size: 12px; font-weight: 800; margin-bottom: 8px; color: #1E40AF; }
   .adm-f-btns { display: flex; gap: 8px; margin-top: 6px; }
 </style>
@@ -230,26 +257,32 @@
 
   <!-- Top Main Header -->
   <div class="main-header" id="topHeader">
-    <h1>ALL GOVERNMENT POLYTECHNIC COLLEGES OF BIHAR</h1>
+    <h1 id="pageMainTitle">ALL GOVERNMENT POLYTECHNIC COLLEGES OF BIHAR</h1>
     <div class="header-right">
+      <button type="button" class="adm-edit-mini" id="admEditHeaderBtn" style="display:none;" onclick="openHeaderSummaryEditor()">Edit</button>
       <button type="button" class="adm-add-btn" id="admAddCollegeBtn" onclick="openCollegeEditor(null)">+ Add College</button>
       <a href="./index.html" class="back-link">← Home</a>
     </div>
   </div>
 
+  <!-- Admin Summary Edit Row -->
+  <div class="adm-sum-edit-row" id="admSummaryEditRow">
+    <button type="button" class="adm-edit-mini" onclick="openHeaderSummaryEditor()">✎ Edit Title &amp; Summary Cards</button>
+  </div>
+
   <!-- Summary Cards -->
   <div class="summary-grid" id="summaryGrid">
     <div class="sum-card">
-      <div class="sum-num" id="sumTotalColleges">46</div>
-      <div class="sum-lbl">Total Colleges</div>
+      <div class="sum-num" id="sumNum1">46</div>
+      <div class="sum-lbl" id="sumLbl1">Total Colleges</div>
     </div>
     <div class="sum-card">
-      <div class="sum-num">16,410</div>
-      <div class="sum-lbl">Total Seats</div>
+      <div class="sum-num" id="sumNum2">16,410</div>
+      <div class="sum-lbl" id="sumLbl2">Total Seats</div>
     </div>
     <div class="sum-card clickable" onclick="showBranchView()">
-      <div class="sum-num">Branches</div>
-      <div class="sum-lbl">View Seats ↗</div>
+      <div class="sum-num" id="sumNum3">Branches</div>
+      <div class="sum-lbl" id="sumLbl3">View Seats ↗</div>
     </div>
   </div>
 
@@ -263,8 +296,11 @@
 
   <!-- Branch Availability View -->
   <div id="branchView">
-    <button class="back-btn" onclick="showListView()">← Back to Colleges List</button>
-    <div style="font-size:16px; font-weight:900; color:#0F294A; margin-bottom:14px;">Available Branches & Seats Summary</div>
+    <div class="branch-view-top">
+      <button class="back-btn" style="margin-bottom:0;" onclick="showListView()">← Back to Colleges List</button>
+      <button type="button" class="adm-add-btn" id="admAddBranchSeatBtn" onclick="openBranchSeatEditor(null)">+ Add Branch</button>
+    </div>
+    <div style="font-size:16px; font-weight:900; color:#0F294A; margin-bottom:14px;">Available Branches &amp; Seats Summary</div>
     <div id="branchListContent"></div>
   </div>
 
@@ -272,7 +308,10 @@
   <div id="detailView">
     <div class="detail-top-actions">
       <button class="back-btn" style="margin-bottom:0;" onclick="showListView()">← Back to Colleges List</button>
-      <button type="button" class="adm-edit-mini" id="admDetailEditBtn" onclick="editCurrentDetailCollege()">Edit College</button>
+      <div class="adm-act-group" id="admDetailActGroup">
+        <button type="button" class="adm-edit-mini" onclick="editCurrentDetailCollege()">Edit</button>
+        <button type="button" class="adm-del-mini" onclick="deleteCurrentDetailCollege()">Delete</button>
+      </div>
     </div>
     <div id="detailContent"></div>
   </div>
@@ -290,7 +329,42 @@
     </div>
   </div>
 
-  <!-- Admin Add/Edit Modal (GP Chhapra Format) -->
+  <!-- Admin Header & Summary Cards Editor Modal -->
+  <div class="adm-form-overlay" id="admHeaderSummaryModal">
+    <div class="adm-form-card">
+      <div class="adm-f-title">Edit Title &amp; Summary Cards</div>
+      <div class="adm-f-status" id="admHeaderSummaryStatus"></div>
+      <form id="admHeaderSummaryForm">
+        <label class="adm-f-lbl">Top Header Title</label>
+        <input type="text" id="fMainTitle" class="adm-f-in" required>
+
+        <label class="adm-f-lbl">Card 1 (Value &amp; Label)</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="text" id="fSumNum1" class="adm-f-in" placeholder="46">
+          <input type="text" id="fSumLbl1" class="adm-f-in" placeholder="Total Colleges">
+        </div>
+
+        <label class="adm-f-lbl">Card 2 (Value &amp; Label)</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="text" id="fSumNum2" class="adm-f-in" placeholder="16,410">
+          <input type="text" id="fSumLbl2" class="adm-f-in" placeholder="Total Seats">
+        </div>
+
+        <label class="adm-f-lbl">Card 3 (Value &amp; Label)</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="text" id="fSumNum3" class="adm-f-in" placeholder="Branches">
+          <input type="text" id="fSumLbl3" class="adm-f-in" placeholder="View Seats ↗">
+        </div>
+
+        <div class="adm-f-btns">
+          <button type="submit" class="modal-btn" style="flex:1;">Save Changes</button>
+          <button type="button" class="back-btn" style="margin-bottom:0;" onclick="closeHeaderSummaryEditor()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin College Add/Edit Modal (GP Chhapra Format + Dynamic Cutoff Years) -->
   <div class="adm-form-overlay" id="admCollegeModal">
     <div class="adm-form-card">
       <div class="adm-f-title" id="admCollegeModalTitle">Add / Edit College (GP Chhapra Format)</div>
@@ -299,19 +373,19 @@
         <label class="adm-f-lbl">College Name</label>
         <input type="text" id="fColName" class="adm-f-in" required>
 
-        <label class="adm-f-lbl">Established Year & College Code</label>
+        <label class="adm-f-lbl">Established Year &amp; College Code</label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <input type="text" id="fColEstd" class="adm-f-in" placeholder="e.g. 1994">
           <input type="text" id="fColCode" class="adm-f-in" placeholder="e.g. 113">
         </div>
 
-        <label class="adm-f-lbl">Logo URL & Total Seats</label>
+        <label class="adm-f-lbl">Logo URL &amp; Total Seats</label>
         <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:8px;">
           <input type="text" id="fColLogo" class="adm-f-in" placeholder="https://... or 🏛️">
           <input type="text" id="fColTotalSeats" class="adm-f-in" placeholder="e.g. 360">
         </div>
 
-        <label class="adm-f-lbl">Principal Name & Photo URL</label>
+        <label class="adm-f-lbl">Principal Name &amp; Photo URL</label>
         <input type="text" id="fColPrincipal" class="adm-f-in" placeholder="Principal Name">
         <input type="text" id="fColPrincipalPhoto" class="adm-f-in" placeholder="Principal Photo URL">
 
@@ -324,29 +398,54 @@
         <label class="adm-f-lbl">Mess Charge</label>
         <input type="text" id="fColMessFee" class="adm-f-in" placeholder="Approx ₹3,000 Per Month">
 
-        <label class="adm-f-lbl">AICTE EOA No & SBTE Affiliation Letter</label>
+        <label class="adm-f-lbl">AICTE EOA No &amp; SBTE Affiliation Letter</label>
         <input type="text" id="fColEoa" class="adm-f-in" placeholder="F.No. ...">
         <input type="text" id="fColSbte" class="adm-f-in" placeholder="18762184">
 
-        <label class="adm-f-lbl">External Exam Centre & Map URL</label>
+        <label class="adm-f-lbl">External Exam Centre &amp; Map URL</label>
         <input type="text" id="fColExamCentre" class="adm-f-in" placeholder="Exam centre address">
         <input type="text" id="fColMapCentre" class="adm-f-in" placeholder="https://www.google.com/maps/...">
 
-        <label class="adm-f-lbl">Institute Address & Map URL</label>
+        <label class="adm-f-lbl">Institute Address &amp; Map URL</label>
         <input type="text" id="fColLocation" class="adm-f-in" placeholder="Full address">
         <input type="text" id="fColMapLoc" class="adm-f-in" placeholder="https://www.google.com/maps/...">
 
-        <label class="adm-f-lbl">Official Website, Email & Helpline</label>
+        <label class="adm-f-lbl">Official Website, Email &amp; Helpline</label>
         <input type="text" id="fColWeb" class="adm-f-in" placeholder="https://...">
         <input type="text" id="fColEmail" class="adm-f-in" placeholder="college@gmail.com">
         <input type="text" id="fColHelpline" class="adm-f-in" placeholder="+91 ...">
 
-        <label class="adm-f-lbl">Branches (One per line: Branch Name | Seats | 25 Open | 25 Close | 26 Open | 26 Close | 27 Open | 27 Close)</label>
-        <textarea id="fColBranches" class="adm-f-ta" placeholder="Civil Engineering | 60 | 17 | 4753 | 530 | 3994 | - | -"></textarea>
+        <label class="adm-f-lbl">Cut-off Years (Comma-separated)</label>
+        <input type="text" id="fColCutoffYears" class="adm-f-in" placeholder="2025, 2026, 2027, 2028">
+        <div class="adm-f-hint">Add 2028 here anytime to show 2025 – 2028 columns in the rank table.</div>
+
+        <label class="adm-f-lbl">Branches &amp; Ranks (One per line)</label>
+        <div class="adm-f-hint">Format: Branch Name | Seats | Open-Y1 | Close-Y1 | Open-Y2 | Close-Y2 | ...</div>
+        <textarea id="fColBranches" class="adm-f-ta" placeholder="Civil Engineering | 60 | 17 | 4753 | 530 | 3994 | - | - | - | -"></textarea>
 
         <div class="adm-f-btns">
           <button type="submit" class="modal-btn" style="flex:1;">Save College</button>
           <button type="button" class="back-btn" style="margin-bottom:0;" onclick="closeCollegeEditor()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Top Branch Seat Add/Edit Modal -->
+  <div class="adm-form-overlay" id="admBranchSeatModal">
+    <div class="adm-form-card">
+      <div class="adm-f-title" id="admBranchSeatTitle">Add / Edit Branch Seats</div>
+      <div class="adm-f-status" id="admBranchSeatStatus"></div>
+      <form id="admBranchSeatForm">
+        <label class="adm-f-lbl">Branch Name</label>
+        <input type="text" id="fBsName" class="adm-f-in" placeholder="e.g. Civil Engineering" required>
+
+        <label class="adm-f-lbl">Total Seats (e.g. 4,470 or 60)</label>
+        <input type="text" id="fBsSeats" class="adm-f-in" placeholder="e.g. 60" required>
+
+        <div class="adm-f-btns">
+          <button type="submit" class="modal-btn" style="flex:1;">Save Branch</button>
+          <button type="button" class="back-btn" style="margin-bottom:0;" onclick="closeBranchSeatEditor()">Cancel</button>
         </div>
       </form>
     </div>
@@ -388,13 +487,14 @@
       web: "https://www.gpchhapra.org.in/",
       email: "gpchhapra@gmail.com",
       helpline: "+91 9471004087 (Woman Helpline)",
+      cutoffYears: ["2025", "2026", "2027"],
       branches: [
-        { name: "Civil Engineering", seats: 60, o25: "17", c25: "4753", o26: "530", c26: "3994", o27: "-", c27: "-" },
-        { name: "Mechanical Engineering", seats: 60, o25: "108", c25: "13102", o26: "806", c26: "10366", o27: "-", c27: "-" },
-        { name: "Electrical Engineering", seats: 60, o25: "535", c25: "9637", o26: "661", c26: "5670", o27: "-", c27: "-" },
-        { name: "Electronics Engineering", seats: 60, o25: "4065", c25: "14037", o26: "3933", c26: "12392", o27: "-", c27: "-" },
-        { name: "Computer Science & Engineering", seats: 60, o25: "317", c25: "13504", o26: "2220", c26: "11885", o27: "-", c27: "-" },
-        { name: "Automobile Engineering", seats: 60, o25: "-", c25: "-", o26: "5670", c26: "5670", o27: "-", c27: "-" }
+        { name: "Civil Engineering", seats: 60, ranks: { "2025": { open: "17", close: "4753" }, "2026": { open: "530", close: "3994" }, "2027": { open: "-", close: "-" } } },
+        { name: "Mechanical Engineering", seats: 60, ranks: { "2025": { open: "108", close: "13102" }, "2026": { open: "806", close: "10366" }, "2027": { open: "-", close: "-" } } },
+        { name: "Electrical Engineering", seats: 60, ranks: { "2025": { open: "535", close: "9637" }, "2026": { open: "661", close: "5670" }, "2027": { open: "-", close: "-" } } },
+        { name: "Electronics Engineering", seats: 60, ranks: { "2025": { open: "4065", close: "14037" }, "2026": { open: "3933", close: "12392" }, "2027": { open: "-", close: "-" } } },
+        { name: "Computer Science & Engineering", seats: 60, ranks: { "2025": { open: "317", close: "13504" }, "2026": { open: "2220", close: "11885" }, "2027": { open: "-", close: "-" } } },
+        { name: "Automobile Engineering", seats: 60, ranks: { "2025": { open: "-", close: "-" }, "2026": { open: "5670", close: "5670" }, "2027": { open: "-", close: "-" } } }
       ]
     },
     { id: 11, hasData: false, name: "Government Polytechnic, Gopalganj", logo: "🏛️" },
@@ -435,7 +535,7 @@
     { id: 46, hasData: false, name: "Government Women's Polytechnic, Muzaffarpur", logo: "🏛️" }
   ];
 
-  const branchesData = [
+  const defaultBranchesData = [
     { name: "Civil Engineering", seats: "4,470" },
     { name: "Electrical Engineering", seats: "2,805" },
     { name: "Electronics Engineering", seats: "2,690" },
@@ -465,13 +565,66 @@
     { name: "Garment Technology", seats: "45" }
   ];
 
+  let pageMeta = {
+    mainTitle: "ALL GOVERNMENT POLYTECHNIC COLLEGES OF BIHAR",
+    sumNum1: "46",
+    sumLbl1: "Total Colleges",
+    sumNum2: "16,410",
+    sumLbl2: "Total Seats",
+    sumNum3: "Branches",
+    sumLbl3: "View Seats ↗"
+  };
+
   let colleges = JSON.parse(JSON.stringify(defaultColleges));
+  let branchesData = JSON.parse(JSON.stringify(defaultBranchesData));
   let isAdminMode = false;
   let activeDetailId = null;
   let editingCollegeObjId = null;
+  let editingBranchSeatIdx = null;
 
   function isImageUrl(val = "") {
     return /^https?:\/\//i.test(String(val).trim());
+  }
+
+  function parseSeatNum(val) {
+    const num = Number(String(val || "0").replace(/[^0-9]/g, ""));
+    return Number.isFinite(num) ? num : 0;
+  }
+
+  function computeTotalSeatsFormatted() {
+    const sum = branchesData.reduce((acc, item) => acc + parseSeatNum(item.seats), 0);
+    return (sum > 0 ? sum : 16410).toLocaleString("en-IN");
+  }
+
+  function applyHeaderAndSummaryMeta() {
+    document.getElementById("pageMainTitle").innerText = pageMeta.mainTitle || "ALL GOVERNMENT POLYTECHNIC COLLEGES OF BIHAR";
+    document.getElementById("sumNum1").innerText = pageMeta.sumNum1 || String(colleges.length);
+    document.getElementById("sumLbl1").innerText = pageMeta.sumLbl1 || "Total Colleges";
+    document.getElementById("sumNum2").innerText = pageMeta.sumNum2 || computeTotalSeatsFormatted();
+    document.getElementById("sumLbl2").innerText = pageMeta.sumLbl2 || "Total Seats";
+    document.getElementById("sumNum3").innerText = pageMeta.sumNum3 || "Branches";
+    document.getElementById("sumLbl3").innerText = pageMeta.sumLbl3 || "View Seats ↗";
+  }
+
+  function getBranchYears(college) {
+    if (Array.isArray(college?.cutoffYears) && college.cutoffYears.length) {
+      return college.cutoffYears.map(y => String(y).trim()).filter(Boolean);
+    }
+    return ["2025", "2026", "2027"];
+  }
+
+  function getRankPair(branch, year) {
+    if (branch?.ranks && branch.ranks[year]) {
+      return {
+        open: branch.ranks[year].open ?? "-",
+        close: branch.ranks[year].close ?? "-"
+      };
+    }
+    const shortYr = String(year).slice(-2);
+    return {
+      open: branch?.[`o${shortYr}`] ?? "-",
+      close: branch?.[`c${shortYr}`] ?? "-"
+    };
   }
 
   function renderColleges(data) {
@@ -486,8 +639,11 @@
         ? `<img src="${c.logo}" style="width:100%; height:100%; border-radius:12px; object-fit:cover;">`
         : (c.logo || "🏛️");
 
-      const editCardBtn = isAdminMode
-        ? `<button type="button" class="adm-edit-mini visible" onclick="event.stopPropagation(); openCollegeEditor(${c.id})">Edit</button>`
+      const admCardButtons = isAdminMode
+        ? `<div class="adm-act-group visible" onclick="event.stopPropagation();">
+             <button type="button" class="adm-edit-mini" onclick="openCollegeEditor(${c.id})">Edit</button>
+             <button type="button" class="adm-del-mini" onclick="deleteCollegeById(${c.id})">Delete</button>
+           </div>`
         : "";
 
       html += `
@@ -497,7 +653,7 @@
             <div class="c-name">${c.name}</div>
           </div>
           <div class="c-right-group">
-            ${editCardBtn}
+            ${admCardButtons}
             <div class="c-arrow">›</div>
           </div>
         </div>
@@ -527,32 +683,49 @@
     renderColleges(filtered);
   }
 
-  function showBranchView() {
-    document.getElementById('topHeader').style.display = 'none';
-    document.getElementById('summaryGrid').style.display = 'none';
-    document.getElementById('searchBox').style.display = 'none';
-    document.getElementById('listView').style.display = 'none';
-    document.getElementById('detailView').style.display = 'none';
-
+  function renderBranchSummaryList() {
+    const totalFormatted = computeTotalSeatsFormatted();
     let html = '';
     branchesData.forEach((b, i) => {
+      const admBtns = isAdminMode
+        ? `<div class="adm-act-group visible">
+             <button type="button" class="adm-edit-mini" onclick="openBranchSeatEditor(${i})">Edit</button>
+             <button type="button" class="adm-del-mini" onclick="deleteBranchSeat(${i})">Delete</button>
+           </div>`
+        : "";
+
       html += `
         <div class="branch-item">
-          <div class="s-no">${i + 1}</div>
-          <div style="flex:1;">
-            <div style="font-size:13.5px; font-weight:900; color:#0F294A;">${b.name}</div>
-            <div style="font-size:12px; font-weight:800; color:#ea580c; margin-top:3px;">- ${b.seats} Seats</div>
+          <div class="branch-item-left">
+            <div class="s-no">${i + 1}</div>
+            <div style="flex:1;">
+              <div style="font-size:13.5px; font-weight:900; color:#0F294A;">${b.name}</div>
+              <div style="font-size:12px; font-weight:800; color:#ea580c; margin-top:3px;">- ${b.seats} Seats</div>
+            </div>
           </div>
+          ${admBtns}
         </div>
       `;
     });
     html += `
       <div style="background:#fef3c7; border:1.5px solid #f59e0b; padding:14px; border-radius:14px; margin-top:16px; text-align:center;">
         <div style="font-size:12.5px; font-weight:800; color:#92400e;">Total Available Seats Across All Branches</div>
-        <div style="font-size:17.5px; font-weight:900; color:#b45309; margin-top:5px;">- 16,410 Seats</div>
+        <div style="font-size:17.5px; font-weight:900; color:#b45309; margin-top:5px;">- ${totalFormatted} Seats</div>
       </div>
     `;
     document.getElementById('branchListContent').innerHTML = html;
+  }
+
+  function showBranchView() {
+    document.getElementById('topHeader').style.display = 'none';
+    document.getElementById('admSummaryEditRow').style.display = 'none';
+    document.getElementById('summaryGrid').style.display = 'none';
+    document.getElementById('searchBox').style.display = 'none';
+    document.getElementById('listView').style.display = 'none';
+    document.getElementById('detailView').style.display = 'none';
+    document.getElementById('admAddBranchSeatBtn').classList.toggle('visible', isAdminMode);
+
+    renderBranchSummaryList();
     document.getElementById('branchView').style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -563,25 +736,30 @@
     activeDetailId = id;
 
     document.getElementById('topHeader').style.display = 'none';
+    document.getElementById('admSummaryEditRow').style.display = 'none';
     document.getElementById('summaryGrid').style.display = 'none';
     document.getElementById('searchBox').style.display = 'none';
     document.getElementById('listView').style.display = 'none';
     document.getElementById('branchView').style.display = 'none';
 
-    const detailEditBtn = document.getElementById('admDetailEditBtn');
-    detailEditBtn.classList.toggle('visible', isAdminMode);
+    document.getElementById('admDetailActGroup').classList.toggle('visible', isAdminMode);
+
+    const years = getBranchYears(c);
+    const rangeTitle = years.length > 1 ? `${years[0]} – ${years[years.length - 1]}` : (years[0] || "2025 – 2027");
+
+    let topYearHeaders = years.map(y => `<th colspan="2">${y} (UR)</th>`).join("");
+    let subHeaders = years.map(() => `<th>Open</th><th>Close</th>`).join("");
 
     let branchRows = '';
     (c.branches || []).forEach(b => {
+      const cells = years.map(y => {
+        const pair = getRankPair(b, y);
+        return `<td>${pair.open}</td><td>${pair.close}</td>`;
+      }).join("");
       branchRows += `
         <tr>
           <td style="text-align:left; padding-left:6px;"><b>${b.name}</b></td>
-          <td>${b.o25 || "-"}</td>
-          <td>${b.c25 || "-"}</td>
-          <td>${b.o26 || "-"}</td>
-          <td>${b.c26 || "-"}</td>
-          <td>${b.o27 || "-"}</td>
-          <td>${b.c27 || "-"}</td>
+          ${cells}
         </tr>`;
     });
 
@@ -635,7 +813,7 @@
       </div>
 
       <div class="detail-block">
-        <div class="detail-label">📜 Affiliation & Approval</div>
+        <div class="detail-label">📜 Affiliation &amp; Approval</div>
         <div class="detail-val">
 - <b>AICTE EOA No:</b> ${c.eoa || "-"}<br>
 - <b>SBTE Affiliation Letter:</b> ${c.sbteLetter || "-"}
@@ -667,7 +845,7 @@
       </div>
 
       <div class="detail-block">
-        <div class="detail-label">☎️ Help & Support</div>
+        <div class="detail-label">☎️ Help &amp; Support</div>
         <div class="detail-val">
 - <b>Email:</b> ${c.email || "-"}<br>
 - <b>Helpline:</b> ${c.helpline || "-"}
@@ -675,25 +853,21 @@
       </div>
 
       <div class="detail-block">
-        <div class="detail-label">📊 UR Opening & Closing Rank (2025 – 2027)</div>
+        <div class="detail-label">📊 UR Opening &amp; Closing Rank (${rangeTitle})</div>
         <div class="table-wrap">
           <table class="cut-table">
             <tr>
               <th rowspan="2">Branch</th>
-              <th colspan="2">2025 (UR)</th>
-              <th colspan="2">2026 (UR)</th>
-              <th colspan="2">2027 (UR)</th>
+              ${topYearHeaders}
             </tr>
             <tr>
-              <th>Open</th><th>Close</th>
-              <th>Open</th><th>Close</th>
-              <th>Open</th><th>Close</th>
+              ${subHeaders}
             </tr>
             ${branchRows}
           </table>
         </div>
         <div class="note-box">
-          <b>Note:</b> This cut-off ranking data covers the combined First and Second Round allocations for 2025 & 2026 (UR Category). Subsequent Mop-up rounds are not included.
+          <b>Note:</b> This cut-off ranking data covers the combined First and Second Round allocations (${rangeTitle}, UR Category). Subsequent Mop-up rounds are not included.
         </div>
       </div>
     `;
@@ -706,6 +880,7 @@
   function showListView() {
     activeDetailId = null;
     document.getElementById('topHeader').style.display = 'flex';
+    document.getElementById('admSummaryEditRow').style.display = isAdminMode ? 'flex' : 'none';
     document.getElementById('summaryGrid').style.display = 'grid';
     document.getElementById('searchBox').style.display = 'block';
     document.getElementById('listView').style.display = 'block';
@@ -714,36 +889,60 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function serializeBranches(branches = []) {
-    return (branches || []).map(b =>
-      [b.name || "", b.seats ?? 60, b.o25 || "-", b.c25 || "-", b.o26 || "-", b.c26 || "-", b.o27 || "-", b.c27 || "-"].join(" | ")
-    ).join("\n");
+  function serializeBranches(branches = [], years = ["2025", "2026", "2027"]) {
+    return (branches || []).map(b => {
+      const rankVals = years.flatMap(y => {
+        const pair = getRankPair(b, y);
+        return [pair.open, pair.close];
+      });
+      return [b.name || "", b.seats ?? 60, ...rankVals].join(" | ");
+    }).join("\n");
   }
 
-  function parseBranches(text = "") {
+  function parseBranches(text = "", years = ["2025", "2026", "2027"]) {
     return String(text || "")
       .split("\n")
       .map(line => line.trim())
       .filter(Boolean)
       .map(line => {
         const parts = line.split("|").map(p => p.trim());
+        const ranks = {};
+        years.forEach((y, i) => {
+          ranks[y] = {
+            open: parts[2 + i * 2] || "-",
+            close: parts[3 + i * 2] || "-"
+          };
+        });
         return {
           name: parts[0] || "Branch",
           seats: Number(parts[1] || 60),
-          o25: parts[2] || "-",
-          c25: parts[3] || "-",
-          o26: parts[4] || "-",
-          c26: parts[5] || "-",
-          o27: parts[6] || "-",
-          c27: parts[7] || "-"
+          ranks
         };
       });
+  }
+
+  function openHeaderSummaryEditor() {
+    if (!isAdminMode) return;
+    document.getElementById("admHeaderSummaryStatus").innerText = "";
+    document.getElementById("fMainTitle").value = pageMeta.mainTitle || "";
+    document.getElementById("fSumNum1").value = pageMeta.sumNum1 || "";
+    document.getElementById("fSumLbl1").value = pageMeta.sumLbl1 || "";
+    document.getElementById("fSumNum2").value = pageMeta.sumNum2 || "";
+    document.getElementById("fSumLbl2").value = pageMeta.sumLbl2 || "";
+    document.getElementById("fSumNum3").value = pageMeta.sumNum3 || "";
+    document.getElementById("fSumLbl3").value = pageMeta.sumLbl3 || "";
+    document.getElementById("admHeaderSummaryModal").classList.add("open");
+  }
+
+  function closeHeaderSummaryEditor() {
+    document.getElementById("admHeaderSummaryModal").classList.remove("open");
   }
 
   function openCollegeEditor(id) {
     if (!isAdminMode) return;
     const existing = id ? colleges.find(x => x.id === id) : null;
     editingCollegeObjId = existing ? existing.id : null;
+    const years = getBranchYears(existing);
 
     document.getElementById('admCollegeModalTitle').innerText = existing
       ? `Edit College: ${existing.name}`
@@ -769,7 +968,8 @@
     document.getElementById('fColWeb').value = existing?.web || "";
     document.getElementById('fColEmail').value = existing?.email || "";
     document.getElementById('fColHelpline').value = existing?.helpline || "";
-    document.getElementById('fColBranches').value = serializeBranches(existing?.branches || []);
+    document.getElementById('fColCutoffYears').value = years.join(", ");
+    document.getElementById('fColBranches').value = serializeBranches(existing?.branches || [], years);
 
     document.getElementById('admCollegeModal').classList.add('open');
   }
@@ -784,15 +984,62 @@
     openCollegeEditor(activeDetailId);
   }
 
-  function applyAdminUiState(flag) {
-    isAdminMode = !!flag;
-    document.getElementById('admAddCollegeBtn').classList.toggle('visible', isAdminMode);
-    if (activeDetailId && document.getElementById('detailView').style.display === 'block') {
-      document.getElementById('admDetailEditBtn').classList.toggle('visible', isAdminMode);
-    }
-    searchColleges();
+  async function deleteCurrentDetailCollege() {
+    if (!isAdminMode || !activeDetailId) return;
+    if (!confirm("Delete this college?")) return;
+    await window.ecDeleteCollegeDb?.(activeDetailId);
+    showListView();
   }
 
+  async function deleteCollegeById(id) {
+    if (!isAdminMode || !id) return;
+    if (!confirm("Delete this college?")) return;
+    await window.ecDeleteCollegeDb?.(id);
+    if (activeDetailId === id) showListView();
+  }
+
+  function openBranchSeatEditor(idx) {
+    if (!isAdminMode) return;
+    const item = (typeof idx === "number" && idx >= 0) ? branchesData[idx] : null;
+    editingBranchSeatIdx = item ? idx : null;
+
+    document.getElementById('admBranchSeatTitle').innerText = item
+      ? "Edit Branch & Seats"
+      : "Add Branch & Seats";
+    document.getElementById('admBranchSeatStatus').innerText = "";
+    document.getElementById('fBsName').value = item?.name || "";
+    document.getElementById('fBsSeats').value = item?.seats || "";
+    document.getElementById('admBranchSeatModal').classList.add('open');
+  }
+
+  function closeBranchSeatEditor() {
+    document.getElementById('admBranchSeatModal').classList.remove('open');
+    editingBranchSeatIdx = null;
+  }
+
+  async function deleteBranchSeat(idx) {
+    if (!isAdminMode || typeof idx !== "number" || !branchesData[idx]) return;
+    if (!confirm("Delete this branch from summary?")) return;
+    branchesData.splice(idx, 1);
+    renderBranchSummaryList();
+    await window.ecSaveBranchSeatsDb?.(branchesData);
+  }
+
+  function applyAdminUiState(flag) {
+    isAdminMode = !!flag;
+    document.getElementById('admEditHeaderBtn').style.display = isAdminMode ? 'inline-flex' : 'none';
+    document.getElementById('admAddCollegeBtn').classList.toggle('visible', isAdminMode);
+    document.getElementById('admSummaryEditRow').classList.toggle('visible', isAdminMode && document.getElementById('topHeader').style.display !== 'none');
+    document.getElementById('admAddBranchSeatBtn').classList.toggle('visible', isAdminMode);
+    document.getElementById('admDetailActGroup').classList.toggle('visible', isAdminMode);
+
+    searchColleges();
+    if (document.getElementById('branchView').style.display === 'block') {
+      renderBranchSummaryList();
+    }
+  }
+
+  applyHeaderAndSummaryMeta();
   renderColleges(colleges);
 
   if ("serviceWorker" in navigator) {
@@ -810,10 +1057,13 @@
     collection,
     getDocs,
     doc,
+    getDoc,
     setDoc,
+    deleteDoc,
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-  import { ADMIN_EMAIL } from "./admin-panel.js";
+
+  const ADMIN_EMAIL = "engineeringcampus.in@gmail.com";
 
   const firebaseConfig = {
     apiKey: "AIzaSyA32ThUl3UGZ0-rdBJH8y9hHQTRY3BnDBs",
@@ -829,15 +1079,55 @@
   const auth = getAuth(app);
   const db = getFirestore(app);
 
+  async function syncMetaAndBranchesFromDb() {
+    try {
+      const snap = await getDoc(doc(db, "app_config", "polytechnic_summary_seats"));
+      if (!snap.exists()) return;
+      const d = snap.data() || {};
+      if (d.pageMeta && typeof d.pageMeta === "object") {
+        pageMeta = { ...pageMeta, ...d.pageMeta };
+        applyHeaderAndSummaryMeta();
+      }
+      if (Array.isArray(d.branches) && d.branches.length) {
+        branchesData = d.branches;
+        if (document.getElementById("branchView").style.display === "block") {
+          renderBranchSummaryList();
+        }
+      }
+    } catch (e) {}
+  }
+
+  window.ecSaveBranchSeatsDb = async function (nextList) {
+    try {
+      await setDoc(
+        doc(db, "app_config", "polytechnic_summary_seats"),
+        { branches: nextList, updatedAt: serverTimestamp() },
+        { merge: true }
+      );
+    } catch (e) {}
+  };
+
   async function syncCollegesFromDb() {
     try {
       const snap = await getDocs(collection(db, "polytechnic_colleges"));
-      if (snap.empty) return;
+      if (snap.empty) {
+        colleges = JSON.parse(JSON.stringify(defaultColleges));
+        searchColleges();
+        return;
+      }
 
       const merged = JSON.parse(JSON.stringify(defaultColleges));
+      const deletedIds = new Set();
+
       snap.forEach(docSnap => {
         const d = docSnap.data() || {};
         const numericId = Number(d.id || docSnap.id);
+
+        if (d.deleted === true) {
+          if (Number.isFinite(numericId)) deletedIds.add(numericId);
+          return;
+        }
+
         const targetIdx = Number.isFinite(numericId)
           ? merged.findIndex(item => item.id === numericId)
           : -1;
@@ -865,6 +1155,7 @@
           web: d.web ?? "",
           email: d.email ?? "",
           helpline: d.helpline ?? "",
+          cutoffYears: Array.isArray(d.cutoffYears) && d.cutoffYears.length ? d.cutoffYears : (targetIdx >= 0 ? merged[targetIdx].cutoffYears || ["2025", "2026", "2027"] : ["2025", "2026", "2027"]),
           branches: Array.isArray(d.branches) ? d.branches : (targetIdx >= 0 ? merged[targetIdx].branches || [] : [])
         };
 
@@ -875,23 +1166,66 @@
         }
       });
 
-      colleges = merged;
-      document.getElementById("sumTotalColleges").innerText = String(colleges.length);
+      colleges = merged.filter(item => !deletedIds.has(Number(item.id)));
       searchColleges();
       if (activeDetailId && document.getElementById("detailView").style.display === "block") {
-        openDetail(activeDetailId);
+        const stillExists = colleges.some(item => item.id === activeDetailId);
+        if (stillExists) openDetail(activeDetailId);
+        else showListView();
       }
     } catch (e) {}
   }
+
+  window.ecDeleteCollegeDb = async function (id) {
+    try {
+      await setDoc(doc(db, "polytechnic_colleges", String(id)), { deleted: true, updatedAt: serverTimestamp() }, { merge: true });
+      await deleteDoc(doc(db, "polytechnic_colleges", String(id))).catch(() => {});
+      await syncCollegesFromDb();
+    } catch (e) {}
+  };
+
+  document.getElementById("admHeaderSummaryForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const statusEl = document.getElementById("admHeaderSummaryStatus");
+    const nextMeta = {
+      mainTitle: document.getElementById("fMainTitle").value.trim(),
+      sumNum1: document.getElementById("fSumNum1").value.trim(),
+      sumLbl1: document.getElementById("fSumLbl1").value.trim(),
+      sumNum2: document.getElementById("fSumNum2").value.trim(),
+      sumLbl2: document.getElementById("fSumLbl2").value.trim(),
+      sumNum3: document.getElementById("fSumNum3").value.trim(),
+      sumLbl3: document.getElementById("fSumLbl3").value.trim()
+    };
+
+    try {
+      statusEl.innerText = "Saving...";
+      pageMeta = nextMeta;
+      applyHeaderAndSummaryMeta();
+      await setDoc(
+        doc(db, "app_config", "polytechnic_summary_seats"),
+        { pageMeta, updatedAt: serverTimestamp() },
+        { merge: true }
+      );
+      closeHeaderSummaryEditor();
+    } catch (err) {
+      statusEl.innerText = "Could not save right now.";
+    }
+  });
 
   document.getElementById("admCollegeModalForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const statusEl = document.getElementById("admCollegeFormStatus");
     const targetId = editingCollegeObjId || (Math.max(46, ...colleges.map(x => Number(x.id) || 0)) + 1);
+    const years = document.getElementById("fColCutoffYears").value
+      .split(",")
+      .map(y => y.trim())
+      .filter(Boolean);
+    const finalYears = years.length ? years : ["2025", "2026", "2027"];
 
     const payload = {
       id: targetId,
       hasData: true,
+      deleted: false,
       name: document.getElementById("fColName").value.trim(),
       estd: document.getElementById("fColEstd").value.trim(),
       code: document.getElementById("fColCode").value.trim(),
@@ -911,7 +1245,8 @@
       web: document.getElementById("fColWeb").value.trim(),
       email: document.getElementById("fColEmail").value.trim(),
       helpline: document.getElementById("fColHelpline").value.trim(),
-      branches: parseBranches(document.getElementById("fColBranches").value),
+      cutoffYears: finalYears,
+      branches: parseBranches(document.getElementById("fColBranches").value, finalYears),
       updatedAt: serverTimestamp()
     };
 
@@ -928,11 +1263,35 @@
     }
   });
 
+  document.getElementById("admBranchSeatForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const statusEl = document.getElementById("admBranchSeatStatus");
+    const nameVal = document.getElementById("fBsName").value.trim();
+    const seatsVal = document.getElementById("fBsSeats").value.trim();
+
+    if (!nameVal || !seatsVal) return;
+
+    try {
+      statusEl.innerText = "Saving...";
+      if (typeof editingBranchSeatIdx === "number" && editingBranchSeatIdx >= 0) {
+        branchesData[editingBranchSeatIdx] = { name: nameVal, seats: seatsVal };
+      } else {
+        branchesData.push({ name: nameVal, seats: seatsVal });
+      }
+      renderBranchSummaryList();
+      await window.ecSaveBranchSeatsDb(branchesData);
+      closeBranchSeatEditor();
+    } catch (err) {
+      statusEl.innerText = "Could not save right now.";
+    }
+  });
+
   onAuthStateChanged(auth, (user) => {
     const isAdmin = !!(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
     applyAdminUiState(isAdmin);
   });
 
+  syncMetaAndBranchesFromDb();
   syncCollegesFromDb();
 </script>
 </body>
