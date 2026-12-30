@@ -27,21 +27,80 @@
   .top-nav-title { font-size: 15px; font-weight: 900; line-height: 1.25; }
   .top-nav-sub { font-size: 11px; color: #FACC15; font-weight: 700; margin-top: 2px; }
   .back-btn { background: rgba(255,255,255,0.18); color: #fff; border: 1.5px solid rgba(255,255,255,0.4); padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
+
+  .pdf-list { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .pdf-row {
+    width: 100%; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 15px;
+    padding: 13px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 3px 8px rgba(15,41,74,0.05); flex-wrap: wrap;
+  }
+  .pdf-name { font-size: 13.5px; font-weight: 800; color: #0F294A; line-height: 1.35; flex: 1; min-width: 160px; }
+  .open-pdf-btn {
+    background: #16A34A; color: #ffffff; text-decoration: none; padding: 9px 14px;
+    border-radius: 20px; font-size: 12px; font-weight: 900; white-space: nowrap; flex-shrink: 0;
+  }
+  .open-pdf-btn:active { transform: scale(0.95); background: #15803D; }
+
   .cs-box { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 18px; padding: 28px 18px; text-align: center; box-shadow: 0 5px 14px rgba(15,41,74,0.07); }
   .cs-icon { font-size: 46px; margin-bottom: 10px; }
   .cs-title { font-size: 19px; font-weight: 900; color: #0F294A; margin-bottom: 8px; }
   .cs-msg { font-size: 13.5px; color: #475569; line-height: 1.6; font-weight: 600; }
+
+  /* Admin Controls */
+  .adm-bar {
+    display: none; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .adm-bar.visible { display: flex; }
+  .adm-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: none; border-radius: 8px; padding: 5px 9px;
+    font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .adm-add { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+  .adm-edit { background: #E0F2FE; color: #071F59; border: 1px solid #93C5FD; }
+  .adm-del { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+  .adm-mini-actions {
+    display: none; align-items: center; gap: 4px; flex-wrap: wrap;
+  }
+  .adm-mini-actions.visible { display: inline-flex; }
+
+  /* Admin Editor Modal */
+  .sem-modal-bg {
+    display: none; position: fixed; inset: 0; background: rgba(7, 31, 89, 0.65);
+    z-index: 99998; align-items: center; justify-content: center; padding: 16px;
+  }
+  .sem-modal-bg.open { display: flex; }
+  .sem-modal-card {
+    width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto;
+    background: #FFFFFF; border-radius: 16px; padding: 16px;
+    box-shadow: 0 12px 30px rgba(7, 31, 89, 0.3); border: 2px solid #1E40AF;
+  }
+  .sem-modal-title { font-size: 16px; font-weight: 900; color: #071F59; margin-bottom: 12px; }
+  .sem-field { margin-bottom: 10px; }
+  .sem-field label { display: block; font-size: 12px; font-weight: 800; color: #0F294A; margin-bottom: 4px; }
+  .sem-field input {
+    width: 100%; border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 9px 10px;
+    font-size: 12.5px; color: #0F294A; background: #FFFFFF;
+  }
+  .sem-modal-foot { display: flex; gap: 8px; margin-top: 12px; }
+  .sem-save-btn {
+    flex: 1; height: 40px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #0F294A, #1E40AF); color: #fff;
+    font-size: 13.5px; font-weight: 900; cursor: pointer;
+  }
 </style>
 </head>
 <body style="background: #ffffff !important; background-color: #ffffff !important;">
   <div id="mainView">
     <div class="page-header">
-      <h1>📄 SBTE Bihar 4th Sem PYQ Papers</h1>
-      <p>Previous Year Question Papers • All Subjects</p>
+      <h1 id="pyqPageTitle">📄 SBTE Bihar 4th Sem PYQ Papers</h1>
+      <p id="pyqPageSub">Previous Year Question Papers • All Subjects</p>
     </div>
     <div class="search-box">
       <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search 4th semester subject..." onkeyup="filterSubjects()">
     </div>
+    <div id="mainAdminToolbar" class="adm-bar"></div>
     <div class="subject-container" id="listView"></div>
   </div>
   <div id="detailView" class="view-box">
@@ -52,54 +111,352 @@
       </div>
       <button type="button" class="back-btn" onclick="goBack()">← Back</button>
     </div>
+    <div id="detailAdminToolbar" class="adm-bar"></div>
     <div id="detailContent"></div>
   </div>
+
+  <!-- Admin Editor Modal -->
+  <div class="sem-modal-bg" id="semModalBg">
+    <div class="sem-modal-card" id="semModalCard"></div>
+  </div>
+
 <script>
-  const subjects = [
-    { id: 1, name: "Advance Surveying", icon: "🗺️", bg: "linear-gradient(135deg,#047857,#065F46)" },
-    { id: 2, name: "Theory of Structure", icon: "🏛️", bg: "linear-gradient(135deg,#1D4ED8,#1E3A8A)" },
-    { id: 3, name: "Building Planning and Drawing with Auto CAD", icon: "📐", bg: "linear-gradient(135deg,#0891B2,#164E63)" },
-    { id: 4, name: "Soil Mechanics & Foundation", icon: "⛰️", bg: "linear-gradient(135deg,#B45309,#78350F)" },
-    { id: 5, name: "Transportation Engg.", icon: "🛣️", bg: "linear-gradient(135deg,#4F46E5,#312E81)" },
-    { id: 6, name: "Python Programming", icon: "🐍", bg: "linear-gradient(135deg,#2563EB,#1D4ED8)" },
-    { id: 7, name: "Automobile Engine", icon: "🏎️", bg: "linear-gradient(135deg,#DC2626,#7F1D1D)" },
-    { id: 8, name: "Fluid Mechanics & Hydraulic Machinery", icon: "🌊", bg: "linear-gradient(135deg,#0284C7,#0369A1)" },
-    { id: 9, name: "Automobile Control System", icon: "🎛️", bg: "linear-gradient(135deg,#9333EA,#581C87)" },
-    { id: 10, name: "Theory of Machines", icon: "⚙️", bg: "linear-gradient(135deg,#EA580C,#7C2D12)" },
-    { id: 11, name: "Auto-component Manufacturing Process", icon: "🛠️", bg: "linear-gradient(135deg,#D97706,#92400E)" },
-    { id: 12, name: "Java Programming", icon: "☕", bg: "linear-gradient(135deg,#E11D48,#881337)" },
-    { id: 13, name: "Theory of Computation", icon: "🧮", bg: "linear-gradient(135deg,#7C3AED,#4C1D95)" },
-    { id: 14, name: "Database Management System", icon: "🗄️", bg: "linear-gradient(135deg,#059669,#022C22)" },
-    { id: 15, name: "Computer Organization and Architecture", icon: "🖥️", bg: "linear-gradient(135deg,#0369A1,#082F49)" },
-    { id: 16, name: "Computer Troubleshooting and Maintenance", icon: "🧰", bg: "linear-gradient(135deg,#C2410C,#7C2D12)" },
-    { id: 17, name: "Power Electronics", icon: "⚡", bg: "linear-gradient(135deg,#CA8A04,#713F12)" },
-    { id: 18, name: "Microprocessor and Microcontrollers", icon: "🧠", bg: "linear-gradient(135deg,#BE123C,#881337)" },
-    { id: 19, name: "A C Machines", icon: "🔌", bg: "linear-gradient(135deg,#16A34A,#14532D)" },
-    { id: 20, name: "Control System and PLC", icon: "🤖", bg: "linear-gradient(135deg,#4338CA,#1E1B4B)" },
-    { id: 21, name: "Linear Integrated Circuit", icon: "📟", bg: "linear-gradient(135deg,#DB2777,#831843)" },
-    { id: 22, name: "Microcontroller and its Applications", icon: "💾", bg: "linear-gradient(135deg,#6D28D9,#4C1D95)" },
-    { id: 23, name: "Digital Communication", icon: "📡", bg: "linear-gradient(135deg,#0F766E,#134E4A)" },
-    { id: 24, name: "Engineering Metrology and Instrumentation", icon: "📏", bg: "linear-gradient(135deg,#2563EB,#172554)" },
-    { id: 25, name: "Applied Thermodynamics and HVAC", icon: "❄️", bg: "linear-gradient(135deg,#0284C7,#0C4A6E)" },
-    { id: 26, name: "Advance Manufacturing Engineering and Cost Estimation", icon: "🏭", bg: "linear-gradient(135deg,#A21CAF,#701A75)" }
+  const defaultPyqMeta = {
+    title: "📄 SBTE Bihar 4th Sem PYQ Papers",
+    sub: "Previous Year Question Papers • All Subjects"
+  };
+
+  const defaultSubjects = [
+    { id: 1, name: "Advance Surveying", icon: "🗺️", bg: "linear-gradient(135deg,#047857,#065F46)", pdfs: [] },
+    { id: 2, name: "Theory of Structure", icon: "🏛️", bg: "linear-gradient(135deg,#1D4ED8,#1E3A8A)", pdfs: [] },
+    { id: 3, name: "Building Planning and Drawing with Auto CAD", icon: "📐", bg: "linear-gradient(135deg,#0891B2,#164E63)", pdfs: [] },
+    { id: 4, name: "Soil Mechanics & Foundation", icon: "⛰️", bg: "linear-gradient(135deg,#B45309,#78350F)", pdfs: [] },
+    { id: 5, name: "Transportation Engg.", icon: "🛣️", bg: "linear-gradient(135deg,#4F46E5,#312E81)", pdfs: [] },
+    { id: 6, name: "Python Programming", icon: "🐍", bg: "linear-gradient(135deg,#2563EB,#1D4ED8)", pdfs: [] },
+    { id: 7, name: "Automobile Engine", icon: "🏎️", bg: "linear-gradient(135deg,#DC2626,#7F1D1D)", pdfs: [] },
+    { id: 8, name: "Fluid Mechanics & Hydraulic Machinery", icon: "🌊", bg: "linear-gradient(135deg,#0284C7,#0369A1)", pdfs: [] },
+    { id: 9, name: "Automobile Control System", icon: "🎛️", bg: "linear-gradient(135deg,#9333EA,#581C87)", pdfs: [] },
+    { id: 10, name: "Theory of Machines", icon: "⚙️", bg: "linear-gradient(135deg,#EA580C,#7C2D12)", pdfs: [] },
+    { id: 11, name: "Auto-component Manufacturing Process", icon: "🛠️", bg: "linear-gradient(135deg,#D97706,#92400E)", pdfs: [] },
+    { id: 12, name: "Java Programming", icon: "☕", bg: "linear-gradient(135deg,#E11D48,#881337)", pdfs: [] },
+    { id: 13, name: "Theory of Computation", icon: "🧮", bg: "linear-gradient(135deg,#7C3AED,#4C1D95)", pdfs: [] },
+    { id: 14, name: "Database Management System", icon: "🗄️", bg: "linear-gradient(135deg,#059669,#022C22)", pdfs: [] },
+    { id: 15, name: "Computer Organization and Architecture", icon: "🖥️", bg: "linear-gradient(135deg,#0369A1,#082F49)", pdfs: [] },
+    { id: 16, name: "Computer Troubleshooting and Maintenance", icon: "🧰", bg: "linear-gradient(135deg,#C2410C,#7C2D12)", pdfs: [] },
+    { id: 17, name: "Power Electronics", icon: "⚡", bg: "linear-gradient(135deg,#CA8A04,#713F12)", pdfs: [] },
+    { id: 18, name: "Microprocessor and Microcontrollers", icon: "🧠", bg: "linear-gradient(135deg,#BE123C,#881337)", pdfs: [] },
+    { id: 19, name: "A C Machines", icon: "🔌", bg: "linear-gradient(135deg,#16A34A,#14532D)", pdfs: [] },
+    { id: 20, name: "Control System and PLC", icon: "🤖", bg: "linear-gradient(135deg,#4338CA,#1E1B4B)", pdfs: [] },
+    { id: 21, name: "Linear Integrated Circuit", icon: "📟", bg: "linear-gradient(135deg,#DB2777,#831843)", pdfs: [] },
+    { id: 22, name: "Microcontroller and its Applications", icon: "💾", bg: "linear-gradient(135deg,#6D28D9,#4C1D95)", pdfs: [] },
+    { id: 23, name: "Digital Communication", icon: "📡", bg: "linear-gradient(135deg,#0F766E,#134E4A)", pdfs: [] },
+    { id: 24, name: "Engineering Metrology and Instrumentation", icon: "📏", bg: "linear-gradient(135deg,#2563EB,#172554)", pdfs: [] },
+    { id: 25, name: "Applied Thermodynamics and HVAC", icon: "❄️", bg: "linear-gradient(135deg,#0284C7,#0C4A6E)", pdfs: [] },
+    { id: 26, name: "Advance Manufacturing Engineering and Cost Estimation", icon: "🏭", bg: "linear-gradient(135deg,#A21CAF,#701A75)", pdfs: [] }
   ];
+
+  let pyqMeta = JSON.parse(JSON.stringify(defaultPyqMeta));
+  let subjects = JSON.parse(JSON.stringify(defaultSubjects));
+  let isAdminActive = false;
+  let activeSubjectId = null;
+
+  function applyPyqMetaUI() {
+    document.getElementById("pyqPageTitle").innerText = pyqMeta.title;
+    document.getElementById("pyqPageSub").innerText = pyqMeta.sub;
+  }
+
   function renderSubjects(data) {
+    applyPyqMetaUI();
+
+    const mainBar = document.getElementById("mainAdminToolbar");
+    mainBar.classList.toggle("visible", isAdminActive);
+    mainBar.innerHTML = isAdminActive
+      ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+           <button type="button" class="adm-chip adm-add" onclick="addSubjectModal()">+ Add Subject</button>
+           <button type="button" class="adm-chip adm-edit" onclick="editHeaderModal()">Edit Header</button>
+         </div>`
+      : "";
+
     const listEl = document.getElementById('listView');
     if (!data.length) { listEl.innerHTML = '<div style="text-align:center;padding:24px;color:#64748b;font-weight:800;">No subject found.</div>'; return; }
-    listEl.innerHTML = data.map(sub => `<div class="subject-card" onclick="openSubject(${sub.id})"><div class="sub-16-9" style="background:${sub.bg}">${sub.icon}</div><div class="sub-name">${sub.name}</div></div>`).join('');
+
+    listEl.innerHTML = data.map(sub => {
+      const admBtns = isAdminActive
+        ? `<div class="adm-mini-actions visible" onclick="event.stopPropagation();">
+             <button type="button" class="adm-chip adm-edit" onclick="editSubjectModal(${sub.id})">Edit</button>
+             <button type="button" class="adm-chip adm-del" onclick="deleteSubjectItem(${sub.id})">Del</button>
+           </div>`
+        : "";
+
+      return `
+        <div class="subject-card" onclick="openSubject(${sub.id})">
+          <div class="sub-16-9" style="background:${sub.bg}">${sub.icon}</div>
+          <div class="sub-name">${sub.name}</div>
+          ${admBtns}
+        </div>`;
+    }).join('');
   }
+
   function filterSubjects() { renderSubjects(subjects.filter(s => s.name.toLowerCase().includes(document.getElementById('searchInput').value.toLowerCase()))); }
+
   function openSubject(id) {
     const sub = subjects.find(s => s.id === id);
+    if (!sub) return;
+    activeSubjectId = id;
+    sub.pdfs = sub.pdfs || [];
+
     document.getElementById('mainView').style.display = 'none';
     document.getElementById('detTitle').innerText = sub.name;
-    document.getElementById('detailContent').innerHTML = `<div class="cs-box"><div class="cs-icon">⏳</div><div class="cs-title">Coming Soon!</div><div class="cs-msg">Previous Year Question Papers for <b>${sub.name}</b> are currently being scanned and will be uploaded soon.</div></div>`;
+
+    const detBar = document.getElementById("detailAdminToolbar");
+    detBar.classList.toggle("visible", isAdminActive);
+    detBar.innerHTML = isAdminActive
+      ? `<button type="button" class="adm-chip adm-add" onclick="addPyqPdfModal(${sub.id})">+ Add PYQ PDF</button>`
+      : "";
+
+    let html = '';
+    if (sub.pdfs.length > 0) {
+      html = '<div class="pdf-list">' + sub.pdfs.map((p, pIdx) => {
+        const admBtns = isAdminActive
+          ? `<div class="adm-mini-actions visible">
+               <button type="button" class="adm-chip adm-edit" onclick="editPyqPdfModal(${sub.id}, ${pIdx})">Edit PDF</button>
+               <button type="button" class="adm-chip adm-del" onclick="deletePyqPdfItem(${sub.id}, ${pIdx})">Delete</button>
+             </div>`
+          : "";
+        return `
+          <div class="pdf-row">
+            <div class="pdf-name">📄 ${p.title}</div>
+            ${admBtns}
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="open-pdf-btn">Open PDF ↗</a>
+          </div>`;
+      }).join('') + '</div>';
+    } else {
+      html = `<div class="cs-box"><div class="cs-icon">⏳</div><div class="cs-title">Coming Soon!</div><div class="cs-msg">Previous Year Question Papers for <b>${sub.name}</b> are currently being scanned and will be uploaded soon.</div></div>`;
+    }
+
+    document.getElementById('detailContent').innerHTML = html;
     document.getElementById('detailView').style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  function goBack() { document.getElementById('detailView').style.display = 'none'; document.getElementById('mainView').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+  function goBack() {
+    activeSubjectId = null;
+    document.getElementById('detailView').style.display = 'none';
+    document.getElementById('mainView').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openSemEditorModal({ title, fields = [], onSave }) {
+    const bg = document.getElementById("semModalBg");
+    const card = document.getElementById("semModalCard");
+
+    card.innerHTML = `
+      <div class="sem-modal-title">${title}</div>
+      <form id="semModalForm">
+        ${fields.map(f => `
+          <div class="sem-field">
+            <label for="${f.id}">${f.label}</label>
+            <input type="${f.inputType || "text"}" id="${f.id}" value="${String(f.value || "").replace(/"/g, "&quot;")}" placeholder="${f.placeholder || ""}" ${f.required ? "required" : ""}>
+          </div>
+        `).join("")}
+        <div class="sem-modal-foot">
+          <button type="submit" class="sem-save-btn">Save</button>
+          <button type="button" id="semModalCancel" class="adm-chip adm-edit" style="padding:0 14px;">Cancel</button>
+        </div>
+      </form>
+    `;
+
+    bg.classList.add("open");
+    const closeM = () => bg.classList.remove("open");
+    card.querySelector("#semModalCancel").onclick = closeM;
+
+    card.querySelector("#semModalForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const vals = {};
+      fields.forEach(f => {
+        vals[f.id] = card.querySelector(`#${f.id}`)?.value || "";
+      });
+      if (typeof onSave === "function") await onSave(vals);
+      closeM();
+    };
+  }
+
   renderSubjects(subjects);
   if ("serviceWorker" in navigator) { window.addEventListener("load", function() { navigator.serviceWorker.register("./sw.js").catch(function() {}); }); }
+</script>
+
+<script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const ADMIN_EMAIL = "engineeringcampus.in@gmail.com";
+  const FLOW_DOC_ID = "pyq_4th_sem";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA32ThUl3UGZ0-rdBJH8y9hHQTRY3BnDBs",
+    authDomain: "engineering-campus-f5bf5.firebaseapp.com",
+    projectId: "engineering-campus-f5bf5",
+    storageBucket: "engineering-campus-f5bf5.firebasestorage.app",
+    messagingSenderId: "1022148364600",
+    appId: "1:1022148364600:web:37f6028a12be5a865c99cd",
+    measurementId: "G-4NL3J9P8BN"
+  };
+
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  async function persistPyqFlow() {
+    try {
+      await setDoc(
+        doc(db, "app_config", FLOW_DOC_ID),
+        { pyqMeta, subjects, updatedAt: serverTimestamp() },
+        { merge: true }
+      );
+    } catch (e) {}
+  }
+
+  async function loadPyqFlowFromDb() {
+    try {
+      const snap = await getDoc(doc(db, "app_config", FLOW_DOC_ID));
+      if (snap.exists()) {
+        const d = snap.data() || {};
+        if (d.pyqMeta) pyqMeta = { ...defaultPyqMeta, ...d.pyqMeta };
+        if (Array.isArray(d.subjects) && d.subjects.length) subjects = d.subjects;
+      }
+    } catch (e) {}
+    filterSubjects();
+    if (activeSubjectId) openSubject(activeSubjectId);
+  }
+
+  window.editHeaderModal = function () {
+    openSemEditorModal({
+      title: "Edit Page Header",
+      fields: [
+        { id: "hTitle", label: "Header Title", value: pyqMeta.title, required: true },
+        { id: "hSub", label: "Header Subtitle", value: pyqMeta.sub, required: true }
+      ],
+      onSave: async (vals) => {
+        pyqMeta.title = vals.hTitle.trim();
+        pyqMeta.sub = vals.hSub.trim();
+        filterSubjects();
+        await persistPyqFlow();
+      }
+    });
+  };
+
+  window.addSubjectModal = function () {
+    const nextId = Math.max(0, ...subjects.map(s => Number(s.id) || 0)) + 1;
+    openSemEditorModal({
+      title: "Add New Subject",
+      fields: [
+        { id: "sName", label: "Subject Name", required: true },
+        { id: "sIcon", label: "Icon Emoji", value: "📘" }
+      ],
+      onSave: async (vals) => {
+        subjects.push({
+          id: nextId,
+          name: vals.sName.trim(),
+          icon: vals.sIcon.trim() || "📘",
+          bg: "linear-gradient(135deg,#0F294A,#1E40AF)",
+          pdfs: []
+        });
+        filterSubjects();
+        await persistPyqFlow();
+      }
+    });
+  };
+
+  window.editSubjectModal = function (subId) {
+    const sub = subjects.find(s => s.id === subId);
+    if (!sub) return;
+    openSemEditorModal({
+      title: "Edit Subject",
+      fields: [
+        { id: "sName", label: "Subject Name", value: sub.name, required: true },
+        { id: "sIcon", label: "Icon Emoji", value: sub.icon || "📘" }
+      ],
+      onSave: async (vals) => {
+        sub.name = vals.sName.trim();
+        sub.icon = vals.sIcon.trim() || "📘";
+        filterSubjects();
+        await persistPyqFlow();
+      }
+    });
+  };
+
+  window.deleteSubjectItem = async function (subId) {
+    const idx = subjects.findIndex(s => s.id === subId);
+    if (idx < 0) return;
+    if (!confirm("Delete this subject?")) return;
+    subjects.splice(idx, 1);
+    filterSubjects();
+    await persistPyqFlow();
+  };
+
+  window.addPyqPdfModal = function (subId) {
+    const sub = subjects.find(s => s.id === subId);
+    if (!sub) return;
+    openSemEditorModal({
+      title: "Add PYQ PDF",
+      fields: [
+        { id: "pTitle", label: "PYQ PDF Title", placeholder: "e.g., Subject PYQ 2026 Odd", required: true },
+        { id: "pUrl", label: "PDF Link URL", placeholder: "https://drive.google.com/...", required: true }
+      ],
+      onSave: async (vals) => {
+        sub.pdfs = sub.pdfs || [];
+        sub.pdfs.push({
+          title: vals.pTitle.trim(),
+          url: vals.pUrl.trim()
+        });
+        openSubject(subId);
+        await persistPyqFlow();
+      }
+    });
+  };
+
+  window.editPyqPdfModal = function (subId, pdfIdx) {
+    const sub = subjects.find(s => s.id === subId);
+    const pdf = sub?.pdfs?.[pdfIdx];
+    if (!pdf) return;
+    openSemEditorModal({
+      title: "Edit PYQ PDF",
+      fields: [
+        { id: "pTitle", label: "PYQ PDF Title", value: pdf.title, required: true },
+        { id: "pUrl", label: "PDF Link URL", value: pdf.url, required: true }
+      ],
+      onSave: async (vals) => {
+        pdf.title = vals.pTitle.trim();
+        pdf.url = vals.pUrl.trim();
+        openSubject(subId);
+        await persistPyqFlow();
+      }
+    });
+  };
+
+  window.deletePyqPdfItem = async function (subId, pdfIdx) {
+    const sub = subjects.find(s => s.id === subId);
+    if (!sub?.pdfs?.[pdfIdx]) return;
+    if (!confirm("Delete this PYQ PDF?")) return;
+    sub.pdfs.splice(pdfIdx, 1);
+    openSubject(subId);
+    await persistPyqFlow();
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    isAdminActive = !!(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    filterSubjects();
+    if (activeSubjectId) openSubject(activeSubjectId);
+  });
+
+  loadPyqFlowFromDb();
 </script>
 </body>
 </html>
