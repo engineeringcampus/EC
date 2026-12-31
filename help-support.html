@@ -231,7 +231,7 @@
   .msg-img {
     margin-top: 7px;
     max-width: 100%;
-    max-height: 230px;
+    max-height: 240px;
     border-radius: 14px;
     display: block;
     cursor: pointer;
@@ -245,7 +245,7 @@
     border-radius: 12px;
   }
 
-  .msg-pdf-card {
+  .msg-pdf-btn {
     margin-top: 7px;
     display: flex;
     align-items: center;
@@ -254,9 +254,9 @@
     border-radius: 14px;
     background: rgba(15, 23, 42, 0.08);
     color: inherit;
-    text-decoration: none;
     font-size: 12.5px;
     font-weight: 800;
+    cursor: pointer;
   }
 
   .msg-pdf-badge {
@@ -410,6 +410,64 @@
   .mic-plain-btn.recording {
     color: #dc2626;
   }
+
+  /* In-App Viewer Modal for PDF & Full Photo */
+  .viewer-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.85);
+    z-index: 99999;
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .viewer-modal.open {
+    display: flex;
+  }
+
+  .viewer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+
+  .viewer-close {
+    background: #ffffff;
+    color: #0F294A;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .viewer-body {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .viewer-body iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+
+  .viewer-body img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
 </style>
 </head>
 <body>
@@ -467,6 +525,15 @@
     </div>
   </div>
 
+  <!-- In-App Viewer for PDF / Image -->
+  <div class="viewer-modal" id="viewerModal">
+    <div class="viewer-top">
+      <span id="viewerTitle">Preview</span>
+      <span class="viewer-close" id="viewerCloseBtn">Close</span>
+    </div>
+    <div class="viewer-body" id="viewerBody"></div>
+  </div>
+
 <script type="module">
   import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
   import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -484,7 +551,6 @@
   } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
   const ADMIN_EMAIL = "engineeringcampus.in@gmail.com";
-  const DRIVE_UPLOAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbxdyBpHB_aZKzWL_Gq2JH3vWcWVL9yoF0D56fBlzk8lvIzkFhMml1zMhVmi8Q9xT_gDfQ/exec";
 
   const firebaseConfig = {
     apiKey: "AIzaSyA32ThUl3UGZ0-rdBJH8y9hHQTRY3BnDBs",
@@ -504,8 +570,9 @@
   let isAdmin = false;
   let broadcastMode = false;
   let selectedTargetStudentId = "";
+  let isSending = false;
 
-  // Pending attachment state: { kind: 'image'|'pdf'|'audio', name: string, mimeType: string, dataUrl: string }
+  // pendingAttachment: { kind: 'image'|'pdf'|'audio', name: string, dataUrl: string }
   let pendingAttachment = null;
 
   let mediaRecorder = null;
@@ -529,6 +596,20 @@
   const adminStudentSelect = document.getElementById("adminStudentSelect");
   const broadcastToggleBtn = document.getElementById("broadcastToggleBtn");
   const micBtn = document.getElementById("micBtn");
+  const viewerModal = document.getElementById("viewerModal");
+  const viewerTitle = document.getElementById("viewerTitle");
+  const viewerBody = document.getElementById("viewerBody");
+
+  function openInAppViewer(title, htmlContent) {
+    viewerTitle.textContent = title || "Preview";
+    viewerBody.innerHTML = htmlContent;
+    viewerModal.classList.add("open");
+  }
+
+  document.getElementById("viewerCloseBtn").addEventListener("click", () => {
+    viewerModal.classList.remove("open");
+    viewerBody.innerHTML = "";
+  });
 
   function playMicTone(mode = "start") {
     try {
@@ -575,12 +656,39 @@
     attachStrip.classList.remove("active");
   }
 
-  // Plus icon -> Image or PDF
+  function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        let w = img.width;
+        let h = img.height;
+        if (w > maxWidth) {
+          h = Math.round((h * maxWidth) / w);
+          w = maxWidth;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        const out = canvas.toDataURL("image/jpeg", quality);
+        resolve(out);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error("Image load failed"));
+      };
+      img.src = url;
+    });
+  }
+
   document.getElementById("plusBtn").addEventListener("click", () => {
     mediaInput.click();
   });
 
-  mediaInput.addEventListener("change", () => {
+  mediaInput.addEventListener("change", async () => {
     const file = mediaInput.files && mediaInput.files[0];
     if (!file) return;
 
@@ -588,38 +696,51 @@
     const isImage = file.type.startsWith("image/");
 
     if (!isPdf && !isImage) {
-      alert("केवल Image या PDF फ़ाइल ही चुन सकते हैं।");
+      alert("Only image or PDF files are allowed.");
       mediaInput.value = "";
       return;
     }
 
-    const maxBytes = DRIVE_UPLOAD_ENDPOINT ? 8 * 1024 * 1024 : 550 * 1024;
-    if (file.size > maxBytes) {
-      alert(DRIVE_UPLOAD_ENDPOINT ? "फ़ाइल 8 MB से छोटी होनी चाहिए।" : "550 KB से छोटी फ़ाइल चुनें।");
+    if (isImage) {
+      try {
+        const compressedUrl = await compressImageFile(file);
+        if (compressedUrl.length > 520000) {
+          alert("Image file is too large. Please select a smaller photo.");
+          mediaInput.value = "";
+          return;
+        }
+        pendingAttachment = {
+          kind: "image",
+          name: file.name,
+          dataUrl: compressedUrl
+        };
+        attachThumb.src = compressedUrl;
+        attachThumb.style.display = "block";
+        attachLabel.textContent = file.name;
+        stripSendBtn.style.display = "inline-block";
+        attachStrip.classList.add("active");
+      } catch (e) {
+        alert("Unable to load the selected image.");
+      }
+      return;
+    }
+
+    if (file.size > 420 * 1024) {
+      alert("PDF file is too large. Please select a PDF under 420 KB.");
       mediaInput.value = "";
       return;
     }
 
     const reader = new FileReader();
     reader.onload = (ev) => {
-      const kind = isPdf ? "pdf" : "image";
       pendingAttachment = {
-        kind,
+        kind: "pdf",
         name: file.name,
-        mimeType: file.type || (isPdf ? "application/pdf" : "image/jpeg"),
         dataUrl: ev.target.result
       };
-
-      if (kind === "image") {
-        attachThumb.src = ev.target.result;
-        attachThumb.style.display = "block";
-        attachLabel.textContent = file.name;
-        stripSendBtn.style.display = "inline-block";
-      } else {
-        attachThumb.style.display = "none";
-        attachLabel.textContent = `PDF: ${file.name}`;
-        stripSendBtn.style.display = "inline-block";
-      }
+      attachThumb.style.display = "none";
+      attachLabel.textContent = `PDF: ${file.name}`;
+      stripSendBtn.style.display = "inline-block";
       attachStrip.classList.add("active");
     };
     reader.readAsDataURL(file);
@@ -633,18 +754,17 @@
     }
   });
 
-  // Mic icon -> Direct audio recording for both student and admin
   micBtn.addEventListener("click", async () => {
     if (!isRecording) {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-        alert("इस डिवाइस या ब्राउज़र पर ऑडियो रिकॉर्डिंग उपलब्ध नहीं है।");
+        alert("Audio recording is not supported on this device.");
         return;
       }
       try {
         clearAttachments();
         audioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         try {
-          mediaRecorder = new MediaRecorder(audioStream, { audioBitsPerSecond: 32000 });
+          mediaRecorder = new MediaRecorder(audioStream, { audioBitsPerSecond: 24000 });
         } catch (e) {
           mediaRecorder = new MediaRecorder(audioStream);
         }
@@ -667,9 +787,8 @@
             clearAttachments();
             return;
           }
-          const maxBytes = DRIVE_UPLOAD_ENDPOINT ? 8 * 1024 * 1024 : 550 * 1024;
-          if (blob.size > maxBytes) {
-            alert("ऑडियो फ़ाइल बड़ी है, थोड़ा छोटा रिकॉर्ड करें।");
+          if (blob.size > 380 * 1024) {
+            alert("Voice recording is too large. Please record a shorter clip.");
             clearAttachments();
             return;
           }
@@ -678,7 +797,6 @@
             pendingAttachment = {
               kind: "audio",
               name: `voice_${Date.now()}.webm`,
-              mimeType,
               dataUrl: ev.target.result
             };
             attachThumb.style.display = "none";
@@ -705,7 +823,7 @@
         }, 1000);
       } catch (err) {
         clearAttachments();
-        alert("माइक्रोफ़ोन अनुमति दें या HTTPS/ऐप परमिशन चेक करें।");
+        alert("Microphone permission is required to record voice.");
       }
     } else if (mediaRecorder && mediaRecorder.state !== "inactive") {
       playMicTone("end");
@@ -772,30 +890,6 @@
     return msg.senderRole === "student" && msg.studentId && msg.studentId === uid;
   }
 
-  function renderAttachmentInMessage(m) {
-    const imgSrc = m.imageUrl || m.imageData || "";
-    const audioSrc = m.audioUrl || m.audioData || "";
-    const pdfSrc = m.pdfUrl || m.pdfData || "";
-    const pdfName = escapeHtml(m.fileName || "Document.pdf");
-
-    let html = "";
-    if (imgSrc) {
-      html += `<img src="${escapeHtml(imgSrc)}" alt="" class="msg-img">`;
-    }
-    if (audioSrc) {
-      html += `<audio controls src="${escapeHtml(audioSrc)}" class="msg-audio"></audio>`;
-    }
-    if (pdfSrc) {
-      html += `
-        <a href="${escapeHtml(pdfSrc)}" target="_blank" rel="noopener noreferrer" class="msg-pdf-card">
-          <span class="msg-pdf-badge">PDF</span>
-          <span>${pdfName}</span>
-        </a>
-      `;
-    }
-    return html;
-  }
-
   function renderMessages() {
     const uid = currentUser ? currentUser.uid : "guest";
     const viewerRole = isAdmin ? "admin" : "student";
@@ -838,6 +932,11 @@
       const row = document.createElement("div");
       row.className = `msg-row ${alignClass} ${themeClass}`;
 
+      const imgSrc = m.imageData || "";
+      const audioSrc = m.audioData || "";
+      const pdfSrc = m.pdfData || "";
+      const pdfName = escapeHtml(m.fileName || "Document.pdf");
+
       row.innerHTML = `
         <div class="msg-bubble">
           ${allowDelete ? `
@@ -852,10 +951,35 @@
             </span>
           ` : ""}
           ${m.text ? `<div class="msg-text">${escapeHtml(m.text)}</div>` : ""}
-          ${renderAttachmentInMessage(m)}
+          ${imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="" class="msg-img" data-open-img="1">` : ""}
+          ${audioSrc ? `<audio controls preload="metadata" src="${escapeHtml(audioSrc)}" class="msg-audio"></audio>` : ""}
+          ${pdfSrc ? `
+            <span class="msg-pdf-btn" data-open-pdf="1">
+              <span class="msg-pdf-badge">PDF</span>
+              <span>${pdfName}</span>
+            </span>
+          ` : ""}
           <span class="msg-time">${formatTimeLabel(dt)}</span>
         </div>
       `;
+
+      if (imgSrc) {
+        const imgEl = row.querySelector("[data-open-img]");
+        if (imgEl) {
+          imgEl.addEventListener("click", () => {
+            openInAppViewer(m.fileName || "Photo", `<img src="${imgSrc}" alt="">`);
+          });
+        }
+      }
+
+      if (pdfSrc) {
+        const pdfEl = row.querySelector("[data-open-pdf]");
+        if (pdfEl) {
+          pdfEl.addEventListener("click", () => {
+            openInAppViewer(m.fileName || "PDF Document", `<iframe src="${pdfSrc}" title="PDF Viewer"></iframe>`);
+          });
+        }
+      }
 
       const delBtn = row.querySelector("[data-del-id]");
       if (delBtn) {
@@ -883,43 +1007,17 @@
       .replace(/"/g, "&quot;");
   }
 
-  async function uploadToDriveIfConfigured(att) {
-    if (!att) return {};
-    if (!DRIVE_UPLOAD_ENDPOINT) {
-      if (att.kind === "image") return { imageData: att.dataUrl, fileName: att.name };
-      if (att.kind === "audio") return { audioData: att.dataUrl, fileName: att.name };
-      if (att.kind === "pdf") return { pdfData: att.dataUrl, fileName: att.name };
-      return {};
-    }
-
-    const base64Part = String(att.dataUrl || "").split(",")[1] || "";
-    const resp = await fetch(DRIVE_UPLOAD_ENDPOINT, {
-      method: "POST",
-      body: JSON.stringify({
-        fileName: att.name,
-        mimeType: att.mimeType,
-        base64Data: base64Part
-      })
-    });
-    const data = await resp.json();
-    const url = data && data.fileUrl ? data.fileUrl : "";
-    if (!url) throw new Error("Drive link missing");
-
-    if (att.kind === "image") return { imageUrl: url, fileName: att.name };
-    if (att.kind === "audio") return { audioUrl: url, fileName: att.name };
-    if (att.kind === "pdf") return { pdfUrl: url, fileName: att.name };
-    return {};
-  }
-
   async function sendMessage() {
+    if (isSending) return;
     const text = msgInput.value.trim();
     if (!text && !pendingAttachment) return;
 
     if (isAdmin && !broadcastMode && !selectedTargetStudentId) {
-      alert("कृपया ऊपर से कोई Student चुनें या Broadcast: ON करें।");
+      alert("Please select a student or turn Broadcast ON.");
       return;
     }
 
+    isSending = true;
     const uid = currentUser ? currentUser.uid : "guest";
     let studentName = currentUser?.displayName || "";
     let studentEmail = currentUser?.email || "";
@@ -937,15 +1035,12 @@
       } catch (e) {}
     }
 
-    let mediaFields = {};
-    try {
-      if (pendingAttachment) {
-        mediaFields = await uploadToDriveIfConfigured(pendingAttachment);
-      }
-    } catch (e) {
-      alert("Google Drive पर फ़ाइल अपलोड करने में समस्या आई।");
-      return;
-    }
+    const mediaFields = {
+      imageData: pendingAttachment && pendingAttachment.kind === "image" ? pendingAttachment.dataUrl : "",
+      audioData: pendingAttachment && pendingAttachment.kind === "audio" ? pendingAttachment.dataUrl : "",
+      pdfData: pendingAttachment && pendingAttachment.kind === "pdf" ? pendingAttachment.dataUrl : "",
+      fileName: pendingAttachment ? pendingAttachment.name : ""
+    };
 
     const payload = {
       text,
@@ -964,7 +1059,11 @@
 
     try {
       await addDoc(collection(db, "support_messages"), payload);
-    } catch (e) {}
+    } catch (e) {
+      alert("Failed to send message.");
+    } finally {
+      isSending = false;
+    }
   }
 
   document.getElementById("sendBtn").addEventListener("click", sendMessage);
