@@ -219,6 +219,46 @@
     filter: drop-shadow(-2px 2px 2px rgba(15, 41, 74, 0.08));
   }
 
+  /* Photo-only bubble: thin white border + tail for both sender and receiver */
+  .msg-row.photo-only .msg-bubble {
+    background: #ffffff;
+    color: #0F294A;
+    padding: 4px 4px 18px 4px;
+    box-shadow: 0 2px 10px rgba(15, 41, 74, 0.12);
+  }
+
+  .msg-row.photo-only.align-right .msg-bubble {
+    border-bottom-right-radius: 4px;
+  }
+
+  .msg-row.photo-only.align-right .msg-bubble::after {
+    content: "";
+    position: absolute;
+    right: -6px;
+    bottom: 0;
+    width: 12px;
+    height: 14px;
+    background: #ffffff;
+    clip-path: polygon(0 0, 0% 100%, 100% 100%);
+    filter: drop-shadow(2px 2px 2px rgba(15, 41, 74, 0.08));
+  }
+
+  .msg-row.photo-only.align-left .msg-bubble {
+    border-bottom-left-radius: 4px;
+  }
+
+  .msg-row.photo-only.align-left .msg-bubble::after {
+    content: "";
+    position: absolute;
+    left: -6px;
+    bottom: 0;
+    width: 12px;
+    height: 14px;
+    background: #ffffff;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    filter: drop-shadow(-2px 2px 2px rgba(15, 41, 74, 0.08));
+  }
+
   /* Broadcast message: semi-transparent white with bottom tail */
   .msg-row.theme-broadcast .msg-bubble {
     position: relative;
@@ -266,7 +306,8 @@
   }
 
   .msg-row.theme-white .msg-del-icon,
-  .msg-row.theme-broadcast .msg-del-icon {
+  .msg-row.theme-broadcast .msg-del-icon,
+  .msg-row.photo-only .msg-del-icon {
     background: rgba(15, 23, 42, 0.07);
     color: #475569;
   }
@@ -276,6 +317,12 @@
     font-weight: 600;
     line-height: 1.45;
     white-space: pre-wrap;
+    margin-top: 6px;
+  }
+
+  .msg-bubble > .msg-text:first-child,
+  .msg-top-bar + .msg-text {
+    margin-top: 0;
   }
 
   .msg-link {
@@ -289,82 +336,18 @@
   }
 
   .msg-row.theme-white .msg-link,
-  .msg-row.theme-broadcast .msg-link {
+  .msg-row.theme-broadcast .msg-link,
+  .msg-row.photo-only .msg-link {
     color: #1d4ed8;
   }
 
-  /* Photo with thin border + tail */
-  .msg-photo-box {
-    position: relative;
-    margin-top: 4px;
-    padding: 1.5px;
-    border-radius: 12px;
-    display: inline-block;
-    max-width: 100%;
-    background: #ffffff;
-  }
-
-  .msg-photo-box.photo-only-white {
-    background: #ffffff;
-  }
-
-  .msg-photo-box.photo-with-orange {
-    background: #f59e0b;
-  }
-
-  .msg-row.align-right .msg-photo-box {
-    border-bottom-right-radius: 4px;
-  }
-
-  .msg-row.align-right .msg-photo-box::after {
-    content: "";
-    position: absolute;
-    right: -5px;
-    bottom: 0;
-    width: 10px;
-    height: 12px;
-    background: inherit;
-    clip-path: polygon(0 0, 0% 100%, 100% 100%);
-  }
-
-  .msg-row.align-left .msg-photo-box {
-    border-bottom-left-radius: 4px;
-  }
-
-  .msg-row.align-left .msg-photo-box::after {
-    content: "";
-    position: absolute;
-    left: -5px;
-    bottom: 0;
-    width: 10px;
-    height: 12px;
-    background: inherit;
-    clip-path: polygon(100% 0, 0 100%, 100% 100%);
-  }
-
+  /* Single image inside bubble with thin white frame */
   .msg-img {
     max-width: 100%;
     max-height: 240px;
-    border-radius: 10px;
+    border-radius: 11px;
+    border: 1.5px solid #ffffff;
     display: block;
-  }
-
-  /* Text below photo: thin orange border and orange text */
-  .msg-photo-caption {
-    margin-top: 6px;
-    padding: 6px 8px;
-    border-radius: 10px;
-    border: 1px solid #f59e0b;
-    background: #fff7ed;
-    color: #ea580c;
-    font-size: 13.5px;
-    font-weight: 700;
-    line-height: 1.45;
-    white-space: pre-wrap;
-  }
-
-  .msg-photo-caption .msg-link {
-    color: #ea580c;
   }
 
   .msg-audio {
@@ -405,8 +388,7 @@
     height: 44px;
     object-fit: cover;
     border-radius: 8px;
-    background: #ffffff;
-    padding: 1.5px;
+    border: 1.5px solid #ffffff;
   }
 
   .strip-actions {
@@ -969,6 +951,11 @@
         messagesEl.appendChild(dateEl);
       }
 
+      const imgSrc = m.imageData || "";
+      const audioSrc = m.audioData || "";
+      const formattedText = m.text ? formatMessageTextWithLinks(m.text) : "";
+      const isPhotoOnly = !!imgSrc && !formattedText && !audioSrc;
+
       let alignClass = "align-left";
       let themeClass = "theme-white";
 
@@ -983,13 +970,7 @@
 
       const allowDelete = canDeleteMessage(m, uid);
       const row = document.createElement("div");
-      row.className = `msg-row ${alignClass} ${themeClass}`;
-
-      const imgSrc = m.imageData || "";
-      const audioSrc = m.audioData || "";
-      const hasPhoto = !!imgSrc;
-      const formattedText = m.text ? formatMessageTextWithLinks(m.text) : "";
-      const photoBorderClass = hasPhoto && formattedText ? "photo-with-orange" : "photo-only-white";
+      row.className = `msg-row ${alignClass} ${themeClass} ${isPhotoOnly ? "photo-only" : ""}`;
 
       row.innerHTML = `
         <div class="msg-bubble">
@@ -1006,12 +987,8 @@
               </span>
             ` : ""}
           </div>
-          ${hasPhoto ? `
-            <div class="msg-photo-box ${photoBorderClass}">
-              <img src="${escapeHtml(imgSrc)}" alt="" class="msg-img">
-            </div>
-            ${formattedText ? `<div class="msg-photo-caption">${formattedText}</div>` : ""}
-          ` : (formattedText ? `<div class="msg-text">${formattedText}</div>` : "")}
+          ${imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="" class="msg-img">` : ""}
+          ${formattedText ? `<div class="msg-text">${formattedText}</div>` : ""}
           ${audioSrc ? `<audio controls preload="metadata" src="${escapeHtml(audioSrc)}" class="msg-audio"></audio>` : ""}
           <span class="msg-time">${formatTimeLabel(dt)}</span>
         </div>
