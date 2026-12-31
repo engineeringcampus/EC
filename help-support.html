@@ -10,6 +10,7 @@
   * {
     box-sizing: border-box;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
   }
 
   html, body {
@@ -30,7 +31,7 @@
     background: #ffffff;
   }
 
-  /* Top Header Box with Yellow/Orange Bottom Strip */
+  /* Top Blue Header Box with Orange/Yellow Strip */
   .chat-header {
     background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
     color: #ffffff;
@@ -52,13 +53,6 @@
     letter-spacing: 0.2px;
   }
 
-  .chat-header-sub {
-    font-size: 11px;
-    color: #FACC15;
-    font-weight: 700;
-    margin-top: 2px;
-  }
-
   .home-btn {
     background: #ffffff;
     color: #0F294A;
@@ -70,7 +64,7 @@
     flex-shrink: 0;
   }
 
-  /* Admin Controls (Visible only for Admin) */
+  /* Admin Controls (Visible only to Admin) */
   .admin-bar {
     display: none;
     background: #f8fafc;
@@ -100,6 +94,7 @@
     background: #ffffff;
     color: #0F294A;
     cursor: pointer;
+    max-width: 100%;
   }
 
   .broadcast-toggle.on {
@@ -108,21 +103,11 @@
     color: #0F294A;
   }
 
-  .status-line {
-    font-size: 11px;
-    font-weight: 700;
-    color: #64748b;
-    text-align: center;
-    padding: 5px 10px;
-    background: #ffffff;
-    flex-shrink: 0;
-  }
-
-  /* Scrollable Messages Area on White Background */
+  /* Scrollable Messages Area */
   .chat-messages {
     flex: 1;
     overflow-y: auto;
-    padding: 8px 12px 14px 12px;
+    padding: 10px 12px 16px 12px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -132,8 +117,8 @@
 
   .date-chip {
     align-self: center;
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
     color: #334155;
     font-size: 11px;
     font-weight: 800;
@@ -148,52 +133,52 @@
     max-width: 82%;
   }
 
-  .msg-row.student {
+  .msg-row.align-left {
     align-self: flex-start;
   }
 
-  .msg-row.admin {
+  .msg-row.align-right {
     align-self: flex-end;
+  }
+
+  .msg-row.align-broadcast {
+    align-self: stretch;
+    max-width: 100%;
   }
 
   .msg-bubble {
     position: relative;
-    padding: 8px 12px 18px 12px;
+    padding: 9px 12px 22px 12px;
     border-radius: 14px;
-    min-width: 92px;
+    min-width: 104px;
     word-break: break-word;
+  }
+
+  /* Sender's own message: orange/amber */
+  .msg-row.theme-orange .msg-bubble {
+    background: linear-gradient(135deg, #f59e0b 0%, #fb923c 100%);
+    color: #ffffff;
+    border: 1px solid #ea580c;
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.18);
+  }
+
+  /* Incoming message for viewer: white */
+  .msg-row.theme-white .msg-bubble {
+    background: #ffffff;
+    color: #0F294A;
+    border: 1.5px solid #e2e8f0;
     box-shadow: 0 2px 6px rgba(15, 41, 74, 0.06);
   }
 
-  .msg-row.student .msg-bubble {
-    background: #eff6ff;
+  /* Broadcast message for everyone: transparent white */
+  .msg-row.theme-broadcast .msg-bubble {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     color: #0F294A;
-    border: 1.5px solid #bfdbfe;
-    border-top-left-radius: 4px;
-  }
-
-  .msg-row.admin .msg-bubble {
-    background: #dcfce7;
-    color: #052e16;
-    border: 1.5px solid #86efac;
-    border-top-right-radius: 4px;
-  }
-
-  .msg-row.broadcast .msg-bubble {
-    background: #fef9c3;
-    color: #422006;
-    border: 1.5px solid #fde047;
-  }
-
-  .msg-sender {
-    font-size: 10.5px;
-    font-weight: 900;
-    color: #1E40AF;
-    margin-bottom: 3px;
-  }
-
-  .msg-row.admin .msg-sender {
-    color: #15803d;
+    border: 1.5px solid rgba(15, 41, 74, 0.16);
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(15, 41, 74, 0.08);
   }
 
   .msg-text {
@@ -212,16 +197,45 @@
     border: 1px solid rgba(15, 41, 74, 0.12);
   }
 
-  .msg-time {
-    position: absolute;
-    right: 9px;
-    bottom: 5px;
-    font-size: 10px;
-    font-weight: 700;
-    color: #64748b;
+  .msg-audio {
+    margin-top: 6px;
+    width: 210px;
+    max-width: 100%;
+    height: 34px;
   }
 
-  /* Photo Preview Strip */
+  .msg-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .msg-del-btn {
+    background: rgba(15, 23, 42, 0.08);
+    color: inherit;
+    border: none;
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    opacity: 0.85;
+  }
+
+  .msg-del-btn:hover {
+    opacity: 1;
+  }
+
+  .msg-time {
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0.78;
+    margin-left: auto;
+  }
+
+  /* Attachment / Recording Strip */
   .attach-preview {
     display: none;
     background: #f8fafc;
@@ -270,15 +284,14 @@
     flex-shrink: 0;
   }
 
-  .icon-btn {
+  /* Round black button with white plus icon */
+  .plus-black-btn {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    border: 1px solid #cbd5e1;
-    background: #f8fafc;
-    color: #0F294A;
-    font-size: 20px;
-    font-weight: 800;
+    border: none;
+    background: #0F172A;
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -286,52 +299,74 @@
     flex-shrink: 0;
   }
 
-  .icon-btn.listening {
-    background: #fee2e2;
-    border-color: #fca5a5;
-    color: #dc2626;
+  .input-pill {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 22px;
+    padding: 3px 6px 3px 13px;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .input-pill:focus-within {
+    border-color: #1E40AF;
   }
 
   .msg-input {
     flex: 1;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 20px;
-    padding: 10px 14px;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
     font-size: 13.5px;
     font-weight: 600;
     color: #0F294A;
-    background: #ffffff;
+    padding: 7px 4px;
     outline: none;
   }
 
-  .msg-input:focus {
-    border-color: #1E40AF;
-  }
-
-  .send-btn {
-    width: 42px;
-    height: 42px;
+  .send-inline-btn {
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     border: none;
-    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 900;
+    background: transparent;
+    color: #0F172A;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     flex-shrink: 0;
+  }
+
+  .mic-round-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0F172A;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mic-round-btn.recording {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #dc2626;
   }
 </style>
 </head>
 <body>
   <div class="chat-app">
     <div class="chat-header">
-      <div>
-        <div class="chat-header-title">Help &amp; Support</div>
-        <div class="chat-header-sub" id="userBadge">Connecting...</div>
-      </div>
+      <div class="chat-header-title">Help &amp; Support</div>
       <a href="./index.html" class="home-btn">← Home</a>
     </div>
 
@@ -340,27 +375,43 @@
         <span>Student: </span>
         <select id="adminStudentSelect" class="admin-select"></select>
       </div>
-      <button type="button" id="broadcastToggleBtn" class="broadcast-toggle">Broadcast: OFF (Personal)</button>
+      <button type="button" id="broadcastToggleBtn" class="broadcast-toggle">Broadcast: OFF</button>
     </div>
-
-    <div class="status-line" id="statusLine">Direct chat — No form required</div>
 
     <div class="chat-messages" id="chatMessages"></div>
 
     <div class="attach-preview" id="attachPreview">
-      <div style="display:flex;align-items:center;gap:8px;">
-        <img id="attachThumb" src="" alt="Preview">
-        <span id="attachName" style="font-size:12px;font-weight:700;"></span>
+      <div id="attachSummary" style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <img id="attachThumb" src="" alt="Preview" style="display:none;">
+        <span id="attachLabel" style="font-size:12px;font-weight:700;word-break:break-all;"></span>
       </div>
       <button type="button" class="remove-attach-btn" id="removeAttachBtn">Remove</button>
     </div>
 
     <div class="chat-input-bar">
       <input type="file" id="imageInput" accept="image/*" style="display:none;">
-      <button type="button" class="icon-btn" id="plusBtn" title="Upload Photo">+</button>
-      <input type="text" class="msg-input" id="msgInput" placeholder="Type a message">
-      <button type="button" class="icon-btn" id="micBtn" title="Speak message">🎤</button>
-      <button type="button" class="send-btn" id="sendBtn" title="Send">➤</button>
+
+      <button type="button" class="plus-black-btn" id="plusBtn" title="Upload Photo" aria-label="Upload Photo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+      </button>
+
+      <div class="input-pill">
+        <input type="text" class="msg-input" id="msgInput" placeholder="Type your message here">
+        <button type="button" class="send-inline-btn" id="sendBtn" title="Send" aria-label="Send">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="#0F172A">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" class="mic-round-btn" id="micBtn" title="Record Voice" aria-label="Record Voice">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"></path>
+        </svg>
+      </button>
     </div>
   </div>
 
@@ -371,6 +422,7 @@
     getFirestore,
     collection,
     addDoc,
+    deleteDoc,
     query,
     orderBy,
     onSnapshot,
@@ -399,7 +451,10 @@
   let broadcastMode = false;
   let selectedTargetStudentId = "";
   let attachedImageData = "";
-  let attachedImageName = "";
+  let attachedAudioData = "";
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let isRecording = false;
   let allMessages = [];
   let unsubscribeMsg = null;
 
@@ -408,14 +463,13 @@
   const imageInput = document.getElementById("imageInput");
   const attachPreview = document.getElementById("attachPreview");
   const attachThumb = document.getElementById("attachThumb");
-  const attachName = document.getElementById("attachName");
+  const attachLabel = document.getElementById("attachLabel");
   const adminBar = document.getElementById("adminBar");
   const adminStudentSelect = document.getElementById("adminStudentSelect");
   const broadcastToggleBtn = document.getElementById("broadcastToggleBtn");
-  const userBadge = document.getElementById("userBadge");
-  const statusLine = document.getElementById("statusLine");
+  const micBtn = document.getElementById("micBtn");
 
-  function playMicSound(kind = "start") {
+  function playMicTone(mode = "start") {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
@@ -423,7 +477,7 @@
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(kind === "start" ? 680 : 500, ctx.currentTime);
+      osc.frequency.setValueAtTime(mode === "start" ? 700 : 480, ctx.currentTime);
       gain.gain.setValueAtTime(0.08, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
       osc.connect(gain);
@@ -433,7 +487,17 @@
     } catch (e) {}
   }
 
-  // Plus icon -> Photo upload only
+  function clearAttachments() {
+    attachedImageData = "";
+    attachedAudioData = "";
+    imageInput.value = "";
+    attachThumb.style.display = "none";
+    attachThumb.src = "";
+    attachLabel.textContent = "";
+    attachPreview.classList.remove("active");
+  }
+
+  // Plus icon -> Photo upload
   document.getElementById("plusBtn").addEventListener("click", () => {
     imageInput.click();
   });
@@ -442,76 +506,78 @@
     const file = imageInput.files && imageInput.files[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      alert("केवल फोटो (Image) ही अपलोड कर सकते हैं।");
       imageInput.value = "";
       return;
     }
-    if (file.size > 900 * 1024) {
-      alert("कृपया 900 KB से छोटी फोटो चुनें।");
+    if (file.size > 650 * 1024) {
+      alert("650 KB से छोटी फोटो चुनें।");
       imageInput.value = "";
       return;
     }
     const reader = new FileReader();
     reader.onload = (ev) => {
+      attachedAudioData = "";
       attachedImageData = ev.target.result;
-      attachedImageName = file.name;
       attachThumb.src = attachedImageData;
-      attachName.textContent = attachedImageName;
+      attachThumb.style.display = "block";
+      attachLabel.textContent = file.name;
       attachPreview.classList.add("active");
     };
     reader.readAsDataURL(file);
   });
 
-  document.getElementById("removeAttachBtn").addEventListener("click", () => {
-    attachedImageData = "";
-    attachedImageName = "";
-    imageInput.value = "";
-    attachPreview.classList.remove("active");
-  });
+  document.getElementById("removeAttachBtn").addEventListener("click", clearAttachments);
 
-  // Mic icon -> Sound + Speech-to-text into message box
-  const micBtn = document.getElementById("micBtn");
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-  micBtn.addEventListener("click", () => {
-    playMicSound("start");
-    if (!SpeechRec) {
-      statusLine.textContent = "इस ब्राउज़र में वॉइस टाइपिंग सपोर्ट नहीं है।";
-      return;
+  // Mic icon -> Direct voice recording (available for both student and admin)
+  micBtn.addEventListener("click", async () => {
+    if (!isRecording) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        alert("इस डिवाइस पर ऑडियो रिकॉर्डिंग उपलब्ध नहीं है।");
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+        };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          if (blob.size > 650 * 1024) {
+            alert("रिकॉर्डिंग बहुत लंबी है, छोटा वॉइस मैसेज रिकॉर्ड करें।");
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            attachedImageData = "";
+            attachedAudioData = ev.target.result;
+            attachThumb.style.display = "none";
+            attachLabel.textContent = "Voice recording ready";
+            attachPreview.classList.add("active");
+          };
+          reader.readAsDataURL(blob);
+        };
+        playMicTone("start");
+        mediaRecorder.start();
+        isRecording = true;
+        micBtn.classList.add("recording");
+      } catch (err) {
+        alert("माइक्रोफ़ोन की अनुमति दें।");
+      }
+    } else if (mediaRecorder) {
+      playMicTone("end");
+      mediaRecorder.stop();
+      isRecording = false;
+      micBtn.classList.remove("recording");
     }
-    const rec = new SpeechRec();
-    rec.lang = "hi-IN";
-    rec.interimResults = false;
-    rec.maxAlternatives = 1;
-
-    micBtn.classList.add("listening");
-    statusLine.textContent = "बोलिए... आवाज़ टेक्स्ट में बदल रही है";
-
-    rec.onresult = (event) => {
-      const spoken = event.results[0][0].transcript;
-      msgInput.value = msgInput.value ? `${msgInput.value} ${spoken}` : spoken;
-      statusLine.textContent = "टेक्स्ट जुड़ गया";
-    };
-
-    rec.onerror = () => {
-      statusLine.textContent = "आवाज़ साफ़ नहीं आई, दोबारा कोशिश करें।";
-    };
-
-    rec.onend = () => {
-      micBtn.classList.remove("listening");
-      playMicSound("end");
-      setTimeout(() => {
-        statusLine.textContent = "Direct chat — No form required";
-      }, 2000);
-    };
-
-    rec.start();
   });
 
   broadcastToggleBtn.addEventListener("click", () => {
     broadcastMode = !broadcastMode;
     broadcastToggleBtn.classList.toggle("on", broadcastMode);
-    broadcastToggleBtn.textContent = broadcastMode ? "Broadcast: ON (All Students)" : "Broadcast: OFF (Personal)";
+    broadcastToggleBtn.textContent = broadcastMode ? "Broadcast: ON" : "Broadcast: OFF";
   });
 
   adminStudentSelect.addEventListener("change", () => {
@@ -538,8 +604,8 @@
     if (!isAdmin) return;
     const map = new Map();
     allMessages.forEach((m) => {
-      if (m.studentId && m.senderRole === "student") {
-        const info = [m.studentName, m.studentEmail, m.studentMobile].filter(Boolean).join(" • ");
+      if (m.studentId && m.studentId !== "ALL" && m.senderRole === "student") {
+        const info = [m.studentName, m.studentEmail, m.studentMobile].filter(Boolean).join(" | ");
         map.set(m.studentId, info || m.studentId);
       }
     });
@@ -559,8 +625,16 @@
     }
   }
 
+  function canDeleteMessage(msg, uid) {
+    if (!msg || !msg.id) return false;
+    if (isAdmin) return true;
+    return msg.senderRole === "student" && msg.studentId && msg.studentId === uid;
+  }
+
   function renderMessages() {
     const uid = currentUser ? currentUser.uid : "guest";
+    const viewerRole = isAdmin ? "admin" : "student";
+
     const visible = allMessages.filter((m) => {
       if (m.isBroadcast) return true;
       if (isAdmin) {
@@ -583,24 +657,45 @@
         messagesEl.appendChild(chip);
       }
 
-      const isAdminMsg = m.senderRole === "admin";
-      const row = document.createElement("div");
-      row.className = `msg-row ${isAdminMsg ? "admin" : "student"} ${m.isBroadcast ? "broadcast" : ""}`;
+      let alignClass = "align-left";
+      let themeClass = "theme-white";
 
-      const senderLabel = m.isBroadcast
-        ? "Admin • सबको दिखने वाला मैसेज"
-        : isAdminMsg
-        ? "Admin Reply"
-        : `${m.studentName || "Student"}${m.studentMobile ? " • " + m.studentMobile : ""}${m.studentEmail ? " • " + m.studentEmail : ""}`;
+      if (m.isBroadcast) {
+        alignClass = "align-broadcast";
+        themeClass = "theme-broadcast";
+      } else {
+        const sentByMe = m.senderRole === viewerRole;
+        alignClass = sentByMe ? "align-right" : "align-left";
+        themeClass = sentByMe ? "theme-orange" : "theme-white";
+      }
+
+      const allowDelete = canDeleteMessage(m, uid);
+      const row = document.createElement("div");
+      row.className = `msg-row ${alignClass} ${themeClass}`;
 
       row.innerHTML = `
         <div class="msg-bubble">
-          <div class="msg-sender">${escapeHtml(senderLabel)}</div>
           ${m.text ? `<div class="msg-text">${escapeHtml(m.text)}</div>` : ""}
-          ${m.imageData ? `<img src="${m.imageData}" alt="Photo" class="msg-img">` : ""}
-          <span class="msg-time">${formatTimeLabel(dt)}</span>
+          ${m.imageData ? `<img src="${m.imageData}" alt="" class="msg-img">` : ""}
+          ${m.audioData ? `<audio controls src="${m.audioData}" class="msg-audio"></audio>` : ""}
+          <div class="msg-footer">
+            ${allowDelete ? `<button type="button" class="msg-del-btn" data-del-id="${escapeHtml(m.id)}">Delete</button>` : ""}
+            <span class="msg-time">${formatTimeLabel(dt)}</span>
+          </div>
         </div>
       `;
+
+      const delBtn = row.querySelector("[data-del-id]");
+      if (delBtn) {
+        delBtn.addEventListener("click", async () => {
+          const msgId = delBtn.getAttribute("data-del-id");
+          if (!msgId) return;
+          try {
+            await deleteDoc(doc(db, "support_messages", msgId));
+          } catch (err) {}
+        });
+      }
+
       messagesEl.appendChild(row);
     });
 
@@ -617,14 +712,14 @@
 
   async function sendMessage() {
     const text = msgInput.value.trim();
-    if (!text && !attachedImageData) return;
+    if (!text && !attachedImageData && !attachedAudioData) return;
 
     const uid = currentUser ? currentUser.uid : "guest";
-    let studentName = currentUser?.displayName || "Student";
+    let studentName = currentUser?.displayName || "";
     let studentEmail = currentUser?.email || "";
     let studentMobile = "";
 
-    if (currentUser) {
+    if (currentUser && !isAdmin) {
       try {
         const snap = await getDoc(doc(db, "students", currentUser.uid));
         if (snap.exists()) {
@@ -639,6 +734,7 @@
     const payload = {
       text,
       imageData: attachedImageData || "",
+      audioData: attachedAudioData || "",
       senderRole: isAdmin ? "admin" : "student",
       isBroadcast: isAdmin ? broadcastMode : false,
       studentId: isAdmin ? (broadcastMode ? "ALL" : selectedTargetStudentId) : uid,
@@ -649,16 +745,11 @@
     };
 
     msgInput.value = "";
-    attachedImageData = "";
-    attachedImageName = "";
-    imageInput.value = "";
-    attachPreview.classList.remove("active");
+    clearAttachments();
 
     try {
       await addDoc(collection(db, "support_messages"), payload);
-    } catch (e) {
-      statusLine.textContent = "मैसेज भेजने में समस्या आई।";
-    }
+    } catch (e) {}
   }
 
   document.getElementById("sendBtn").addEventListener("click", sendMessage);
@@ -683,9 +774,6 @@
     currentUser = user;
     isAdmin = !!(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
     adminBar.classList.toggle("active", isAdmin);
-    userBadge.textContent = user
-      ? `${isAdmin ? "Admin" : "Student"}: ${user.displayName || user.email}`
-      : "Guest Mode";
     startListening();
   });
 </script>
