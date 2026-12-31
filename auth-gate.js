@@ -33,6 +33,7 @@ const YOUTUBE_URL =
   "https://youtube.com/@engineeringcampus-biharpoly?si=KZWFF-xwI0ppm2bM";
 const SESSION_FLAG_KEY = "ec_auth_session_active";
 const CACHED_NAME_KEY = "ec_cached_first_name";
+const NOTICE_DOT_KEY = "ec_notice_icon_red_dot";
 
 const KNOWN_COURSE_META = {
   "Civil Engg. - 1st Sem": { img: "https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/8bfec6d95a9192efc9e46d6d34d002ce5d3b7ce5/Picsart_26-12-19_11-31-20-138.png", link: "./civil-1st-sem.html", icon: "📐", sem: "1st Sem" },
@@ -174,16 +175,15 @@ function isStandalonePWA() {
 
 function getFirstName(fullName, email) {
   const clean = (fullName || "").trim();
-  if (clean) return clean.split(/\s+/)[0];
-  if (email && email.includes("@")) return email.split("@")[0];
-  return "Student";
+  const base = clean ? clean.split(/\s+/)[0] : (email && email.includes("@") ? email.split("@")[0] : "Student");
+  return base.slice(0, 12);
 }
 
 function setSessionCache(active, firstName) {
   try {
     if (active) {
       localStorage.setItem(SESSION_FLAG_KEY, "1");
-      if (firstName) localStorage.setItem(CACHED_NAME_KEY, firstName);
+      if (firstName) localStorage.setItem(CACHED_NAME_KEY, firstName.slice(0, 12));
     } else {
       localStorage.removeItem(SESSION_FLAG_KEY);
       localStorage.removeItem(CACHED_NAME_KEY);
@@ -195,7 +195,7 @@ function getCachedSession() {
   try {
     return {
       active: localStorage.getItem(SESSION_FLAG_KEY) === "1",
-      firstName: localStorage.getItem(CACHED_NAME_KEY) || "Student"
+      firstName: (localStorage.getItem(CACHED_NAME_KEY) || "Student").slice(0, 12)
     };
   } catch (e) {
     return { active: false, firstName: "Student" };
@@ -342,6 +342,14 @@ function updateDrawerGreeting() {
   }
 }
 
+function syncStripNoticeRedDot() {
+  const dot = document.getElementById("ecStripNoticeDot");
+  if (!dot) return;
+  try {
+    dot.style.display = localStorage.getItem(NOTICE_DOT_KEY) === "1" ? "block" : "none";
+  } catch (e) {}
+}
+
 function buildTopStripAndMenu() {
   if (document.getElementById("ecTopStrip")) return;
   const cached = getCachedSession();
@@ -354,13 +362,27 @@ function buildTopStripAndMenu() {
       <button type="button" class="ec-menu-trigger" id="ecMenuTriggerBtn" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
-      <span class="ec-hello-label" id="ecHelloLabel">${cached.active ? "Hello, " + cached.firstName : ""}</span>
+      <span class="ec-hello-label" id="ecHelloLabel">Hello, ${cached.active ? cached.firstName : "Student"}</span>
     </div>
     <div class="ec-top-right">
       <button type="button" class="ec-chrome-signin" id="ecChromeSignInBtn" style="display:none;">
         <span>Sign in</span>
         <span>&#8594;</span>
       </button>
+      <a href="./notices.html" class="ec-plain-action-icon" id="ecStripBellLink" title="Notice Board">
+        <span class="ec-plain-red-dot" id="ecStripNoticeDot"></span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3.2C8.7 3.2 6.2 5.7 6.2 8.9V13.4L4.2 16V16.8H19.8V16L17.8 13.4V8.9C17.8 5.7 15.3 3.2 12 3.2Z" fill="#1D4ED8"/>
+          <path d="M9.6 17.8C9.6 19.1 10.7 20.2 12 20.2C13.3 20.2 14.4 19.1 14.4 17.8H9.6Z" fill="#F59E0B"/>
+        </svg>
+      </a>
+      <a href="./downloads.html" class="ec-plain-action-icon" id="ecStripDownloadLink" title="Downloads">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 6.5C3 5.2 4.1 4.1 5.4 4.1H9.4L11.2 6.3H18.6C19.9 6.3 21 7.4 21 8.7V10H3V6.5Z" fill="#0F766E"/>
+          <path d="M3 10.5H21V18.5C21 19.8 19.9 20.9 18.6 20.9H5.4C4.1 20.9 3 19.8 3 18.5V10.5Z" fill="#047857"/>
+          <path d="M12 12.2V17.3M12 17.3L9.7 15M12 17.3L14.3 15" stroke="#FACC15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
     </div>
   `;
 
@@ -437,6 +459,20 @@ function buildTopStripAndMenu() {
   document.getElementById("ecMenuTriggerBtn").addEventListener("click", openMenu);
   document.getElementById("ecMenuCloseBtn").addEventListener("click", closeMenu);
   backdrop.addEventListener("click", closeMenu);
+
+  document.getElementById("ecStripBellLink").addEventListener("click", () => {
+    try { localStorage.setItem(NOTICE_DOT_KEY, "0"); } catch (e) {}
+    syncStripNoticeRedDot();
+  });
+
+  window.addEventListener("storage", syncStripNoticeRedDot);
+  window.addEventListener("message", (ev) => {
+    if (ev && ev.data && ev.data.type === "EC_NOTICE_ICON_DOT") {
+      try { localStorage.setItem(NOTICE_DOT_KEY, ev.data.showDot ? "1" : "0"); } catch (e) {}
+      syncStripNoticeRedDot();
+    }
+  });
+  syncStripNoticeRedDot();
 
   document.getElementById("ecChromeSignInBtn").addEventListener("click", () => {
     ensureRouter("signin");
@@ -743,10 +779,11 @@ function updateHeaderUI(user, profile) {
     if (chromeBtn) chromeBtn.style.display = "none";
   } else {
     setSessionCache(false, "");
-    if (helloEl) helloEl.textContent = "";
+    if (helloEl) helloEl.textContent = "Hello, Student";
     if (chromeBtn) chromeBtn.style.display = isStandalonePWA() ? "none" : "inline-flex";
   }
   updateDrawerGreeting();
+  syncStripNoticeRedDot();
 }
 
 buildTopStripAndMenu();
