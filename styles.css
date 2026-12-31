@@ -18,13 +18,41 @@
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-tap-highlight-color: transparent !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
   outline: none !important;
 }
 
+a,
 a:focus,
+a:hover,
+a:active,
+button,
 button:focus,
-div:focus {
+button:hover,
+button:active,
+div,
+div:focus,
+div:hover,
+div:active {
   outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none !important;
+}
+
+html,
+body {
+  overscroll-behavior-y: none !important;
+  touch-action: manipulation !important;
+}
+
+img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .ec-gate-viewport {
@@ -78,7 +106,7 @@ div:focus {
   width: 100%;
   height: 50px;
   border-radius: 999px;
-  border: 2px solid var(--yellow);
+  border: 2px solid var(--yellow) !important;
   background: linear-gradient(90deg, var(--navy) 0%, var(--royal) 55%, var(--bright) 100%);
   color: var(--white);
   font-size: 15.5px;
@@ -92,8 +120,10 @@ div:focus {
   transition: transform 0.14s ease;
 }
 
-.ec-btn-primary:active {
+.ec-btn-primary:active,
+.ec-btn-primary:focus {
   transform: scale(0.98);
+  border: 2px solid var(--yellow) !important;
 }
 
 .ec-btn-compact {
@@ -157,6 +187,8 @@ div:focus {
   font-size: 14px;
   font-weight: 500;
   color: var(--navy);
+  -webkit-user-select: text !important;
+  user-select: text !important;
 }
 
 .ec-input-control::placeholder {
@@ -430,6 +462,7 @@ div:focus {
   padding: 4px 2px 10px 2px;
   min-height: 40px;
   width: 100%;
+  border: none !important;
 }
 
 .ec-top-left {
@@ -461,9 +494,9 @@ div:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
   padding: 2px;
   margin: 0;
   text-decoration: none;
@@ -471,8 +504,11 @@ div:focus {
   flex-shrink: 0;
 }
 
-.ec-plain-action-icon:active {
+.ec-plain-action-icon:active,
+.ec-plain-action-icon:focus {
   transform: scale(0.94);
+  background: transparent !important;
+  border: none !important;
 }
 
 .ec-plain-red-dot {
@@ -491,7 +527,7 @@ div:focus {
 .ec-chrome-signin {
   background: #FFFFFF;
   color: #071F59;
-  border: 1.5px solid #0647B8;
+  border: 1.5px solid #0647B8 !important;
   border-radius: 999px;
   padding: 5px 12px;
   font-size: 12.5px;
@@ -503,8 +539,8 @@ div:focus {
 }
 
 .ec-menu-trigger {
-  background: #FFFFFF;
-  border: none;
+  background: #FFFFFF !important;
+  border: none !important;
   padding: 4px;
   cursor: pointer;
   display: inline-flex;
@@ -566,7 +602,7 @@ div:focus {
 .ec-menu-btn-row {
   width: 100%;
   background: transparent;
-  border: none;
+  border: none !important;
   padding: 13px 10px;
   text-align: left;
   font-size: 19px;
@@ -578,7 +614,11 @@ div:focus {
   align-items: center;
   gap: 12px;
 }
-.ec-menu-btn-row:active { background: #eff6ff; }
+.ec-menu-btn-row:active,
+.ec-menu-btn-row:focus {
+  background: #eff6ff;
+  border: none !important;
+}
 
 /* Full Subpage (My Courses / My Profile / Change Password) */
 .ec-subpage-overlay {
@@ -621,7 +661,7 @@ div:focus {
 .ec-right-home-btn {
   background: var(--yellow);
   color: var(--navy);
-  border: none;
+  border: none !important;
   border-radius: 10px;
   padding: 7px 12px;
   font-size: 13px;
