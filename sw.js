@@ -1,4 +1,4 @@
-const CACHE_NAME = "ec-pwa-v9";
+const CACHE_NAME = "ec-pwa-v11";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
