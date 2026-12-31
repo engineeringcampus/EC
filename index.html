@@ -2,7 +2,7 @@
 <html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Engineering Campus</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#ffffff">
@@ -34,13 +34,31 @@
     box-sizing: border-box;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-tap-highlight-color: transparent !important;
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
     outline: none !important;
   }
 
+  a,
   a:focus,
+  a:hover,
+  a:active,
+  button,
   button:focus,
-  div:focus {
+  button:hover,
+  button:active,
+  div,
+  div:focus,
+  div:hover,
+  div:active,
+  span,
+  img {
     outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none !important;
   }
 
   html, body {
@@ -52,6 +70,8 @@
     max-width: 100%;
     min-height: 100%;
     overflow-x: hidden;
+    overscroll-behavior-y: none !important;
+    touch-action: manipulation !important;
   }
 
   /* 1. App Top Header Bar */
@@ -63,6 +83,12 @@
     margin-bottom: 10px;
     text-align: left;
     box-shadow: 0 6px 14px rgba(15, 41, 74, 0.2);
+    border: 1.5px solid #1E40AF;
+    border-bottom: 2.5px solid rgba(250, 204, 21, 0.55);
+  }
+  .app-header:active,
+  .app-header:focus {
+    border: 1.5px solid #1E40AF;
     border-bottom: 2.5px solid rgba(250, 204, 21, 0.55);
   }
   .app-title { font-size: 18px; font-weight: 800; margin: 0 0 8px 0; color: #ffffff; letter-spacing: 0.2px; }
@@ -83,6 +109,7 @@
     background: #0F294A; color: #FACC15; padding: 8px 12px; border-radius: 11px;
     font-size: 12px; font-weight: 600; margin-bottom: 10px; overflow: hidden; white-space: nowrap;
     box-shadow: 0 2px 6px rgba(15, 41, 74, 0.14);
+    border: 1px solid #0F294A;
   }
   .ticker span { display: inline-block; animation: scroll 28s linear infinite; }
   @keyframes scroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
@@ -97,6 +124,10 @@
     margin-bottom: 12px;
     box-shadow: 0 5px 14px rgba(15, 41, 74, 0.14);
     background: #0F294A;
+    border: 1.5px solid rgba(30, 64, 175, 0.25);
+  }
+  .slider-box:active,
+  .slider-box:focus {
     border: 1.5px solid rgba(30, 64, 175, 0.25);
   }
   .slides {
@@ -116,6 +147,9 @@
     height: 100%;
     object-fit: fill;
     display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
   }
   .dots {
     position: absolute;
@@ -133,11 +167,11 @@
   }
   .dot.active { background: #FACC15; width: 18px; border-radius: 4px; }
 
-  /* 4. App-Style Cards */
+  /* 4. App-Style Cards (Consistent Border on Tap/Click) */
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 10px; background: transparent !important; }
   .card {
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    border: 1.5px solid #93C5FD;
+    border: 1.5px solid #93C5FD !important;
     border-radius: 15px;
     padding: 13px 5px; text-align: center; text-decoration: none; color: #0F294A;
     box-shadow: 0 3px 8px rgba(30, 64, 175, 0.08);
@@ -145,10 +179,12 @@
     transition: transform 0.14s ease;
     cursor: pointer;
   }
-  .card:active {
-    transform: scale(0.97);
-    background: #ffffff;
-    border-color: #93C5FD;
+  .card:active,
+  .card:focus,
+  .card:hover {
+    transform: scale(0.98);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1.5px solid #93C5FD !important;
   }
   .icon {
     position: relative;
@@ -177,7 +213,7 @@
   .con-bg { background: #f3e8ff; }
   .att-bg { background: #e0f2fe; }
 
-  /* 5. Fixed Floating Rounded Box Navigation Bar (5 Items: Home, My Courses, Live Classes, AI Solver, WhatsApp) */
+  /* 5. Fixed Floating Rounded Box Navigation Bar */
   .box-nav-wrap {
     position: fixed;
     bottom: 6px;
@@ -191,7 +227,7 @@
   .box-nav {
     pointer-events: auto;
     background: linear-gradient(135deg, #0F294A 0%, #1E3A8A 100%);
-    border: 2px solid #3B82F6;
+    border: 2px solid #3B82F6 !important;
     border-radius: 18px;
     display: flex;
     justify-content: space-around;
@@ -214,8 +250,10 @@
     line-height: 1.1;
     transition: transform 0.15s ease;
   }
-  .box-nav-item:active {
-    transform: scale(0.95);
+  .box-nav-item:active,
+  .box-nav-item:focus {
+    transform: scale(0.96);
+    color: #E2E8F0;
   }
   .box-nav-item.active {
     color: #FACC15;
@@ -248,12 +286,17 @@
   .cs-title { font-size: 16.5px; font-weight: 800; color: #0F294A; margin-bottom: 8px; }
   .cs-msg { font-size: 12.5px; color: #475569; line-height: 1.55; margin-bottom: 16px; }
   .cs-close-btn {
-    width: 100%; background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%); color: #ffffff; border: none;
+    width: 100%; background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%); color: #ffffff;
+    border: 1px solid #0F294A !important;
     padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .cs-close-btn:active,
+  .cs-close-btn:focus {
+    border: 1px solid #0F294A !important;
   }
 </style>
 </head>
-<body style="background: #ffffff !important; background-color: #ffffff !important;">
+<body style="background: #ffffff !important; background-color: #ffffff !important;" oncontextmenu="return false;" ondragstart="return false;">
 
   <!-- 1. App Top Header Bar -->
   <div class="app-header">
@@ -269,12 +312,12 @@
   <!-- 3. 16:9 6-Slide Poster Carousel -->
   <div class="slider-box" id="sliderBox">
     <div class="slides" id="slideTrack">
-      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000082ac82088bad03a37e742516.png" alt="Poster 1"></div>
-      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_000000004e508208827d0af4a10a254d.png" alt="Poster 2"></div>
-      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/Picsart_26-11-23_07-34-15-035.png" alt="Poster 3"></div>
-      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000046608208be2e8f2f811315c0.png" alt="Poster 4"></div>
-      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000011308208bd8562d9181246bf.png" alt="Poster 5"></div>
-      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000062708208ad4b4126ff0d0fbc.png" alt="Poster 6"></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000082ac82088bad03a37e742516.png" alt="Poster 1" draggable="false"></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_000000004e508208827d0af4a10a254d.png" alt="Poster 2" draggable="false"></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/Picsart_26-11-23_07-34-15-035.png" alt="Poster 3" draggable="false"></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000046608208be2e8f2f811315c0.png" alt="Poster 4" draggable="false"></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000011308208bd8562d9181246bf.png" alt="Poster 5" draggable="false"></div>
+      <div class="slide"><img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/bd115cbb75b5d1a93e25c04a5759fef73b94d8d7/file_0000000062708208ad4b4126ff0d0fbc.png" alt="Poster 6" draggable="false"></div>
     </div>
     <div class="dots">
       <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
@@ -337,7 +380,7 @@
     </a>
   </div>
 
-  <!-- 5. Fixed Floating Rounded Box Navigation Bar (5 Items: Home, My Courses, Live Classes, AI Solver, WhatsApp) -->
+  <!-- 5. Fixed Floating Rounded Box Navigation Bar -->
   <div class="box-nav-wrap">
     <div class="box-nav">
       <div class="box-nav-item active" onclick="window.scrollTo({top:0, behavior:'smooth'})">
@@ -410,6 +453,24 @@
   </div>
 
 <script>
+  // Prevent pinch zoom & multi-touch zoom gestures
+  document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { passive: false });
+
+  var lastTouchEnd = 0;
+  document.addEventListener("touchend", function (e) {
+    var now = Date.now();
+    if (now - lastTouchEnd <= 300) {
+      e.preventDefault();
+    }
+    lastTouchEnd = now;
+  }, { passive: false });
+
+  // Block context menu / selection start
+  document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  document.addEventListener("selectstart", function (e) { e.preventDefault(); });
+
   var idx = 0;
   var track = document.getElementById('slideTrack');
   var dots = document.querySelectorAll('.dot');
