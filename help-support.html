@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" style="background:#eef2f6 !important;">
+<html lang="en" style="background:#ffffff !important;">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Engineering Campus Support</title>
+<title>Help &amp; Support</title>
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#0F294A">
+<meta name="theme-color" content="#ffffff">
 <style>
   * {
     box-sizing: border-box;
@@ -16,7 +16,7 @@
     margin: 0;
     padding: 0;
     height: 100%;
-    background: #eef2f6;
+    background: #ffffff;
     color: #0F294A;
     overflow: hidden;
   }
@@ -27,27 +27,29 @@
     height: 100dvh;
     max-width: 640px;
     margin: 0 auto;
-    background: #efeae2;
-    box-shadow: 0 0 24px rgba(15, 41, 74, 0.12);
+    background: #ffffff;
   }
 
-  /* Header */
+  /* Top Header Box with Yellow/Orange Bottom Strip */
   .chat-header {
     background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
     color: #ffffff;
-    padding: 12px 14px;
+    padding: 13px 14px;
+    margin: 8px 10px 0 10px;
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    border-bottom: 3px solid #F59E0B;
+    border-bottom: 4px solid #F59E0B;
+    box-shadow: 0 6px 16px rgba(15, 41, 74, 0.16);
     flex-shrink: 0;
   }
 
   .chat-header-title {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 900;
-    line-height: 1.2;
+    letter-spacing: 0.2px;
   }
 
   .chat-header-sub {
@@ -68,17 +70,19 @@
     flex-shrink: 0;
   }
 
-  /* Admin Bar (only visible to admin) */
+  /* Admin Controls (Visible only for Admin) */
   .admin-bar {
     display: none;
-    background: #dbeafe;
-    border-bottom: 1px solid #93c5fd;
-    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    margin: 8px 10px 0 10px;
+    padding: 7px 10px;
     gap: 8px;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
     flex-shrink: 0;
   }
@@ -95,28 +99,42 @@
     font-weight: 800;
     background: #ffffff;
     color: #0F294A;
+    cursor: pointer;
   }
 
   .broadcast-toggle.on {
-    background: #0F294A;
-    color: #FACC15;
+    background: #F59E0B;
+    border-color: #d97706;
+    color: #0F294A;
   }
 
-  /* Messages Area */
+  .status-line {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-align: center;
+    padding: 5px 10px;
+    background: #ffffff;
+    flex-shrink: 0;
+  }
+
+  /* Scrollable Messages Area on White Background */
   .chat-messages {
     flex: 1;
     overflow-y: auto;
-    padding: 12px;
+    padding: 8px 12px 14px 12px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    background: #ffffff;
     -webkit-overflow-scrolling: touch;
   }
 
   .date-chip {
     align-self: center;
-    background: rgba(15, 41, 74, 0.14);
-    color: #0F294A;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
     font-size: 11px;
     font-weight: 800;
     padding: 4px 12px;
@@ -142,15 +160,15 @@
     position: relative;
     padding: 8px 12px 18px 12px;
     border-radius: 14px;
-    box-shadow: 0 2px 6px rgba(15, 41, 74, 0.1);
-    min-width: 90px;
+    min-width: 92px;
     word-break: break-word;
+    box-shadow: 0 2px 6px rgba(15, 41, 74, 0.06);
   }
 
   .msg-row.student .msg-bubble {
-    background: #ffffff;
+    background: #eff6ff;
     color: #0F294A;
-    border: 1.5px solid #cbd5e1;
+    border: 1.5px solid #bfdbfe;
     border-top-left-radius: 4px;
   }
 
@@ -164,7 +182,7 @@
   .msg-row.broadcast .msg-bubble {
     background: #fef9c3;
     color: #422006;
-    border: 1.5px solid #facc15;
+    border: 1.5px solid #fde047;
   }
 
   .msg-sender {
@@ -191,7 +209,7 @@
     max-height: 220px;
     border-radius: 10px;
     display: block;
-    border: 1px solid rgba(15, 41, 74, 0.15);
+    border: 1px solid rgba(15, 41, 74, 0.12);
   }
 
   .msg-time {
@@ -203,12 +221,12 @@
     color: #64748b;
   }
 
-  /* Image Preview Strip above Input */
+  /* Photo Preview Strip */
   .attach-preview {
     display: none;
-    background: #ffffff;
-    border-top: 1px solid #cbd5e1;
-    padding: 8px 12px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    padding: 7px 12px;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
@@ -220,8 +238,8 @@
   }
 
   .attach-preview img {
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     object-fit: cover;
     border-radius: 8px;
     border: 1px solid #cbd5e1;
@@ -238,14 +256,17 @@
     cursor: pointer;
   }
 
-  /* Bottom Input Bar */
+  /* Fixed Bottom Input Bar */
   .chat-input-bar {
-    background: #f8fafc;
-    border-top: 1px solid #cbd5e1;
+    position: sticky;
+    bottom: 0;
+    background: #ffffff;
+    border-top: 1.5px solid #e2e8f0;
     padding: 8px 10px;
     display: flex;
     align-items: center;
     gap: 8px;
+    z-index: 20;
     flex-shrink: 0;
   }
 
@@ -253,8 +274,8 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    border: none;
-    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
     color: #0F294A;
     font-size: 20px;
     font-weight: 800;
@@ -267,6 +288,7 @@
 
   .icon-btn.listening {
     background: #fee2e2;
+    border-color: #fca5a5;
     color: #dc2626;
   }
 
@@ -301,16 +323,6 @@
     cursor: pointer;
     flex-shrink: 0;
   }
-
-  .status-banner {
-    font-size: 11px;
-    font-weight: 700;
-    color: #475569;
-    text-align: center;
-    padding: 4px 8px;
-    background: #f1f5f9;
-    flex-shrink: 0;
-  }
 </style>
 </head>
 <body>
@@ -331,7 +343,7 @@
       <button type="button" id="broadcastToggleBtn" class="broadcast-toggle">Broadcast: OFF (Personal)</button>
     </div>
 
-    <div class="status-banner" id="statusBanner">Direct chat — No form required</div>
+    <div class="status-line" id="statusLine">Direct chat — No form required</div>
 
     <div class="chat-messages" id="chatMessages"></div>
 
@@ -345,7 +357,7 @@
 
     <div class="chat-input-bar">
       <input type="file" id="imageInput" accept="image/*" style="display:none;">
-      <button type="button" class="icon-btn" id="plusBtn" title="Attach Image">+</button>
+      <button type="button" class="icon-btn" id="plusBtn" title="Upload Photo">+</button>
       <input type="text" class="msg-input" id="msgInput" placeholder="Type a message">
       <button type="button" class="icon-btn" id="micBtn" title="Speak message">🎤</button>
       <button type="button" class="send-btn" id="sendBtn" title="Send">➤</button>
@@ -401,10 +413,9 @@
   const adminStudentSelect = document.getElementById("adminStudentSelect");
   const broadcastToggleBtn = document.getElementById("broadcastToggleBtn");
   const userBadge = document.getElementById("userBadge");
-  const statusBanner = document.getElementById("statusBanner");
+  const statusLine = document.getElementById("statusLine");
 
-  // Short WhatsApp-like chime using Web Audio API
-  function playChime(type = "start") {
+  function playMicSound(kind = "start") {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
@@ -412,7 +423,7 @@
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(type === "start" ? 660 : 520, ctx.currentTime);
+      osc.frequency.setValueAtTime(kind === "start" ? 680 : 500, ctx.currentTime);
       gain.gain.setValueAtTime(0.08, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
       osc.connect(gain);
@@ -422,7 +433,7 @@
     } catch (e) {}
   }
 
-  // Plus button -> Image only
+  // Plus icon -> Photo upload only
   document.getElementById("plusBtn").addEventListener("click", () => {
     imageInput.click();
   });
@@ -431,12 +442,12 @@
     const file = imageInput.files && imageInput.files[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      alert("Only image files are allowed.");
+      alert("केवल फोटो (Image) ही अपलोड कर सकते हैं।");
       imageInput.value = "";
       return;
     }
     if (file.size > 900 * 1024) {
-      alert("Please choose an image under 900 KB.");
+      alert("कृपया 900 KB से छोटी फोटो चुनें।");
       imageInput.value = "";
       return;
     }
@@ -458,14 +469,14 @@
     attachPreview.classList.remove("active");
   });
 
-  // Mic button -> Chime + Speech to Text
+  // Mic icon -> Sound + Speech-to-text into message box
   const micBtn = document.getElementById("micBtn");
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
   micBtn.addEventListener("click", () => {
-    playChime("start");
+    playMicSound("start");
     if (!SpeechRec) {
-      statusBanner.textContent = "Voice typing not supported on this browser.";
+      statusLine.textContent = "इस ब्राउज़र में वॉइस टाइपिंग सपोर्ट नहीं है।";
       return;
     }
     const rec = new SpeechRec();
@@ -474,30 +485,29 @@
     rec.maxAlternatives = 1;
 
     micBtn.classList.add("listening");
-    statusBanner.textContent = "Listening... Speak now";
+    statusLine.textContent = "बोलिए... आवाज़ टेक्स्ट में बदल रही है";
 
     rec.onresult = (event) => {
       const spoken = event.results[0][0].transcript;
       msgInput.value = msgInput.value ? `${msgInput.value} ${spoken}` : spoken;
-      statusBanner.textContent = "Voice text added";
+      statusLine.textContent = "टेक्स्ट जुड़ गया";
     };
 
     rec.onerror = () => {
-      statusBanner.textContent = "Could not hear clearly. Try typing or speaking again.";
+      statusLine.textContent = "आवाज़ साफ़ नहीं आई, दोबारा कोशिश करें।";
     };
 
     rec.onend = () => {
       micBtn.classList.remove("listening");
-      playChime("end");
+      playMicSound("end");
       setTimeout(() => {
-        statusBanner.textContent = "Direct chat — No form required";
+        statusLine.textContent = "Direct chat — No form required";
       }, 2000);
     };
 
     rec.start();
   });
 
-  // Admin Broadcast Toggle & Student Selector
   broadcastToggleBtn.addEventListener("click", () => {
     broadcastMode = !broadcastMode;
     broadcastToggleBtn.classList.toggle("on", broadcastMode);
@@ -529,7 +539,8 @@
     const map = new Map();
     allMessages.forEach((m) => {
       if (m.studentId && m.senderRole === "student") {
-        map.set(m.studentId, m.studentName || m.studentEmail || m.studentId);
+        const info = [m.studentName, m.studentEmail, m.studentMobile].filter(Boolean).join(" • ");
+        map.set(m.studentId, info || m.studentId);
       }
     });
     const prev = selectedTargetStudentId;
@@ -577,16 +588,16 @@
       row.className = `msg-row ${isAdminMsg ? "admin" : "student"} ${m.isBroadcast ? "broadcast" : ""}`;
 
       const senderLabel = m.isBroadcast
-        ? "Admin • All Students"
+        ? "Admin • सबको दिखने वाला मैसेज"
         : isAdminMsg
         ? "Admin Reply"
-        : `${m.studentName || "Student"}${m.studentMobile ? " • " + m.studentMobile : ""}`;
+        : `${m.studentName || "Student"}${m.studentMobile ? " • " + m.studentMobile : ""}${m.studentEmail ? " • " + m.studentEmail : ""}`;
 
       row.innerHTML = `
         <div class="msg-bubble">
-          <div class="msg-sender">${senderLabel}</div>
+          <div class="msg-sender">${escapeHtml(senderLabel)}</div>
           ${m.text ? `<div class="msg-text">${escapeHtml(m.text)}</div>` : ""}
-          ${m.imageData ? `<img src="${m.imageData}" alt="Attachment" class="msg-img">` : ""}
+          ${m.imageData ? `<img src="${m.imageData}" alt="Photo" class="msg-img">` : ""}
           <span class="msg-time">${formatTimeLabel(dt)}</span>
         </div>
       `;
@@ -646,7 +657,7 @@
     try {
       await addDoc(collection(db, "support_messages"), payload);
     } catch (e) {
-      statusBanner.textContent = "Could not send message. Check Firestore rules.";
+      statusLine.textContent = "मैसेज भेजने में समस्या आई।";
     }
   }
 
