@@ -40,9 +40,9 @@
     width: 38px;
     height: 38px;
     border-radius: 11px;
-    border: 1.5px solid rgba(255,255,255,0.4);
-    background: #1d4ed8;
-    color: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0F294A;
     display: inline-flex;
     flex-direction: column;
     align-items: flex-start;
@@ -52,7 +52,7 @@
     cursor: pointer;
     flex-shrink: 0;
   }
-  .menu-line { height: 2.5px; background: #ffffff; border-radius: 4px; display: block; }
+  .menu-line { height: 2.5px; background: #0F294A; border-radius: 4px; display: block; }
   .menu-line.l1 { width: 18px; }
   .menu-line.l2 { width: 13px; }
   .menu-line.l3 { width: 8px; }
@@ -67,8 +67,8 @@
     white-space: nowrap; display: inline-flex; align-items: center; border: 1.5px solid #cbd5e1;
   }
   .back-btn {
-    background: #2563EB; color: #ffffff; border: 1.5px solid #93c5fd;
-    padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    background: #ffffff; color: #0F294A; border: 1.5px solid #cbd5e1;
+    padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap;
   }
 
   /* Solid Color Three-Dot Menu */
@@ -86,11 +86,11 @@
     padding: 10px 12px; font-size: 13px; font-weight: 900; cursor: pointer;
     text-decoration: none; display: flex; align-items: center; gap: 8px; color: #ffffff;
   }
-  .menu-btn-myorders { background: #2563EB; color: #ffffff; }
-  .menu-btn-track { background: #0F294A; color: #ffffff; }
-  .menu-btn-terms { background: #D97706; color: #ffffff; }
-  .menu-btn-wa { background: #16A34A; color: #ffffff; }
-  .menu-btn-admin { background: #7C3AED; color: #ffffff; }
+  .menu-btn-myorders { background: #2563EB; }
+  .menu-btn-track { background: #0F294A; }
+  .menu-btn-terms { background: #D97706; }
+  .menu-btn-wa { background: #16A34A; }
+  .menu-btn-admin { background: #7C3AED; }
 
   .screen { display: none; flex-direction: column; gap: 12px; }
   .screen.active { display: flex; }
@@ -220,7 +220,15 @@
   .status-msg { font-size: 13px; font-weight: 800; line-height: 1.5; margin-bottom: 6px; min-height: 16px; }
   .wait-plain-text { color: #1e3a8a; font-size: 12px; font-weight: 700; line-height: 1.45; margin-bottom: 10px; display: none; }
 
-  .track-line-item { padding-top: 12px; margin-top: 12px; border-top: 1.5px solid #e2e8f0; font-size: 13px; line-height: 1.55; }
+  /* Separate Order Boxes (no divider lines) */
+  .order-box-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+  .order-separate-box {
+    background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%, #f0fdf4 100%);
+    border: 2px solid #1E40AF;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 4px 12px rgba(15,41,74,0.08);
+  }
   .status-pill { display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 900; }
 
   .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -237,10 +245,22 @@
   .mode-tab.active { background: #1E40AF; color: #ffffff; border-color: #1E40AF; }
   .builder-row { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px; margin-bottom: 8px; font-size: 12.5px; }
 
-  .term-card { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 13px; padding: 12px 14px; margin-bottom: 10px; }
-  .term-title { font-size: 14px; font-weight: 900; color: #0F294A; margin-bottom: 5px; }
-  .term-card p { margin: 0 0 6px 0; font-size: 13px; color: #334155; font-weight: 500; line-height: 1.55; }
-  .term-card p:last-child { margin-bottom: 0; }
+  /* Word-style Clean Terms Layout (no heavy boxes) */
+  .doc-style-terms {
+    font-size: 13.5px;
+    color: #1e293b;
+    line-height: 1.65;
+  }
+  .doc-style-terms h3 {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: #0F294A;
+    margin: 14px 0 4px 0;
+  }
+  .doc-style-terms p {
+    margin: 0 0 8px 0;
+    font-weight: 500;
+  }
 
   @keyframes popIn {
     0% { transform: scale(0.95); opacity: 0; }
@@ -269,7 +289,6 @@
     box-shadow: 0 8px 20px rgba(30,64,175,0.14); animation: popIn 0.25s ease-out;
     overflow-wrap: anywhere; word-break: break-word;
   }
-  .receipt-watermark { position: absolute; inset: 0; background-position: center 62%; background-repeat: no-repeat; background-size: 320px 320px; opacity: 0.14; pointer-events: none; z-index: 0; }
   .receipt-content { position: relative; z-index: 1; }
   .receipt-head {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -292,11 +311,11 @@
   .btn-amber { display: flex; align-items: center; justify-content: center; width: 100%; padding: 11px 10px; border-radius: 11px; background: #D97706; color: #ffffff; font-size: 13px; font-weight: 900; border: none; cursor: pointer; }
 
   .popup-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.88); z-index: 99999; align-items: center; justify-content: center; padding: 14px; }
-  .popup-box { background: #ffffff; border-radius: 18px; padding: 14px; max-width: 520px; width: 100%; text-align: center; box-shadow: 0 14px 35px rgba(0,0,0,0.45); }
-  .popup-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-  .popup-top-title { font-size: 14px; font-weight: 900; color: #0F294A; text-align: left; }
+  .popup-box { background: #ffffff; border-radius: 18px; padding: 14px; max-width: 560px; width: 100%; max-height: 88dvh; overflow-y: auto; text-align: left; box-shadow: 0 14px 35px rgba(0,0,0,0.45); }
+  .popup-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+  .popup-top-title { font-size: 14.5px; font-weight: 900; color: #0F294A; }
   .popup-cut-btn { background: #ef4444; color: #ffffff; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 15px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
-  .popup-16-9 { width: 100%; aspect-ratio: 16 / 9; border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffffff; margin-bottom: 12px; }
+  .popup-16-9 { width: 100%; aspect-ratio: 16 / 9; border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffffff; margin-bottom: 12px; text-align: center; }
   .popup-16-9 img { width: 100%; height: 100%; object-fit: contain; background: #0f172a; display: block; }
 
   .empty-box { background: #ffffff; border: 1.5px dashed #cbd5e1; border-radius: 16px; padding: 22px 14px; text-align: center; color: #475569; font-size: 13.5px; font-weight: 700; }
@@ -306,7 +325,7 @@
 
   <div class="top-bar">
     <div class="top-left-wrap">
-      <button type="button" class="menu-trigger" onclick="toggleSideMenu()" aria-label="Menu">
+      <button type="button" id="mainMenuBtn" class="menu-trigger" onclick="toggleSideMenu()" aria-label="Menu">
         <span class="menu-line l1"></span>
         <span class="menu-line l2"></span>
         <span class="menu-line l3"></span>
@@ -328,7 +347,7 @@
       <button type="button" class="side-menu-item menu-btn-myorders" onclick="toggleSideMenu(false); openMyOrders();">My Orders</button>
       <button type="button" class="side-menu-item menu-btn-track" onclick="toggleSideMenu(false); openTrackPage();">Track Order</button>
       <button type="button" class="side-menu-item menu-btn-terms" onclick="toggleSideMenu(false); openTermsPage();">Terms of Service</button>
-      <a href="https://wa.me/919835363195?text=Hello%20Raj%20Digital%20Seva%20Kendra%2C%20I%20need%20help." target="_blank" rel="noopener noreferrer" class="side-menu-item menu-btn-wa" onclick="toggleSideMenu(false)">WhatsApp (Message Only)</a>
+      <a href="https://wa.me/919835363195?text=Hello%20Raj%20Digital%20Seva%20Kendra%2C%20I%20need%20help." target="_blank" rel="noopener noreferrer" class="side-menu-item menu-btn-wa" onclick="toggleSideMenu(false)">WhatsApp</a>
       <button type="button" id="menuAdminBtn" class="side-menu-item menu-btn-admin" style="display:none;" onclick="toggleSideMenu(false); openAdminDashboard();">Admin Panel</button>
     </div>
   </div>
@@ -394,7 +413,7 @@
     <div class="single-box">
       <div class="btns-2" style="margin-bottom:8px;">
         <button type="button" class="btn-primary" onclick="loadAdminDashboardData()">Refresh Data</button>
-        <a id="adminMainSheetLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-green">Open Google Sheet</a>
+        <a id="adminMainSheetLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-green">View Sheet</a>
       </div>
       <div id="adminDashStatus" class="status-msg"></div>
       <div id="adminOrdersArea"></div>
@@ -429,36 +448,84 @@
     </div>
   </div>
 
+  <!-- Word-style Terms of Service Screen -->
   <div id="screen-terms" class="screen">
-    <div class="single-box">
-      <div class="sec-label" style="font-size:16px;">Terms of Service — Raj Digital Seva Kendra</div>
-      <p style="font-size:13px;color:#334155;margin-top:0;">Welcome to Raj Digital Seva Kendra. By placing an order or using our services, you agree to the following Terms of Service. Please read these terms carefully before submitting any application, documents, payment, or service request.</p>
-      <div class="term-card"><div class="term-title">1. Service Scope</div><p>Raj Digital Seva Kendra provides online digital assistance, including government and non-government form filling, certificate applications, document-related services, application downloads, status checking, corrections (where permitted), and other related online support services. All services are provided based on the information, documents, and instructions submitted by the applicant.</p></div>
-      <div class="term-card"><div class="term-title">2. Application Submission &amp; Department Processing</div><p>We make reasonable efforts to submit applications correctly through the relevant official portals and provide available payment receipts, application numbers, acknowledgements, or other confirmation details. However, final approval, rejection, verification, processing time, certificate issuance, and application status are entirely subject to the respective government department or authorized authority. We do not have control over departmental decisions, portal availability, technical issues, or processing delays. Therefore, approval and completion within a specific time cannot be guaranteed.</p></div>
-      <div class="term-card"><div class="term-title">3. Applicant's Responsibility &amp; Document Accuracy</div><p>Applicants are responsible for providing correct, complete, valid, and up-to-date information and documents. Before submitting an order, please carefully verify your name, date of birth, address, mobile number, email ID, category, educational details, and all other required information.</p><p>Raj Digital Seva Kendra will not be responsible for application rejection, delays, or other issues arising from incorrect information, incomplete or invalid documents, misleading details, expired documents, or information provided incorrectly by the applicant.</p></div>
-      <div class="term-card"><div class="term-title">4. Errors &amp; Correction Responsibility</div><p>If an error occurs due to incorrect details, wrong documents, invalid payment information, incorrect UTR/reference numbers, or delayed OTP/response from the applicant, the responsibility will remain with the applicant.</p><p>If a mistake occurs during data entry or application submission from our side, we will review the issue and make reasonable efforts to correct it, wherever the concerned portal or department allows such corrections. If correction is not possible, we will communicate the situation honestly. Any correction or resubmission will be subject to applicable portal rules and service conditions.</p></div>
-      <div class="term-card"><div class="term-title">5. Payment &amp; Order Confirmation</div><p>Applicants must complete the required payment using the available payment methods and provide accurate payment details whenever requested. An order will be considered eligible for processing only after the required payment has been successfully verified.</p><p>If an incorrect amount, invalid UTR, failed transaction, incomplete payment, or payment-related discrepancy is found, processing may be delayed or placed on hold until the issue is resolved. Applicants should retain their payment reference or transaction receipt for future verification.</p></div>
-      <div class="term-card"><div class="term-title">6. Processing Time &amp; Delays</div><p>Our normal service processing time will depend on the type of service and the availability of the concerned portal. We generally aim to complete our part of the work as quickly as possible. However, processing may take longer due to server problems, website maintenance, technical errors, heavy traffic, OTP delays, departmental requirements, or other circumstances beyond our control.</p><p>Any estimated completion time is indicative only and should not be considered a guaranteed deadline.</p></div>
-      <div class="term-card"><div class="term-title">7. Order Details &amp; Modification</div><p>Applicants may request changes to their submitted order details within the permitted editing period, wherever the facility is available. Once an application has been submitted to the official portal or the allowed editing period has expired, modifications may not be possible.</p><p>Please check all details carefully before confirming your order to avoid unnecessary corrections or delays.</p></div>
-      <div class="term-card"><div class="term-title">8. Refund &amp; Cancellation Policy</div><p>Refund eligibility depends on the service type, order status, and work already completed. If an order has not yet been processed and cancellation is permitted, a refund request may be reviewed according to the applicable service conditions.</p><p>Once the application has been submitted, the service has been completed, or the work has already been performed, a refund may not be available merely because the department rejects the application, delays processing, or does not issue the requested certificate.</p><p>Any payment discrepancy or duplicate transaction will be reviewed separately after verification of the relevant payment details.</p></div>
-      <div class="term-card"><div class="term-title">9. Applicant Communication &amp; OTP Verification</div><p>Applicants must remain available to provide OTPs, additional documents, confirmations, or other necessary information whenever required for processing their requests.</p><p>Delays caused by an applicant's failure to respond, provide documents, or complete required verification may affect the overall processing time. We are not responsible for delays resulting from unavailable or incorrect contact details.</p></div>
-      <div class="term-card"><div class="term-title">10. Customer Support</div><p>For order-related queries, payment verification, corrections, service updates, or other assistance, applicants can contact Raj Digital Seva Kendra through our official WhatsApp support channel.</p><p>Support Policy: WhatsApp messages only. Please do not make phone calls. Share your Order ID, registered mobile number, or relevant payment details when requesting assistance. Support requests will be handled as per availability and service requirements.</p></div>
-      <div class="term-card"><div class="term-title">11. Privacy &amp; Information Handling</div><p>Information and documents submitted by applicants will be used for processing the requested services, application submission, payment verification, and related customer support. Applicants should ensure that they share documents only through the designated service channels.</p><p>We take reasonable care in handling submitted information and do not encourage applicants to share unnecessary personal or confidential information.</p></div>
-      <div class="term-card"><div class="term-title">12. Third-Party Portals &amp; External Services</div><p>Some services depend on government websites, departmental portals, payment gateways, or other third-party platforms. Their availability, policies, technical performance, and decisions are outside our direct control.</p><p>We shall not be responsible for losses or delays resulting from third-party portal downtime, technical failures, policy changes, or interruptions beyond our reasonable control.</p></div>
-      <div class="term-card"><div class="term-title">13. Misuse &amp; Incorrect Submissions</div><p>Applicants must not submit fake, forged, misleading, altered, or unauthorized documents or information. Any application found to contain suspicious, false, or misleading information may be refused or discontinued, subject to applicable rules and legal requirements.</p></div>
-      <div class="term-card"><div class="term-title">14. Limitation of Service Responsibility</div><p>Our responsibility is limited to providing the digital assistance requested by the applicant and performing the agreed service with reasonable care. We do not act as a government department or guarantee the approval, acceptance, or issuance of any government certificate, document, or benefit.</p></div>
-      <div class="term-card"><div class="term-title">15. Updates to Terms of Service</div><p>Raj Digital Seva Kendra reserves the right to modify, update, or revise these Terms of Service whenever necessary to reflect changes in services, procedures, policies, or applicable requirements. Updated terms will become applicable once published through the relevant service platform.</p></div>
-      <div class="term-card"><div class="term-title">16. Acceptance of Terms</div><p>By submitting an order, making a payment, uploading documents, or requesting any service from Raj Digital Seva Kendra, you acknowledge that you have read, understood, and agreed to these Terms of Service.</p></div>
-      <div class="note-line-help" style="margin-bottom:0;">Thank You for Choosing Raj Digital Seva Kendra. We appreciate your trust and aim to provide reliable, transparent, and convenient digital assistance.</div>
+    <div class="single-box doc-style-terms">
+      <div style="font-size:18px;font-weight:900;color:#0F294A;margin-bottom:2px;">TERMS OF SERVICE</div>
+      <div style="font-size:13.5px;font-weight:800;color:#1E40AF;margin-bottom:10px;">Raj Digital Seva Kendra</div>
+      <p>Welcome to Raj Digital Seva Kendra. By placing an order or using our services, you agree to the following Terms of Service. Please read these terms carefully before submitting any application, documents, payment, or service request.</p>
+
+      <h3>1. Service Scope</h3>
+      <p>Raj Digital Seva Kendra provides online digital assistance, including government and non-government form filling, certificate applications, document-related services, application downloads, status checking, corrections (where permitted), and other related online support services. All services are provided based on the information, documents, and instructions submitted by the applicant.</p>
+
+      <h3>2. Application Submission &amp; Department Processing</h3>
+      <p>We make reasonable efforts to submit applications correctly through the relevant official portals and provide available payment receipts, application numbers, acknowledgements, or other confirmation details. However, final approval, rejection, verification, processing time, certificate issuance, and application status are entirely subject to the respective government department or authorized authority. We do not have control over departmental decisions, portal availability, technical issues, or processing delays. Therefore, approval and completion within a specific time cannot be guaranteed.</p>
+
+      <h3>3. Applicant's Responsibility &amp; Document Accuracy</h3>
+      <p>Applicants are responsible for providing correct, complete, valid, and up-to-date information and documents. Before submitting an order, please carefully verify your name, date of birth, address, mobile number, email ID, category, educational details, and all other required information.</p>
+      <p>Raj Digital Seva Kendra will not be responsible for application rejection, delays, or other issues arising from incorrect information, incomplete or invalid documents, misleading details, expired documents, or information provided incorrectly by the applicant.</p>
+
+      <h3>4. Errors &amp; Correction Responsibility</h3>
+      <p>If an error occurs due to incorrect details, wrong documents, invalid payment information, incorrect UTR/reference numbers, or delayed OTP/response from the applicant, the responsibility will remain with the applicant.</p>
+      <p>If a mistake occurs during data entry or application submission from our side, we will review the issue and make reasonable efforts to correct it, wherever the concerned portal or department allows such corrections. If correction is not possible, we will communicate the situation honestly. Any correction or resubmission will be subject to applicable portal rules and service conditions.</p>
+
+      <h3>5. Payment &amp; Order Confirmation</h3>
+      <p>Applicants must complete the required payment using the available payment methods and provide accurate payment details whenever requested. An order will be considered eligible for processing only after the required payment has been successfully verified.</p>
+      <p>If an incorrect amount, invalid UTR, failed transaction, incomplete payment, or payment-related discrepancy is found, processing may be delayed or placed on hold until the issue is resolved. Applicants should retain their payment reference or transaction receipt for future verification.</p>
+
+      <h3>6. Processing Time &amp; Delays</h3>
+      <p>Our normal service processing time will depend on the type of service and the availability of the concerned portal. We generally aim to complete our part of the work as quickly as possible. However, processing may take longer due to server problems, website maintenance, technical errors, heavy traffic, OTP delays, departmental requirements, or other circumstances beyond our control.</p>
+      <p>Any estimated completion time is indicative only and should not be considered a guaranteed deadline.</p>
+
+      <h3>7. Order Details &amp; Modification</h3>
+      <p>Applicants may request changes to their submitted order details within the permitted editing period, wherever the facility is available. Once an application has been submitted to the official portal or the allowed editing period has expired, modifications may not be possible.</p>
+      <p>Please check all details carefully before confirming your order to avoid unnecessary corrections or delays.</p>
+
+      <h3>8. Refund &amp; Cancellation Policy</h3>
+      <p>Refund eligibility depends on the service type, order status, and work already completed. If an order has not yet been processed and cancellation is permitted, a refund request may be reviewed according to the applicable service conditions.</p>
+      <p>Once the application has been submitted, the service has been completed, or the work has already been performed, a refund may not be available merely because the department rejects the application, delays processing, or does not issue the requested certificate.</p>
+      <p>Any payment discrepancy or duplicate transaction will be reviewed separately after verification of the relevant payment details.</p>
+
+      <h3>9. Applicant Communication &amp; OTP Verification</h3>
+      <p>Applicants must remain available to provide OTPs, additional documents, confirmations, or other necessary information whenever required for processing their requests.</p>
+      <p>Delays caused by an applicant's failure to respond, provide documents, or complete required verification may affect the overall processing time. We are not responsible for delays resulting from unavailable or incorrect contact details.</p>
+
+      <h3>10. Customer Support</h3>
+      <p>For order-related queries, payment verification, corrections, service updates, or other assistance, applicants can contact Raj Digital Seva Kendra through our official WhatsApp support channel.</p>
+      <p>Support Policy: WhatsApp messages only. Please do not make phone calls. Share your Order ID, registered mobile number, or relevant payment details when requesting assistance. Support requests will be handled as per availability and service requirements.</p>
+
+      <h3>11. Privacy &amp; Information Handling</h3>
+      <p>Information and documents submitted by applicants will be used for processing the requested services, application submission, payment verification, and related customer support. Applicants should ensure that they share documents only through the designated service channels.</p>
+      <p>We take reasonable care in handling submitted information and do not encourage applicants to share unnecessary personal or confidential information.</p>
+
+      <h3>12. Third-Party Portals &amp; External Services</h3>
+      <p>Some services depend on government websites, departmental portals, payment gateways, or other third-party platforms. Their availability, policies, technical performance, and decisions are outside our direct control.</p>
+      <p>We shall not be responsible for losses or delays resulting from third-party portal downtime, technical failures, policy changes, or interruptions beyond our reasonable control.</p>
+
+      <h3>13. Misuse &amp; Incorrect Submissions</h3>
+      <p>Applicants must not submit fake, forged, misleading, altered, or unauthorized documents or information. Any application found to contain suspicious, false, or misleading information may be refused or discontinued, subject to applicable rules and legal requirements.</p>
+
+      <h3>14. Limitation of Service Responsibility</h3>
+      <p>Our responsibility is limited to providing the digital assistance requested by the applicant and performing the agreed service with reasonable care. We do not act as a government department or guarantee the approval, acceptance, or issuance of any government certificate, document, or benefit.</p>
+
+      <h3>15. Updates to Terms of Service</h3>
+      <p>Raj Digital Seva Kendra reserves the right to modify, update, or revise these Terms of Service whenever necessary to reflect changes in services, procedures, policies, or applicable requirements. Updated terms will become applicable once published through the relevant service platform.</p>
+
+      <h3>16. Acceptance of Terms</h3>
+      <p>By submitting an order, making a payment, uploading documents, or requesting any service from Raj Digital Seva Kendra, you acknowledge that you have read, understood, and agreed to these Terms of Service.</p>
+
+      <p style="margin-top:12px;"><strong>Thank You for Choosing Raj Digital Seva Kendra.</strong><br>We appreciate your trust and aim to provide reliable, transparent, and convenient digital assistance.</p>
     </div>
   </div>
 
+  <!-- Popup Modal (Poster or Terms of Service without losing form data) -->
   <div class="popup-overlay" id="posterModal" onclick="if(event.target.id==='posterModal') closePoster()">
     <div class="popup-box">
       <div class="popup-top-bar">
         <div class="popup-top-title" id="popupHeaderTitle">Service Poster</div>
         <button type="button" class="popup-cut-btn" onclick="closePoster()" aria-label="Close">✕</button>
       </div>
+      <div id="popupCustomBody"></div>
       <div class="popup-16-9" id="popupPosterBox"></div>
       <div id="popupFeedback" class="action-feedback" style="margin-bottom:8px;"></div>
       <button type="button" id="popupShareBtn" class="btn-primary" onclick="shareCurrentPopupPoster()">Share</button>
@@ -549,26 +616,8 @@
   const SASURAL_ADDRESS_FIELDS = buildAddressFields("sasural", "sasural_address", "husband_name", "");
 
   const LEVEL_CERT_UPLOADS = [
-    {
-      section: "ro_certificate",
-      docCol: "RoCertificateLinks",
-      label: "Upload Block / Circle Level Certificate Document (PDF/JPG)",
-      accept: "image/*,.pdf,application/pdf",
-      multiple: true,
-      required: false,
-      banner: "ro_level_certs",
-      showWhenLevelIn: ["Sub-Division Level (SDO)", "District Level (DM)"]
-    },
-    {
-      section: "sdo_certificate",
-      docCol: "SdoCertificateLinks",
-      label: "Upload Sub-Division Level Certificate Document (PDF/JPG)",
-      accept: "image/*,.pdf,application/pdf",
-      multiple: true,
-      required: false,
-      banner: "sdo_level_certs",
-      showWhenLevelIn: ["District Level (DM)"]
-    }
+    { section: "ro_certificate", docCol: "RoCertificateLinks", label: "Upload Block / Circle Level Certificate Document (PDF/JPG)", accept: "image/*,.pdf,application/pdf", multiple: true, required: false, banner: "ro_level_certs", showWhenLevelIn: ["Sub-Division Level (SDO)", "District Level (DM)"] },
+    { section: "sdo_certificate", docCol: "SdoCertificateLinks", label: "Upload Sub-Division Level Certificate Document (PDF/JPG)", accept: "image/*,.pdf,application/pdf", multiple: true, required: false, banner: "sdo_level_certs", showWhenLevelIn: ["District Level (DM)"] }
   ];
 
   const COMBO_RI_LEVEL_CERT_UPLOADS = [
@@ -596,14 +645,7 @@
 
   let FORM_SCHEMAS = {
     rtps_residence: {
-      banners: {
-        level: { text: "Application Level", cls: "banner-indigo" },
-        applicant: { text: "Applicant Details", cls: "banner-teal" },
-        address: { text: "Address Details", cls: "banner-purple" },
-        basic_uploads: { text: "Upload Documents", cls: "banner-amber" },
-        ro_level_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" },
-        sdo_level_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" }
-      },
+      banners: { level: { text: "Application Level", cls: "banner-indigo" }, applicant: { text: "Applicant Details", cls: "banner-teal" }, address: { text: "Address Details", cls: "banner-purple" }, basic_uploads: { text: "Upload Documents", cls: "banner-amber" }, ro_level_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" }, sdo_level_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" } },
       fields: [
         { key: "application_level", label: "Application Level", type: "select", required: true, banner: "level", options: APPLICATION_LEVEL_OPTIONS },
         { key: "gender", label: "Gender", type: "select", required: true, banner: "applicant", options: ["Male", "Female", "Other"] },
@@ -618,14 +660,7 @@
       uploads: [UPLOAD_PHOTO, UPLOAD_RESIDENCE_PROOF, UPLOAD_IDENTITY_PROOF, ...LEVEL_CERT_UPLOADS]
     },
     rtps_caste: {
-      banners: {
-        level: { text: "Application Level", cls: "banner-indigo" },
-        applicant: { text: "Applicant Details", cls: "banner-teal" },
-        address: { text: "Address Details", cls: "banner-purple" },
-        basic_uploads: { text: "Upload Documents", cls: "banner-amber" },
-        ro_level_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" },
-        sdo_level_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" }
-      },
+      banners: { level: { text: "Application Level", cls: "banner-indigo" }, applicant: { text: "Applicant Details", cls: "banner-teal" }, address: { text: "Address Details", cls: "banner-purple" }, basic_uploads: { text: "Upload Documents", cls: "banner-amber" }, ro_level_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" }, sdo_level_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" } },
       fields: [
         { key: "application_level", label: "Application Level", type: "select", required: true, banner: "level", options: APPLICATION_LEVEL_OPTIONS },
         { key: "gender", label: "Gender", type: "select", required: true, banner: "applicant", options: ["Male", "Female", "Other"] },
@@ -642,14 +677,7 @@
       uploads: [UPLOAD_PHOTO, UPLOAD_CASTE_PROOF, UPLOAD_IDENTITY_PROOF, UPLOAD_RELATION_VOTER_ID, ...LEVEL_CERT_UPLOADS]
     },
     rtps_income: {
-      banners: {
-        level: { text: "Application Level", cls: "banner-indigo" },
-        applicant: { text: "Applicant Details", cls: "banner-teal" },
-        address: { text: "Address Details", cls: "banner-purple" },
-        basic_uploads: { text: "Upload Documents", cls: "banner-amber" },
-        ro_level_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" },
-        sdo_level_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" }
-      },
+      banners: { level: { text: "Application Level", cls: "banner-indigo" }, applicant: { text: "Applicant Details", cls: "banner-teal" }, address: { text: "Address Details", cls: "banner-purple" }, basic_uploads: { text: "Upload Documents", cls: "banner-amber" }, ro_level_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" }, sdo_level_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" } },
       fields: [
         { key: "application_level", label: "Application Level", type: "select", required: true, banner: "level", options: APPLICATION_LEVEL_OPTIONS },
         { key: "gender", label: "Gender", type: "select", required: true, banner: "applicant", options: ["Male", "Female", "Other"] },
@@ -666,19 +694,7 @@
       uploads: [UPLOAD_PHOTO, UPLOAD_INCOME_PROOF, UPLOAD_IDENTITY_PROOF, ...LEVEL_CERT_UPLOADS]
     },
     rtps_combo_rci: {
-      banners: {
-        level: { text: "Application Level", cls: "banner-indigo" },
-        applicant: { text: "Applicant Details", cls: "banner-teal" },
-        address: { text: "Address Details", cls: "banner-purple" },
-        parents_address: { text: "Parents' Address (Mayka)", cls: "banner-indigo" },
-        sasural_address: { text: "In-Laws' Address (Sasural)", cls: "banner-purple" },
-        basic_uploads: { text: "Photo & Identity Document", cls: "banner-amber" },
-        residence_uploads: { text: "Residence Certificate Documents", cls: "banner-indigo" },
-        caste_uploads: { text: "Caste Certificate Documents", cls: "banner-teal" },
-        income_uploads: { text: "Income Certificate Documents", cls: "banner-emerald" },
-        combo_ro_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" },
-        combo_sdo_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" }
-      },
+      banners: { level: { text: "Application Level", cls: "banner-indigo" }, applicant: { text: "Applicant Details", cls: "banner-teal" }, address: { text: "Address Details", cls: "banner-purple" }, parents_address: { text: "Parents' Address (Mayka)", cls: "banner-indigo" }, sasural_address: { text: "In-Laws' Address (Sasural)", cls: "banner-purple" }, basic_uploads: { text: "Photo & Identity Document", cls: "banner-amber" }, residence_uploads: { text: "Residence Certificate Documents", cls: "banner-indigo" }, caste_uploads: { text: "Caste Certificate Documents", cls: "banner-teal" }, income_uploads: { text: "Income Certificate Documents", cls: "banner-emerald" }, combo_ro_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" }, combo_sdo_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" } },
       fields: [
         { key: "application_level", label: "Application Level", type: "select", required: true, banner: "level", options: APPLICATION_LEVEL_OPTIONS },
         { key: "gender", label: "Gender", type: "select", required: true, banner: "applicant", options: ["Male", "Female", "Other"] },
@@ -699,16 +715,7 @@
       uploads: [UPLOAD_PHOTO, UPLOAD_IDENTITY_PROOF, UPLOAD_RESIDENCE_PROOF, UPLOAD_CASTE_PROOF, UPLOAD_RELATION_VOTER_ID, UPLOAD_INCOME_PROOF, ...COMBO_RCI_LEVEL_CERT_UPLOADS]
     },
     rtps_combo_ri: {
-      banners: {
-        level: { text: "Application Level", cls: "banner-indigo" },
-        applicant: { text: "Applicant Details", cls: "banner-teal" },
-        address: { text: "Address Details", cls: "banner-purple" },
-        basic_uploads: { text: "Photo & Identity Document", cls: "banner-amber" },
-        residence_uploads: { text: "Residence Certificate Documents", cls: "banner-indigo" },
-        income_uploads: { text: "Income Certificate Documents", cls: "banner-emerald" },
-        combo_ro_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" },
-        combo_sdo_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" }
-      },
+      banners: { level: { text: "Application Level", cls: "banner-indigo" }, applicant: { text: "Applicant Details", cls: "banner-teal" }, address: { text: "Address Details", cls: "banner-purple" }, basic_uploads: { text: "Photo & Identity Document", cls: "banner-amber" }, residence_uploads: { text: "Residence Certificate Documents", cls: "banner-indigo" }, income_uploads: { text: "Income Certificate Documents", cls: "banner-emerald" }, combo_ro_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" }, combo_sdo_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" } },
       fields: [
         { key: "application_level", label: "Application Level", type: "select", required: true, banner: "level", options: APPLICATION_LEVEL_OPTIONS },
         { key: "gender", label: "Gender", type: "select", required: true, banner: "applicant", options: ["Male", "Female", "Other"] },
@@ -725,10 +732,7 @@
       uploads: [UPLOAD_PHOTO, UPLOAD_IDENTITY_PROOF, UPLOAD_RESIDENCE_PROOF, UPLOAD_INCOME_PROOF, ...COMBO_RI_LEVEL_CERT_UPLOADS]
     },
     generic_form: {
-      banners: {
-        applicant: { text: "Applicant Details", cls: "banner-teal" },
-        uploads: { text: "Upload Documents", cls: "banner-amber" }
-      },
+      banners: { applicant: { text: "Applicant Details", cls: "banner-teal" }, uploads: { text: "Upload Documents", cls: "banner-amber" } },
       fields: [
         { key: "applicant_name", label: "Full Name", type: "text", required: true, banner: "applicant", placeholder: "Enter full name", isCoreName: true },
         { key: "mobile_number", label: "Mobile Number", type: "tel", required: true, banner: "applicant", placeholder: "Enter 10-digit mobile number", isCoreMobile: true, maxDigits: 10 },
@@ -813,7 +817,7 @@
   let trackedRecordsCache = [];
   let adminOrdersCache = [];
   let activeScreen = "screen-main";
-  let receiptCameFromTrack = false;
+  let receiptReturnScreen = "screen-confirmed";
   let isAdminUser = false;
   let loggedInProfile = { name: "", email: "", mobile: "" };
 
@@ -872,16 +876,17 @@
     document.getElementById("pageSub").innerText = subText || appHeaderSub;
     document.getElementById("backBtn").style.display = showBack ? "inline-flex" : "none";
     document.getElementById("homeBtn").style.display = (screenId === "screen-main") ? "inline-flex" : "none";
+    document.getElementById("mainMenuBtn").style.display = (screenId === "screen-main") ? "inline-flex" : "none";
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function handleBackClick() {
-    if (activeScreen === "screen-service-admin" || activeScreen === "screen-admin-dash" || activeScreen === "screen-terms") {
-      showScreen("screen-main", appHeaderTitle, appHeaderSub, false);
-      return;
-    }
     if (activeScreen === "screen-receipt") {
-      if (receiptCameFromTrack) { showScreen("screen-track", "Track Order", appHeaderTitle, true); return; }
+      if (receiptReturnScreen === "screen-track") {
+        const heading = document.getElementById("trackScreenHeading").innerText || "Track Order";
+        showScreen("screen-track", heading, appHeaderTitle, true);
+        return;
+      }
       const oid = lastReceiptData ? lastReceiptData.orderId : "";
       const dt = lastReceiptData ? lastReceiptData.timeNow : "";
       document.getElementById("confirmedScreenOrderId").innerText = oid ? `Order ID: ${oid}` : "";
@@ -889,8 +894,16 @@
       showScreen("screen-confirmed", "Order Confirmed", appHeaderTitle, true);
       return;
     }
-    if (activeScreen === "screen-edit") { showScreen("screen-track", "Track Order", appHeaderTitle, true); return; }
+    if (activeScreen === "screen-edit") {
+      const heading = document.getElementById("trackScreenHeading").innerText || "Track Order";
+      showScreen("screen-track", heading, appHeaderTitle, true);
+      return;
+    }
     if (activeScreen === "screen-track") {
+      if (document.getElementById("trackScreenHeading").innerText === "My Orders") {
+        showScreen("screen-main", appHeaderTitle, appHeaderSub, false);
+        return;
+      }
       const srv = services[currentServiceIndex] || services[0];
       showScreen("screen-detail", srv.name, `Service Charge: ${srv.priceNew}`, true);
       return;
@@ -898,7 +911,18 @@
     showScreen("screen-main", appHeaderTitle, appHeaderSub, false);
   }
 
-  function openTermsPage() { showScreen("screen-terms", "Terms of Service", appHeaderTitle, true); }
+  function openTermsPage() {
+    showScreen("screen-terms", "Terms of Service", appHeaderTitle, true);
+  }
+
+  function openTermsPopupInForm() {
+    document.getElementById("popupHeaderTitle").innerText = "Terms of Service";
+    document.getElementById("popupPosterBox").style.display = "none";
+    document.getElementById("popupShareBtn").style.display = "none";
+    document.getElementById("popupFeedback").innerText = "";
+    document.getElementById("popupCustomBody").innerHTML = document.querySelector("#screen-terms .doc-style-terms").innerHTML;
+    document.getElementById("posterModal").style.display = "flex";
+  }
 
   function playLoudConfirmSound() {
     try {
@@ -1053,9 +1077,12 @@
   function openPosterPopup(index) {
     popupServiceIndex = index;
     const srv = services[index];
+    document.getElementById("popupCustomBody").innerHTML = "";
     const box = document.getElementById("popupPosterBox");
+    box.style.display = "flex";
     box.className = `popup-16-9 ${srv.bg || 'p-pal-0'}`;
     box.innerHTML = renderPosterInner(srv, index, true);
+    document.getElementById("popupShareBtn").style.display = "flex";
     document.getElementById("popupHeaderTitle").innerText = srv.name;
     document.getElementById("popupFeedback").innerText = "";
     document.getElementById("posterModal").style.display = "flex";
@@ -1200,14 +1227,16 @@
 
       <div id="builderSimpleBox">
         <div class="builder-row">
-          <strong>Add Quick Field (Without JSON)</strong>
-          <input id="qb_label" class="inapp-input" style="margin-top:6px;" placeholder="Field Label (e.g. Father's Name)">
+          <strong>Add Field / Choice / Upload (Without JSON)</strong>
+          <input id="qb_label" class="inapp-input" style="margin-top:6px;" placeholder="Label (e.g. State / Gender / Document)">
           <select id="qb_type" class="inapp-input">
-            <option value="text">Text Input</option>
-            <option value="tel">Number / Mobile</option>
-            <option value="email">Email</option>
+            <option value="text">Text Field</option>
+            <option value="tel">Number / Mobile Field</option>
+            <option value="email">Email Field</option>
+            <option value="select">Choice / Dropdown (comma options below)</option>
             <option value="file">File Upload (PDF/Image)</option>
           </select>
+          <input id="qb_opts" class="inapp-input" placeholder="Dropdown choices (e.g. Male, Female) or default auto-fill text">
           <button type="button" class="btn-amber" onclick="addQuickFieldToJson()">+ Add Field</button>
         </div>
       </div>
@@ -1233,6 +1262,7 @@
   function addQuickFieldToJson() {
     const lbl = (document.getElementById("qb_label")?.value || "").trim();
     const type = document.getElementById("qb_type")?.value || "text";
+    const extraVal = (document.getElementById("qb_opts")?.value || "").trim();
     const jsonEl = document.getElementById("ed_s_json");
     if (!lbl || !jsonEl) return;
     const key = lbl.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || ("f_" + Date.now());
@@ -1241,12 +1271,17 @@
       if (type === "file") {
         obj.uploads = obj.uploads || [];
         obj.uploads.push({ section: key, docCol: key + "_links", label: lbl, accept: "image/*,.pdf,application/pdf", multiple: true, required: false, banner: "uploads" });
+      } else if (type === "select") {
+        const opts = extraVal ? extraVal.split(",").map(x => x.trim()).filter(Boolean) : ["Option 1", "Option 2"];
+        obj.fields = obj.fields || [];
+        obj.fields.push({ key, label: lbl, type: "select", options: opts, required: false, banner: "applicant" });
       } else {
         obj.fields = obj.fields || [];
-        obj.fields.push({ key, label: lbl, type, required: false, banner: "applicant" });
+        obj.fields.push({ key, label: lbl, type, defaultValue: extraVal, required: false, banner: "applicant" });
       }
       jsonEl.value = JSON.stringify(obj, null, 2);
       document.getElementById("qb_label").value = "";
+      document.getElementById("qb_opts").value = "";
       document.getElementById("ed_s_status").style.color = "#15803D";
       document.getElementById("ed_s_status").innerText = "Added: " + lbl + " (Click Save Service)";
     } catch (e) {}
@@ -1400,7 +1435,7 @@
         <label class="field-lbl" for="f_payss">Payment Screenshot (JPEG/PNG) or PDF *</label>
         <input type="file" id="f_payss" class="inapp-input" accept="image/*,.pdf,application/pdf" multiple required>
         <div class="check-group">
-          <label class="check-item"><input type="checkbox" id="chk_accurate" required><span>I agree to the <a href="javascript:void(0)" onclick="openTermsPage()">Terms of Service</a> and confirm all entered details are accurate.</span></label>
+          <label class="check-item"><input type="checkbox" id="chk_accurate" required><span>I agree to the <a href="javascript:void(0)" onclick="openTermsPopupInForm()">Terms of Service</a> and confirm all entered details are accurate.</span></label>
           <label class="check-item"><input type="checkbox" id="chk_docs_clear" required><span>I confirm that uploaded documents and photos are clear and valid.</span></label>
           <label class="check-item"><input type="checkbox" id="chk_responsibility" required><span>I will share the OTP on WhatsApp when sent to my mobile.</span></label>
           <label class="check-item"><input type="checkbox" id="chk_payment_ok" required><span>I confirm that my payment is correct.</span></label>
@@ -1456,7 +1491,7 @@
   }
 
   function buildWhatsAppOrderUrl(srv, vals = null, customPrefix = "") {
-    let msg = `${customPrefix || "Hello " + appHeaderTitle + ", I need help for"} "${srv.name}" (${srv.priceNew}). Please send messages only.`;
+    let msg = `${customPrefix || "Hello " + appHeaderTitle + ", I need help for"} "${srv.name}" (${srv.priceNew}).`;
     if (vals && (vals.name || vals.mobile || vals.utr)) {
       msg = `${customPrefix || "Hello " + appHeaderTitle}\nService: ${srv.name} (${srv.priceNew})\n${vals.name ? "Name: " + vals.name + "\n" : ""}${vals.mobile ? "Mobile: " + vals.mobile + "\n" : ""}${vals.utr ? "UTR: " + vals.utr : ""}`;
     }
@@ -1476,7 +1511,7 @@
       const base64 = await new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => { const res = String(reader.result || ""); resolve(res.includes(",") ? res.split(",")[1] : res); };
-        reader.onerror = () => reject(new Error("File read failed: " + file.name));
+        reader.onerror = () => reject(new Error("Read error"));
         reader.readAsDataURL(file);
       });
       out.push({ name: file.name, mimeType: file.type || "application/octet-stream", base64 });
@@ -1501,7 +1536,7 @@
     if (mobDigits.length !== 10) { statusEl.style.color = "#DC2626"; statusEl.innerText = "Please enter a valid 10-digit mobile number."; return; }
 
     btn.disabled = true; btn.innerText = "Submitting...";
-    statusEl.style.color = "#1E40AF"; statusEl.innerText = "Uploading files & submitting order...";
+    statusEl.style.color = "#1E40AF"; statusEl.innerText = "Submitting your order...";
     if (waitNoteEl) waitNoteEl.style.display = "block";
 
     try {
@@ -1524,8 +1559,8 @@
         })
       });
 
-      lastReceiptData = { orderId, timeNow, service: serviceLabel, charge: srv.priceNew, status: "Pending", finalFileLink: "", name: vals.name, mobile: vals.mobile, email: vals.email, utr: vals.utr };
-      receiptCameFromTrack = false;
+      lastReceiptData = { orderId, timeNow, service: serviceLabel, charge: srv.priceNew, status: "Pending", adminNote: "", finalFileLink: "", name: vals.name, mobile: vals.mobile, email: vals.email, utr: vals.utr };
+      receiptReturnScreen = "screen-confirmed";
       playLoudConfirmSound();
       document.getElementById("confirmedScreenOrderId").innerText = `Order ID: ${orderId}`;
       document.getElementById("confirmedScreenDateTime").innerText = `Confirmed on: ${timeNow}`;
@@ -1535,36 +1570,43 @@
       syncSchemaConditions("f_");
     } catch (err) {
       statusEl.style.color = "#DC2626";
-      statusEl.innerText = "Reason: " + (err && err.message ? err.message : "Network error or slow server response. Please check internet and try again.");
+      statusEl.innerText = "Could not submit your order due to a network or server issue; please check your connection and try again.";
     } finally {
       btn.disabled = false; btn.innerText = "Confirm Order";
       if (waitNoteEl) waitNoteEl.style.display = "none";
     }
   }
 
-  function openReceiptFromConfirmed() { receiptCameFromTrack = false; openReceiptScreen(); }
+  function openReceiptFromConfirmed() { receiptReturnScreen = "screen-confirmed"; openReceiptScreen(); }
   function viewReceiptByIndex(idx) {
     const rec = trackedRecordsCache[idx];
     if (!rec) return;
     lastReceiptData = {
-      orderId: rec.OrderID || "RDSK", timeNow: rec.UpdatedAt || rec.Timestamp || "",
-      service: rec.Service || "", charge: rec.Charge || "", status: rec.Status || "Pending",
-      finalFileLink: String(rec.FinalFileLink || "").trim(), name: rec.Name || "", mobile: rec.Mobile || "", email: rec.Email || "", utr: rec.UTR || ""
+      orderId: rec.OrderID || "RDSK",
+      timeNow: rec.UpdatedAt || rec.Timestamp || "",
+      service: rec.Service || "",
+      charge: rec.Charge || "",
+      status: rec.Status || "Pending",
+      adminNote: String(rec.AdminNote || rec.AdminReply || "").trim(),
+      finalFileLink: String(rec.FinalFileLink || "").trim(),
+      name: rec.Name || "",
+      mobile: rec.Mobile || "",
+      email: rec.Email || "",
+      utr: rec.UTR || ""
     };
-    receiptCameFromTrack = true;
+    receiptReturnScreen = "screen-track";
     openReceiptScreen();
   }
 
   function openReceiptScreen() {
     if (!lastReceiptData) return;
     const d = lastReceiptData;
-    const wmStyle = SHOP_LOGO_IMG ? `style="background-image: url('${SHOP_LOGO_IMG}');"` : ``;
     const headLogoHtml = SHOP_LOGO_IMG ? `<img src="${escHtml(SHOP_LOGO_IMG)}" alt="Logo" class="receipt-head-logo">` : ``;
     const finalFileBtnHtml = d.finalFileLink ? `<div style="margin-top:10px;"><a href="${escHtml(d.finalFileLink)}" target="_blank" rel="noopener noreferrer" class="btn-green">View / Download Service Receipt</a></div>` : ``;
+    const noteHtml = d.adminNote ? `<div class="note-line-service" style="margin-top:10px;"><strong>Note:</strong> ${escHtml(d.adminNote)}</div>` : ``;
 
     document.getElementById("receiptScreenBody").innerHTML = `
       <div class="receipt-card">
-        <div class="receipt-watermark" ${wmStyle}></div>
         <div class="receipt-content">
           <div class="receipt-head">
             <div class="receipt-head-left">${headLogoHtml}<div style="min-width:0;"><div class="receipt-shop-big">${escHtml(appHeaderTitle)}</div><div class="receipt-sub-med">Receipt • ${escHtml(d.timeNow)}</div></div></div>
@@ -1576,6 +1618,7 @@
           ${d.mobile ? `<div class="receipt-row-med"><strong>Mobile Number:</strong> ${escHtml(d.mobile)}</div>` : ``}
           ${d.email ? `<div class="receipt-row-med"><strong>Email ID:</strong> ${escHtml(d.email)}</div>` : ``}
           <div class="receipt-row-med"><strong>UTR Number:</strong> ${escHtml(d.utr)}</div>
+          ${noteHtml}
           <div class="note-line-service" style="margin-top:10px;margin-bottom:0;">${escHtml(RECEIPT_POLICY_NOTE_EN)}</div>
           ${finalFileBtnHtml}
         </div>
@@ -1603,34 +1646,38 @@
 
   function runOrderLookup(q, actionName) {
     const out = document.getElementById("trackResultArea");
-    if (!q) { out.innerHTML = `<div class="track-line-item" style="color:#DC2626;font-weight:800;">Please enter Email ID or Order ID.</div>`; return; }
-    out.innerHTML = `<div class="track-line-item">Checking status...</div>`;
+    if (!q) { out.innerHTML = `<div class="order-separate-box" style="color:#DC2626;font-weight:800;">Please enter Email ID or Order ID.</div>`; return; }
+    out.innerHTML = `<div class="order-separate-box">Checking status...</div>`;
     const cb = "trkCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
     const sc = document.createElement("script");
-    const timer = setTimeout(() => { cleanup(); out.innerHTML = `<div class="track-line-item" style="color:#DC2626;font-weight:800;">Network timeout / slow connection. Please try again.</div>`; }, 7000);
+    const timer = setTimeout(() => { cleanup(); out.innerHTML = `<div class="order-separate-box" style="color:#DC2626;font-weight:800;">Could not load orders due to a network issue; please try again.</div>`; }, 7000);
     function cleanup() { clearTimeout(timer); try { delete window[cb]; } catch (e) {} if (sc.parentNode) sc.parentNode.removeChild(sc); }
 
     window[cb] = (res) => {
       cleanup();
       const items = (res && res.records) || [];
-      if (!res || !res.ok || !items.length) { out.innerHTML = `<div class="note-line-service" style="margin-top:10px;">No order record found.</div>`; return; }
+      if (!res || !res.ok || !items.length) { out.innerHTML = `<div class="order-separate-box">No order record found.</div>`; return; }
       trackedRecordsCache = items;
-      out.innerHTML = items.map((rec, idx) => {
+      out.innerHTML = `<div class="order-box-list">` + items.map((rec, idx) => {
         const done = isWorkDoneStatus(rec.Status);
         const leftMs = (30 * 60 * 1000) - (Date.now() - Number(rec.CreatedMs || 0));
         const canEdit = !done && leftMs > 0;
+        const finalLink = String(rec.FinalFileLink || "").trim();
         return `
-          <div class="track-line-item">
-            <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${escHtml(rec.OrderID)}</strong><span class="status-pill" style="background:${done ? '#dcfce7' : '#fef9c3'};">${escHtml(rec.Status || 'Pending')}</span></div>
-            <div><strong>Service:</strong> ${escHtml(rec.Service)} (${escHtml(rec.Charge)})</div>
-            <div><strong>Name:</strong> ${escHtml(rec.Name)} | ${escHtml(rec.Mobile)}</div>
-            ${rec.AdminNote ? `<div class="note-line-service" style="margin-top:6px;">${escHtml(rec.AdminNote)}</div>` : ``}
-            ${rec.FinalFileLink ? `<div style="margin-top:6px;"><a href="${escHtml(rec.FinalFileLink)}" target="_blank" rel="noopener noreferrer" class="btn-green">View / Download Service Receipt</a></div>` : ``}
-            <div style="margin-top:6px;"><button type="button" class="btn-primary" onclick="viewReceiptByIndex(${idx})">View Order Receipt</button></div>
-            ${canEdit ? `<div style="margin-top:6px;"><button type="button" class="btn-amber" onclick="openEditPage(${idx})">Edit Details</button></div>` : ``}
+          <div class="order-separate-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <strong>Order ID: ${escHtml(rec.OrderID)}</strong>
+              <span class="status-pill" style="background:${done ? '#dcfce7' : '#fef9c3'};">${escHtml(rec.Status || 'Pending')}</span>
+            </div>
+            <div class="receipt-row-med"><strong>Service:</strong> ${escHtml(rec.Service)}</div>
+            <div class="receipt-row-med"><strong>Charge:</strong> ${escHtml(rec.Charge || "-")}</div>
+            <div class="receipt-row-med"><strong>UTR Number:</strong> ${escHtml(rec.UTR || "-")}</div>
+            ${finalLink ? `<div style="margin-top:8px;"><a href="${escHtml(finalLink)}" target="_blank" rel="noopener noreferrer" class="btn-green">View / Download Service Receipt</a></div>` : ``}
+            <div style="margin-top:8px;"><button type="button" class="btn-primary" onclick="viewReceiptByIndex(${idx})">View Order Receipt</button></div>
+            ${canEdit ? `<div style="margin-top:8px;"><button type="button" class="btn-amber" onclick="openEditPage(${idx})">Edit Details</button></div>` : ``}
           </div>
         `;
-      }).join("");
+      }).join("") + `</div>`;
     };
     sc.src = `${SHEET_WEB_APP_URL}?action=${actionName}&query=${encodeURIComponent(q)}&email=${encodeURIComponent(q)}&callback=${cb}`;
     document.body.appendChild(sc);
@@ -1673,7 +1720,7 @@
       });
       st.style.color = "#15803D"; st.innerText = "Changes saved.";
     } catch (e) {
-      st.style.color = "#DC2626"; st.innerText = "Network error while saving changes.";
+      st.style.color = "#DC2626"; st.innerText = "Could not save changes due to a network or server issue; please try again.";
     }
   }
 
@@ -1688,7 +1735,7 @@
     st.style.color = "#1E40AF"; st.innerText = "Loading live orders from Google Sheet...";
     const cb = "admCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
     const sc = document.createElement("script");
-    const timer = setTimeout(() => { cleanup(); st.style.color = "#DC2626"; st.innerText = "Network timeout while loading admin data."; }, 8000);
+    const timer = setTimeout(() => { cleanup(); st.style.color = "#DC2626"; st.innerText = "Could not load admin data due to a network or server issue; please try again."; }, 8000);
     function cleanup() { clearTimeout(timer); try { delete window[cb]; } catch (e) {} if (sc.parentNode) sc.parentNode.removeChild(sc); }
 
     window[cb] = (res) => {
@@ -1714,20 +1761,24 @@
       if (filterType === "pending") return !isWorkDoneStatus(o.Status);
       return true;
     });
-    if (!list.length) { area.innerHTML = `<div class="track-line-item">No orders found.</div>`; return; }
+    if (!list.length) { area.innerHTML = `<div class="order-separate-box">No orders found.</div>`; return; }
 
-    area.innerHTML = list.map(o => `
-      <div class="track-line-item">
-        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>${escHtml(o.OrderID)}</strong><span class="status-pill" style="background:${isWorkDoneStatus(o.Status) ? '#dcfce7' : '#fef9c3'};">${escHtml(o.Status || 'Pending')}</span></div>
-        <div><strong>${escHtml(o.Service)}</strong> (${escHtml(o.Charge)})</div>
-        <div>${escHtml(o.Name)} | ${escHtml(o.Mobile)} | ${escHtml(o.Email)}</div>
+    area.innerHTML = `<div class="order-box-list">` + list.map(o => `
+      <div class="order-separate-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <strong>${escHtml(o.OrderID)}</strong>
+          <span class="status-pill" style="background:${isWorkDoneStatus(o.Status) ? '#dcfce7' : '#fef9c3'};">${escHtml(o.Status || 'Pending')}</span>
+        </div>
+        <div><strong>Service:</strong> ${escHtml(o.Service)} (${escHtml(o.Charge)})</div>
+        <div><strong>Name:</strong> ${escHtml(o.Name)} | <strong>Mobile:</strong> ${escHtml(o.Mobile)}</div>
+        <div><strong>Email:</strong> ${escHtml(o.Email || "-")}</div>
         <div><strong>UTR:</strong> ${escHtml(o.UTR)}</div>
-        <div class="btns-2" style="margin-top:6px;">
+        <div class="btns-2" style="margin-top:8px;">
           <a href="${escHtml(o._sheetUrl || '#')}" target="_blank" rel="noopener noreferrer" class="btn-primary">View Sheet</a>
           <button type="button" class="btn-amber" onclick="openAdminOrderUpdate('${escHtml(o.OrderID)}')">Update</button>
         </div>
       </div>
-    `).join("");
+    `).join("") + `</div>`;
   }
 
   function openAdminOrderUpdate(oid) {
@@ -1742,7 +1793,7 @@
         <option value="Completed" ${o.Status === "Completed" ? "selected" : ""}>Completed</option>
         <option value="Hold" ${o.Status === "Hold" ? "selected" : ""}>Hold</option>
       </select>
-      <label class="field-lbl">Admin Note / Reason</label>
+      <label class="field-lbl">Note (Shown on View Order Receipt)</label>
       <input id="adm_ord_note" class="inapp-input" value="${escHtml(o.AdminNote || "")}" placeholder="Optional note or reason">
       <label class="field-lbl">Final Service Receipt Link (Google Drive)</label>
       <input id="adm_ord_link" class="inapp-input" value="${escHtml(o.FinalFileLink || "")}" placeholder="https://drive.google.com/...">
