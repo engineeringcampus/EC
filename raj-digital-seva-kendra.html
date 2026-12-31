@@ -255,72 +255,6 @@
   .doc-style-terms h3.c5 { color: #BE123C; }
   .doc-style-terms p { margin: 0 0 8px 0; font-weight: 500; }
 
-  /* Full-Space Rectangular Popup for Terms of Service */
-  .tos-rect-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.78);
-    z-index: 99999;
-    padding: 10px;
-    align-items: center;
-    justify-content: center;
-  }
-  .tos-rect-overlay.open {
-    display: flex;
-  }
-  .tos-rect-box {
-    width: 100%;
-    max-width: 780px;
-    height: 94dvh;
-    background: #ffffff;
-    border: 2px solid #0F294A;
-    border-radius: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-  }
-  .tos-rect-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 14px;
-    background: #0F294A;
-    color: #ffffff;
-    flex-shrink: 0;
-  }
-  .tos-rect-title {
-    font-size: 16px;
-    font-weight: 900;
-    margin: 0;
-  }
-  .tos-cut-btn {
-    width: 34px;
-    height: 34px;
-    border: none;
-    border-radius: 0;
-    background: #DC2626;
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 900;
-    cursor: pointer;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .tos-rect-scroll {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px;
-    font-size: 14px;
-    line-height: 1.65;
-    color: #1e293b;
-    background: #ffffff;
-  }
-
   @keyframes popIn {
     0% { transform: scale(0.95); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
@@ -362,7 +296,6 @@
   .receipt-badge { display: inline-flex; align-items: center; gap: 4px; background: #16A34A; color: #ffffff; font-size: 12px; font-weight: 900; padding: 5px 12px; border-radius: 999px; flex-shrink: 0; border: 1px solid #bbf7d0; white-space: nowrap; }
   .receipt-title-big { font-size: 16px; font-weight: 900; color: #1E40AF; margin-bottom: 8px; }
   .receipt-row-med { font-size: 13.5px; font-weight: 700; line-height: 1.6; margin-bottom: 6px; }
-  .receipt-link { color: #1D4ED8; font-weight: 800; text-decoration: none; overflow-wrap: anywhere; word-break: break-word; }
   .receipt-meta-big { font-size: 15px; font-weight: 900; color: #0F294A; background: #fef9c3; border: 1px solid #facc15; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
 
   .btns-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -370,12 +303,26 @@
   .btn-green { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; padding: 11px 10px; border-radius: 11px; text-decoration: none; background: #16A34A; color: #ffffff; font-size: 13px; font-weight: 900; border: none; cursor: pointer; }
   .btn-amber { display: flex; align-items: center; justify-content: center; width: 100%; padding: 11px 10px; border-radius: 11px; background: #D97706; color: #ffffff; font-size: 13px; font-weight: 900; border: none; cursor: pointer; }
 
-  .popup-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 99999; align-items: center; justify-content: center; padding: 0; }
-  .popup-box { background: #ffffff; border-radius: 0; padding: 14px; width: 100%; height: 100%; overflow-y: auto; text-align: left; }
-  .popup-box.poster-mode { max-width: 560px; height: auto; max-height: 92dvh; margin: 12px; border-radius: 0; }
-  .popup-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; position: sticky; top: 0; background: #ffffff; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
-  .popup-top-title { font-size: 15px; font-weight: 900; color: #0F294A; }
-  .popup-cut-btn { background: #ef4444; color: #ffffff; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 15px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+  /* Full Rectangular Popup */
+  .popup-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.85); z-index: 99999; align-items: center; justify-content: center; padding: 10px; }
+  .popup-box {
+    background: #ffffff; border: 2px solid #0F294A; border-radius: 0;
+    width: 100%; max-width: 760px; height: 92dvh; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+  .popup-box.poster-mode { height: auto; max-height: 92dvh; padding: 12px; }
+  .popup-top-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; background: #0F294A; color: #ffffff; flex-shrink: 0;
+  }
+  .popup-box.poster-mode .popup-top-bar { margin: -12px -12px 10px -12px; }
+  .popup-top-title { font-size: 15px; font-weight: 900; color: #ffffff; }
+  .popup-cut-btn {
+    background: #DC2626; color: #ffffff; border: none; width: 34px; height: 34px;
+    border-radius: 0; font-size: 16px; font-weight: 900; cursor: pointer; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .popup-scroll-body { flex: 1; overflow-y: auto; padding: 14px; background: #ffffff; }
   .popup-16-9 { width: 100%; aspect-ratio: 16 / 9; border-radius: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffffff; margin-bottom: 12px; text-align: center; }
   .popup-16-9 img { width: 100%; height: 100%; object-fit: contain; background: #0f172a; display: block; }
 
@@ -563,27 +510,19 @@
     </div>
   </div>
 
-  <!-- Full-Space Rectangular Popup for Terms of Service -->
-  <div id="orderTermsModal" class="tos-rect-overlay" onclick="if(event.target.id==='orderTermsModal') closeOrderTermsPopup()">
-    <div class="tos-rect-box" role="dialog" aria-modal="true" aria-labelledby="tosPopupHeading">
-      <div class="tos-rect-top">
-        <div id="tosPopupHeading" class="tos-rect-title">Terms of Service</div>
-        <button type="button" class="tos-cut-btn" onclick="closeOrderTermsPopup()" aria-label="Close">✕</button>
-      </div>
-      <div id="orderTermsScrollBody" class="tos-rect-scroll doc-style-terms"></div>
-    </div>
-  </div>
-
+  <!-- Full-Space Rectangular Popup (Used for both Order-Page Terms & Poster) -->
   <div class="popup-overlay" id="posterModal" onclick="if(event.target.id==='posterModal') closePoster()">
-    <div class="popup-box" id="popupBoxInner">
+    <div class="popup-box" id="popupBoxInner" role="dialog" aria-modal="true">
       <div class="popup-top-bar">
         <div class="popup-top-title" id="popupHeaderTitle">Service Poster</div>
         <button type="button" class="popup-cut-btn" onclick="closePoster()" aria-label="Close">✕</button>
       </div>
-      <div id="popupCustomBody"></div>
-      <div class="popup-16-9" id="popupPosterBox"></div>
-      <div id="popupFeedback" class="action-feedback" style="margin-bottom:8px;"></div>
-      <button type="button" id="popupShareBtn" class="btn-primary" onclick="shareCurrentPopupPoster()">Share</button>
+      <div class="popup-scroll-body">
+        <div id="popupCustomBody"></div>
+        <div class="popup-16-9" id="popupPosterBox"></div>
+        <div id="popupFeedback" class="action-feedback" style="margin-bottom:8px;"></div>
+        <button type="button" id="popupShareBtn" class="btn-primary" onclick="shareCurrentPopupPoster()">Share</button>
+      </div>
     </div>
   </div>
 
@@ -597,7 +536,7 @@
   const WEBSITE_URL = "https://sites.google.com/view/engineeringcampus/raj-digital-seva-kendra";
   const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyO8go-SvdTJKqTiDkMf-GWtf6f8bH-JCGFQovo17JuTD1MFRq8cS7HZxcUHhplhhAz/exec";
   const UPI_QR_IMG = "https://raw.githubusercontent.com/engineeringcampus/Raj-Digital-Seva-Kendra-/61a04abcdad29ba2bde6d6fd494d3a20d7a4f0de/IMG-20261127-WA0079.jpg";
-  const LOCAL_CFG_KEY = "rdsk_cached_config_v41";
+  const LOCAL_CFG_KEY = "rdsk_cached_config_v41_clean";
 
   const RECEIPT_POLICY_NOTE_EN =
     "We aim to complete your order within 24 hours, though a slow server can cause delays. You can edit your details within 30 minutes of ordering. For help or mistakes, contact us on WhatsApp. Please send messages only and do not call.";
@@ -980,33 +919,24 @@
       showScreen("screen-track", heading, SHOP_NAME, true);
       return;
     }
-    if (activeScreen === "screen-track") {
-      const srv = services[currentServiceIndex] || services[0];
-      showScreen("screen-detail", srv.name, `Service Charge: ${srv.priceNew}`, true);
-      return;
-    }
     showScreen("screen-main", SHOP_NAME, SHOP_SUB, false);
   }
 
   function openTermsPage() { showScreen("screen-terms", "Terms of Service", SHOP_NAME, true); }
 
   function openTermsPopupInForm() {
-    const modal = document.getElementById("orderTermsModal");
-    const body = document.getElementById("orderTermsScrollBody");
-    const sourceEl = document.getElementById("termsMasterContent");
-    if (sourceEl && body) {
-      body.innerHTML = sourceEl.innerHTML;
-    }
-    if (modal) {
-      modal.classList.add("open");
-    }
-  }
-
-  function closeOrderTermsPopup() {
-    const modal = document.getElementById("orderTermsModal");
-    if (modal) {
-      modal.classList.remove("open");
-    }
+    const inner = document.getElementById("popupBoxInner");
+    inner.classList.remove("poster-mode");
+    document.getElementById("popupHeaderTitle").innerText = "Terms of Service";
+    document.getElementById("popupPosterBox").style.display = "none";
+    document.getElementById("popupShareBtn").style.display = "none";
+    document.getElementById("popupFeedback").innerText = "";
+    const bodyEl = document.getElementById("popupCustomBody");
+    const src = document.getElementById("termsMasterContent");
+    bodyEl.innerHTML = src ? `<div class="doc-style-terms">${src.innerHTML}</div>` : "";
+    const scrollArea = inner.querySelector(".popup-scroll-body");
+    if (scrollArea) scrollArea.scrollTop = 0;
+    document.getElementById("posterModal").style.display = "flex";
   }
 
   function playLoudConfirmSound() {
@@ -1441,7 +1371,7 @@
   function buildCheckboxesHtml(schema) {
     const list = Array.isArray(schema.confirmations) ? schema.confirmations : DEFAULT_CONFIRMATIONS;
     return list.map(c => `<label class="check-item"><input type="checkbox" id="${escHtml(c.key || 'chk_' + Math.random())}" ${c.required !== false ? "required" : ""}><span>${escHtml(c.label || "")}</span></label>`).join("")
-      + `<label class="check-item"><input type="checkbox" required><span>I agree to the <a href="javascript:void(0)" onclick="openOrderTermsPopup()">Terms of Service</a>.</span></label>`;
+      + `<label class="check-item"><input type="checkbox" required><span>I agree to the <a href="javascript:void(0)" onclick="openTermsPopupInForm()">Terms of Service</a>.</span></label>`;
   }
 
   function openDetail(index) {
