@@ -293,44 +293,52 @@
     color: #1d4ed8;
   }
 
-  /* Photo with very thin white border + tail */
+  /* Photo with thin border + tail */
   .msg-photo-box {
     position: relative;
     margin-top: 4px;
-    background: #ffffff;
     padding: 1.5px;
     border-radius: 12px;
     display: inline-block;
     max-width: 100%;
+    background: #ffffff;
   }
 
-  .msg-row.theme-orange.align-right .msg-photo-box {
+  .msg-photo-box.photo-only-white {
+    background: #ffffff;
+  }
+
+  .msg-photo-box.photo-with-orange {
+    background: #f59e0b;
+  }
+
+  .msg-row.align-right .msg-photo-box {
     border-bottom-right-radius: 4px;
   }
 
-  .msg-row.theme-orange.align-right .msg-photo-box::after {
+  .msg-row.align-right .msg-photo-box::after {
     content: "";
     position: absolute;
     right: -5px;
     bottom: 0;
     width: 10px;
     height: 12px;
-    background: #ffffff;
+    background: inherit;
     clip-path: polygon(0 0, 0% 100%, 100% 100%);
   }
 
-  .msg-row.theme-white.align-left .msg-photo-box {
+  .msg-row.align-left .msg-photo-box {
     border-bottom-left-radius: 4px;
   }
 
-  .msg-row.theme-white.align-left .msg-photo-box::after {
+  .msg-row.align-left .msg-photo-box::after {
     content: "";
     position: absolute;
     left: -5px;
     bottom: 0;
     width: 10px;
     height: 12px;
-    background: #ffffff;
+    background: inherit;
     clip-path: polygon(100% 0, 0 100%, 100% 100%);
   }
 
@@ -341,28 +349,22 @@
     display: block;
   }
 
-  /* Text below photo: merges cleanly with orange border when sent by user */
+  /* Text below photo: thin orange border and orange text */
   .msg-photo-caption {
     margin-top: 6px;
     padding: 6px 8px;
     border-radius: 10px;
+    border: 1px solid #f59e0b;
+    background: #fff7ed;
+    color: #ea580c;
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.45;
     white-space: pre-wrap;
   }
 
-  .msg-row.theme-orange .msg-photo-caption {
-    border: 1px solid rgba(255, 255, 255, 0.75);
-    border-bottom: none;
-    background: transparent;
-    color: #ffffff;
-  }
-
-  .msg-row.theme-white .msg-photo-caption,
-  .msg-row.theme-broadcast .msg-photo-caption {
-    background: transparent;
-    color: #0F294A;
+  .msg-photo-caption .msg-link {
+    color: #ea580c;
   }
 
   .msg-audio {
@@ -987,6 +989,7 @@
       const audioSrc = m.audioData || "";
       const hasPhoto = !!imgSrc;
       const formattedText = m.text ? formatMessageTextWithLinks(m.text) : "";
+      const photoBorderClass = hasPhoto && formattedText ? "photo-with-orange" : "photo-only-white";
 
       row.innerHTML = `
         <div class="msg-bubble">
@@ -1004,7 +1007,7 @@
             ` : ""}
           </div>
           ${hasPhoto ? `
-            <div class="msg-photo-box">
+            <div class="msg-photo-box ${photoBorderClass}">
               <img src="${escapeHtml(imgSrc)}" alt="" class="msg-img">
             </div>
             ${formattedText ? `<div class="msg-photo-caption">${formattedText}</div>` : ""}
