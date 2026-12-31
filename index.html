@@ -54,49 +54,49 @@
     overflow-x: hidden;
   }
 
-  /* Single Menu Row Styling (Works with auth-gate.js menu bar) */
+  /* Single Menu Row: Menu + "Hello, UserName" (max 12 chars) + Right Corner Boxless Icons */
   .ec-single-menu-bar {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
-    padding: 4px 2px 10px 2px !important;
-    width: 100% !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 2px 10px 2px;
+    width: 100%;
   }
   .ec-menu-left {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    min-width: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
   }
   .ec-menu-btn {
-    border: none !important;
-    background: transparent !important;
-    color: #0F294A !important;
-    font-size: 24px !important;
-    font-weight: 800 !important;
-    line-height: 1 !important;
-    padding: 2px 4px !important;
-    cursor: pointer !important;
-    flex-shrink: 0 !important;
+    border: none;
+    background: transparent;
+    color: #0F294A;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    padding: 2px 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ec-menu-btn:active {
+    transform: scale(0.95);
   }
   .ec-hello-label {
-    font-size: 18.5px !important;
-    font-weight: 800 !important;
-    color: #0F294A !important;
-    line-height: 1.2 !important;
-    letter-spacing: -0.2px !important;
-    white-space: nowrap !important;
+    font-size: 18.5px;
+    font-weight: 800;
+    color: #0F294A;
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
   }
   .ec-right-icons {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    margin-left: auto !important;
-    flex-shrink: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    flex-shrink: 0;
   }
   .plain-icon-link {
     position: relative;
@@ -329,8 +329,12 @@
 </head>
 <body style="background: #ffffff !important; background-color: #ffffff !important;">
 
-  <!-- Shared Boxless Icon Template (Attached to auth-gate.js's single Hello menu row, or fallback row if standalone) -->
-  <template id="ecMenuRightIconsTpl">
+  <!-- Single Menu Row: Menu + "Hello, UserName" (max 12 chars) + Right Corner Boxless Icons -->
+  <div class="ec-single-menu-bar" id="ecMainMenuBar">
+    <div class="ec-menu-left">
+      <button type="button" id="ecMenuTriggerBtn" class="ec-menu-btn" title="Menu" onclick="triggerMenuAction()">☰</button>
+      <span class="ec-hello-label" id="ecMenuHelloText">Hello, Engineer</span>
+    </div>
     <div class="ec-right-icons" id="ecMenuRightIcons">
       <a href="./notices.html" id="headerNoticeBellBtn" class="plain-icon-link" title="Notice Board" onclick="handleNoticeRedDotClear()">
         <span id="nbRedDot" class="plain-red-dot"></span>
@@ -347,7 +351,7 @@
         </svg>
       </a>
     </div>
-  </template>
+  </div>
 
   <!-- 1. App Top Header Bar -->
   <div class="app-header">
@@ -540,95 +544,51 @@
     document.getElementById('csModal').style.display = 'none';
   }
 
-  function formatShortHello(rawText) {
-    var txt = String(rawText || "").replace(/^☰?\s*Hello,\s*/i, "").trim().slice(0, 12);
-    if (!txt) txt = "Engineer";
-    return "Hello, " + txt;
+  function triggerMenuAction() {
+    if (typeof window.ecOpenMenuDrawer === "function") {
+      window.ecOpenMenuDrawer();
+      return;
+    }
+    var authMenuBtn = document.querySelector("#ecAuthMenuBtn, [data-ec-menu-btn]");
+    if (authMenuBtn) authMenuBtn.click();
   }
 
-  function attachIconsToAuthMenuBar() {
-    var appHeader = document.querySelector(".app-header");
-    if (!appHeader) return;
+  window.ecSetMenuUserName = function (rawName) {
+    var el = document.getElementById("ecMenuHelloText");
+    if (!el) return;
+    var clean = String(rawName || "Engineer").replace(/^☰?\s*Hello,\s*/i, "").trim().slice(0, 12);
+    if (!clean) clean = "Engineer";
+    el.textContent = "Hello, " + clean;
+  };
 
-    var menuBars = [];
-    var prev = appHeader.previousElementSibling;
-    while (prev) {
-      if (prev.tagName !== "SCRIPT" && prev.tagName !== "STYLE" && prev.id !== "ecGateOverlay") {
-        var t = (prev.textContent || "").trim();
-        if (t.indexOf("Hello,") !== -1 || prev.querySelector("button")) {
-          menuBars.push(prev);
+  (function syncCachedUserName() {
+    try {
+      var saved = localStorage.getItem("ec_user_short_name") || localStorage.getItem("ec_user_name") || "";
+      if (saved) window.ecSetMenuUserName(saved);
+    } catch (e) {}
+  })();
+
+  /* Hide any duplicate "Hello, ..." row created by external scripts */
+  (function hideDuplicateGreetingRows() {
+    function pruneDuplicates() {
+      var primary = document.getElementById("ecMainMenuBar");
+      if (!primary) return;
+      var kids = Array.prototype.slice.call(document.body.children);
+      for (var i = 0; i < kids.length; i++) {
+        var el = kids[i];
+        if (el === primary || el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.id === "ecGateOverlay") continue;
+        var text = (el.textContent || "").trim();
+        if (/^☰?\s*Hello,\s*/i.test(text) && text.length < 40) {
+          var maybeName = text.replace(/^☰?\s*Hello,\s*/i, "").trim();
+          if (maybeName) window.ecSetMenuUserName(maybeName);
+          el.style.display = "none";
         }
       }
-      prev = prev.previousElementSibling;
     }
-
-    if (!menuBars.length) return;
-
-    // Keep only the single menu bar (remove any duplicate bar)
-    var targetBar = menuBars[0];
-    for (var i = 1; i < menuBars.length; i++) {
-      menuBars[i].remove();
-    }
-
-    targetBar.classList.add("ec-single-menu-bar");
-
-    // Style menu button & hello text cleanly inside the single bar
-    var btn = targetBar.querySelector("button");
-    if (btn) {
-      btn.classList.add("ec-menu-btn");
-      btn.textContent = "☰";
-    }
-
-    // Find text node or element containing "Hello, ..."
-    var helloUpdated = false;
-    var walker = document.createTreeWalker(targetBar, NodeFilter.SHOW_TEXT, null, false);
-    var node;
-    while ((node = walker.nextNode())) {
-      if (node.nodeValue && /Hello,/i.test(node.nodeValue)) {
-        node.nodeValue = formatShortHello(node.nodeValue);
-        helloUpdated = true;
-        break;
-      }
-    }
-
-    var allEls = targetBar.querySelectorAll("span, div, p, strong, b");
-    for (var j = 0; j < allEls.length; j++) {
-      var el = allEls[j];
-      if (el.id === "ecMenuRightIcons" || el.closest("#ecMenuRightIcons")) continue;
-      if (el.children.length === 0 && /Hello,/i.test(el.textContent || "")) {
-        el.classList.add("ec-hello-label");
-        el.textContent = formatShortHello(el.textContent);
-        helloUpdated = true;
-      }
-    }
-
-    if (!helloUpdated && btn && btn.parentNode) {
-      var span = document.createElement("span");
-      span.className = "ec-hello-label";
-      span.textContent = formatShortHello("Engineer");
-      btn.parentNode.insertBefore(span, btn.nextSibling);
-    }
-
-    if (!targetBar.querySelector("#ecMenuRightIcons")) {
-      var tpl = document.getElementById("ecMenuRightIconsTpl");
-      if (tpl && tpl.content) {
-        targetBar.appendChild(tpl.content.cloneNode(true));
-      }
-    }
-
-    // Re-apply saved red dot states after attaching icons
-    try {
-      if (localStorage.getItem("ec_notice_icon_red_dot") === "1") setNoticeDotState(true);
-      if (localStorage.getItem("ec_jobs_icon_red_dot") === "1") setJobDotState(true);
-    } catch (e) {}
-  }
-
-  var menuObs = new MutationObserver(function () {
-    attachIconsToAuthMenuBar();
-  });
-  menuObs.observe(document.body, { childList: true, subtree: true });
-  window.addEventListener("DOMContentLoaded", attachIconsToAuthMenuBar);
-  setTimeout(attachIconsToAuthMenuBar, 300);
+    pruneDuplicates();
+    var obs = new MutationObserver(pruneDuplicates);
+    obs.observe(document.body, { childList: true, subtree: false });
+  })();
 
   function setNoticeDotState(visible) {
     var dot = document.getElementById("nbRedDot");
@@ -667,7 +627,7 @@
       setJobDotState(!!ev.data.showDot);
     } else if (ev.data.type === "EC_USER_NAME") {
       try { localStorage.setItem("ec_user_short_name", String(ev.data.name || "").slice(0, 12)); } catch (e) {}
-      attachIconsToAuthMenuBar();
+      window.ecSetMenuUserName(ev.data.name || "Engineer");
     }
   });
 
