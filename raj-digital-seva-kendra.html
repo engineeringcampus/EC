@@ -255,6 +255,72 @@
   .doc-style-terms h3.c5 { color: #BE123C; }
   .doc-style-terms p { margin: 0 0 8px 0; font-weight: 500; }
 
+  /* Full-Space Rectangular Popup for Terms of Service */
+  .tos-rect-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.78);
+    z-index: 99999;
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+  }
+  .tos-rect-overlay.open {
+    display: flex;
+  }
+  .tos-rect-box {
+    width: 100%;
+    max-width: 780px;
+    height: 94dvh;
+    background: #ffffff;
+    border: 2px solid #0F294A;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+  .tos-rect-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #0F294A;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+  .tos-rect-title {
+    font-size: 16px;
+    font-weight: 900;
+    margin: 0;
+  }
+  .tos-cut-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 0;
+    background: #DC2626;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tos-rect-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #1e293b;
+    background: #ffffff;
+  }
+
   @keyframes popIn {
     0% { transform: scale(0.95); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }
@@ -494,6 +560,17 @@
       <p>By submitting an order, making a payment, uploading documents, or requesting any service from Raj Digital Seva Kendra, you acknowledge that you have read, understood, and agreed to these Terms of Service.</p>
 
       <p style="margin-top:16px;color:#0F766E;"><strong>Thank You for Choosing Raj Digital Seva Kendra.</strong><br>We appreciate your trust and aim to provide reliable, transparent, and convenient digital assistance.</p>
+    </div>
+  </div>
+
+  <!-- Full-Space Rectangular Popup for Terms of Service -->
+  <div id="orderTermsModal" class="tos-rect-overlay" onclick="if(event.target.id==='orderTermsModal') closeOrderTermsPopup()">
+    <div class="tos-rect-box" role="dialog" aria-modal="true" aria-labelledby="tosPopupHeading">
+      <div class="tos-rect-top">
+        <div id="tosPopupHeading" class="tos-rect-title">Terms of Service</div>
+        <button type="button" class="tos-cut-btn" onclick="closeOrderTermsPopup()" aria-label="Close">✕</button>
+      </div>
+      <div id="orderTermsScrollBody" class="tos-rect-scroll doc-style-terms"></div>
     </div>
   </div>
 
@@ -914,13 +991,22 @@
   function openTermsPage() { showScreen("screen-terms", "Terms of Service", SHOP_NAME, true); }
 
   function openTermsPopupInForm() {
-    document.getElementById("popupBoxInner").classList.remove("poster-mode");
-    document.getElementById("popupHeaderTitle").innerText = "Terms of Service";
-    document.getElementById("popupPosterBox").style.display = "none";
-    document.getElementById("popupShareBtn").style.display = "none";
-    document.getElementById("popupFeedback").innerText = "";
-    document.getElementById("popupCustomBody").innerHTML = document.getElementById("termsMasterContent").outerHTML;
-    document.getElementById("posterModal").style.display = "flex";
+    const modal = document.getElementById("orderTermsModal");
+    const body = document.getElementById("orderTermsScrollBody");
+    const sourceEl = document.getElementById("termsMasterContent");
+    if (sourceEl && body) {
+      body.innerHTML = sourceEl.innerHTML;
+    }
+    if (modal) {
+      modal.classList.add("open");
+    }
+  }
+
+  function closeOrderTermsPopup() {
+    const modal = document.getElementById("orderTermsModal");
+    if (modal) {
+      modal.classList.remove("open");
+    }
   }
 
   function playLoudConfirmSound() {
@@ -1355,7 +1441,7 @@
   function buildCheckboxesHtml(schema) {
     const list = Array.isArray(schema.confirmations) ? schema.confirmations : DEFAULT_CONFIRMATIONS;
     return list.map(c => `<label class="check-item"><input type="checkbox" id="${escHtml(c.key || 'chk_' + Math.random())}" ${c.required !== false ? "required" : ""}><span>${escHtml(c.label || "")}</span></label>`).join("")
-      + `<label class="check-item"><input type="checkbox" required><span>I agree to the <a href="javascript:void(0)" onclick="openTermsPopupInForm()">Terms of Service</a>.</span></label>`;
+      + `<label class="check-item"><input type="checkbox" required><span>I agree to the <a href="javascript:void(0)" onclick="openOrderTermsPopup()">Terms of Service</a>.</span></label>`;
   }
 
   function openDetail(index) {
