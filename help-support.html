@@ -101,14 +101,43 @@
     color: #0F294A;
   }
 
+  /* Custom In-App Note Banner (replaces browser alert) */
+  .custom-note {
+    display: none;
+    margin: 8px 10px 0 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 800;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(15, 41, 74, 0.08);
+    flex-shrink: 0;
+  }
+
+  .custom-note.show {
+    display: flex;
+  }
+
+  .custom-note-close {
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    padding: 2px 6px;
+    flex-shrink: 0;
+  }
+
   /* Messages Area */
   .chat-messages {
     flex: 1;
     overflow-y: auto;
-    padding: 10px 12px 18px 12px;
+    padding: 10px 14px 20px 14px;
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 12px;
     background: #ffffff;
     -webkit-overflow-scrolling: touch;
   }
@@ -145,32 +174,49 @@
 
   .msg-bubble {
     position: relative;
-    padding: 11px 14px 22px 14px;
-    border-radius: 18px;
-    min-width: 102px;
+    padding: 8px 12px 18px 12px;
+    border-radius: 16px;
+    min-width: 96px;
     word-break: break-word;
   }
 
-  .msg-row.align-left .msg-bubble {
-    border-bottom-left-radius: 5px;
-  }
-
-  .msg-row.align-right .msg-bubble {
-    border-bottom-right-radius: 5px;
-  }
-
-  /* Sender's own message: soft orange/amber chat bubble */
+  /* Sender's own message: orange/amber with right bottom tail */
   .msg-row.theme-orange .msg-bubble {
     background: linear-gradient(135deg, #f59e0b 0%, #fb923c 100%);
     color: #ffffff;
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.2);
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.2);
   }
 
-  /* Incoming message: soft white chat bubble */
+  .msg-row.theme-orange.align-right .msg-bubble::after {
+    content: "";
+    position: absolute;
+    right: -6px;
+    bottom: 0;
+    width: 12px;
+    height: 14px;
+    background: #fb923c;
+    clip-path: polygon(0 0, 0% 100%, 100% 100%);
+  }
+
+  /* Incoming message: white with left bottom tail */
   .msg-row.theme-white .msg-bubble {
     background: #ffffff;
     color: #0F294A;
-    box-shadow: 0 3px 12px rgba(15, 41, 74, 0.09);
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 10px rgba(15, 41, 74, 0.1);
+  }
+
+  .msg-row.theme-white.align-left .msg-bubble::after {
+    content: "";
+    position: absolute;
+    left: -6px;
+    bottom: 0;
+    width: 12px;
+    height: 14px;
+    background: #ffffff;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    filter: drop-shadow(-2px 2px 2px rgba(15, 41, 74, 0.08));
   }
 
   /* Broadcast message: semi-transparent white with bottom tail */
@@ -180,7 +226,7 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     color: #0F294A;
-    border-radius: 18px;
+    border-radius: 16px;
     margin-bottom: 6px;
     box-shadow: 0 4px 16px rgba(15, 41, 74, 0.11);
   }
@@ -197,13 +243,18 @@
     box-shadow: 3px 3px 6px rgba(15, 41, 74, 0.06);
   }
 
-  /* Top-right delete icon */
+  /* Top row inside bubble so delete icon never overlaps text */
+  .msg-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 16px;
+    margin-bottom: 2px;
+  }
+
   .msg-del-icon {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     background: rgba(15, 23, 42, 0.14);
     color: inherit;
@@ -225,20 +276,43 @@
     font-weight: 600;
     line-height: 1.45;
     white-space: pre-wrap;
-    padding-right: 24px;
+  }
+
+  .msg-link {
+    text-decoration: underline;
+    word-break: break-all;
+    font-weight: 700;
+  }
+
+  .msg-row.theme-orange .msg-link {
+    color: #ffffff;
+  }
+
+  .msg-row.theme-white .msg-link,
+  .msg-row.theme-broadcast .msg-link {
+    color: #1d4ed8;
+  }
+
+  /* Photo with plain white border only */
+  .msg-img-wrap {
+    margin-top: 6px;
+    background: #ffffff;
+    padding: 4px;
+    border-radius: 12px;
+    display: inline-block;
+    max-width: 100%;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
   }
 
   .msg-img {
-    margin-top: 7px;
     max-width: 100%;
     max-height: 240px;
-    border-radius: 14px;
+    border-radius: 9px;
     display: block;
-    cursor: pointer;
   }
 
   .msg-audio {
-    margin-top: 7px;
+    margin-top: 6px;
     width: 220px;
     max-width: 100%;
     height: 36px;
@@ -246,12 +320,12 @@
   }
 
   .msg-pdf-btn {
-    margin-top: 7px;
+    margin-top: 6px;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 10px 12px;
-    border-radius: 14px;
+    padding: 9px 11px;
+    border-radius: 12px;
     background: rgba(15, 23, 42, 0.08);
     color: inherit;
     font-size: 12.5px;
@@ -264,15 +338,15 @@
     color: #ffffff;
     font-size: 10px;
     font-weight: 900;
-    padding: 4px 7px;
-    border-radius: 8px;
+    padding: 3px 7px;
+    border-radius: 7px;
     flex-shrink: 0;
   }
 
   .msg-time {
     position: absolute;
-    right: 11px;
-    bottom: 6px;
+    right: 10px;
+    bottom: 5px;
     font-size: 10px;
     font-weight: 700;
     opacity: 0.8;
@@ -298,7 +372,9 @@
     width: 44px;
     height: 44px;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    padding: 2px;
   }
 
   .strip-actions {
@@ -411,22 +487,22 @@
     color: #dc2626;
   }
 
-  /* In-App Viewer Modal for PDF & Full Photo */
-  .viewer-modal {
+  /* Clean PDF Viewer Modal */
+  .pdf-modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(15, 23, 42, 0.86);
     z-index: 99999;
     flex-direction: column;
     padding: 12px;
   }
 
-  .viewer-modal.open {
+  .pdf-modal.open {
     display: flex;
   }
 
-  .viewer-top {
+  .pdf-modal-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -437,7 +513,7 @@
     gap: 10px;
   }
 
-  .viewer-close {
+  .pdf-modal-close {
     background: #ffffff;
     color: #0F294A;
     border-radius: 8px;
@@ -447,26 +523,17 @@
     cursor: pointer;
   }
 
-  .viewer-body {
+  .pdf-modal-frame-wrap {
     flex: 1;
     background: #ffffff;
     border-radius: 14px;
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
 
-  .viewer-body iframe {
+  .pdf-modal-frame-wrap iframe {
     width: 100%;
     height: 100%;
     border: none;
-  }
-
-  .viewer-body img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
   }
 </style>
 </head>
@@ -485,6 +552,11 @@
       <button type="button" id="broadcastToggleBtn" class="broadcast-toggle">Broadcast: OFF</button>
     </div>
 
+    <div class="custom-note" id="customNote">
+      <span id="customNoteText"></span>
+      <span class="custom-note-close" id="customNoteClose">✕</span>
+    </div>
+
     <div class="chat-messages" id="chatMessages"></div>
 
     <div class="attach-strip" id="attachStrip">
@@ -499,7 +571,7 @@
     </div>
 
     <div class="chat-input-bar">
-      <input type="file" id="mediaInput" accept="image/*,application/pdf,.pdf" style="display:none;">
+      <input type="file" id="mediaInput" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp" style="display:none;">
 
       <span class="plus-black-btn" id="plusBtn" title="Upload Photo or PDF" aria-label="Upload Photo or PDF">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round">
@@ -525,13 +597,13 @@
     </div>
   </div>
 
-  <!-- In-App Viewer for PDF / Image -->
-  <div class="viewer-modal" id="viewerModal">
-    <div class="viewer-top">
-      <span id="viewerTitle">Preview</span>
-      <span class="viewer-close" id="viewerCloseBtn">Close</span>
+  <!-- Direct PDF Viewer Modal -->
+  <div class="pdf-modal" id="pdfModal">
+    <div class="pdf-modal-top">
+      <span id="pdfModalTitle">PDF Document</span>
+      <span class="pdf-modal-close" id="pdfModalClose">Close</span>
     </div>
-    <div class="viewer-body" id="viewerBody"></div>
+    <div class="pdf-modal-frame-wrap" id="pdfModalBody"></div>
   </div>
 
 <script type="module">
@@ -581,6 +653,7 @@
   let isRecording = false;
   let recordSeconds = 0;
   let recordTimer = null;
+  let noteTimeout = null;
   let allMessages = [];
   let unsubscribeMsg = null;
 
@@ -596,19 +669,36 @@
   const adminStudentSelect = document.getElementById("adminStudentSelect");
   const broadcastToggleBtn = document.getElementById("broadcastToggleBtn");
   const micBtn = document.getElementById("micBtn");
-  const viewerModal = document.getElementById("viewerModal");
-  const viewerTitle = document.getElementById("viewerTitle");
-  const viewerBody = document.getElementById("viewerBody");
+  const pdfModal = document.getElementById("pdfModal");
+  const pdfModalTitle = document.getElementById("pdfModalTitle");
+  const pdfModalBody = document.getElementById("pdfModalBody");
+  const customNote = document.getElementById("customNote");
+  const customNoteText = document.getElementById("customNoteText");
+  const customNoteClose = document.getElementById("customNoteClose");
 
-  function openInAppViewer(title, htmlContent) {
-    viewerTitle.textContent = title || "Preview";
-    viewerBody.innerHTML = htmlContent;
-    viewerModal.classList.add("open");
+  function showCustomNote(message) {
+    clearTimeout(noteTimeout);
+    customNoteText.textContent = message;
+    customNote.classList.add("show");
+    noteTimeout = setTimeout(() => {
+      customNote.classList.remove("show");
+    }, 4500);
   }
 
-  document.getElementById("viewerCloseBtn").addEventListener("click", () => {
-    viewerModal.classList.remove("open");
-    viewerBody.innerHTML = "";
+  customNoteClose.addEventListener("click", () => {
+    clearTimeout(noteTimeout);
+    customNote.classList.remove("show");
+  });
+
+  function openPdfDirect(title, pdfDataUrl) {
+    pdfModalTitle.textContent = title || "PDF Document";
+    pdfModalBody.innerHTML = `<iframe src="${pdfDataUrl}" title="PDF Viewer"></iframe>`;
+    pdfModal.classList.add("open");
+  }
+
+  document.getElementById("pdfModalClose").addEventListener("click", () => {
+    pdfModal.classList.remove("open");
+    pdfModalBody.innerHTML = "";
   });
 
   function playMicTone(mode = "start") {
@@ -696,7 +786,7 @@
     const isImage = file.type.startsWith("image/");
 
     if (!isPdf && !isImage) {
-      alert("Only image or PDF files are allowed.");
+      showCustomNote("Note: Only image or PDF files can be selected.");
       mediaInput.value = "";
       return;
     }
@@ -705,7 +795,7 @@
       try {
         const compressedUrl = await compressImageFile(file);
         if (compressedUrl.length > 520000) {
-          alert("Image file is too large. Please select a smaller photo.");
+          showCustomNote("Note: Selected photo is too large. Please choose a smaller photo.");
           mediaInput.value = "";
           return;
         }
@@ -720,13 +810,13 @@
         stripSendBtn.style.display = "inline-block";
         attachStrip.classList.add("active");
       } catch (e) {
-        alert("Unable to load the selected image.");
+        showCustomNote("Note: Unable to load the selected photo.");
       }
       return;
     }
 
     if (file.size > 420 * 1024) {
-      alert("PDF file is too large. Please select a PDF under 420 KB.");
+      showCustomNote("Note: PDF file is too large. Please select a PDF under 420 KB.");
       mediaInput.value = "";
       return;
     }
@@ -757,7 +847,7 @@
   micBtn.addEventListener("click", async () => {
     if (!isRecording) {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-        alert("Audio recording is not supported on this device.");
+        showCustomNote("Note: Voice recording is not supported on this device.");
         return;
       }
       try {
@@ -788,7 +878,7 @@
             return;
           }
           if (blob.size > 380 * 1024) {
-            alert("Voice recording is too large. Please record a shorter clip.");
+            showCustomNote("Note: Voice recording is too large. Please record a shorter clip.");
             clearAttachments();
             return;
           }
@@ -823,7 +913,7 @@
         }, 1000);
       } catch (err) {
         clearAttachments();
-        alert("Microphone permission is required to record voice.");
+        showCustomNote("Note: Microphone permission is required to record voice.");
       }
     } else if (mediaRecorder && mediaRecorder.state !== "inactive") {
       playMicTone("end");
@@ -890,6 +980,35 @@
     return msg.senderRole === "student" && msg.studentId && msg.studentId === uid;
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatMessageTextWithLinks(rawText) {
+    const str = String(rawText || "");
+    const urlRegex = /((?:https?:\/\/|www\.)[^\s<]+)/gi;
+    let out = "";
+    let lastIndex = 0;
+    let match;
+
+    while ((match = urlRegex.exec(str)) !== null) {
+      const before = str.slice(lastIndex, match.index);
+      out += escapeHtml(before);
+
+      const rawUrl = match[0];
+      const href = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+      out += `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="msg-link">${escapeHtml(rawUrl)}</a>`;
+      lastIndex = match.index + rawUrl.length;
+    }
+
+    out += escapeHtml(str.slice(lastIndex));
+    return out;
+  }
+
   function renderMessages() {
     const uid = currentUser ? currentUser.uid : "guest";
     const viewerRole = isAdmin ? "admin" : "student";
@@ -939,19 +1058,21 @@
 
       row.innerHTML = `
         <div class="msg-bubble">
-          ${allowDelete ? `
-            <span class="msg-del-icon" data-del-id="${escapeHtml(m.id)}" title="Delete" aria-label="Delete">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="3 6 5 6 21 6"></polyline>
-                <path d="M19 6l-1 14H6L5 6"></path>
-                <path d="M10 11v6"></path>
-                <path d="M14 11v6"></path>
-                <path d="M9 6V4h6v2"></path>
-              </svg>
-            </span>
-          ` : ""}
-          ${m.text ? `<div class="msg-text">${escapeHtml(m.text)}</div>` : ""}
-          ${imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="" class="msg-img" data-open-img="1">` : ""}
+          <div class="msg-top-bar">
+            ${allowDelete ? `
+              <span class="msg-del-icon" data-del-id="${escapeHtml(m.id)}" title="Delete" aria-label="Delete">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14H6L5 6"></path>
+                  <path d="M10 11v6"></path>
+                  <path d="M14 11v6"></path>
+                  <path d="M9 6V4h6v2"></path>
+                </svg>
+              </span>
+            ` : ""}
+          </div>
+          ${m.text ? `<div class="msg-text">${formatMessageTextWithLinks(m.text)}</div>` : ""}
+          ${imgSrc ? `<div class="msg-img-wrap"><img src="${escapeHtml(imgSrc)}" alt="" class="msg-img"></div>` : ""}
           ${audioSrc ? `<audio controls preload="metadata" src="${escapeHtml(audioSrc)}" class="msg-audio"></audio>` : ""}
           ${pdfSrc ? `
             <span class="msg-pdf-btn" data-open-pdf="1">
@@ -963,20 +1084,11 @@
         </div>
       `;
 
-      if (imgSrc) {
-        const imgEl = row.querySelector("[data-open-img]");
-        if (imgEl) {
-          imgEl.addEventListener("click", () => {
-            openInAppViewer(m.fileName || "Photo", `<img src="${imgSrc}" alt="">`);
-          });
-        }
-      }
-
       if (pdfSrc) {
         const pdfEl = row.querySelector("[data-open-pdf]");
         if (pdfEl) {
           pdfEl.addEventListener("click", () => {
-            openInAppViewer(m.fileName || "PDF Document", `<iframe src="${pdfSrc}" title="PDF Viewer"></iframe>`);
+            openPdfDirect(m.fileName || "PDF Document", pdfSrc);
           });
         }
       }
@@ -999,21 +1111,13 @@
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
   async function sendMessage() {
     if (isSending) return;
     const text = msgInput.value.trim();
     if (!text && !pendingAttachment) return;
 
     if (isAdmin && !broadcastMode && !selectedTargetStudentId) {
-      alert("Please select a student or turn Broadcast ON.");
+      showCustomNote("Note: Please select a student or turn Broadcast ON.");
       return;
     }
 
@@ -1060,7 +1164,7 @@
     try {
       await addDoc(collection(db, "support_messages"), payload);
     } catch (e) {
-      alert("Failed to send message.");
+      showCustomNote("Note: Unable to send message right now.");
     } finally {
       isSending = false;
     }
