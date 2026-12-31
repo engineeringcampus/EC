@@ -42,6 +42,15 @@
     outline: none !important;
   }
 
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    -ms-user-select: text !important;
+    user-select: text !important;
+  }
+
   a,
   a:focus,
   a:hover,
@@ -70,8 +79,10 @@
     max-width: 100%;
     min-height: 100%;
     overflow-x: hidden;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
     overscroll-behavior-y: none !important;
-    touch-action: manipulation !important;
+    touch-action: pan-y !important;
   }
 
   /* 1. App Top Header Bar */
@@ -167,7 +178,7 @@
   }
   .dot.active { background: #FACC15; width: 18px; border-radius: 4px; }
 
-  /* 4. App-Style Cards (Consistent Border on Tap/Click) */
+  /* 4. App-Style Cards */
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 10px; background: transparent !important; }
   .card {
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
@@ -179,9 +190,7 @@
     transition: transform 0.14s ease;
     cursor: pointer;
   }
-  .card:active,
-  .card:focus,
-  .card:hover {
+  .card:active, .card:focus, .card:hover {
     transform: scale(0.98);
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     border: 1.5px solid #93C5FD !important;
@@ -250,8 +259,7 @@
     line-height: 1.1;
     transition: transform 0.15s ease;
   }
-  .box-nav-item:active,
-  .box-nav-item:focus {
+  .box-nav-item:active, .box-nav-item:focus {
     transform: scale(0.96);
     color: #E2E8F0;
   }
@@ -289,10 +297,6 @@
     width: 100%; background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%); color: #ffffff;
     border: 1px solid #0F294A !important;
     padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
-  }
-  .cs-close-btn:active,
-  .cs-close-btn:focus {
-    border: 1px solid #0F294A !important;
   }
 </style>
 </head>
@@ -453,7 +457,7 @@
   </div>
 
 <script>
-  // Prevent pinch zoom & multi-touch zoom gestures
+  // Prevent pinch zoom & double-tap zoom
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
   document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
   document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { passive: false });
@@ -467,9 +471,41 @@
     lastTouchEnd = now;
   }, { passive: false });
 
-  // Block context menu / selection start
-  document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-  document.addEventListener("selectstart", function (e) { e.preventDefault(); });
+  // Prevent pull-to-refresh at top while keeping vertical scroll active
+  var ptrStartY = 0;
+  document.addEventListener("touchstart", function (e) {
+    if (e.touches && e.touches.length === 1) {
+      ptrStartY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  document.addEventListener("touchmove", function (e) {
+    if (e.touches && e.touches.length > 1) {
+      e.preventDefault();
+      return;
+    }
+    if (e.touches && e.touches.length === 1) {
+      var curY = e.touches[0].clientY;
+      var scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      if (scrollTop <= 0 && curY > ptrStartY + 8) {
+        e.preventDefault();
+      }
+    }
+  }, { passive: false });
+
+  // Block selection & context menu on non-input elements
+  document.addEventListener("contextmenu", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    e.preventDefault();
+  });
+  document.addEventListener("selectstart", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    e.preventDefault();
+  });
+  document.addEventListener("dragstart", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    e.preventDefault();
+  });
 
   var idx = 0;
   var track = document.getElementById('slideTrack');
@@ -489,12 +525,12 @@
   }, 3000);
 
   var startX = 0;
-  track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; });
+  track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; }, { passive: true });
   track.addEventListener('touchend', function(e) {
     var diff = startX - e.changedTouches[0].clientX;
     if (diff > 40) showSlide(idx + 1);
     if (diff < -40) showSlide(idx - 1);
-  });
+  }, { passive: true });
 
   function showCS(icon, title, msg) {
     document.getElementById('csIcon').innerText = icon;
