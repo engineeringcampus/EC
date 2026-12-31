@@ -1,596 +1,682 @@
 <!DOCTYPE html>
-<html lang="en" style="background: #ffffff !important; background-color: #ffffff !important;">
+<html lang="en" style="background:#eef2f6 !important;">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Engineering Campus Support</title>
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0F294A">
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  html, body {
-    margin: 0 !important;
-    padding: 8px 10px 28px 10px !important;
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    width: 100%;
-    overflow-x: hidden;
-    color: #0F294A;
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
-  .sup-header {
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #eef2f6;
+    color: #0F294A;
+    overflow: hidden;
+  }
+
+  .chat-app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-width: 640px;
+    margin: 0 auto;
+    background: #efeae2;
+    box-shadow: 0 0 24px rgba(15, 41, 74, 0.12);
+  }
+
+  /* Header */
+  .chat-header {
     background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
-    color: #FFFFFF;
-    padding: 16px 14px;
-    border-radius: 18px;
-    margin-bottom: 14px;
+    color: #ffffff;
+    padding: 12px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     border-bottom: 3px solid #F59E0B;
-    box-shadow: 0 8px 20px rgba(15, 41, 74, 0.22);
-  }
-  .sup-title { font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.3px; }
-  .sup-sub { font-size: 11.5px; color: #FACC15; font-weight: 700; margin-top: 3px; }
-  .sup-home-btn {
-    background: #ffffff;
-    color: #0F294A;
-    text-decoration: none;
-    padding: 8px 12px;
-    border-radius: 11px;
-    font-size: 12px;
-    font-weight: 900;
-    border: 1.5px solid #cbd5e1;
-    white-space: nowrap;
     flex-shrink: 0;
   }
 
-  .sup-card {
-    position: relative;
-    overflow: hidden;
-    background: #FFFFFF;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 18px;
-    padding: 18px 16px;
-    box-shadow: 0 8px 22px rgba(15, 41, 74, 0.09);
-  }
-  .sup-card-wm {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 62%;
-    max-width: 300px;
-    transform: translate(-50%, -50%);
-    opacity: 0.06;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .sup-card-inner {
-    position: relative;
-    z-index: 1;
+  .chat-header-title {
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.2;
   }
 
-  .sup-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 16px;
-    background: #f1f5f9;
-    padding: 4px;
-    border-radius: 13px;
-  }
-  .sup-tab-btn {
-    padding: 10px;
-    border-radius: 10px;
-    border: none;
-    background: transparent;
-    color: #0F294A;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .sup-tab-btn.active {
-    background: #1E40AF;
-    color: #FFFFFF;
-    box-shadow: 0 3px 8px rgba(30, 64, 175, 0.25);
-  }
-
-  .sup-lbl {
-    display: block;
-    font-size: 12px;
-    font-weight: 800;
-    color: #0F294A;
-    margin-bottom: 5px;
-  }
-  .sup-input, .sup-textarea {
-    width: 100%;
-    padding: 11px 13px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 12px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #0F294A;
-    margin-bottom: 11px;
-    outline: none;
-    background: rgba(255, 255, 255, 0.95);
-  }
-  .sup-input:focus, .sup-textarea:focus {
-    border-color: #1E40AF;
-    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
-  }
-
-  .sup-file-box {
-    border: 1.5px dashed #93c5fd;
-    background: #eff6ff;
-    border-radius: 12px;
-    padding: 11px 12px;
-    margin-bottom: 11px;
-  }
-  .sup-file-meta {
-    font-size: 11.5px;
-    color: #334155;
-    font-weight: 600;
-    margin-top: 5px;
-    word-break: break-all;
-  }
-
-  .sup-err {
-    color: #DC2626;
-    font-size: 12px;
+  .chat-header-sub {
+    font-size: 11px;
+    color: #FACC15;
     font-weight: 700;
-    margin-bottom: 8px;
-    min-height: 16px;
-  }
-
-  .sup-btn-primary {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
-    color: #FFFFFF;
-    font-size: 13.5px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.24);
-  }
-  .sup-btn-success {
-    padding: 12px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #159653 0%, #0f7642 100%);
-    color: #FFFFFF;
-    font-size: 13.5px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(21, 150, 83, 0.24);
-  }
-  .sup-btn-back {
-    padding: 12px;
-    border: 1.5px solid #0F294A;
-    border-radius: 12px;
-    background: #FFFFFF;
-    color: #0F294A;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .sup-act-row {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 8px;
-  }
-
-  .sup-done-box {
-    display: none;
-    background: #f0fdf4;
-    border: 1.5px solid #159653;
-    border-radius: 15px;
-    padding: 16px;
-    text-align: center;
-  }
-  .sup-ref-code {
-    font-size: 21px;
-    font-weight: 900;
-    color: #0F294A;
-    margin: 6px 0;
-    letter-spacing: 0.5px;
-  }
-  .sup-note-24 {
-    font-size: 13px;
-    font-weight: 700;
-    color: #0F294A;
-    line-height: 1.55;
-    margin-top: 6px;
-  }
-
-  .sup-result-card {
-    position: relative;
-    overflow: hidden;
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 14px;
-    padding: 13px;
-    margin-bottom: 12px;
-    font-size: 13px;
-    line-height: 1.5;
-  }
-  .sup-top-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-    font-weight: 900;
-    margin-bottom: 8px;
-    padding-bottom: 7px;
-    border-bottom: 1px solid #e2e8f0;
-  }
-  .sup-time-top {
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #EA580C;
     margin-top: 2px;
   }
-  .sup-reply-box {
-    background: #eff6ff;
-    border-left: 3.5px solid #1E40AF;
-    padding: 10px 12px;
-    border-radius: 9px;
-    margin-top: 9px;
+
+  .home-btn {
+    background: #ffffff;
+    color: #0F294A;
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
   }
-  .sup-preview-img {
-    max-width: 100%;
-    max-height: 220px;
-    border-radius: 9px;
-    margin-top: 7px;
-    border: 1px solid #cbd5e1;
-    display: block;
-  }
-  .sup-file-link {
-    display: inline-block;
-    margin-top: 7px;
-    padding: 6px 12px;
-    border-radius: 8px;
+
+  /* Admin Bar (only visible to admin) */
+  .admin-bar {
+    display: none;
     background: #dbeafe;
+    border-bottom: 1px solid #93c5fd;
+    padding: 8px 12px;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
     font-size: 12px;
     font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .admin-bar.active {
+    display: flex;
+  }
+
+  .admin-select, .broadcast-toggle {
+    border: 1.5px solid #1E40AF;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: #ffffff;
+    color: #0F294A;
+  }
+
+  .broadcast-toggle.on {
+    background: #0F294A;
+    color: #FACC15;
+  }
+
+  /* Messages Area */
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .date-chip {
+    align-self: center;
+    background: rgba(15, 41, 74, 0.14);
+    color: #0F294A;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin: 6px 0 2px 0;
+  }
+
+  .msg-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 82%;
+  }
+
+  .msg-row.student {
+    align-self: flex-start;
+  }
+
+  .msg-row.admin {
+    align-self: flex-end;
+  }
+
+  .msg-bubble {
+    position: relative;
+    padding: 8px 12px 18px 12px;
+    border-radius: 14px;
+    box-shadow: 0 2px 6px rgba(15, 41, 74, 0.1);
+    min-width: 90px;
+    word-break: break-word;
+  }
+
+  .msg-row.student .msg-bubble {
+    background: #ffffff;
+    color: #0F294A;
+    border: 1.5px solid #cbd5e1;
+    border-top-left-radius: 4px;
+  }
+
+  .msg-row.admin .msg-bubble {
+    background: #dcfce7;
+    color: #052e16;
+    border: 1.5px solid #86efac;
+    border-top-right-radius: 4px;
+  }
+
+  .msg-row.broadcast .msg-bubble {
+    background: #fef9c3;
+    color: #422006;
+    border: 1.5px solid #facc15;
+  }
+
+  .msg-sender {
+    font-size: 10.5px;
+    font-weight: 900;
     color: #1E40AF;
-    text-decoration: none;
-    word-break: break-all;
+    margin-bottom: 3px;
+  }
+
+  .msg-row.admin .msg-sender {
+    color: #15803d;
+  }
+
+  .msg-text {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+
+  .msg-img {
+    margin-top: 6px;
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 10px;
+    display: block;
+    border: 1px solid rgba(15, 41, 74, 0.15);
+  }
+
+  .msg-time {
+    position: absolute;
+    right: 9px;
+    bottom: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  /* Image Preview Strip above Input */
+  .attach-preview {
+    display: none;
+    background: #ffffff;
+    border-top: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .attach-preview.active {
+    display: flex;
+  }
+
+  .attach-preview img {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .remove-attach-btn {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Bottom Input Bar */
+  .chat-input-bar {
+    background: #f8fafc;
+    border-top: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #e2e8f0;
+    color: #0F294A;
+    font-size: 20px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .icon-btn.listening {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+
+  .msg-input {
+    flex: 1;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0F294A;
+    background: #ffffff;
+    outline: none;
+  }
+
+  .msg-input:focus {
+    border-color: #1E40AF;
+  }
+
+  .send-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #0F294A 0%, #1E40AF 100%);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .status-banner {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    text-align: center;
+    padding: 4px 8px;
+    background: #f1f5f9;
+    flex-shrink: 0;
   }
 </style>
 </head>
-<body style="background: #ffffff !important; background-color: #ffffff !important;">
-
-  <div class="sup-header">
-    <div>
-      <div class="sup-title">Engineering Campus Support</div>
-      <div class="sup-sub">Submit Request &amp; Check Reply Within 24 Hours</div>
+<body>
+  <div class="chat-app">
+    <div class="chat-header">
+      <div>
+        <div class="chat-header-title">Help &amp; Support</div>
+        <div class="chat-header-sub" id="userBadge">Connecting...</div>
+      </div>
+      <a href="./index.html" class="home-btn">← Home</a>
     </div>
-    <a href="./index.html" class="sup-home-btn">← Home</a>
-  </div>
 
-  <div class="sup-card">
-    <img src="https://raw.githubusercontent.com/engineeringcampus/engineering-campus-images/78f831422932839b641f901d784fa7538b3e21dd/file_00000000eaa471fdbc971d9038773ad3.png" alt="" class="sup-card-wm">
-
-    <div class="sup-card-inner">
-      <div class="sup-tabs">
-        <button type="button" id="tabNew" class="sup-tab-btn active" onclick="switchSupTab('new')">New Request</button>
-        <button type="button" id="tabCheck" class="sup-tab-btn" onclick="switchSupTab('check')">Check Reply</button>
+    <div class="admin-bar" id="adminBar">
+      <div>
+        <span>Student: </span>
+        <select id="adminStudentSelect" class="admin-select"></select>
       </div>
+      <button type="button" id="broadcastToggleBtn" class="broadcast-toggle">Broadcast: OFF (Personal)</button>
+    </div>
 
-      <!-- NEW REQUEST -->
-      <div id="newRequestPanel">
-        <div id="infoBox">
-          <label class="sup-lbl" for="fName">Full Name *</label>
-          <input type="text" id="fName" class="sup-input" placeholder="Enter your full name">
+    <div class="status-banner" id="statusBanner">Direct chat — No form required</div>
 
-          <label class="sup-lbl" for="fEmail">Email Address *</label>
-          <input type="email" id="fEmail" class="sup-input" placeholder="Enter your email address">
+    <div class="chat-messages" id="chatMessages"></div>
 
-          <label class="sup-lbl" for="fMobile">Mobile Number *</label>
-          <input type="tel" id="fMobile" class="sup-input" placeholder="Enter your mobile number">
-
-          <div id="infoErr" class="sup-err"></div>
-          <button type="button" class="sup-btn-primary" onclick="goToMessageBox()">Next</button>
-        </div>
-
-        <div id="msgBox" style="display:none;">
-          <label class="sup-lbl" for="fMessage">Your Message / Issue *</label>
-          <textarea id="fMessage" rows="4" class="sup-textarea" placeholder="Write your message or issue here..."></textarea>
-
-          <div class="sup-file-box">
-            <label for="fAttachment" class="sup-lbl" style="margin-bottom:5px;">Attach File (JPG, PNG, Screenshot, PDF, DOC/DOCX — Optional)</label>
-            <input type="file" id="fAttachment" accept=".jpg,.jpeg,.png,.webp,.pdf,.doc,.docx,image/*,application/pdf,.doc,.docx" onchange="handleAttachmentChange()" style="width:100%;font-size:12px;">
-            <div id="fAttachmentInfo" class="sup-file-meta">No file selected (Max 2 MB recommended).</div>
-          </div>
-
-          <div id="msgErr" class="sup-err"></div>
-          <div class="sup-act-row">
-            <button type="button" class="sup-btn-back" onclick="backToInfoBox()">Back</button>
-            <button type="button" id="submitTicketBtn" class="sup-btn-success" onclick="submitRequest()">Submit</button>
-          </div>
-        </div>
-
-        <div id="ticketDoneBox" class="sup-done-box">
-          <div style="font-size:12px;font-weight:900;color:#15803d;text-transform:uppercase;">Request Reference ID</div>
-          <div id="generatedRefId" class="sup-ref-code">EC-HS-000000</div>
-          <div class="sup-note-24">
-            You can check your reply within 24 hours using your Request Reference ID or Email address.
-          </div>
-          <button type="button" class="sup-btn-primary" style="margin-top:14px;" onclick="resetSupport()">New Request</button>
-        </div>
+    <div class="attach-preview" id="attachPreview">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img id="attachThumb" src="" alt="Preview">
+        <span id="attachName" style="font-size:12px;font-weight:700;"></span>
       </div>
+      <button type="button" class="remove-attach-btn" id="removeAttachBtn">Remove</button>
+    </div>
 
-      <!-- CHECK REPLY -->
-      <div id="checkReplyPanel" style="display:none;">
-        <label class="sup-lbl" for="lookupQuery">Request Reference ID or Email Address</label>
-        <input type="text" id="lookupQuery" class="sup-input" placeholder="Enter Reference ID (e.g. EC-HS-123456) or Email">
-        <button type="button" id="checkReplyBtn" class="sup-btn-primary" onclick="fetchReply()">Check Reply</button>
-        <div id="replyOutput" style="margin-top:12px;"></div>
-      </div>
+    <div class="chat-input-bar">
+      <input type="file" id="imageInput" accept="image/*" style="display:none;">
+      <button type="button" class="icon-btn" id="plusBtn" title="Attach Image">+</button>
+      <input type="text" class="msg-input" id="msgInput" placeholder="Type a message">
+      <button type="button" class="icon-btn" id="micBtn" title="Speak message">🎤</button>
+      <button type="button" class="send-btn" id="sendBtn" title="Send">➤</button>
     </div>
   </div>
 
-<script>
-  const SUPPORT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0-9M3t1VVzFHmeok3FbLvl_J2fc9j_bB0PZ4rmx6np9r_zX9Fc9TMu5aPNfdyDKuH/exec";
-  let selectedAttachment = null;
+<script type="module">
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    query,
+    orderBy,
+    onSnapshot,
+    doc,
+    getDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-  function switchSupTab(tab) {
-    const isNew = tab === "new";
-    document.getElementById("newRequestPanel").style.display = isNew ? "block" : "none";
-    document.getElementById("checkReplyPanel").style.display = isNew ? "none" : "block";
-    document.getElementById("tabNew").classList.toggle("active", isNew);
-    document.getElementById("tabCheck").classList.toggle("active", !isNew);
+  const ADMIN_EMAIL = "engineeringcampus.in@gmail.com";
+  const firebaseConfig = {
+    apiKey: "AIzaSyA32ThUl3UGZ0-rdBJH8y9hHQTRY3BnDBs",
+    authDomain: "engineering-campus-f5bf5.firebaseapp.com",
+    projectId: "engineering-campus-f5bf5",
+    storageBucket: "engineering-campus-f5bf5.firebasestorage.app",
+    messagingSenderId: "1022148364600",
+    appId: "1:1022148364600:web:37f6028a12be5a865c99cd",
+    measurementId: "G-4NL3J9P8BN"
+  };
+
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+  let isAdmin = false;
+  let broadcastMode = false;
+  let selectedTargetStudentId = "";
+  let attachedImageData = "";
+  let attachedImageName = "";
+  let allMessages = [];
+  let unsubscribeMsg = null;
+
+  const messagesEl = document.getElementById("chatMessages");
+  const msgInput = document.getElementById("msgInput");
+  const imageInput = document.getElementById("imageInput");
+  const attachPreview = document.getElementById("attachPreview");
+  const attachThumb = document.getElementById("attachThumb");
+  const attachName = document.getElementById("attachName");
+  const adminBar = document.getElementById("adminBar");
+  const adminStudentSelect = document.getElementById("adminStudentSelect");
+  const broadcastToggleBtn = document.getElementById("broadcastToggleBtn");
+  const userBadge = document.getElementById("userBadge");
+  const statusBanner = document.getElementById("statusBanner");
+
+  // Short WhatsApp-like chime using Web Audio API
+  function playChime(type = "start") {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(type === "start" ? 660 : 520, ctx.currentTime);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.15);
+    } catch (e) {}
   }
 
-  function goToMessageBox() {
-    const name = document.getElementById("fName").value.trim();
-    const email = document.getElementById("fEmail").value.trim();
-    const mobile = document.getElementById("fMobile").value.trim();
-    const err = document.getElementById("infoErr");
+  // Plus button -> Image only
+  document.getElementById("plusBtn").addEventListener("click", () => {
+    imageInput.click();
+  });
 
-    if (!name || !email || !email.includes("@") || !mobile) {
-      err.innerText = "Please enter your Name, valid Email, and Mobile Number.";
+  imageInput.addEventListener("change", () => {
+    const file = imageInput.files && imageInput.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      alert("Only image files are allowed.");
+      imageInput.value = "";
       return;
     }
-    err.innerText = "";
-    document.getElementById("infoBox").style.display = "none";
-    document.getElementById("msgBox").style.display = "block";
-  }
-
-  function backToInfoBox() {
-    document.getElementById("msgBox").style.display = "none";
-    document.getElementById("infoBox").style.display = "block";
-  }
-
-  function handleAttachmentChange() {
-    const input = document.getElementById("fAttachment");
-    const info = document.getElementById("fAttachmentInfo");
-    const err = document.getElementById("msgErr");
-    err.innerText = "";
-
-    const file = input.files && input.files[0];
-    if (!file) {
-      selectedAttachment = null;
-      info.innerText = "No file selected (Max 2 MB recommended).";
+    if (file.size > 900 * 1024) {
+      alert("Please choose an image under 900 KB.");
+      imageInput.value = "";
       return;
     }
-
-    if (file.size > 2 * 1024 * 1024) {
-      input.value = "";
-      selectedAttachment = null;
-      info.innerText = "No file selected (Max 2 MB recommended).";
-      err.innerText = "Please select a file smaller than 2 MB.";
-      return;
-    }
-
     const reader = new FileReader();
-    reader.onload = function (e) {
-      selectedAttachment = {
-        name: file.name,
-        type: file.type || "application/octet-stream",
-        dataUrl: e.target.result
-      };
-      info.innerText = `Attached: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+    reader.onload = (ev) => {
+      attachedImageData = ev.target.result;
+      attachedImageName = file.name;
+      attachThumb.src = attachedImageData;
+      attachName.textContent = attachedImageName;
+      attachPreview.classList.add("active");
     };
     reader.readAsDataURL(file);
-  }
+  });
 
-  function resetSupport() {
-    document.getElementById("fMessage").value = "";
-    document.getElementById("fAttachment").value = "";
-    document.getElementById("fAttachmentInfo").innerText = "No file selected (Max 2 MB recommended).";
-    selectedAttachment = null;
-    document.getElementById("msgErr").innerText = "";
-    document.getElementById("ticketDoneBox").style.display = "none";
-    document.getElementById("msgBox").style.display = "none";
-    document.getElementById("infoBox").style.display = "block";
-  }
+  document.getElementById("removeAttachBtn").addEventListener("click", () => {
+    attachedImageData = "";
+    attachedImageName = "";
+    imageInput.value = "";
+    attachPreview.classList.remove("active");
+  });
 
-  async function submitRequest() {
-    const rawMsg = document.getElementById("fMessage").value.trim();
-    const err = document.getElementById("msgErr");
-    const btn = document.getElementById("submitTicketBtn");
+  // Mic button -> Chime + Speech to Text
+  const micBtn = document.getElementById("micBtn");
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    if (!rawMsg && !selectedAttachment) {
-      err.innerText = "Please enter your message or attach a file.";
+  micBtn.addEventListener("click", () => {
+    playChime("start");
+    if (!SpeechRec) {
+      statusBanner.textContent = "Voice typing not supported on this browser.";
       return;
     }
-    err.innerText = "";
-    btn.disabled = true;
-    btn.innerText = "Submitting...";
+    const rec = new SpeechRec();
+    rec.lang = "hi-IN";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
 
-    const refNo = "EC-HS-" + Math.floor(100000 + Math.random() * 900000);
-    const payload = {
-      action: "create_ticket",
-      ticketId: refNo,
-      name: document.getElementById("fName").value.trim(),
-      email: document.getElementById("fEmail").value.trim(),
-      mobile: document.getElementById("fMobile").value.trim(),
-      message: rawMsg || "Attached file",
-      attachment: selectedAttachment || null
+    micBtn.classList.add("listening");
+    statusBanner.textContent = "Listening... Speak now";
+
+    rec.onresult = (event) => {
+      const spoken = event.results[0][0].transcript;
+      msgInput.value = msgInput.value ? `${msgInput.value} ${spoken}` : spoken;
+      statusBanner.textContent = "Voice text added";
     };
 
-    try {
-      await fetch(SUPPORT_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-    } catch (e) {}
-
-    btn.disabled = false;
-    btn.innerText = "Submit";
-
-    document.getElementById("msgBox").style.display = "none";
-    document.getElementById("generatedRefId").innerText = refNo;
-    document.getElementById("ticketDoneBox").style.display = "block";
-  }
-
-  function formatExactReplyLine(rawTime) {
-    const str = String(rawTime || "").trim();
-    if (!str) return "";
-
-    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const months = [
-      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
-    ];
-
-    const cleaned = str
-      .replace(/\(?\s*India Standard Time\s*\)?/gi, "")
-      .replace(/\(?\s*GMT[+-]\d{1,2}(?::\d{2})?\s*\)?/gi, "")
-      .replace(/\(?\s*UTC[+-]\d{1,2}(?::\d{2})?\s*\)?/gi, "")
-      .replace(/\bIST\b/gi, "")
-      .replace(/,/g, " ")
-      .replace(/\s{2,}/g, " ")
-      .trim();
-
-    const parsed = new Date(cleaned);
-    if (!isNaN(parsed.getTime())) {
-      const weekday = days[parsed.getDay()];
-      const monthName = months[parsed.getMonth()];
-      const dayNum = parsed.getDate();
-      const yearNum = parsed.getFullYear();
-      const hh = String(parsed.getHours()).padStart(2, "0");
-      const mm = String(parsed.getMinutes()).padStart(2, "0");
-      const ss = String(parsed.getSeconds()).padStart(2, "0");
-      return `Replied on ${weekday} ${monthName} ${dayNum} ${yearNum} ${hh}:${mm}:${ss} (IST)`;
-    }
-
-    const timeMatch = cleaned.match(/(\d{1,2}:\d{2}(?::\d{2})?)/);
-    const timePart = timeMatch ? timeMatch[1] : "";
-    const dateWithoutTime = cleaned.replace(/(\d{1,2}:\d{2}(?::\d{2})?)/, "").trim();
-    return `Replied on ${dateWithoutTime}${timePart ? " " + timePart : ""} (IST)`.replace(/\s{2,}/g, " ");
-  }
-
-  function extractUrls(text) {
-    const matches = String(text || "").match(/https?:\/\/[^\s<>"']+/gi);
-    return matches || [];
-  }
-
-  function renderFileElement(url, labelText) {
-    if (!url) return "";
-    const cleanUrl = String(url).trim();
-    const isDirectImage = /^https?:\/\/.*\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(cleanUrl);
-    if (isDirectImage) {
-      return `
-        <img src="${cleanUrl}" alt="${labelText}" class="sup-preview-img">
-        <a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="sup-file-link">${labelText}</a>
-      `;
-    }
-    return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="sup-file-link">${labelText}</a>`;
-  }
-
-  function fetchReply() {
-    const q = document.getElementById("lookupQuery").value.trim();
-    const out = document.getElementById("replyOutput");
-    const btn = document.getElementById("checkReplyBtn");
-
-    if (!q) {
-      out.innerHTML = `<div style="color:#DC2626;font-size:12.5px;font-weight:700;">Please enter your Reference ID or Email address.</div>`;
-      return;
-    }
-
-    btn.disabled = true;
-    btn.innerText = "Checking...";
-    out.innerHTML = `<div style="font-size:12.5px;color:#475569;font-weight:700;">Checking reply status...</div>`;
-
-    const cbName = "supReplyCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-    const script = document.createElement("script");
-    const timer = setTimeout(() => {
-      cleanup();
-      btn.disabled = false;
-      btn.innerText = "Check Reply";
-      out.innerHTML = `<div style="font-size:12.5px;color:#64748b;font-weight:700;">Unable to load response right now. Please check back within 24 hours.</div>`;
-    }, 6000);
-
-    function cleanup() {
-      clearTimeout(timer);
-      try { delete window[cbName]; } catch (e) {}
-      if (script.parentNode) script.parentNode.removeChild(script);
-    }
-
-    window[cbName] = function (res) {
-      cleanup();
-      btn.disabled = false;
-      btn.innerText = "Check Reply";
-
-      if (!res || !res.ok || !Array.isArray(res.tickets) || !res.tickets.length) {
-        out.innerHTML = `<div class="sup-result-card" style="background:#fffbeb;border-color:#F59E0B;font-weight:700;">No matching record found. You can check your reply within 24 hours.</div>`;
-        return;
-      }
-
-      out.innerHTML = res.tickets.map(t => {
-        const studentFileUrl = t.studentFile || t.attachmentUrl || "";
-        const replyFileUrl = t.replyFile || t.adminFile || "";
-        const replyTextUrls = extractUrls(t.adminReply);
-        const allReplyFiles = replyFileUrl ? [replyFileUrl, ...replyTextUrls] : replyTextUrls;
-        const exactReplyLine = formatExactReplyLine(t.replyTime);
-
-        const studentFileHtml = studentFileUrl
-          ? renderFileElement(studentFileUrl, "View Your Attachment")
-          : "";
-
-        const replyFilesHtml = allReplyFiles.length
-          ? allReplyFiles.map(u => renderFileElement(u, "View Support Attachment")).join("")
-          : "";
-
-        const topTimeHtml = (t.adminReply || allReplyFiles.length) && exactReplyLine
-          ? `<div class="sup-time-top">${exactReplyLine}</div>`
-          : "";
-
-        return `
-          <div class="sup-result-card">
-            <div class="sup-top-meta">
-              <div>
-                <div>Reference ID: ${t.ticketId}</div>
-                ${topTimeHtml}
-              </div>
-              <span style="color:${t.adminReply || allReplyFiles.length ? '#159653' : '#D97706'};">${t.adminReply || allReplyFiles.length ? 'Replied' : 'Pending (Within 24 hrs)'}</span>
-            </div>
-            <div style="color:#334155;"><strong>Your Message:</strong> ${t.message || ""}</div>
-            ${studentFileHtml}
-            <div class="sup-reply-box">
-              <strong>Support Reply:</strong> ${t.adminReply ? t.adminReply : 'Reply is pending. You can check back within 24 hours.'}
-              ${replyFilesHtml}
-            </div>
-          </div>
-        `;
-      }).join("");
+    rec.onerror = () => {
+      statusBanner.textContent = "Could not hear clearly. Try typing or speaking again.";
     };
 
-    script.src = `${SUPPORT_SCRIPT_URL}?action=check_ticket&query=${encodeURIComponent(q)}&callback=${encodeURIComponent(cbName)}`;
-    document.body.appendChild(script);
-  }
+    rec.onend = () => {
+      micBtn.classList.remove("listening");
+      playChime("end");
+      setTimeout(() => {
+        statusBanner.textContent = "Direct chat — No form required";
+      }, 2000);
+    };
 
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function() {
-      navigator.serviceWorker.register("./sw.js").catch(function() {});
+    rec.start();
+  });
+
+  // Admin Broadcast Toggle & Student Selector
+  broadcastToggleBtn.addEventListener("click", () => {
+    broadcastMode = !broadcastMode;
+    broadcastToggleBtn.classList.toggle("on", broadcastMode);
+    broadcastToggleBtn.textContent = broadcastMode ? "Broadcast: ON (All Students)" : "Broadcast: OFF (Personal)";
+  });
+
+  adminStudentSelect.addEventListener("change", () => {
+    selectedTargetStudentId = adminStudentSelect.value;
+    renderMessages();
+  });
+
+  function formatDateLabel(dateObj) {
+    return dateObj.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
     });
   }
+
+  function formatTimeLabel(dateObj) {
+    return dateObj.toLocaleTimeString("en-IN", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  function refreshAdminStudentList() {
+    if (!isAdmin) return;
+    const map = new Map();
+    allMessages.forEach((m) => {
+      if (m.studentId && m.senderRole === "student") {
+        map.set(m.studentId, m.studentName || m.studentEmail || m.studentId);
+      }
+    });
+    const prev = selectedTargetStudentId;
+    adminStudentSelect.innerHTML = "";
+    map.forEach((label, id) => {
+      const opt = document.createElement("option");
+      opt.value = id;
+      opt.textContent = label;
+      adminStudentSelect.appendChild(opt);
+    });
+    if (prev && map.has(prev)) {
+      adminStudentSelect.value = prev;
+    } else if (map.size > 0) {
+      selectedTargetStudentId = map.keys().next().value;
+      adminStudentSelect.value = selectedTargetStudentId;
+    }
+  }
+
+  function renderMessages() {
+    const uid = currentUser ? currentUser.uid : "guest";
+    const visible = allMessages.filter((m) => {
+      if (m.isBroadcast) return true;
+      if (isAdmin) {
+        return !selectedTargetStudentId || m.studentId === selectedTargetStudentId;
+      }
+      return m.studentId === uid;
+    });
+
+    messagesEl.innerHTML = "";
+    let lastDateKey = "";
+
+    visible.forEach((m) => {
+      const dt = m.createdAt && m.createdAt.toDate ? m.createdAt.toDate() : new Date();
+      const dateKey = formatDateLabel(dt);
+      if (dateKey !== lastDateKey) {
+        lastDateKey = dateKey;
+        const chip = document.createElement("div");
+        chip.className = "date-chip";
+        chip.textContent = dateKey;
+        messagesEl.appendChild(chip);
+      }
+
+      const isAdminMsg = m.senderRole === "admin";
+      const row = document.createElement("div");
+      row.className = `msg-row ${isAdminMsg ? "admin" : "student"} ${m.isBroadcast ? "broadcast" : ""}`;
+
+      const senderLabel = m.isBroadcast
+        ? "Admin • All Students"
+        : isAdminMsg
+        ? "Admin Reply"
+        : `${m.studentName || "Student"}${m.studentMobile ? " • " + m.studentMobile : ""}`;
+
+      row.innerHTML = `
+        <div class="msg-bubble">
+          <div class="msg-sender">${senderLabel}</div>
+          ${m.text ? `<div class="msg-text">${escapeHtml(m.text)}</div>` : ""}
+          ${m.imageData ? `<img src="${m.imageData}" alt="Attachment" class="msg-img">` : ""}
+          <span class="msg-time">${formatTimeLabel(dt)}</span>
+        </div>
+      `;
+      messagesEl.appendChild(row);
+    });
+
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  async function sendMessage() {
+    const text = msgInput.value.trim();
+    if (!text && !attachedImageData) return;
+
+    const uid = currentUser ? currentUser.uid : "guest";
+    let studentName = currentUser?.displayName || "Student";
+    let studentEmail = currentUser?.email || "";
+    let studentMobile = "";
+
+    if (currentUser) {
+      try {
+        const snap = await getDoc(doc(db, "students", currentUser.uid));
+        if (snap.exists()) {
+          const d = snap.data() || {};
+          studentName = d.name || studentName;
+          studentEmail = d.email || studentEmail;
+          studentMobile = d.mobile || "";
+        }
+      } catch (e) {}
+    }
+
+    const payload = {
+      text,
+      imageData: attachedImageData || "",
+      senderRole: isAdmin ? "admin" : "student",
+      isBroadcast: isAdmin ? broadcastMode : false,
+      studentId: isAdmin ? (broadcastMode ? "ALL" : selectedTargetStudentId) : uid,
+      studentName,
+      studentEmail,
+      studentMobile,
+      createdAt: serverTimestamp()
+    };
+
+    msgInput.value = "";
+    attachedImageData = "";
+    attachedImageName = "";
+    imageInput.value = "";
+    attachPreview.classList.remove("active");
+
+    try {
+      await addDoc(collection(db, "support_messages"), payload);
+    } catch (e) {
+      statusBanner.textContent = "Could not send message. Check Firestore rules.";
+    }
+  }
+
+  document.getElementById("sendBtn").addEventListener("click", sendMessage);
+  msgInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  function startListening() {
+    if (unsubscribeMsg) unsubscribeMsg();
+    const q = query(collection(db, "support_messages"), orderBy("createdAt", "asc"));
+    unsubscribeMsg = onSnapshot(q, (snap) => {
+      allMessages = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      refreshAdminStudentList();
+      renderMessages();
+    });
+  }
+
+  onAuthStateChanged(auth, (user) => {
+    currentUser = user;
+    isAdmin = !!(user && user.email && user.email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    adminBar.classList.toggle("active", isAdmin);
+    userBadge.textContent = user
+      ? `${isAdmin ? "Admin" : "Student"}: ${user.displayName || user.email}`
+      : "Guest Mode";
+    startListening();
+  });
 </script>
 </body>
 </html>
