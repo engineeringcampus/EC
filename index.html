@@ -51,20 +51,10 @@
     user-select: text !important;
   }
 
-  a,
-  a:focus,
-  a:hover,
-  a:active,
-  button,
-  button:focus,
-  button:hover,
-  button:active,
-  div,
-  div:focus,
-  div:hover,
-  div:active,
-  span,
-  img {
+  a, a:focus, a:hover, a:active,
+  button, button:focus, button:hover, button:active,
+  div, div:focus, div:hover, div:active,
+  span, img {
     outline: none !important;
     -webkit-tap-highlight-color: transparent !important;
     -webkit-touch-callout: none !important;
@@ -77,8 +67,9 @@
     background-color: #ffffff !important;
     width: 100%;
     max-width: 100%;
-    min-height: 100%;
-    overflow-x: hidden;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow-x: hidden !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     overscroll-behavior-y: none !important;
@@ -94,11 +85,6 @@
     margin-bottom: 10px;
     text-align: left;
     box-shadow: 0 6px 14px rgba(15, 41, 74, 0.2);
-    border: 1.5px solid #1E40AF;
-    border-bottom: 2.5px solid rgba(250, 204, 21, 0.55);
-  }
-  .app-header:active,
-  .app-header:focus {
     border: 1.5px solid #1E40AF;
     border-bottom: 2.5px solid rgba(250, 204, 21, 0.55);
   }
@@ -136,10 +122,7 @@
     box-shadow: 0 5px 14px rgba(15, 41, 74, 0.14);
     background: #0F294A;
     border: 1.5px solid rgba(30, 64, 175, 0.25);
-  }
-  .slider-box:active,
-  .slider-box:focus {
-    border: 1.5px solid rgba(30, 64, 175, 0.25);
+    touch-action: pan-y !important;
   }
   .slides {
     display: flex;
@@ -457,10 +440,15 @@
   </div>
 
 <script>
-  // Prevent pinch zoom & double-tap zoom
+  // Prevent pinch zoom & multi-touch gestures only
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
   document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
   document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener("touchmove", function (e) {
+    if (e.touches && e.touches.length > 1) {
+      e.preventDefault();
+    }
+  }, { passive: false });
 
   var lastTouchEnd = 0;
   document.addEventListener("touchend", function (e) {
@@ -469,28 +457,6 @@
       e.preventDefault();
     }
     lastTouchEnd = now;
-  }, { passive: false });
-
-  // Prevent pull-to-refresh at top while keeping vertical scroll active
-  var ptrStartY = 0;
-  document.addEventListener("touchstart", function (e) {
-    if (e.touches && e.touches.length === 1) {
-      ptrStartY = e.touches[0].clientY;
-    }
-  }, { passive: true });
-
-  document.addEventListener("touchmove", function (e) {
-    if (e.touches && e.touches.length > 1) {
-      e.preventDefault();
-      return;
-    }
-    if (e.touches && e.touches.length === 1) {
-      var curY = e.touches[0].clientY;
-      var scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-      if (scrollTop <= 0 && curY > ptrStartY + 8) {
-        e.preventDefault();
-      }
-    }
   }, { passive: false });
 
   // Block selection & context menu on non-input elements
@@ -571,66 +537,6 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
   }
-</script>
-
-<script type="module">
-  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyA32ThUl3UGZ0-rdBJH8y9hHQTRY3BnDBs",
-    authDomain: "engineering-campus-f5bf5.firebaseapp.com",
-    projectId: "engineering-campus-f5bf5",
-    storageBucket: "engineering-campus-f5bf5.firebasestorage.app",
-    messagingSenderId: "1022148364600",
-    appId: "1:1022148364600:web:37f6028a12be5a865c99cd",
-    measurementId: "G-4NL3J9P8BN"
-  };
-
-  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
-  async function syncRedDotsFromFirestore() {
-    try {
-      let joinTs = Number(localStorage.getItem("ec_user_first_open_ts") || 0);
-      if (!joinTs) {
-        joinTs = Date.now();
-        localStorage.setItem("ec_user_first_open_ts", String(joinTs));
-      }
-
-      const nSnap = await getDoc(doc(db, "app_config", "notice_board"));
-      if (nSnap.exists()) {
-        const nList = Array.isArray(nSnap.data()?.notices) ? nSnap.data().notices : [];
-        const welcomeSeen = localStorage.getItem("ec_welcome_notice_seen") === "1";
-        const seenLatestNoticeTs = Number(localStorage.getItem("ec_seen_latest_notice_ts") || 0);
-        const sortedN = nList.slice().sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
-        const welcomeOnes = sortedN.filter(n => !!n.welcomeOnly);
-        const visibleN = (welcomeOnes.length > 0 && !welcomeSeen)
-          ? [welcomeOnes[0]]
-          : sortedN.filter(n => !n.welcomeOnly && Number(n.createdAt || 0) >= joinTs);
-        const latestNTs = visibleN.length ? Number(visibleN[0].createdAt || 0) : 0;
-        const showNoticeDot = latestNTs > 0 && latestNTs > seenLatestNoticeTs;
-        try { localStorage.setItem("ec_notice_icon_red_dot", showNoticeDot ? "1" : "0"); } catch (e) {}
-        window.postMessage({ type: "EC_NOTICE_ICON_DOT", showDot: showNoticeDot }, "*");
-      }
-
-      const jSnap = await getDoc(doc(db, "app_config", "gov_job_updates"));
-      if (jSnap.exists()) {
-        const jList = Array.isArray(jSnap.data()?.jobs) ? jSnap.data().jobs : [];
-        const jobWelcomeSeen = localStorage.getItem("ec_welcome_job_seen") === "1";
-        const seenLatestJobTs = Number(localStorage.getItem("ec_seen_latest_job_ts") || 0);
-        const sortedJ = jList.slice().sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
-        const welcomeJobs = sortedJ.filter(j => !!j.welcomeOnly);
-        const visibleJ = (welcomeJobs.length > 0 && !jobWelcomeSeen)
-          ? [welcomeJobs[0]]
-          : sortedJ.filter(j => !j.welcomeOnly && Number(j.createdAt || 0) >= joinTs);
-        const latestJTs = visibleJ.length ? Number(visibleJ[0].createdAt || 0) : 0;
-        setJobDotState(latestJTs > 0 && latestJTs > seenLatestJobTs);
-      }
-    } catch (e) {}
-  }
-
-  syncRedDotsFromFirestore();
 </script>
 
 <script type="module" src="./auth-gate.js"></script>
