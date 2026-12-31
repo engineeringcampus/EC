@@ -101,7 +101,7 @@
     color: #0F294A;
   }
 
-  /* Custom In-App Note Banner (replaces browser alert) */
+  /* Custom In-App Note Banner */
   .custom-note {
     display: none;
     margin: 8px 10px 0 10px;
@@ -142,7 +142,7 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Plain Date Text (no box, no border) */
+  /* Plain Date Text */
   .date-label {
     align-self: center;
     color: #64748b;
@@ -293,22 +293,76 @@
     color: #1d4ed8;
   }
 
-  /* Photo with plain white border only */
-  .msg-img-wrap {
-    margin-top: 6px;
+  /* Photo with very thin white border + tail */
+  .msg-photo-box {
+    position: relative;
+    margin-top: 4px;
     background: #ffffff;
-    padding: 4px;
+    padding: 1.5px;
     border-radius: 12px;
     display: inline-block;
     max-width: 100%;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  }
+
+  .msg-row.theme-orange.align-right .msg-photo-box {
+    border-bottom-right-radius: 4px;
+  }
+
+  .msg-row.theme-orange.align-right .msg-photo-box::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    bottom: 0;
+    width: 10px;
+    height: 12px;
+    background: #ffffff;
+    clip-path: polygon(0 0, 0% 100%, 100% 100%);
+  }
+
+  .msg-row.theme-white.align-left .msg-photo-box {
+    border-bottom-left-radius: 4px;
+  }
+
+  .msg-row.theme-white.align-left .msg-photo-box::after {
+    content: "";
+    position: absolute;
+    left: -5px;
+    bottom: 0;
+    width: 10px;
+    height: 12px;
+    background: #ffffff;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
   }
 
   .msg-img {
     max-width: 100%;
     max-height: 240px;
-    border-radius: 9px;
+    border-radius: 10px;
     display: block;
+  }
+
+  /* Text below photo: merges cleanly with orange border when sent by user */
+  .msg-photo-caption {
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    white-space: pre-wrap;
+  }
+
+  .msg-row.theme-orange .msg-photo-caption {
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-bottom: none;
+    background: transparent;
+    color: #ffffff;
+  }
+
+  .msg-row.theme-white .msg-photo-caption,
+  .msg-row.theme-broadcast .msg-photo-caption {
+    background: transparent;
+    color: #0F294A;
   }
 
   .msg-audio {
@@ -317,30 +371,6 @@
     max-width: 100%;
     height: 36px;
     border-radius: 12px;
-  }
-
-  .msg-pdf-btn {
-    margin-top: 6px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 11px;
-    border-radius: 12px;
-    background: rgba(15, 23, 42, 0.08);
-    color: inherit;
-    font-size: 12.5px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .msg-pdf-badge {
-    background: #dc2626;
-    color: #ffffff;
-    font-size: 10px;
-    font-weight: 900;
-    padding: 3px 7px;
-    border-radius: 7px;
-    flex-shrink: 0;
   }
 
   .msg-time {
@@ -374,7 +404,7 @@
     object-fit: cover;
     border-radius: 8px;
     background: #ffffff;
-    padding: 2px;
+    padding: 1.5px;
   }
 
   .strip-actions {
@@ -486,55 +516,6 @@
   .mic-plain-btn.recording {
     color: #dc2626;
   }
-
-  /* Clean PDF Viewer Modal */
-  .pdf-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.86);
-    z-index: 99999;
-    flex-direction: column;
-    padding: 12px;
-  }
-
-  .pdf-modal.open {
-    display: flex;
-  }
-
-  .pdf-modal-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 800;
-    margin-bottom: 10px;
-    gap: 10px;
-  }
-
-  .pdf-modal-close {
-    background: #ffffff;
-    color: #0F294A;
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 900;
-    cursor: pointer;
-  }
-
-  .pdf-modal-frame-wrap {
-    flex: 1;
-    background: #ffffff;
-    border-radius: 14px;
-    overflow: hidden;
-  }
-
-  .pdf-modal-frame-wrap iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-  }
 </style>
 </head>
 <body>
@@ -571,9 +552,9 @@
     </div>
 
     <div class="chat-input-bar">
-      <input type="file" id="mediaInput" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp" style="display:none;">
+      <input type="file" id="photoInput" accept="image/*" style="display:none;">
 
-      <span class="plus-black-btn" id="plusBtn" title="Upload Photo or PDF" aria-label="Upload Photo or PDF">
+      <span class="plus-black-btn" id="plusBtn" title="Select Photo" aria-label="Select Photo">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round">
           <line x1="12" y1="5" x2="12" y2="19"></line>
           <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -595,15 +576,6 @@
         </svg>
       </span>
     </div>
-  </div>
-
-  <!-- Direct PDF Viewer Modal -->
-  <div class="pdf-modal" id="pdfModal">
-    <div class="pdf-modal-top">
-      <span id="pdfModalTitle">PDF Document</span>
-      <span class="pdf-modal-close" id="pdfModalClose">Close</span>
-    </div>
-    <div class="pdf-modal-frame-wrap" id="pdfModalBody"></div>
   </div>
 
 <script type="module">
@@ -644,7 +616,7 @@
   let selectedTargetStudentId = "";
   let isSending = false;
 
-  // pendingAttachment: { kind: 'image'|'pdf'|'audio', name: string, dataUrl: string }
+  // pendingAttachment: { kind: 'image'|'audio', name: string, dataUrl: string }
   let pendingAttachment = null;
 
   let mediaRecorder = null;
@@ -659,7 +631,7 @@
 
   const messagesEl = document.getElementById("chatMessages");
   const msgInput = document.getElementById("msgInput");
-  const mediaInput = document.getElementById("mediaInput");
+  const photoInput = document.getElementById("photoInput");
   const attachStrip = document.getElementById("attachStrip");
   const attachThumb = document.getElementById("attachThumb");
   const attachLabel = document.getElementById("attachLabel");
@@ -669,9 +641,6 @@
   const adminStudentSelect = document.getElementById("adminStudentSelect");
   const broadcastToggleBtn = document.getElementById("broadcastToggleBtn");
   const micBtn = document.getElementById("micBtn");
-  const pdfModal = document.getElementById("pdfModal");
-  const pdfModalTitle = document.getElementById("pdfModalTitle");
-  const pdfModalBody = document.getElementById("pdfModalBody");
   const customNote = document.getElementById("customNote");
   const customNoteText = document.getElementById("customNoteText");
   const customNoteClose = document.getElementById("customNoteClose");
@@ -688,17 +657,6 @@
   customNoteClose.addEventListener("click", () => {
     clearTimeout(noteTimeout);
     customNote.classList.remove("show");
-  });
-
-  function openPdfDirect(title, pdfDataUrl) {
-    pdfModalTitle.textContent = title || "PDF Document";
-    pdfModalBody.innerHTML = `<iframe src="${pdfDataUrl}" title="PDF Viewer"></iframe>`;
-    pdfModal.classList.add("open");
-  }
-
-  document.getElementById("pdfModalClose").addEventListener("click", () => {
-    pdfModal.classList.remove("open");
-    pdfModalBody.innerHTML = "";
   });
 
   function playMicTone(mode = "start") {
@@ -738,7 +696,7 @@
     isRecording = false;
     micBtn.classList.remove("recording");
     pendingAttachment = null;
-    mediaInput.value = "";
+    photoInput.value = "";
     attachThumb.style.display = "none";
     attachThumb.src = "";
     attachLabel.textContent = "";
@@ -775,65 +733,39 @@
   }
 
   document.getElementById("plusBtn").addEventListener("click", () => {
-    mediaInput.click();
+    photoInput.click();
   });
 
-  mediaInput.addEventListener("change", async () => {
-    const file = mediaInput.files && mediaInput.files[0];
+  photoInput.addEventListener("change", async () => {
+    const file = photoInput.files && photoInput.files[0];
     if (!file) return;
 
-    const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-    const isImage = file.type.startsWith("image/");
-
-    if (!isPdf && !isImage) {
-      showCustomNote("Note: Only image or PDF files can be selected.");
-      mediaInput.value = "";
+    if (!file.type.startsWith("image/")) {
+      showCustomNote("Note: Only photos can be selected.");
+      photoInput.value = "";
       return;
     }
 
-    if (isImage) {
-      try {
-        const compressedUrl = await compressImageFile(file);
-        if (compressedUrl.length > 520000) {
-          showCustomNote("Note: Selected photo is too large. Please choose a smaller photo.");
-          mediaInput.value = "";
-          return;
-        }
-        pendingAttachment = {
-          kind: "image",
-          name: file.name,
-          dataUrl: compressedUrl
-        };
-        attachThumb.src = compressedUrl;
-        attachThumb.style.display = "block";
-        attachLabel.textContent = file.name;
-        stripSendBtn.style.display = "inline-block";
-        attachStrip.classList.add("active");
-      } catch (e) {
-        showCustomNote("Note: Unable to load the selected photo.");
+    try {
+      const compressedUrl = await compressImageFile(file);
+      if (compressedUrl.length > 520000) {
+        showCustomNote("Note: Selected photo is too large. Please choose a smaller photo.");
+        photoInput.value = "";
+        return;
       }
-      return;
-    }
-
-    if (file.size > 420 * 1024) {
-      showCustomNote("Note: PDF file is too large. Please select a PDF under 420 KB.");
-      mediaInput.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (ev) => {
       pendingAttachment = {
-        kind: "pdf",
+        kind: "image",
         name: file.name,
-        dataUrl: ev.target.result
+        dataUrl: compressedUrl
       };
-      attachThumb.style.display = "none";
-      attachLabel.textContent = `PDF: ${file.name}`;
-      stripSendBtn.style.display = "inline-block";
+      attachThumb.src = compressedUrl;
+      attachThumb.style.display = "block";
+      attachLabel.textContent = file.name;
+      stripSendBtn.style.display = "none";
       attachStrip.classList.add("active");
-    };
-    reader.readAsDataURL(file);
+    } catch (e) {
+      showCustomNote("Note: Unable to load the selected photo.");
+    }
   });
 
   stripCancelBtn.addEventListener("click", clearAttachments);
@@ -1053,8 +985,8 @@
 
       const imgSrc = m.imageData || "";
       const audioSrc = m.audioData || "";
-      const pdfSrc = m.pdfData || "";
-      const pdfName = escapeHtml(m.fileName || "Document.pdf");
+      const hasPhoto = !!imgSrc;
+      const formattedText = m.text ? formatMessageTextWithLinks(m.text) : "";
 
       row.innerHTML = `
         <div class="msg-bubble">
@@ -1071,27 +1003,16 @@
               </span>
             ` : ""}
           </div>
-          ${m.text ? `<div class="msg-text">${formatMessageTextWithLinks(m.text)}</div>` : ""}
-          ${imgSrc ? `<div class="msg-img-wrap"><img src="${escapeHtml(imgSrc)}" alt="" class="msg-img"></div>` : ""}
+          ${hasPhoto ? `
+            <div class="msg-photo-box">
+              <img src="${escapeHtml(imgSrc)}" alt="" class="msg-img">
+            </div>
+            ${formattedText ? `<div class="msg-photo-caption">${formattedText}</div>` : ""}
+          ` : (formattedText ? `<div class="msg-text">${formattedText}</div>` : "")}
           ${audioSrc ? `<audio controls preload="metadata" src="${escapeHtml(audioSrc)}" class="msg-audio"></audio>` : ""}
-          ${pdfSrc ? `
-            <span class="msg-pdf-btn" data-open-pdf="1">
-              <span class="msg-pdf-badge">PDF</span>
-              <span>${pdfName}</span>
-            </span>
-          ` : ""}
           <span class="msg-time">${formatTimeLabel(dt)}</span>
         </div>
       `;
-
-      if (pdfSrc) {
-        const pdfEl = row.querySelector("[data-open-pdf]");
-        if (pdfEl) {
-          pdfEl.addEventListener("click", () => {
-            openPdfDirect(m.fileName || "PDF Document", pdfSrc);
-          });
-        }
-      }
 
       const delBtn = row.querySelector("[data-del-id]");
       if (delBtn) {
@@ -1142,7 +1063,6 @@
     const mediaFields = {
       imageData: pendingAttachment && pendingAttachment.kind === "image" ? pendingAttachment.dataUrl : "",
       audioData: pendingAttachment && pendingAttachment.kind === "audio" ? pendingAttachment.dataUrl : "",
-      pdfData: pendingAttachment && pendingAttachment.kind === "pdf" ? pendingAttachment.dataUrl : "",
       fileName: pendingAttachment ? pendingAttachment.name : ""
     };
 
