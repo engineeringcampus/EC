@@ -1382,6 +1382,13 @@
     return isPast48HourLocked(isoDateStr);
   }
 
+  function hasAnyPresentOnDate(item, isoDateStr) {
+    if (!item || !item.records || !isoDateStr) return false;
+    const rec = item.records[isoDateStr];
+    if (!rec || typeof rec !== "object" || getSpecialDay(rec)) return false;
+    return Object.keys(rec).some(k => rec[k] === "P");
+  }
+
   function getSpecialDay(rec) {
     if (!rec || typeof rec !== "object") return null;
     if (rec.__specialDay && typeof rec.__specialDay === "object") return rec.__specialDay;
@@ -2324,9 +2331,24 @@
     const mode = document.getElementById("quickModeSelect").value;
     const isSpecialChoice = (mode !== "present_rolls");
 
-    if (!isSpecialChoice && isDateDisabledForMarking(dt, item)) {
+    if (isFutureDate(dt)) {
       msg.style.color = "#DC4545";
-      msg.innerText = isFutureDate(dt) ? "Future date cannot be marked for Present/Absent." : "Present/Absent is locked after 48 hours.";
+      msg.innerText = "Future date cannot be updated.";
+      return;
+    }
+
+    const pastLocked = isPast48HourLocked(dt) && !isWithinGraceWindow(item);
+    const hasPresent = hasAnyPresentOnDate(item, dt);
+
+    if (pastLocked && hasPresent) {
+      msg.style.color = "#DC4545";
+      msg.innerText = "48 hours have passed and at least one student is marked Present, so no changes can be made.";
+      return;
+    }
+
+    if (!isSpecialChoice && pastLocked) {
+      msg.style.color = "#DC4545";
+      msg.innerText = "Present cannot be marked after 48 hours.";
       return;
     }
 
