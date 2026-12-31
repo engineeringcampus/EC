@@ -128,7 +128,6 @@
     padding: 11px; display: flex; align-items: stretch; gap: 12px; box-shadow: 0 4px 12px rgba(15,41,74,0.07);
   }
 
-  /* Strictly 16:9 ratio */
   .poster-16-9 {
     width: 46%; max-width: 176px; aspect-ratio: 16 / 9; border-radius: 12px;
     overflow: hidden; position: relative; flex-shrink: 0; cursor: pointer;
@@ -298,6 +297,7 @@
   .receipt-badge { display: inline-flex; align-items: center; gap: 4px; background: #16A34A; color: #ffffff; font-size: 12px; font-weight: 900; padding: 5px 12px; border-radius: 999px; flex-shrink: 0; border: 1px solid #bbf7d0; white-space: nowrap; }
   .receipt-title-big { font-size: 16px; font-weight: 900; color: #1E40AF; margin-bottom: 8px; }
   .receipt-row-med { font-size: 13.5px; font-weight: 700; line-height: 1.6; margin-bottom: 6px; }
+  .receipt-link { color: #1D4ED8; font-weight: 800; text-decoration: none; overflow-wrap: anywhere; word-break: break-word; }
   .receipt-meta-big { font-size: 15px; font-weight: 900; color: #0F294A; background: #fef9c3; border: 1px solid #facc15; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
 
   .btns-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -305,7 +305,6 @@
   .btn-green { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; padding: 11px 10px; border-radius: 11px; text-decoration: none; background: #16A34A; color: #ffffff; font-size: 13px; font-weight: 900; border: none; cursor: pointer; }
   .btn-amber { display: flex; align-items: center; justify-content: center; width: 100%; padding: 11px 10px; border-radius: 11px; background: #D97706; color: #ffffff; font-size: 13px; font-weight: 900; border: none; cursor: pointer; }
 
-  /* Full Rectangular Popup */
   .popup-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 99999; align-items: center; justify-content: center; padding: 0; }
   .popup-box { background: #ffffff; border-radius: 0; padding: 14px; width: 100%; height: 100%; overflow-y: auto; text-align: left; }
   .popup-box.poster-mode { max-width: 560px; height: auto; max-height: 92dvh; margin: 12px; border-radius: 0; }
@@ -349,6 +348,7 @@
     </div>
   </div>
 
+  <!-- MAIN SCREEN -->
   <div id="screen-main" class="screen active">
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
@@ -365,10 +365,12 @@
     <div class="long-list" id="cardsContainer"></div>
   </div>
 
+  <!-- DETAIL & ORDER FORM SCREEN -->
   <div id="screen-detail" class="screen">
     <div id="detailContainer" class="screen active"></div>
   </div>
 
+  <!-- TRACK / MY ORDERS SCREEN -->
   <div id="screen-track" class="screen">
     <div id="trackManualBox" class="single-box">
       <label class="field-lbl" for="trackQueryInput">Enter Email ID or Order ID</label>
@@ -378,6 +380,7 @@
     <div id="trackResultArea" class="order-box-list"></div>
   </div>
 
+  <!-- ADMIN DASHBOARD SCREEN -->
   <div id="screen-admin-dash" class="screen">
     <div class="stats-grid">
       <div class="stat-card total" onclick="renderAdminOrdersList('all')">
@@ -405,14 +408,17 @@
     <div id="adminOrdersArea" class="order-box-list"></div>
   </div>
 
+  <!-- EDIT ORDER SCREEN -->
   <div id="screen-edit" class="screen">
     <div id="editPageBody" class="single-box"></div>
   </div>
 
+  <!-- ADMIN SERVICE / FILTER / UPDATE SCREEN -->
   <div id="screen-service-admin" class="screen">
     <div id="serviceAdminBody" class="single-box"></div>
   </div>
 
+  <!-- ORDER CONFIRMED SCREEN -->
   <div id="screen-confirmed" class="screen">
     <div class="full-green-screen-box">
       <div class="green-tick-badge">✓</div>
@@ -426,12 +432,13 @@
     </div>
   </div>
 
+  <!-- RECEIPT SCREEN -->
   <div id="screen-receipt" class="screen">
     <div id="receiptScreenBody"></div>
     <div id="receiptActionBtns"></div>
   </div>
 
-  <!-- Full-Screen Colorful Terms of Service (No boxes, no numbers) -->
+  <!-- FULL-SCREEN COLORFUL TERMS OF SERVICE -->
   <div id="screen-terms" class="screen">
     <div class="doc-style-terms" id="termsMasterContent">
       <div class="tos-brand">TERMS OF SERVICE</div>
@@ -525,7 +532,7 @@
   const WEBSITE_URL = "https://sites.google.com/view/engineeringcampus/raj-digital-seva-kendra";
   const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyO8go-SvdTJKqTiDkMf-GWtf6f8bH-JCGFQovo17JuTD1MFRq8cS7HZxcUHhplhhAz/exec";
   const UPI_QR_IMG = "https://raw.githubusercontent.com/engineeringcampus/Raj-Digital-Seva-Kendra-/61a04abcdad29ba2bde6d6fd494d3a20d7a4f0de/IMG-20261127-WA0079.jpg";
-  const LOCAL_CFG_KEY = "rdsk_cached_config_v2";
+  const LOCAL_CFG_KEY = "rdsk_cached_config_v3";
 
   const RECEIPT_POLICY_NOTE_EN =
     "We aim to complete your order within 24 hours, though a slow server can cause delays. You can edit your details within 30 minutes of ordering. For help or mistakes, contact us on WhatsApp. Please send messages only and do not call.";
@@ -766,30 +773,30 @@
   ];
 
   let services = [
-    { name: "Residence Certificate (आवासीय प्रमाण-पत्र)", formType: "rtps_residence", cat: "cert_id", icon: "🏠", bg: "p-pal-0", posterImg: "", posterText: "Residence Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Previous level certificate and document if applying for SDO or DM level"], note: "OTP is required and you must share it on WhatsApp when sent." },
-    { name: "Caste Certificate (जाति प्रमाण-पत्र)", formType: "rtps_caste", cat: "cert_id", icon: "📑", bg: "p-pal-1", posterImg: "", posterText: "Caste Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Caste Proof Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Site Inspection Request in absence of Revenue Records)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Father / Mother Voter ID Card (Only for married female applicants)"], note: "OTP may be required and you must share it on WhatsApp when sent." },
-    { name: "Income Certificate (आय प्रमाण-पत्र)", formType: "rtps_income", cat: "cert_id", icon: "💼", bg: "p-pal-2", posterImg: "", posterText: "Income Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)"], note: "OTP may be required and you must share it on WhatsApp when sent." },
-    { name: "Residence + Caste + Income Combo (आवासीय + जाति + आय)", formType: "rtps_combo_rci", cat: "cert_id", icon: "📦", bg: "p-pal-3", posterImg: "", posterText: "Residence + Caste + Income Combo (RO/SDO/DM)", priceNew: "₹99", priceOld: "₹150", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Caste Proof Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Site Inspection Request)", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Father / Mother Voter ID Card (Only for married female applicants)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "Residence + Income Combo (आवासीय + आय)", formType: "rtps_combo_ri", cat: "cert_id", icon: "📦", bg: "p-pal-4", posterImg: "", posterText: "Residence + Income Combo (RO/SDO/DM)", priceNew: "₹69", priceOld: "₹100", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "Residence + EWS Combo (आवासीय + ईडब्ल्यूएस)", formType: "generic_form", cat: "cert_id", icon: "📦", bg: "p-pal-4", posterImg: "", posterText: "Residence + EWS Combo (RO/SDO/DM)", priceNew: "₹79", priceOld: "₹120", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "OBC-NCL Certificate (ओबीसी-एनसीएल प्रमाण-पत्र)", formType: "generic_form", cat: "cert_id", icon: "📋", bg: "p-pal-5", posterImg: "", posterText: "OBC-NCL Certificate", priceNew: "₹49", priceOld: "₹69", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Affidavit (शपथ पत्र) & Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "NCL Certificate (एनसीएल प्रमाण-पत्र)", formType: "generic_form", cat: "cert_id", icon: "📋", bg: "p-pal-5", posterImg: "", posterText: "NCL Certificate", priceNew: "₹49", priceOld: "₹69", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Affidavit (शपथ पत्र) & Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "EWS Certificate Apply (ईडब्ल्यूएस प्रमाण-पत्र आवेदन)", formType: "generic_form", cat: "cert_id", icon: "📜", bg: "p-pal-4", posterImg: "", posterText: "EWS Certificate Apply", priceNew: "₹49", priceOld: "₹69", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "PAN Card Apply (पैन कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "💳", bg: "p-pal-6", posterImg: "", posterText: "PAN Card Apply", priceNew: "₹179", priceOld: "₹250", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph & Signature", "Identity & Address Documents", "Email ID & Mobile Number"], note: "No OTP is needed for this service. Enter a valid Email ID to receive your PAN card." },
-    { name: "PAN Minor to Major (पैन माइनर से मेजर)", formType: "generic_form", cat: "cert_id", icon: "💳", bg: "p-pal-6", posterImg: "", posterText: "PAN Minor to Major", priceNew: "₹179", priceOld: "₹250", btnText: "Order Now", btnActive: true, docs: ["Existing PAN Card Number", "Passport Size Photograph & Signature", "Identity & Address Documents"], note: "No OTP is needed for this service. Enter a valid Email ID for updates." },
-    { name: "PAN Card Correction (पैन कार्ड सुधार)", formType: "generic_form", cat: "cert_id", icon: "✏️", bg: "p-pal-6", posterImg: "", posterText: "PAN Card Correction", priceNew: "₹179", priceOld: "₹250", btnText: "Order Now", btnActive: true, docs: ["Existing PAN Card Number", "Supporting Document", "Passport Size Photograph & Signature"], note: "No OTP is needed for this service. Fill only the fields that need correction." },
-    { name: "PAN Link (पैन लिंक सेवा)", formType: "generic_form", cat: "cert_id", icon: "🔗", bg: "p-pal-7", posterImg: "", posterText: "PAN Link", priceNew: "₹1,079", priceOld: "₹1,149", btnText: "Order Now", btnActive: true, docs: ["PAN Card Number", "Supporting ID Document", "Active Mobile Number"], note: "Enter accurate details and an active mobile number." },
-    { name: "Voter ID Card Apply (वोटर आईडी कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🗳️", bg: "p-pal-0", posterImg: "", posterText: "Voter ID Card Apply", priceNew: "₹79", priceOld: "₹100", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Relative Voter ID & Supporting Documents", "Active Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent to your mobile." },
-    { name: "Voter Card Correction (वोटर कार्ड सुधार)", formType: "generic_form", cat: "cert_id", icon: "✏️", bg: "p-pal-0", posterImg: "", posterText: "Voter Card Correction", priceNew: "₹69", priceOld: "₹100", btnText: "Order Now", btnActive: true, docs: ["Voter ID Card", "Supporting Document"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "Voter Card Mobile Number Link / Change (वोटर कार्ड मोबाइल नंबर लिंक / बदलाव)", formType: "generic_form", cat: "cert_id", icon: "📲", bg: "p-pal-1", posterImg: "", posterText: "Voter Card Mobile Link / Change", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, docs: ["Voter ID Card", "Active Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
-    { name: "PVC Card Order (पीवीसी कार्ड ऑर्डर)", formType: "generic_form", cat: "cert_id", icon: "🪪", bg: "p-pal-9", posterImg: "", posterText: "PVC Card Order", priceNew: "₹109", priceOld: "₹150", btnText: "Order Now", btnActive: true, docs: ["Card Front & Back Copy", "Active Mobile Number", "Delivery Address"], note: "Enter your full delivery address and active mobile number." },
-    { name: "APAAR Card Apply (अपार कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🪪", bg: "p-pal-8", posterImg: "", posterText: "APAAR Card Apply", priceNew: "₹39", priceOld: "₹60", btnText: "Order Now", btnActive: true, docs: ["Supporting ID Document", "Active Mobile Number", "Numeric Password"], note: "OTP is required. Share it on WhatsApp when sent." },
-    { name: "APAAR Card Download (अपार कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "📥", bg: "p-pal-9", posterImg: "", posterText: "APAAR Card Download", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, docs: ["Registered Mobile & ID Details"], note: "OTP is required. Share it on WhatsApp when sent." },
-    { name: "Card Download (कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "⬇️", bg: "p-pal-8", posterImg: "", posterText: "Card Download", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, docs: ["Enrolment / Card Details", "Registered Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
-    { name: "Voter ID Card Download (वोटर कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "🗳️", bg: "p-pal-5", posterImg: "", posterText: "Voter ID Card Download", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, docs: ["Voter ID Number", "Registered Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
-    { name: "RTPS Certificate Download (प्रमाण-पत्र डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "📄", bg: "p-pal-2", posterImg: "", posterText: "RTPS Certificate Download (RO/SDO/DM)", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, docs: ["Application Reference Number", "Applicant Name"], note: "Enter the exact reference number and applicant name." },
-    { name: "RTPS Status Check (स्थिति जांच)", formType: "generic_form", cat: "download_status", icon: "🔎", bg: "p-pal-3", posterImg: "", posterText: "RTPS Status Check (RO/SDO/DM)", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, docs: ["Application Reference Number", "Applicant Name"], note: "Enter the exact reference number and applicant name." },
-    { name: "Ayushman Card Apply (आयुष्मान कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🏥", bg: "p-pal-1", posterImg: "", posterText: "Ayushman Card Apply", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Residence Certificate (आवासीय प्रमाण-पत्र)", formType: "rtps_residence", cat: "cert_id", icon: "🏠", bg: "p-pal-0", posterImg: "", posterText: "Residence Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Previous level certificate and document if applying for SDO or DM level"], note: "OTP is required and you must share it on WhatsApp when sent." },
+    { name: "Caste Certificate (जाति प्रमाण-पत्र)", formType: "rtps_caste", cat: "cert_id", icon: "📑", bg: "p-pal-1", posterImg: "", posterText: "Caste Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Passport Size Photograph", "Caste Proof Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Site Inspection Request in absence of Revenue Records)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Father / Mother Voter ID Card (Only for married female applicants)"], note: "OTP may be required and you must share it on WhatsApp when sent." },
+    { name: "Income Certificate (आय प्रमाण-पत्र)", formType: "rtps_income", cat: "cert_id", icon: "💼", bg: "p-pal-2", posterImg: "", posterText: "Income Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Passport Size Photograph", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)"], note: "OTP may be required and you must share it on WhatsApp when sent." },
+    { name: "Residence + Caste + Income Combo (आवासीय + जाति + आय)", formType: "rtps_combo_rci", cat: "cert_id", icon: "📦", bg: "p-pal-3", posterImg: "", posterText: "Residence + Caste + Income Combo (RO/SDO/DM)", priceNew: "₹99", priceOld: "₹150", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Caste Proof Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Site Inspection Request)", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Father / Mother Voter ID Card (Only for married female applicants)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "Residence + Income Combo (आवासीय + आय)", formType: "rtps_combo_ri", cat: "cert_id", icon: "📦", bg: "p-pal-4", posterImg: "", posterText: "Residence + Income Combo (RO/SDO/DM)", priceNew: "₹69", priceOld: "₹100", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "Residence + EWS Combo (आवासीय + ईडब्ल्यूएस)", formType: "generic_form", cat: "cert_id", icon: "📦", bg: "p-pal-4", posterImg: "", posterText: "Residence + EWS Combo (RO/SDO/DM)", priceNew: "₹79", priceOld: "₹120", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Passport Size Photograph", "Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "OBC-NCL Certificate (ओबीसी-एनसीएल प्रमाण-पत्र)", formType: "generic_form", cat: "cert_id", icon: "📋", bg: "p-pal-5", posterImg: "", posterText: "OBC-NCL Certificate", priceNew: "₹49", priceOld: "₹69", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Passport Size Photograph", "Affidavit (शपथ पत्र) & Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "NCL Certificate (एनसीएल प्रमाण-पत्र)", formType: "generic_form", cat: "cert_id", icon: "📋", bg: "p-pal-5", posterImg: "", posterText: "NCL Certificate", priceNew: "₹49", priceOld: "₹69", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Passport Size Photograph", "Affidavit (शपथ पत्र) & Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "EWS Certificate Apply (ईडब्ल्यूएस प्रमाण-पत्र आवेदन)", formType: "generic_form", cat: "cert_id", icon: "📜", bg: "p-pal-4", posterImg: "", posterText: "EWS Certificate Apply", priceNew: "₹49", priceOld: "₹69", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Passport Size Photograph", "Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "PAN Card Apply (पैन कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "💳", bg: "p-pal-6", posterImg: "", posterText: "PAN Card Apply", priceNew: "₹179", priceOld: "₹250", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Passport Size Photograph & Signature", "Identity & Address Documents", "Email ID & Mobile Number"], note: "No OTP is needed for this service. Enter a valid Email ID to receive your PAN card." },
+    { name: "PAN Minor to Major (पैन माइनर से मेजर)", formType: "generic_form", cat: "cert_id", icon: "💳", bg: "p-pal-6", posterImg: "", posterText: "PAN Minor to Major", priceNew: "₹179", priceOld: "₹250", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Existing PAN Card Number", "Passport Size Photograph & Signature", "Identity & Address Documents"], note: "No OTP is needed for this service. Enter a valid Email ID for updates." },
+    { name: "PAN Card Correction (पैन कार्ड सुधार)", formType: "generic_form", cat: "cert_id", icon: "✏️", bg: "p-pal-6", posterImg: "", posterText: "PAN Card Correction", priceNew: "₹179", priceOld: "₹250", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Existing PAN Card Number", "Supporting Document", "Passport Size Photograph & Signature"], note: "No OTP is needed for this service. Fill only the fields that need correction." },
+    { name: "PAN Link (पैन लिंक सेवा)", formType: "generic_form", cat: "cert_id", icon: "🔗", bg: "p-pal-7", posterImg: "", posterText: "PAN Link", priceNew: "₹1,079", priceOld: "₹1,149", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["PAN Card Number", "Supporting ID Document", "Active Mobile Number"], note: "Enter accurate details and an active mobile number." },
+    { name: "Voter ID Card Apply (वोटर आईडी कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🗳️", bg: "p-pal-0", posterImg: "", posterText: "Voter ID Card Apply", priceNew: "₹79", priceOld: "₹100", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Passport Size Photograph", "Relative Voter ID & Supporting Documents", "Active Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent to your mobile." },
+    { name: "Voter Card Correction (वोटर कार्ड सुधार)", formType: "generic_form", cat: "cert_id", icon: "✏️", bg: "p-pal-0", posterImg: "", posterText: "Voter Card Correction", priceNew: "₹69", priceOld: "₹100", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Voter ID Card", "Supporting Document"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "Voter Card Mobile Number Link / Change (वोटर कार्ड मोबाइल नंबर लिंक / बदलाव)", formType: "generic_form", cat: "cert_id", icon: "📲", bg: "p-pal-1", posterImg: "", posterText: "Voter Card Mobile Link / Change", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Voter ID Card", "Active Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
+    { name: "PVC Card Order (पीवीसी कार्ड ऑर्डर)", formType: "generic_form", cat: "cert_id", icon: "🪪", bg: "p-pal-9", posterImg: "", posterText: "PVC Card Order", priceNew: "₹109", priceOld: "₹150", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Card Front & Back Copy", "Active Mobile Number", "Delivery Address"], note: "Enter your full delivery address and active mobile number." },
+    { name: "APAAR Card Apply (अपार कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🪪", bg: "p-pal-8", posterImg: "", posterText: "APAAR Card Apply", priceNew: "₹39", priceOld: "₹60", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Supporting ID Document", "Active Mobile Number", "Numeric Password"], note: "OTP is required. Share it on WhatsApp when sent." },
+    { name: "APAAR Card Download (अपार कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "📥", bg: "p-pal-9", posterImg: "", posterText: "APAAR Card Download", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Registered Mobile & ID Details"], note: "OTP is required. Share it on WhatsApp when sent." },
+    { name: "Card Download (कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "⬇️", bg: "p-pal-8", posterImg: "", posterText: "Card Download", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Enrolment / Card Details", "Registered Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
+    { name: "Voter ID Card Download (वोटर कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "🗳️", bg: "p-pal-5", posterImg: "", posterText: "Voter ID Card Download", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Voter ID Number", "Registered Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
+    { name: "RTPS Certificate Download (प्रमाण-पत्र डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "📄", bg: "p-pal-2", posterImg: "", posterText: "RTPS Certificate Download (RO/SDO/DM)", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Application Reference Number", "Applicant Name"], note: "Enter the exact reference number and applicant name." },
+    { name: "RTPS Status Check (स्थिति जांच)", formType: "generic_form", cat: "download_status", icon: "🔎", bg: "p-pal-3", posterImg: "", posterText: "RTPS Status Check (RO/SDO/DM)", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, comingSoon: false, docs: ["Application Reference Number", "Applicant Name"], note: "Enter the exact reference number and applicant name." },
+    { name: "Ayushman Card Apply (आयुष्मान कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🏥", bg: "p-pal-1", posterImg: "", posterText: "Ayushman Card Apply", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
     { name: "ABHA Card Apply (आभा कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🩺", bg: "p-pal-7", posterImg: "", posterText: "ABHA Card Apply", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
     { name: "Mobile Number Change (मोबाइल नंबर बदलाव)", formType: "generic_form", cat: "cert_id", icon: "📱", bg: "p-pal-9", posterImg: "", posterText: "Mobile Number Change", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
     { name: "Ration Card Apply (राशन कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🍚", bg: "p-pal-2", posterImg: "", posterText: "Ration Card Apply", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
@@ -908,6 +915,11 @@
       showScreen("screen-track", heading, SHOP_NAME, true);
       return;
     }
+    if (activeScreen === "screen-track") {
+      const srv = services[currentServiceIndex] || services[0];
+      showScreen("screen-detail", srv.name, `Service Charge: ${srv.priceNew}`, true);
+      return;
+    }
     showScreen("screen-main", SHOP_NAME, SHOP_SUB, false);
   }
 
@@ -973,7 +985,9 @@
     const docHeadSz = isLarge ? "11px" : "6.5px";
     const docItemSz = isLarge ? "9.5px" : "5.8px";
     const footSz = isLarge ? "9px" : "5.5px";
-    const docsListHtml = (srv.docs || []).map(d => `<div style="font-size:${docItemSz};font-weight:400;color:${t.docColor};line-height:1.3;margin-top:2px;">• ${escHtml(d)}</div>`).join("");
+    const docsListHtml = (srv.docs || [])
+      .map(d => `<div style="font-size:${docItemSz};font-weight:400;color:${t.docColor};line-height:1.3;margin-top:2px;">• ${escHtml(d)}</div>`)
+      .join("");
 
     return `
       <div style="width:100%;height:100%;padding:${pad};display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-family:${t.font};background:linear-gradient(135deg,${t.grad[0]} 0%,${t.grad[1]} 52%,${t.grad[2]} 100%);">
@@ -1187,7 +1201,7 @@
     };
 
     const s = isNew
-      ? { name: "", formType: "srv_" + Date.now(), cat: (filters[1] || filters[0]).key, icon: "📄", bg: "p-pal-0", posterImg: "", posterText: "", priceNew: "₹35", priceOld: "", btnText: "Order Now", btnActive: true, docs: [], note: "" }
+      ? { name: "", formType: "srv_" + Date.now(), cat: (filters[1] || filters[0]).key, icon: "📄", bg: "p-pal-0", posterImg: "", posterText: "", priceNew: "₹35", priceOld: "", btnText: "Order Now", btnActive: true, comingSoon: false, docs: [], note: "" }
       : services[idx];
 
     const schemaJson = isNew ? JSON.stringify(defaultNewSchema, null, 2) : JSON.stringify(getSchemaForService(s), null, 2);
@@ -1354,10 +1368,8 @@
 
   function buildCheckboxesHtml(schema) {
     const list = Array.isArray(schema.confirmations) ? schema.confirmations : DEFAULT_CONFIRMATIONS;
-    return list.map(c => {
-      const termsLink = c.includeTermsLink ? ` <a href="javascript:void(0)" onclick="openTermsPopupInForm()">Terms of Service</a>` : ``;
-      return `<label class="check-item"><input type="checkbox" id="${escHtml(c.key || 'chk_' + Math.random())}" ${c.required !== false ? "required" : ""}><span>${escHtml(c.label || "")}${termsLink}</span></label>`;
-    }).join("");
+    return list.map(c => `<label class="check-item"><input type="checkbox" id="${escHtml(c.key || 'chk_' + Math.random())}" ${c.required !== false ? "required" : ""}><span>${escHtml(c.label || "")}</span></label>`).join("")
+      + `<label class="check-item"><input type="checkbox" required><span>I agree to the <a href="javascript:void(0)" onclick="openTermsPopupInForm()">Terms of Service</a>.</span></label>`;
   }
 
   function openDetail(index) {
@@ -1393,10 +1405,7 @@
         <input type="text" id="f_utr" class="inapp-input" placeholder="Enter payment UTR number" required>
         <label class="field-lbl" for="f_payss">Payment Screenshot (JPEG/PNG) or PDF *</label>
         <input type="file" id="f_payss" class="inapp-input" accept="image/*,.pdf,application/pdf" multiple required>
-        <div class="check-group">
-          ${buildCheckboxesHtml(schema)}
-          <label class="check-item"><input type="checkbox" required><span>I agree to the <a href="javascript:void(0)" onclick="openTermsPopupInForm()">Terms of Service</a>.</span></label>
-        </div>
+        <div class="check-group">${buildCheckboxesHtml(schema)}</div>
         <div id="directStatus" class="status-msg"></div>
         <div id="submitWaitNote" class="wait-plain-text">Submitting may take a moment if the network is slow; please stay on this page.</div>
         <div class="btns-2">
@@ -1754,7 +1763,10 @@
 
     area.innerHTML = list.map(o => `
       <div class="order-separate-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;"><strong>${escHtml(o.OrderID)}</strong><span class="status-pill" style="background:${isWorkDoneStatus(o.Status) ? '#dcfce7' : '#fef9c3'};">${escHtml(o.Status || 'Pending')}</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <strong>${escHtml(o.OrderID)}</strong>
+          <span class="status-pill" style="background:${isWorkDoneStatus(o.Status) ? '#dcfce7' : '#fef9c3'};">${escHtml(o.Status || 'Pending')}</span>
+        </div>
         <div><strong>Service:</strong> ${escHtml(o.Service)} (${escHtml(o.Charge)})</div>
         <div><strong>Name:</strong> ${escHtml(o.Name)} | <strong>Mobile:</strong> ${escHtml(o.Mobile)}</div>
         <div><strong>Email:</strong> ${escHtml(o.Email || "-")}</div>
