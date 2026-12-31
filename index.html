@@ -68,12 +68,11 @@
     width: 100%;
     max-width: 100%;
     height: auto !important;
-    min-height: 100vh !important;
+    min-height: 100% !important;
     overflow-x: hidden !important;
-    overflow-y: auto !important;
+    overflow-y: scroll !important;
     -webkit-overflow-scrolling: touch !important;
     overscroll-behavior-y: none !important;
-    touch-action: pan-y !important;
   }
 
   /* 1. App Top Header Bar */
@@ -122,7 +121,6 @@
     box-shadow: 0 5px 14px rgba(15, 41, 74, 0.14);
     background: #0F294A;
     border: 1.5px solid rgba(30, 64, 175, 0.25);
-    touch-action: pan-y !important;
   }
   .slides {
     display: flex;
@@ -440,18 +438,14 @@
   </div>
 
 <script>
-  // Prevent pinch zoom & multi-touch gestures only
+  // Block multi-touch pinch zoom only (do NOT block single-finger vertical scroll)
   document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
   document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
   document.addEventListener("gestureend", function (e) { e.preventDefault(); }, { passive: false });
-  document.addEventListener("touchmove", function (e) {
-    if (e.touches && e.touches.length > 1) {
-      e.preventDefault();
-    }
-  }, { passive: false });
 
   var lastTouchEnd = 0;
   document.addEventListener("touchend", function (e) {
+    if (e.touches && e.touches.length > 0) return;
     var now = Date.now();
     if (now - lastTouchEnd <= 300) {
       e.preventDefault();
