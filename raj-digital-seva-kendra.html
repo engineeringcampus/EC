@@ -128,6 +128,7 @@
     padding: 11px; display: flex; align-items: stretch; gap: 12px; box-shadow: 0 4px 12px rgba(15,41,74,0.07);
   }
 
+  /* Strictly 16:9 ratio */
   .poster-16-9 {
     width: 46%; max-width: 176px; aspect-ratio: 16 / 9; border-radius: 12px;
     overflow: hidden; position: relative; flex-shrink: 0; cursor: pointer;
@@ -283,7 +284,7 @@
     box-shadow: 0 8px 20px rgba(30,64,175,0.14); animation: popIn 0.25s ease-out;
     overflow-wrap: anywhere; word-break: break-word;
   }
-  .receipt-watermark { position: absolute; inset: 0; background-position: center 62%; background-repeat: no-repeat; background-size: 320px 320px; opacity: 0.14; pointer-events: none; z-index: 0; }
+  .receipt-watermark { position: absolute; inset: 0; background-position: center 62%; background-repeat: no-repeat; background-size: 300px 300px; opacity: 0.14; pointer-events: none; z-index: 0; }
   .receipt-content { position: relative; z-index: 1; }
   .receipt-head {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -297,21 +298,21 @@
   .receipt-badge { display: inline-flex; align-items: center; gap: 4px; background: #16A34A; color: #ffffff; font-size: 12px; font-weight: 900; padding: 5px 12px; border-radius: 999px; flex-shrink: 0; border: 1px solid #bbf7d0; white-space: nowrap; }
   .receipt-title-big { font-size: 16px; font-weight: 900; color: #1E40AF; margin-bottom: 8px; }
   .receipt-row-med { font-size: 13.5px; font-weight: 700; line-height: 1.6; margin-bottom: 6px; }
-  .receipt-link { color: #1D4ED8; font-weight: 800; text-decoration: none; overflow-wrap: anywhere; word-break: break-word; }
   .receipt-meta-big { font-size: 15px; font-weight: 900; color: #0F294A; background: #fef9c3; border: 1px solid #facc15; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
 
   .btns-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .btn-primary { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; padding: 12px 10px; border-radius: 12px; text-decoration: none; background: #1D4ED8; color: #ffffff; font-size: 13px; font-weight: 900; border: none; cursor: pointer; }
-  .btn-green { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; padding: 12px 10px; border-radius: 12px; text-decoration: none; background: #16A34A; color: #ffffff; font-size: 13px; font-weight: 900; border: none; cursor: pointer; }
+  .btn-primary { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; padding: 11px 10px; border-radius: 11px; text-decoration: none; background: #1D4ED8; color: #ffffff; font-size: 13px; font-weight: 900; border: none; cursor: pointer; }
+  .btn-green { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; padding: 11px 10px; border-radius: 11px; text-decoration: none; background: #16A34A; color: #ffffff; font-size: 13px; font-weight: 900; border: none; cursor: pointer; }
   .btn-amber { display: flex; align-items: center; justify-content: center; width: 100%; padding: 11px 10px; border-radius: 11px; background: #D97706; color: #ffffff; font-size: 13px; font-weight: 900; border: none; cursor: pointer; }
 
+  /* Full Rectangular Popup */
   .popup-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 99999; align-items: center; justify-content: center; padding: 0; }
   .popup-box { background: #ffffff; border-radius: 0; padding: 14px; width: 100%; height: 100%; overflow-y: auto; text-align: left; }
-  .popup-box.poster-mode { max-width: 560px; height: auto; max-height: 92dvh; margin: 12px; border-radius: 12px; }
+  .popup-box.poster-mode { max-width: 560px; height: auto; max-height: 92dvh; margin: 12px; border-radius: 0; }
   .popup-top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; position: sticky; top: 0; background: #ffffff; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
-  .popup-top-title { font-size: 14.5px; font-weight: 900; color: #0F294A; }
+  .popup-top-title { font-size: 15px; font-weight: 900; color: #0F294A; }
   .popup-cut-btn { background: #ef4444; color: #ffffff; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 15px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
-  .popup-16-9 { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffffff; margin-bottom: 12px; text-align: center; }
+  .popup-16-9 { width: 100%; aspect-ratio: 16 / 9; border-radius: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffffff; margin-bottom: 12px; text-align: center; }
   .popup-16-9 img { width: 100%; height: 100%; object-fit: contain; background: #0f172a; display: block; }
 
   .empty-box { background: #ffffff; border: 1.5px dashed #cbd5e1; border-radius: 16px; padding: 22px 14px; text-align: center; color: #475569; font-size: 13.5px; font-weight: 700; }
@@ -351,13 +352,7 @@
   <div id="screen-main" class="screen active">
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
-      <input
-        type="text"
-        id="searchInput"
-        class="search-input"
-        placeholder="Search service (Residence, Caste, Income, PAN...)"
-        oninput="onSearch()"
-      >
+      <input type="text" id="searchInput" class="search-input" placeholder="Search service (Residence, Caste, Income, PAN...)" oninput="onSearch()">
       <button type="button" id="clearBtn" class="clear-btn" onclick="clearSearch()">✕</button>
     </div>
 
@@ -433,9 +428,10 @@
 
   <div id="screen-receipt" class="screen">
     <div id="receiptScreenBody"></div>
-    <div id="receiptActionBtns" class="btns-2"></div>
+    <div id="receiptActionBtns"></div>
   </div>
 
+  <!-- Full-Screen Colorful Terms of Service (No boxes, no numbers) -->
   <div id="screen-terms" class="screen">
     <div class="doc-style-terms" id="termsMasterContent">
       <div class="tos-brand">TERMS OF SERVICE</div>
@@ -505,6 +501,7 @@
     </div>
   </div>
 
+  <!-- Full Rectangular Popup Modal -->
   <div class="popup-overlay" id="posterModal" onclick="if(event.target.id==='posterModal') closePoster()">
     <div class="popup-box" id="popupBoxInner">
       <div class="popup-top-bar">
@@ -528,7 +525,7 @@
   const WEBSITE_URL = "https://sites.google.com/view/engineeringcampus/raj-digital-seva-kendra";
   const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyO8go-SvdTJKqTiDkMf-GWtf6f8bH-JCGFQovo17JuTD1MFRq8cS7HZxcUHhplhhAz/exec";
   const UPI_QR_IMG = "https://raw.githubusercontent.com/engineeringcampus/Raj-Digital-Seva-Kendra-/61a04abcdad29ba2bde6d6fd494d3a20d7a4f0de/IMG-20261127-WA0079.jpg";
-  const LOCAL_CFG_KEY = "rdsk_cached_config_v1";
+  const LOCAL_CFG_KEY = "rdsk_cached_config_v2";
 
   const RECEIPT_POLICY_NOTE_EN =
     "We aim to complete your order within 24 hours, though a slow server can cause delays. You can edit your details within 30 minutes of ordering. For help or mistakes, contact us on WhatsApp. Please send messages only and do not call.";
@@ -541,6 +538,17 @@
 
   const COMBO_MARRIED_FEMALE_NOTE =
     "For married female applicants, enter the parents' (Mayka) address for the Caste Certificate and the in-laws' (Sasural) address for Residence and Income Certificates. Upload a Voter ID Card as relationship proof for the Sasural address.";
+
+  const NOTE_1_SERVICE = "We aim to complete your order within 24 hours, though a slow server can cause delays.";
+  const NOTE_2_EMAIL_EDIT = "Enter a valid Email ID for your receipt and updates. You can edit your details within 30 minutes of ordering.";
+  const NOTE_3_SUPPORT = "For help or mistakes, contact us on WhatsApp. Please send messages only and do not call.";
+
+  const DEFAULT_CONFIRMATIONS = [
+    { key: "chk_accurate", label: "I confirm that all entered details are accurate.", required: true },
+    { key: "chk_docs_clear", label: "I confirm that uploaded documents and photos are clear and valid.", required: true },
+    { key: "chk_responsibility", label: "I will share the OTP on WhatsApp when sent to my mobile.", required: true },
+    { key: "chk_payment_ok", label: "I confirm that my payment is correct.", required: true }
+  ];
 
   const APPLICATION_LEVEL_OPTIONS = [
     "Block / Circle Level (RO / Anchal)",
@@ -643,7 +651,8 @@
         { key: "email_id", label: "Email ID", type: "email", required: true, banner: "applicant", placeholder: "Enter email ID", isCoreEmail: true },
         ...COMMON_ADDRESS_FIELDS
       ],
-      uploads: [UPLOAD_PHOTO, UPLOAD_RESIDENCE_PROOF, UPLOAD_IDENTITY_PROOF, ...LEVEL_CERT_UPLOADS]
+      uploads: [UPLOAD_PHOTO, UPLOAD_RESIDENCE_PROOF, UPLOAD_IDENTITY_PROOF, ...LEVEL_CERT_UPLOADS],
+      confirmations: DEFAULT_CONFIRMATIONS
     },
     rtps_caste: {
       banners: { level: { text: "Application Level", cls: "banner-indigo" }, applicant: { text: "Applicant Details", cls: "banner-teal" }, address: { text: "Address Details", cls: "banner-purple" }, basic_uploads: { text: "Upload Documents", cls: "banner-amber" }, ro_level_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" }, sdo_level_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" } },
@@ -660,7 +669,8 @@
         { key: "email_id", label: "Email ID", type: "email", required: true, banner: "applicant", placeholder: "Enter email ID", isCoreEmail: true },
         ...COMMON_ADDRESS_FIELDS
       ],
-      uploads: [UPLOAD_PHOTO, UPLOAD_CASTE_PROOF, UPLOAD_IDENTITY_PROOF, UPLOAD_RELATION_VOTER_ID, ...LEVEL_CERT_UPLOADS]
+      uploads: [UPLOAD_PHOTO, UPLOAD_CASTE_PROOF, UPLOAD_IDENTITY_PROOF, UPLOAD_RELATION_VOTER_ID, ...LEVEL_CERT_UPLOADS],
+      confirmations: DEFAULT_CONFIRMATIONS
     },
     rtps_income: {
       banners: { level: { text: "Application Level", cls: "banner-indigo" }, applicant: { text: "Applicant Details", cls: "banner-teal" }, address: { text: "Address Details", cls: "banner-purple" }, basic_uploads: { text: "Upload Documents", cls: "banner-amber" }, ro_level_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" }, sdo_level_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" } },
@@ -677,7 +687,8 @@
         { key: "email_id", label: "Email ID", type: "email", required: true, banner: "applicant", placeholder: "Enter email ID", isCoreEmail: true },
         ...COMMON_ADDRESS_FIELDS
       ],
-      uploads: [UPLOAD_PHOTO, UPLOAD_INCOME_PROOF, UPLOAD_IDENTITY_PROOF, ...LEVEL_CERT_UPLOADS]
+      uploads: [UPLOAD_PHOTO, UPLOAD_INCOME_PROOF, UPLOAD_IDENTITY_PROOF, ...LEVEL_CERT_UPLOADS],
+      confirmations: DEFAULT_CONFIRMATIONS
     },
     rtps_combo_rci: {
       banners: { level: { text: "Application Level", cls: "banner-indigo" }, applicant: { text: "Applicant Details", cls: "banner-teal" }, address: { text: "Address Details", cls: "banner-purple" }, parents_address: { text: "Parents' Address (Mayka)", cls: "banner-indigo" }, sasural_address: { text: "In-Laws' Address (Sasural)", cls: "banner-purple" }, basic_uploads: { text: "Photo & Identity Document", cls: "banner-amber" }, residence_uploads: { text: "Residence Certificate Documents", cls: "banner-indigo" }, caste_uploads: { text: "Caste Certificate Documents", cls: "banner-teal" }, income_uploads: { text: "Income Certificate Documents", cls: "banner-emerald" }, combo_ro_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" }, combo_sdo_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" } },
@@ -698,7 +709,8 @@
         ...PARENTS_ADDRESS_FIELDS,
         ...SASURAL_ADDRESS_FIELDS
       ],
-      uploads: [UPLOAD_PHOTO, UPLOAD_IDENTITY_PROOF, UPLOAD_RESIDENCE_PROOF, UPLOAD_CASTE_PROOF, UPLOAD_RELATION_VOTER_ID, UPLOAD_INCOME_PROOF, ...COMBO_RCI_LEVEL_CERT_UPLOADS]
+      uploads: [UPLOAD_PHOTO, UPLOAD_IDENTITY_PROOF, UPLOAD_RESIDENCE_PROOF, UPLOAD_CASTE_PROOF, UPLOAD_RELATION_VOTER_ID, UPLOAD_INCOME_PROOF, ...COMBO_RCI_LEVEL_CERT_UPLOADS],
+      confirmations: DEFAULT_CONFIRMATIONS
     },
     rtps_combo_ri: {
       banners: { level: { text: "Application Level", cls: "banner-indigo" }, applicant: { text: "Applicant Details", cls: "banner-teal" }, address: { text: "Address Details", cls: "banner-purple" }, basic_uploads: { text: "Photo & Identity Document", cls: "banner-amber" }, residence_uploads: { text: "Residence Certificate Documents", cls: "banner-indigo" }, income_uploads: { text: "Income Certificate Documents", cls: "banner-emerald" }, combo_ro_certs: { text: "Block / Circle Level Certificates", cls: "banner-indigo" }, combo_sdo_certs: { text: "Sub-Division Level Certificates", cls: "banner-purple" } },
@@ -715,7 +727,8 @@
         { key: "email_id", label: "Email ID", type: "email", required: true, banner: "applicant", placeholder: "Enter email ID", isCoreEmail: true },
         ...COMMON_ADDRESS_FIELDS
       ],
-      uploads: [UPLOAD_PHOTO, UPLOAD_IDENTITY_PROOF, UPLOAD_RESIDENCE_PROOF, UPLOAD_INCOME_PROOF, ...COMBO_RI_LEVEL_CERT_UPLOADS]
+      uploads: [UPLOAD_PHOTO, UPLOAD_IDENTITY_PROOF, UPLOAD_RESIDENCE_PROOF, UPLOAD_INCOME_PROOF, ...COMBO_RI_LEVEL_CERT_UPLOADS],
+      confirmations: DEFAULT_CONFIRMATIONS
     },
     generic_form: {
       banners: { applicant: { text: "Applicant Details", cls: "banner-teal" }, uploads: { text: "Upload Documents", cls: "banner-amber" } },
@@ -728,7 +741,8 @@
       uploads: [
         { section: "photo", docCol: "PhotoLinks", label: "Passport Size Photograph (JPEG/PNG)", accept: "image/jpeg,image/jpg,image/png", multiple: false, required: false, banner: "uploads" },
         { section: "supporting_doc", docCol: "SupportingDocLinks", label: "Supporting Document (PDF/JPG)", accept: "image/*,.pdf,application/pdf", multiple: true, required: false, banner: "uploads" }
-      ]
+      ],
+      confirmations: DEFAULT_CONFIRMATIONS
     }
   };
 
@@ -752,47 +766,47 @@
   ];
 
   let services = [
-    { name: "Residence Certificate (आवासीय प्रमाण-पत्र)", formType: "rtps_residence", cat: "cert_id", icon: "🏠", bg: "p-pal-0", posterImg: "", posterText: "Residence Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", comingSoon: false, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Previous level certificate and document if applying for SDO or DM level"], note: "OTP is required and you must share it on WhatsApp when sent." },
-    { name: "Caste Certificate (जाति प्रमाण-पत्र)", formType: "rtps_caste", cat: "cert_id", icon: "📑", bg: "p-pal-1", posterImg: "", posterText: "Caste Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", comingSoon: false, docs: ["Passport Size Photograph", "Caste Proof Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Site Inspection Request in absence of Revenue Records)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Father / Mother Voter ID Card (Only for married female applicants)"], note: "OTP may be required and you must share it on WhatsApp when sent." },
-    { name: "Income Certificate (आय प्रमाण-पत्र)", formType: "rtps_income", cat: "cert_id", icon: "💼", bg: "p-pal-2", posterImg: "", posterText: "Income Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", comingSoon: false, docs: ["Passport Size Photograph", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)"], note: "OTP may be required and you must share it on WhatsApp when sent." },
-    { name: "Residence + Caste + Income Combo (आवासीय + जाति + आय)", formType: "rtps_combo_rci", cat: "cert_id", icon: "📦", bg: "p-pal-3", posterImg: "", posterText: "Residence + Caste + Income Combo (RO/SDO/DM)", priceNew: "₹99", priceOld: "₹150", comingSoon: false, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Caste Proof Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Site Inspection Request)", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Father / Mother Voter ID Card (Only for married female applicants)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "Residence + Income Combo (आवासीय + आय)", formType: "rtps_combo_ri", cat: "cert_id", icon: "📦", bg: "p-pal-4", posterImg: "", posterText: "Residence + Income Combo (RO/SDO/DM)", priceNew: "₹69", priceOld: "₹100", comingSoon: false, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "Residence + EWS Combo (आवासीय + ईडब्ल्यूएस)", formType: "generic_form", cat: "cert_id", icon: "📦", bg: "p-pal-4", posterImg: "", posterText: "Residence + EWS Combo (RO/SDO/DM)", priceNew: "₹79", priceOld: "₹120", comingSoon: false, docs: ["Passport Size Photograph", "Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "OBC-NCL Certificate (ओबीसी-एनसीएल प्रमाण-पत्र)", formType: "generic_form", cat: "cert_id", icon: "📋", bg: "p-pal-5", posterImg: "", posterText: "OBC-NCL Certificate", priceNew: "₹49", priceOld: "₹69", comingSoon: false, docs: ["Passport Size Photograph", "Affidavit (शपथ पत्र) & Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "NCL Certificate (एनसीएल प्रमाण-पत्र)", formType: "generic_form", cat: "cert_id", icon: "📋", bg: "p-pal-5", posterImg: "", posterText: "NCL Certificate", priceNew: "₹49", priceOld: "₹69", comingSoon: false, docs: ["Passport Size Photograph", "Affidavit (शपथ पत्र) & Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "EWS Certificate Apply (ईडब्ल्यूएस प्रमाण-पत्र आवेदन)", formType: "generic_form", cat: "cert_id", icon: "📜", bg: "p-pal-4", posterImg: "", posterText: "EWS Certificate Apply", priceNew: "₹49", priceOld: "₹69", comingSoon: false, docs: ["Passport Size Photograph", "Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "PAN Card Apply (पैन कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "💳", bg: "p-pal-6", posterImg: "", posterText: "PAN Card Apply", priceNew: "₹179", priceOld: "₹250", comingSoon: false, docs: ["Passport Size Photograph & Signature", "Identity & Address Documents", "Email ID & Mobile Number"], note: "No OTP is needed for this service. Enter a valid Email ID to receive your PAN card." },
-    { name: "PAN Minor to Major (पैन माइनर से मेजर)", formType: "generic_form", cat: "cert_id", icon: "💳", bg: "p-pal-6", posterImg: "", posterText: "PAN Minor to Major", priceNew: "₹179", priceOld: "₹250", comingSoon: false, docs: ["Existing PAN Card Number", "Passport Size Photograph & Signature", "Identity & Address Documents"], note: "No OTP is needed for this service. Enter a valid Email ID for updates." },
-    { name: "PAN Card Correction (पैन कार्ड सुधार)", formType: "generic_form", cat: "cert_id", icon: "✏️", bg: "p-pal-6", posterImg: "", posterText: "PAN Card Correction", priceNew: "₹179", priceOld: "₹250", comingSoon: false, docs: ["Existing PAN Card Number", "Supporting Document", "Passport Size Photograph & Signature"], note: "No OTP is needed for this service. Fill only the fields that need correction." },
-    { name: "PAN Link (पैन लिंक सेवा)", formType: "generic_form", cat: "cert_id", icon: "🔗", bg: "p-pal-7", posterImg: "", posterText: "PAN Link", priceNew: "₹1,079", priceOld: "₹1,149", comingSoon: false, docs: ["PAN Card Number", "Supporting ID Document", "Active Mobile Number"], note: "Enter accurate details and an active mobile number." },
-    { name: "Voter ID Card Apply (वोटर आईडी कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🗳️", bg: "p-pal-0", posterImg: "", posterText: "Voter ID Card Apply", priceNew: "₹79", priceOld: "₹100", comingSoon: false, docs: ["Passport Size Photograph", "Relative Voter ID & Supporting Documents", "Active Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent to your mobile." },
-    { name: "Voter Card Correction (वोटर कार्ड सुधार)", formType: "generic_form", cat: "cert_id", icon: "✏️", bg: "p-pal-0", posterImg: "", posterText: "Voter Card Correction", priceNew: "₹69", priceOld: "₹100", comingSoon: false, docs: ["Voter ID Card", "Supporting Document"], note: "OTP may be required. Share it on WhatsApp when sent." },
-    { name: "Voter Card Mobile Number Link / Change (वोटर कार्ड मोबाइल नंबर लिंक / बदलाव)", formType: "generic_form", cat: "cert_id", icon: "📲", bg: "p-pal-1", posterImg: "", posterText: "Voter Card Mobile Link / Change", priceNew: "₹35", priceOld: "₹50", comingSoon: false, docs: ["Voter ID Card", "Active Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
-    { name: "PVC Card Order (पीवीसी कार्ड ऑर्डर)", formType: "generic_form", cat: "cert_id", icon: "🪪", bg: "p-pal-9", posterImg: "", posterText: "PVC Card Order", priceNew: "₹109", priceOld: "₹150", comingSoon: false, docs: ["Card Front & Back Copy", "Active Mobile Number", "Delivery Address"], note: "Enter your full delivery address and active mobile number." },
-    { name: "APAAR Card Apply (अपार कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🪪", bg: "p-pal-8", posterImg: "", posterText: "APAAR Card Apply", priceNew: "₹39", priceOld: "₹60", comingSoon: false, docs: ["Supporting ID Document", "Active Mobile Number", "Numeric Password"], note: "OTP is required. Share it on WhatsApp when sent." },
-    { name: "APAAR Card Download (अपार कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "📥", bg: "p-pal-9", posterImg: "", posterText: "APAAR Card Download", priceNew: "₹11", priceOld: "₹29", comingSoon: false, docs: ["Registered Mobile & ID Details"], note: "OTP is required. Share it on WhatsApp when sent." },
-    { name: "Card Download (कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "⬇️", bg: "p-pal-8", posterImg: "", posterText: "Card Download", priceNew: "₹11", priceOld: "₹29", comingSoon: false, docs: ["Enrolment / Card Details", "Registered Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
-    { name: "Voter ID Card Download (वोटर कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "🗳️", bg: "p-pal-5", posterImg: "", posterText: "Voter ID Card Download", priceNew: "₹11", priceOld: "₹29", comingSoon: false, docs: ["Voter ID Number", "Registered Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
-    { name: "RTPS Certificate Download (प्रमाण-पत्र डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "📄", bg: "p-pal-2", posterImg: "", posterText: "RTPS Certificate Download (RO/SDO/DM)", priceNew: "₹11", priceOld: "₹29", comingSoon: false, docs: ["Application Reference Number", "Applicant Name"], note: "Enter the exact reference number and applicant name." },
-    { name: "RTPS Status Check (स्थिति जांच)", formType: "generic_form", cat: "download_status", icon: "🔎", bg: "p-pal-3", posterImg: "", posterText: "RTPS Status Check (RO/SDO/DM)", priceNew: "₹11", priceOld: "₹29", comingSoon: false, docs: ["Application Reference Number", "Applicant Name"], note: "Enter the exact reference number and applicant name." },
-    { name: "Ayushman Card Apply (आयुष्मान कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🏥", bg: "p-pal-1", posterImg: "", posterText: "Ayushman Card Apply", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "ABHA Card Apply (आभा कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🩺", bg: "p-pal-7", posterImg: "", posterText: "ABHA Card Apply", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Mobile Number Change (मोबाइल नंबर बदलाव)", formType: "generic_form", cat: "cert_id", icon: "📱", bg: "p-pal-9", posterImg: "", posterText: "Mobile Number Change", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Ration Card Apply (राशन कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🍚", bg: "p-pal-2", posterImg: "", posterText: "Ration Card Apply", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Polytechnic Entrance Form Apply (पॉलिटेक्निक प्रवेश फॉर्म आवेदन)", formType: "generic_form", cat: "student_exam", icon: "🎓", bg: "p-pal-3", posterImg: "", posterText: "Polytechnic Entrance Form Apply", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Polytechnic Admission Fee (पॉलिटेक्निक नामांकन शुल्क)", formType: "generic_form", cat: "student_exam", icon: "🏫", bg: "p-pal-4", posterImg: "", posterText: "Polytechnic Admission Fee", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Polytechnic Registration Fee (पॉलिटेक्निक पंजीयन शुल्क)", formType: "generic_form", cat: "student_exam", icon: "🧾", bg: "p-pal-5", posterImg: "", posterText: "Polytechnic Registration Fee", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Polytechnic Exam Form Fill Up (पॉलिटेक्निक परीक्षा फॉर्म भरना)", formType: "generic_form", cat: "student_exam", icon: "📝", bg: "p-pal-6", posterImg: "", posterText: "Polytechnic Exam Form Fill Up", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Scholarship Apply (छात्रवृत्ति आवेदन)", formType: "generic_form", cat: "student_exam", icon: "🎖️", bg: "p-pal-7", posterImg: "", posterText: "Scholarship Apply", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "e-Shram Card Download (ई-श्रम कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "👷", bg: "p-pal-0", posterImg: "", posterText: "e-Shram Card Download", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Ayushman Card Download (आयुष्मान कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "🏥", bg: "p-pal-1", posterImg: "", posterText: "Ayushman Card Download", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Ration Card Download (राशन कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "📄", bg: "p-pal-2", posterImg: "", posterText: "Ration Card Download", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Ration Card Status Check (राशन कार्ड स्थिति जांच)", formType: "generic_form", cat: "download_status", icon: "🔍", bg: "p-pal-4", posterImg: "", posterText: "Ration Card Status Check", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Voter Card Status Check (वोटर कार्ड स्थिति जांच)", formType: "generic_form", cat: "download_status", icon: "🗳️", bg: "p-pal-5", posterImg: "", posterText: "Voter Card Status Check", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Pension Status Check (पेंशन स्थिति जांच)", formType: "generic_form", cat: "download_status", icon: "👴", bg: "p-pal-6", posterImg: "", posterText: "Pension Status Check", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Govt Job Form Fill Up (सरकारी नौकरी फॉर्म भरना)", formType: "generic_form", cat: "jobs_schemes", icon: "🏢", bg: "p-pal-7", posterImg: "", posterText: "Govt Job Form Fill Up", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "PF Withdrawal (पीएफ निकासी)", formType: "generic_form", cat: "jobs_schemes", icon: "💰", bg: "p-pal-8", posterImg: "", posterText: "PF Withdrawal", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." },
-    { name: "Housing Scheme Apply (आवास योजना आवेदन)", formType: "generic_form", cat: "jobs_schemes", icon: "🏡", bg: "p-pal-9", posterImg: "", posterText: "Housing Scheme Apply", priceNew: "—", priceOld: "", comingSoon: true, docs: ["Available when this service opens."], note: "This service will open soon." }
+    { name: "Residence Certificate (आवासीय प्रमाण-पत्र)", formType: "rtps_residence", cat: "cert_id", icon: "🏠", bg: "p-pal-0", posterImg: "", posterText: "Residence Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Previous level certificate and document if applying for SDO or DM level"], note: "OTP is required and you must share it on WhatsApp when sent." },
+    { name: "Caste Certificate (जाति प्रमाण-पत्र)", formType: "rtps_caste", cat: "cert_id", icon: "📑", bg: "p-pal-1", posterImg: "", posterText: "Caste Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Caste Proof Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Site Inspection Request in absence of Revenue Records)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Father / Mother Voter ID Card (Only for married female applicants)"], note: "OTP may be required and you must share it on WhatsApp when sent." },
+    { name: "Income Certificate (आय प्रमाण-पत्र)", formType: "rtps_income", cat: "cert_id", icon: "💼", bg: "p-pal-2", posterImg: "", posterText: "Income Certificate (RO/SDO/DM)", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)"], note: "OTP may be required and you must share it on WhatsApp when sent." },
+    { name: "Residence + Caste + Income Combo (आवासीय + जाति + आय)", formType: "rtps_combo_rci", cat: "cert_id", icon: "📦", bg: "p-pal-3", posterImg: "", posterText: "Residence + Caste + Income Combo (RO/SDO/DM)", priceNew: "₹99", priceOld: "₹150", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Caste Proof Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Site Inspection Request)", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)", "Father / Mother Voter ID Card (Only for married female applicants)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "Residence + Income Combo (आवासीय + आय)", formType: "rtps_combo_ri", cat: "cert_id", icon: "📦", bg: "p-pal-4", posterImg: "", posterText: "Residence + Income Combo (RO/SDO/DM)", priceNew: "₹69", priceOld: "₹100", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Proof of Residence Document (Anyone: Khatian, Daanpatra, Land Document, Land Allotted to Landless, Other Revenue Record, Ration Card, Voter ID Card, Electricity Bill, Telephone Bill)", "Income Proof Document (Anyone: Salary / Pension Slip, Income Tax Return, Bank Passbook, Other Document)", "Identity Proof (Anyone: Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "Residence + EWS Combo (आवासीय + ईडब्ल्यूएस)", formType: "generic_form", cat: "cert_id", icon: "📦", bg: "p-pal-4", posterImg: "", posterText: "Residence + EWS Combo (RO/SDO/DM)", priceNew: "₹79", priceOld: "₹120", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "OBC-NCL Certificate (ओबीसी-एनसीएल प्रमाण-पत्र)", formType: "generic_form", cat: "cert_id", icon: "📋", bg: "p-pal-5", posterImg: "", posterText: "OBC-NCL Certificate", priceNew: "₹49", priceOld: "₹69", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Affidavit (शपथ पत्र) & Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "NCL Certificate (एनसीएल प्रमाण-पत्र)", formType: "generic_form", cat: "cert_id", icon: "📋", bg: "p-pal-5", posterImg: "", posterText: "NCL Certificate", priceNew: "₹49", priceOld: "₹69", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Affidavit (शपथ पत्र) & Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "EWS Certificate Apply (ईडब्ल्यूएस प्रमाण-पत्र आवेदन)", formType: "generic_form", cat: "cert_id", icon: "📜", bg: "p-pal-4", posterImg: "", posterText: "EWS Certificate Apply", priceNew: "₹49", priceOld: "₹69", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Supporting Documents", "Identity Proof (Voter ID Card, Aadhaar Card)"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "PAN Card Apply (पैन कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "💳", bg: "p-pal-6", posterImg: "", posterText: "PAN Card Apply", priceNew: "₹179", priceOld: "₹250", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph & Signature", "Identity & Address Documents", "Email ID & Mobile Number"], note: "No OTP is needed for this service. Enter a valid Email ID to receive your PAN card." },
+    { name: "PAN Minor to Major (पैन माइनर से मेजर)", formType: "generic_form", cat: "cert_id", icon: "💳", bg: "p-pal-6", posterImg: "", posterText: "PAN Minor to Major", priceNew: "₹179", priceOld: "₹250", btnText: "Order Now", btnActive: true, docs: ["Existing PAN Card Number", "Passport Size Photograph & Signature", "Identity & Address Documents"], note: "No OTP is needed for this service. Enter a valid Email ID for updates." },
+    { name: "PAN Card Correction (पैन कार्ड सुधार)", formType: "generic_form", cat: "cert_id", icon: "✏️", bg: "p-pal-6", posterImg: "", posterText: "PAN Card Correction", priceNew: "₹179", priceOld: "₹250", btnText: "Order Now", btnActive: true, docs: ["Existing PAN Card Number", "Supporting Document", "Passport Size Photograph & Signature"], note: "No OTP is needed for this service. Fill only the fields that need correction." },
+    { name: "PAN Link (पैन लिंक सेवा)", formType: "generic_form", cat: "cert_id", icon: "🔗", bg: "p-pal-7", posterImg: "", posterText: "PAN Link", priceNew: "₹1,079", priceOld: "₹1,149", btnText: "Order Now", btnActive: true, docs: ["PAN Card Number", "Supporting ID Document", "Active Mobile Number"], note: "Enter accurate details and an active mobile number." },
+    { name: "Voter ID Card Apply (वोटर आईडी कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🗳️", bg: "p-pal-0", posterImg: "", posterText: "Voter ID Card Apply", priceNew: "₹79", priceOld: "₹100", btnText: "Order Now", btnActive: true, docs: ["Passport Size Photograph", "Relative Voter ID & Supporting Documents", "Active Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent to your mobile." },
+    { name: "Voter Card Correction (वोटर कार्ड सुधार)", formType: "generic_form", cat: "cert_id", icon: "✏️", bg: "p-pal-0", posterImg: "", posterText: "Voter Card Correction", priceNew: "₹69", priceOld: "₹100", btnText: "Order Now", btnActive: true, docs: ["Voter ID Card", "Supporting Document"], note: "OTP may be required. Share it on WhatsApp when sent." },
+    { name: "Voter Card Mobile Number Link / Change (वोटर कार्ड मोबाइल नंबर लिंक / बदलाव)", formType: "generic_form", cat: "cert_id", icon: "📲", bg: "p-pal-1", posterImg: "", posterText: "Voter Card Mobile Link / Change", priceNew: "₹35", priceOld: "₹50", btnText: "Order Now", btnActive: true, docs: ["Voter ID Card", "Active Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
+    { name: "PVC Card Order (पीवीसी कार्ड ऑर्डर)", formType: "generic_form", cat: "cert_id", icon: "🪪", bg: "p-pal-9", posterImg: "", posterText: "PVC Card Order", priceNew: "₹109", priceOld: "₹150", btnText: "Order Now", btnActive: true, docs: ["Card Front & Back Copy", "Active Mobile Number", "Delivery Address"], note: "Enter your full delivery address and active mobile number." },
+    { name: "APAAR Card Apply (अपार कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🪪", bg: "p-pal-8", posterImg: "", posterText: "APAAR Card Apply", priceNew: "₹39", priceOld: "₹60", btnText: "Order Now", btnActive: true, docs: ["Supporting ID Document", "Active Mobile Number", "Numeric Password"], note: "OTP is required. Share it on WhatsApp when sent." },
+    { name: "APAAR Card Download (अपार कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "📥", bg: "p-pal-9", posterImg: "", posterText: "APAAR Card Download", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, docs: ["Registered Mobile & ID Details"], note: "OTP is required. Share it on WhatsApp when sent." },
+    { name: "Card Download (कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "⬇️", bg: "p-pal-8", posterImg: "", posterText: "Card Download", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, docs: ["Enrolment / Card Details", "Registered Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
+    { name: "Voter ID Card Download (वोटर कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "🗳️", bg: "p-pal-5", posterImg: "", posterText: "Voter ID Card Download", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, docs: ["Voter ID Number", "Registered Mobile Number"], note: "OTP is required. Share it on WhatsApp when sent." },
+    { name: "RTPS Certificate Download (प्रमाण-पत्र डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "📄", bg: "p-pal-2", posterImg: "", posterText: "RTPS Certificate Download (RO/SDO/DM)", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, docs: ["Application Reference Number", "Applicant Name"], note: "Enter the exact reference number and applicant name." },
+    { name: "RTPS Status Check (स्थिति जांच)", formType: "generic_form", cat: "download_status", icon: "🔎", bg: "p-pal-3", posterImg: "", posterText: "RTPS Status Check (RO/SDO/DM)", priceNew: "₹11", priceOld: "₹29", btnText: "Order Now", btnActive: true, docs: ["Application Reference Number", "Applicant Name"], note: "Enter the exact reference number and applicant name." },
+    { name: "Ayushman Card Apply (आयुष्मान कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🏥", bg: "p-pal-1", posterImg: "", posterText: "Ayushman Card Apply", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "ABHA Card Apply (आभा कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🩺", bg: "p-pal-7", posterImg: "", posterText: "ABHA Card Apply", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Mobile Number Change (मोबाइल नंबर बदलाव)", formType: "generic_form", cat: "cert_id", icon: "📱", bg: "p-pal-9", posterImg: "", posterText: "Mobile Number Change", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Ration Card Apply (राशन कार्ड आवेदन)", formType: "generic_form", cat: "cert_id", icon: "🍚", bg: "p-pal-2", posterImg: "", posterText: "Ration Card Apply", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Polytechnic Entrance Form Apply (पॉलिटेक्निक प्रवेश फॉर्म आवेदन)", formType: "generic_form", cat: "student_exam", icon: "🎓", bg: "p-pal-3", posterImg: "", posterText: "Polytechnic Entrance Form Apply", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Polytechnic Admission Fee (पॉलिटेक्निक नामांकन शुल्क)", formType: "generic_form", cat: "student_exam", icon: "🏫", bg: "p-pal-4", posterImg: "", posterText: "Polytechnic Admission Fee", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Polytechnic Registration Fee (पॉलिटेक्निक पंजीयन शुल्क)", formType: "generic_form", cat: "student_exam", icon: "🧾", bg: "p-pal-5", posterImg: "", posterText: "Polytechnic Registration Fee", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Polytechnic Exam Form Fill Up (पॉलिटेक्निक परीक्षा फॉर्म भरना)", formType: "generic_form", cat: "student_exam", icon: "📝", bg: "p-pal-6", posterImg: "", posterText: "Polytechnic Exam Form Fill Up", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Scholarship Apply (छात्रवृत्ति आवेदन)", formType: "generic_form", cat: "student_exam", icon: "🎖️", bg: "p-pal-7", posterImg: "", posterText: "Scholarship Apply", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "e-Shram Card Download (ई-श्रम कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "👷", bg: "p-pal-0", posterImg: "", posterText: "e-Shram Card Download", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Ayushman Card Download (आयुष्मान कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "🏥", bg: "p-pal-1", posterImg: "", posterText: "Ayushman Card Download", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Ration Card Download (राशन कार्ड डाउनलोड)", formType: "generic_form", cat: "download_status", icon: "📄", bg: "p-pal-2", posterImg: "", posterText: "Ration Card Download", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Ration Card Status Check (राशन कार्ड स्थिति जांच)", formType: "generic_form", cat: "download_status", icon: "🔍", bg: "p-pal-4", posterImg: "", posterText: "Ration Card Status Check", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Voter Card Status Check (वोटर कार्ड स्थिति जांच)", formType: "generic_form", cat: "download_status", icon: "🗳️", bg: "p-pal-5", posterImg: "", posterText: "Voter Card Status Check", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Pension Status Check (पेंशन स्थिति जांच)", formType: "generic_form", cat: "download_status", icon: "👴", bg: "p-pal-6", posterImg: "", posterText: "Pension Status Check", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Govt Job Form Fill Up (सरकारी नौकरी फॉर्म भरना)", formType: "generic_form", cat: "jobs_schemes", icon: "🏢", bg: "p-pal-7", posterImg: "", posterText: "Govt Job Form Fill Up", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "PF Withdrawal (पीएफ निकासी)", formType: "generic_form", cat: "jobs_schemes", icon: "💰", bg: "p-pal-8", posterImg: "", posterText: "PF Withdrawal", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." },
+    { name: "Housing Scheme Apply (आवास योजना आवेदन)", formType: "generic_form", cat: "jobs_schemes", icon: "🏡", bg: "p-pal-9", posterImg: "", posterText: "Housing Scheme Apply", priceNew: "—", priceOld: "", btnText: "Coming Soon", btnActive: false, docs: ["Available when this service opens."], note: "This service will open soon." }
   ];
 
   let activeFilter = "all";
@@ -965,19 +979,24 @@
       <div style="width:100%;height:100%;padding:${pad};display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-family:${t.font};background:linear-gradient(135deg,${t.grad[0]} 0%,${t.grad[1]} 52%,${t.grad[2]} 100%);">
         <div style="display:flex;align-items:center;gap:5px;min-width:0;">
           ${SHOP_LOGO_IMG ? `<img src="${SHOP_LOGO_IMG}" alt="Logo" style="width:${logoSz};height:${logoSz};border-radius:4px;background:#ffffff;padding:1px;object-fit:contain;flex-shrink:0;">` : ``}
-          <span style="font-size:${shopSz};font-weight:700;color:${t.shopColor};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${SHOP_NAME}</span>
+          <span style="font-size:${shopSz};font-weight:700;color:${t.shopColor};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(SHOP_NAME)}</span>
         </div>
+
         <div style="display:flex;align-items:stretch;justify-content:space-between;gap:6px;flex:1;margin:5px 0;min-height:0;">
           <div style="width:45%;display:flex;flex-direction:column;justify-content:center;min-width:0;">
             <div style="font-size:${srvSz};font-weight:500;color:${t.srvColor};line-height:1.22;">${escHtml(srv.posterText || srv.name)}</div>
             <div style="font-size:${iconSz};font-weight:400;line-height:1.05;margin-top:5px;color:${t.iconColor};">${escHtml(srv.icon || "📄")}</div>
           </div>
+
           <div style="width:55%;background:${t.boxBg};border:1px solid ${t.boxBorder};border-radius:8px;padding:${isLarge ? "8px" : "4px"};overflow:hidden;min-width:0;">
             <div style="font-size:${docHeadSz};font-weight:600;color:${t.docHeadColor};margin-bottom:2px;">Required Documents</div>
             ${docsListHtml}
           </div>
         </div>
-        <div style="font-size:${footSz};font-weight:400;color:${t.footColor};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Visit: ${WEBSITE_URL}</div>
+
+        <div style="font-size:${footSz};font-weight:400;color:${t.footColor};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+          Visit: ${WEBSITE_URL}
+        </div>
       </div>
     `;
   }
@@ -1163,7 +1182,8 @@
         { key: "mobile_number", label: "Mobile Number", type: "tel", required: true, banner: "applicant", isCoreMobile: true, maxDigits: 10 },
         { key: "email_id", label: "Email ID", type: "email", required: true, banner: "applicant", isCoreEmail: true }
       ],
-      uploads: []
+      uploads: [],
+      confirmations: DEFAULT_CONFIRMATIONS
     };
 
     const s = isNew
@@ -1193,7 +1213,7 @@
           </select>
         </div>
       </div>
-      <label class="field-lbl">Poster Image URL (Drive or Direct Link, Optional)</label>
+      <label class="field-lbl">Poster Image URL (Optional)</label>
       <input id="ed_s_img" class="inapp-input" value="${escHtml(s.posterImg || "")}" placeholder="https://...">
       <label class="field-lbl">Poster Text (If no poster image)</label>
       <input id="ed_s_ptext" class="inapp-input" value="${escHtml(s.posterText || "")}">
@@ -1207,7 +1227,7 @@
       <textarea id="ed_s_docs" rows="3" class="inapp-textarea">${escHtml((s.docs || []).join("\n"))}</textarea>
       <label class="field-lbl">Important Note</label>
       <input id="ed_s_note" class="inapp-input" value="${escHtml(s.note || "")}">
-      <label class="field-lbl">Form Fields &amp; Rules Code (JSON — Name, Mobile &amp; Email auto-included)</label>
+      <label class="field-lbl">Form Fields, Rules &amp; Checkboxes Code (JSON)</label>
       <textarea id="ed_s_json" rows="9" class="inapp-textarea" style="font-size:11.5px;font-family:monospace;">${escHtml(schemaJson)}</textarea>
       <div id="ed_s_status" class="status-msg"></div>
       <button type="button" class="btn-green" onclick="saveServiceEditor(${idx}, '${escHtml(s.formType || 'generic_form')}')">Save Service</button>
@@ -1223,12 +1243,9 @@
 
     const isActive = document.getElementById("ed_s_btnact").value === "1";
     const item = {
-      name,
-      formType: formTypeKey,
-      cat: document.getElementById("ed_s_cat").value,
-      btnText: document.getElementById("ed_s_btntxt").value.trim() || (isActive ? "Order Now" : "Closed"),
-      btnActive: isActive,
-      comingSoon: !isActive,
+      name, formType: formTypeKey, cat: document.getElementById("ed_s_cat").value,
+      btnText: document.getElementById("ed_s_btntxt").value.trim() || (isActive ? "Order Now" : "Coming Soon"),
+      btnActive: isActive, comingSoon: !isActive,
       posterImg: document.getElementById("ed_s_img").value.trim(),
       posterText: document.getElementById("ed_s_ptext").value.trim() || name,
       icon: document.getElementById("ed_s_icon").value.trim() || "📄",
@@ -1239,8 +1256,7 @@
       note: document.getElementById("ed_s_note").value.trim()
     };
     if (idx >= 0) services[idx] = item; else services.push(item);
-    renderCards();
-    await persistConfigToServer();
+    renderCards(); await persistConfigToServer();
     showScreen("screen-main", SHOP_NAME, SHOP_SUB, false);
   }
 
@@ -1250,24 +1266,13 @@
     const levelsAttr = slot.getAttribute("data-watch-levels");
     const filledAttr = slot.getAttribute("data-watch-filled");
     const emptyAttr = slot.getAttribute("data-watch-empty");
-
-    if (watchField) {
-      const watchedEl = document.getElementById(`${idPrefix}${watchField}`);
-      return Boolean(watchedEl && watchedEl.value === watchEq);
-    }
-    if (filledAttr) {
-      const targetEl = document.getElementById(`${idPrefix}${filledAttr}`);
-      return Boolean(targetEl && targetEl.value.trim() !== "");
-    }
-    if (emptyAttr) {
-      const targetEl = document.getElementById(`${idPrefix}${emptyAttr}`);
-      return Boolean(!targetEl || targetEl.value.trim() === "");
-    }
+    if (watchField) { const w = document.getElementById(`${idPrefix}${watchField}`); return Boolean(w && w.value === watchEq); }
+    if (filledAttr) { const t = document.getElementById(`${idPrefix}${filledAttr}`); return Boolean(t && t.value.trim() !== ""); }
+    if (emptyAttr) { const t = document.getElementById(`${idPrefix}${emptyAttr}`); return Boolean(!t || t.value.trim() === ""); }
     if (levelsAttr) {
-      const lvlEl = document.getElementById(`${idPrefix}application_level`);
-      const curLevel = lvlEl ? lvlEl.value : APPLICATION_LEVEL_OPTIONS[0];
-      const allowed = levelsAttr.split(",").map(s => s.trim()).filter(Boolean);
-      return allowed.indexOf(curLevel) !== -1;
+      const lvl = document.getElementById(`${idPrefix}application_level`);
+      const cur = lvl ? lvl.value : APPLICATION_LEVEL_OPTIONS[0];
+      return levelsAttr.split(",").map(s => s.trim()).indexOf(cur) !== -1;
     }
     return true;
   }
@@ -1276,78 +1281,38 @@
     const reqAttr = (!isEdit && f.required) ? "required" : "";
     const roAttr = (!isEdit && f.readonly) ? "readonly" : "";
     const val = isEdit ? "" : (f.defaultValue || "");
-
     if (f.type === "select") {
       const opts = (f.options || []).map(o => `<option value="${escHtml(o)}">${escHtml(o)}</option>`).join("");
-      return `
-        <label class="field-lbl" for="${idPrefix}${f.key}">${escHtml(f.label)}${(!isEdit && f.required) ? " *" : ""}</label>
-        <select id="${idPrefix}${f.key}" data-field-key="${escHtml(f.key)}" class="inapp-input" ${reqAttr} onchange="syncSchemaConditions('${idPrefix}')">
-          <option value="">Select ${escHtml(f.label)}</option>
-          ${opts}
-        </select>
-      `;
+      return `<label class="field-lbl" for="${idPrefix}${f.key}">${escHtml(f.label)}${(!isEdit && f.required) ? " *" : ""}</label><select id="${idPrefix}${f.key}" data-field-key="${escHtml(f.key)}" class="inapp-input" ${reqAttr} onchange="syncSchemaConditions('${idPrefix}')"><option value="">Select ${escHtml(f.label)}</option>${opts}</select>`;
     }
-
     if (f.isCoreMobile) {
-      return `
-        <label class="field-lbl" for="${idPrefix}${f.key}">${escHtml(f.label)}${(!isEdit && f.required) ? " *" : ""}</label>
-        <div class="mobile-group">
-          <span class="mobile-prefix">+91</span>
-          <input type="tel" inputmode="numeric" maxlength="10" id="${idPrefix}${f.key}" data-field-key="${escHtml(f.key)}" class="inapp-input" value="" placeholder="${escHtml(f.placeholder || "Enter 10-digit mobile number")}" oninput="sanitizeDigitsInput(this, 10)" ${reqAttr}>
-        </div>
-      `;
+      return `<label class="field-lbl" for="${idPrefix}${f.key}">${escHtml(f.label)}${(!isEdit && f.required) ? " *" : ""}</label><div class="mobile-group"><span class="mobile-prefix">+91</span><input type="tel" inputmode="numeric" maxlength="10" id="${idPrefix}${f.key}" data-field-key="${escHtml(f.key)}" class="inapp-input" value="" placeholder="${escHtml(f.placeholder || "Enter 10-digit mobile number")}" oninput="sanitizeDigitsInput(this, 10)" ${reqAttr}></div>`;
     }
-
     if (f.digitsOnly) {
-      return `
-        <label class="field-lbl" for="${idPrefix}${f.key}">${escHtml(f.label)}${(!isEdit && f.required) ? " *" : ""}</label>
-        <input type="text" inputmode="numeric" id="${idPrefix}${f.key}" data-field-key="${escHtml(f.key)}" class="inapp-input" value="${escHtml(val)}" placeholder="${escHtml(f.placeholder || "")}" oninput="sanitizeDigitsInput(this)" ${reqAttr} ${roAttr}>
-      `;
+      return `<label class="field-lbl" for="${idPrefix}${f.key}">${escHtml(f.label)}${(!isEdit && f.required) ? " *" : ""}</label><input type="text" inputmode="numeric" id="${idPrefix}${f.key}" data-field-key="${escHtml(f.key)}" class="inapp-input" value="${escHtml(val)}" placeholder="${escHtml(f.placeholder || "")}" oninput="sanitizeDigitsInput(this)" ${reqAttr} ${roAttr}>`;
     }
-
     const syncAttr = f.key === "husband_name" ? ` oninput="syncSchemaConditions('${idPrefix}')"` : ``;
-
-    return `
-      <label class="field-lbl" for="${idPrefix}${f.key}">${escHtml(f.label)}${(!isEdit && f.required) ? " *" : ""}</label>
-      <input type="${escHtml(f.type || "text")}" id="${idPrefix}${f.key}" data-field-key="${escHtml(f.key)}" class="inapp-input" value="${escHtml(val)}" placeholder="${escHtml(f.placeholder || "")}"${syncAttr} ${reqAttr} ${roAttr}>
-    `;
+    return `<label class="field-lbl" for="${idPrefix}${f.key}">${escHtml(f.label)}${(!isEdit && f.required) ? " *" : ""}</label><input type="${escHtml(f.type || "text")}" id="${idPrefix}${f.key}" data-field-key="${escHtml(f.key)}" class="inapp-input" value="${escHtml(val)}" placeholder="${escHtml(f.placeholder || "")}"${syncAttr} ${reqAttr} ${roAttr}>`;
   }
 
   function renderSchemaUploadHtml(u, idPrefix, isEdit = false) {
     const reqAttr = (!isEdit && u.required) ? "required" : "";
     const multAttr = u.multiple ? "multiple" : "";
     let extraSelectHtml = "";
-
     if (u.selectKey) {
       const opts = (u.options || []).map(o => `<option value="${escHtml(o)}">${escHtml(o)}</option>`).join("");
-      extraSelectHtml = `
-        <label class="field-lbl" for="${idPrefix}${u.selectKey}">${escHtml(u.selectLabel || u.label)}${(!isEdit && u.required) ? " *" : ""}</label>
-        <select id="${idPrefix}${u.selectKey}" data-field-key="${escHtml(u.selectKey)}" class="inapp-input" ${reqAttr}>
-          <option value="">Select ${escHtml(u.selectLabel || u.label)}</option>
-          ${opts}
-        </select>
-      `;
+      extraSelectHtml = `<label class="field-lbl" for="${idPrefix}${u.selectKey}">${escHtml(u.selectLabel || u.label)}${(!isEdit && u.required) ? " *" : ""}</label><select id="${idPrefix}${u.selectKey}" data-field-key="${escHtml(u.selectKey)}" class="inapp-input" ${reqAttr}><option value="">Select ${escHtml(u.selectLabel || u.label)}</option>${opts}</select>`;
     }
-
     const labelText = isEdit ? `${u.label} (New File)` : `${u.label}${u.required ? " *" : ""}`;
-
-    return `
-      ${extraSelectHtml}
-      <label class="field-lbl" for="${idPrefix}up_${u.section}">${escHtml(labelText)}</label>
-      <input type="file" id="${idPrefix}up_${u.section}" data-upload-section="${escHtml(u.section)}" class="inapp-input" accept="${escHtml(u.accept || "image/*,.pdf,application/pdf")}" ${multAttr} ${reqAttr}>
-    `;
+    return `${extraSelectHtml}<label class="field-lbl" for="${idPrefix}up_${u.section}">${escHtml(labelText)}</label><input type="file" id="${idPrefix}up_${u.section}" data-upload-section="${escHtml(u.section)}" class="inapp-input" accept="${escHtml(u.accept || "image/*,.pdf,application/pdf")}" ${multAttr} ${reqAttr}>`;
   }
 
   function buildDynamicFormBodyHtml(srv, idPrefix = "f_", isEdit = false) {
     const schema = getSchemaForService(srv);
     const renderedBanners = {};
     let html = "";
-
-    if (!isEdit && srv.formType === "rtps_caste") {
-      html += `<div class="note-line-edit">${escHtml(CASTE_MARRIED_FEMALE_NOTE)}</div>`;
-    } else if (!isEdit && srv.formType === "rtps_combo_rci") {
-      html += `<div class="note-line-edit">${escHtml(COMBO_MARRIED_FEMALE_NOTE)}</div>`;
-    }
+    if (!isEdit && srv.formType === "rtps_caste") html += `<div class="note-line-edit">${escHtml(CASTE_MARRIED_FEMALE_NOTE)}</div>`;
+    else if (!isEdit && srv.formType === "rtps_combo_rci") html += `<div class="note-line-edit">${escHtml(COMBO_MARRIED_FEMALE_NOTE)}</div>`;
 
     (schema.fields || []).forEach(f => {
       if (f.banner && !renderedBanners[f.banner] && schema.banners && schema.banners[f.banner]) {
@@ -1356,7 +1321,6 @@
         const bannerHeadHtml = `<div class="banner-head ${schema.banners[f.banner].cls}">${escHtml(schema.banners[f.banner].text)}</div>`;
         html += banCond ? `<div id="${idPrefix}ban_${f.banner}" class="cond-slot"${banCond}>${bannerHeadHtml}</div>` : bannerHeadHtml;
       }
-
       const slotId = `${idPrefix}slot_${f.key}`;
       if (f.showWhen) html += `<div id="${slotId}" class="cond-slot" data-watch-field="${escHtml(f.showWhen.field)}" data-watch-eq="${escHtml(f.showWhen.equals)}">${renderSchemaFieldHtml(f, idPrefix, isEdit)}</div>`;
       else if (f.showWhenFilled) html += `<div id="${slotId}" class="cond-slot" data-watch-filled="${escHtml(f.showWhenFilled)}">${renderSchemaFieldHtml(f, idPrefix, isEdit)}</div>`;
@@ -1371,12 +1335,10 @@
         const bannerHeadHtml = `<div class="banner-head ${schema.banners[u.banner].cls}">${escHtml(schema.banners[u.banner].text)}</div>`;
         html += banCond ? `<div id="${idPrefix}uban_${u.banner}" class="cond-slot"${banCond}>${bannerHeadHtml}</div>` : bannerHeadHtml;
       }
-
       if (u.showWhenLevelIn) html += `<div id="${idPrefix}upslot_${u.section}" class="cond-slot" data-watch-levels="${escHtml(u.showWhenLevelIn.join(","))}">${renderSchemaUploadHtml(u, idPrefix, isEdit)}</div>`;
       else if (u.showWhenFilled) html += `<div id="${idPrefix}upslot_${u.section}" class="cond-slot" data-watch-filled="${escHtml(u.showWhenFilled)}">${renderSchemaUploadHtml(u, idPrefix, isEdit)}</div>`;
       else html += renderSchemaUploadHtml(u, idPrefix, isEdit);
     });
-
     return html;
   }
 
@@ -1385,56 +1347,17 @@
       const active = isSlotCurrentlyActive(slot, idPrefix);
       slot.classList.toggle("visible", active);
       slot.querySelectorAll('input, select').forEach(ctrl => {
-        if (idPrefix === "f_" && ctrl.getAttribute("data-orig-req") === "1") {
-          ctrl.required = active;
-        }
+        if (idPrefix === "f_" && ctrl.getAttribute("data-orig-req") === "1") ctrl.required = active;
       });
     });
   }
 
-  function buildReceiptMarkup(d) {
-    const isDone = isWorkDoneStatus(d.status);
-    const wmStyle = SHOP_LOGO_IMG ? `style="background-image: url('${SHOP_LOGO_IMG}');"` : ``;
-    const headLogoHtml = SHOP_LOGO_IMG ? `<img src="${escHtml(SHOP_LOGO_IMG)}" alt="Logo" class="receipt-head-logo">` : ``;
-    const finalFileBtnHtml = d.finalFileLink ? `<div style="margin-top:10px;"><a href="${escHtml(d.finalFileLink)}" target="_blank" rel="noopener noreferrer" class="btn-green">View / Download Service Receipt</a></div>` : ``;
-    const adminNoteHtml = d.adminNote ? `<div class="note-line-service" style="margin-top:10px;"><strong>Note:</strong> ${escHtml(d.adminNote)}</div>` : ``;
-    const policyNoteHtml = isDone ? "" : `<div class="note-line-service" style="margin-top:10px;margin-bottom:0;">${escHtml(d.policyNote || RECEIPT_POLICY_NOTE_EN)}</div>`;
-
-    return `
-      <div class="receipt-card" id="receiptPrintArea">
-        <div class="receipt-watermark" ${wmStyle}></div>
-        <div class="receipt-content">
-          <div class="receipt-head">
-            <div class="receipt-head-left">
-              ${headLogoHtml}
-              <div style="min-width:0;">
-                <div class="receipt-shop-big">${escHtml(SHOP_NAME)}</div>
-                <div class="receipt-sub-med">Receipt • ${escHtml(d.timeNow)}</div>
-              </div>
-            </div>
-            <span class="receipt-badge">✔ ${escHtml(d.status || "Order Confirmed")}</span>
-          </div>
-
-          <div class="receipt-meta-big">Order ID: ${escHtml(d.orderId)} | Charge: ${escHtml(d.charge)}</div>
-          <div class="receipt-title-big">${escHtml(d.service)}</div>
-
-          <div class="receipt-row-med"><strong>Name:</strong> ${escHtml(d.name)}</div>
-          ${d.mobile ? `<div class="receipt-row-med"><strong>Mobile Number:</strong> ${escHtml(d.mobile)}</div>` : ``}
-          ${d.email ? `<div class="receipt-row-med"><strong>Email ID:</strong> ${escHtml(d.email)}</div>` : ``}
-          <div class="receipt-row-med"><strong>UTR Number:</strong> ${escHtml(d.utr)}</div>
-
-          <div class="receipt-row-med" style="margin-top:8px; padding-top:8px; border-top:1.5px dashed #93c5fd;">
-            <strong>Support Contact:</strong> ${escHtml(SHOP_WHATSAPP)} (Message Only)
-            ${SHOP_EMAIL ? `<br><strong>Email:</strong> ${escHtml(SHOP_EMAIL)}` : ``}
-            <div style="margin-top:4px;">Visit: <a href="${WEBSITE_URL}" target="_blank" rel="noopener noreferrer" class="receipt-link">${WEBSITE_URL}</a></div>
-          </div>
-
-          ${adminNoteHtml}
-          ${policyNoteHtml}
-          ${finalFileBtnHtml}
-        </div>
-      </div>
-    `;
+  function buildCheckboxesHtml(schema) {
+    const list = Array.isArray(schema.confirmations) ? schema.confirmations : DEFAULT_CONFIRMATIONS;
+    return list.map(c => {
+      const termsLink = c.includeTermsLink ? ` <a href="javascript:void(0)" onclick="openTermsPopupInForm()">Terms of Service</a>` : ``;
+      return `<label class="check-item"><input type="checkbox" id="${escHtml(c.key || 'chk_' + Math.random())}" ${c.required !== false ? "required" : ""}><span>${escHtml(c.label || "")}${termsLink}</span></label>`;
+    }).join("");
   }
 
   function openDetail(index) {
@@ -1442,53 +1365,40 @@
     const srv = services[index];
     const isActive = srv.btnActive !== undefined ? Boolean(srv.btnActive) : !srv.comingSoon;
     if (!isActive) return;
+
+    const schema = getSchemaForService(srv);
     const docsHtml = (srv.docs || []).map(d => `<li>${escHtml(d)}</li>`).join("");
     const qrHtml = UPI_QR_IMG ? `<div class="qr-box"><img src="${UPI_QR_IMG}" alt="UPI QR Scanner"></div>` : "";
 
     document.getElementById("detailContainer").innerHTML = `
       <div class="single-box"><button type="button" class="btn-primary" onclick="openTrackPage()">Track Order</button></div>
-
       <div class="single-box">
         <div class="detail-poster-wrap ${srv.bg || 'p-pal-0'}" onclick="openPosterPopup(${index})">${renderPosterInner(srv, index, true)}</div>
         <div class="detail-title">${escHtml(srv.name)}</div>
         <div class="price-inline"><span class="new-price" style="font-size:21px;">${escHtml(srv.priceNew)}</span>${srv.priceOld ? `<span class="old-price" style="font-size:14px;">${escHtml(srv.priceOld)}</span>` : ``}</div>
       </div>
-
       <div class="single-box"><div class="sec-label">Required Documents</div><ul class="doc-list">${docsHtml}</ul></div>
-
       <div class="single-box">
         <div class="sec-label">Important Notes</div>
-        <div class="note-line-service">${escHtml(srv.note || "")}</div>
+        ${srv.note ? `<div class="note-line-service">${escHtml(srv.note)}</div>` : ``}
         <div class="note-line-edit">${escHtml(NOTE_2_EMAIL_EDIT)}</div>
         <div class="note-line-help">${escHtml(NOTE_1_SERVICE)}</div>
         <div class="note-line-service" style="margin-bottom:0;">${escHtml(NOTE_3_SUPPORT)}</div>
       </div>
-
       <form id="directOrderForm" class="single-box" onsubmit="submitDirectOrder(event)">
         ${buildDynamicFormBodyHtml(srv, "f_", false)}
-
-        <div class="banner-head banner-emerald" style="margin-top:6px;">
-          Pay Now - <span class="new-price" style="font-size:17px;margin-left:4px;">${escHtml(srv.priceNew)}</span>
-          ${srv.priceOld ? `<span class="old-price" style="font-size:13px;margin-left:4px;">${escHtml(srv.priceOld)}</span>` : ``}
-        </div>
+        <div class="banner-head banner-emerald" style="margin-top:6px;">Pay Now - <span class="new-price" style="font-size:17px;margin-left:4px;">${escHtml(srv.priceNew)}</span>${srv.priceOld ? `<span class="old-price" style="font-size:13px;margin-left:4px;">${escHtml(srv.priceOld)}</span>` : ``}</div>
         ${qrHtml}
-
         <label class="field-lbl" for="f_utr">Payment UTR Number *</label>
         <input type="text" id="f_utr" class="inapp-input" placeholder="Enter payment UTR number" required>
-
         <label class="field-lbl" for="f_payss">Payment Screenshot (JPEG/PNG) or PDF *</label>
         <input type="file" id="f_payss" class="inapp-input" accept="image/*,.pdf,application/pdf" multiple required>
-
         <div class="check-group">
-          <label class="check-item"><input type="checkbox" id="chk_accurate" required><span>I agree to the <a href="javascript:void(0)" onclick="openTermsPopupInForm()">Terms of Service</a> and confirm all entered details are accurate.</span></label>
-          <label class="check-item"><input type="checkbox" id="chk_docs_clear" required><span>I confirm that uploaded documents and photos are clear and valid.</span></label>
-          <label class="check-item"><input type="checkbox" id="chk_responsibility" required><span>I will share the OTP on WhatsApp when sent to my mobile.</span></label>
-          <label class="check-item"><input type="checkbox" id="chk_payment_ok" required><span>I confirm that my payment is correct.</span></label>
+          ${buildCheckboxesHtml(schema)}
+          <label class="check-item"><input type="checkbox" required><span>I agree to the <a href="javascript:void(0)" onclick="openTermsPopupInForm()">Terms of Service</a>.</span></label>
         </div>
-
         <div id="directStatus" class="status-msg"></div>
-        <div id="submitWaitNote" class="wait-plain-text">Submitting may take about 2 minutes or longer if the network is slow. Please do not leave this page.</div>
-
+        <div id="submitWaitNote" class="wait-plain-text">Submitting may take a moment if the network is slow; please stay on this page.</div>
         <div class="btns-2">
           <button type="submit" id="directSubBtn" class="btn-primary">Confirm Order</button>
           <button type="button" onclick="openWhatsAppOrderOption()" class="btn-green">WhatsApp</button>
@@ -1499,7 +1409,6 @@
     document.querySelectorAll('#directOrderForm .cond-slot input, #directOrderForm .cond-slot select').forEach(ctrl => {
       if (ctrl.required) ctrl.setAttribute("data-orig-req", "1");
     });
-
     showScreen("screen-detail", srv.name, `Service Charge: ${srv.priceNew}`, true);
     applyLoggedInUserAutofill("f_");
     syncSchemaConditions("f_");
@@ -1508,7 +1417,6 @@
   function collectAllDynamicFields(srv, idPrefix = "f_") {
     const schema = getSchemaForService(srv);
     const dynamicData = {}, fieldLabels = {};
-
     (schema.fields || []).forEach(f => {
       const el = document.getElementById(`${idPrefix}${f.key}`);
       const slot = el ? el.closest(".cond-slot") : null;
@@ -1518,14 +1426,12 @@
         fieldLabels[f.key] = f.label;
       }
     });
-
     (schema.uploads || []).forEach(u => {
       if (u.selectKey) {
         const selEl = document.getElementById(`${idPrefix}${u.selectKey}`);
         if (selEl) { dynamicData[u.selectKey] = selEl.value.trim(); fieldLabels[u.selectKey] = u.selectLabel || u.label; }
       }
     });
-
     return { dynamicData, fieldLabels };
   }
 
@@ -1542,7 +1448,7 @@
   }
 
   function buildWhatsAppOrderUrl(srv, vals = null, customPrefix = "") {
-    let msg = `${customPrefix || "Hello " + SHOP_NAME + ", I need help for"} "${srv.name}" (${srv.priceNew}). Please send messages only.`;
+    let msg = `${customPrefix || "Hello " + SHOP_NAME + ", I need help for"} "${srv.name}" (${srv.priceNew}).`;
     if (vals && (vals.name || vals.mobile || vals.utr)) {
       msg = `${customPrefix || "Hello " + SHOP_NAME}\nService: ${srv.name} (${srv.priceNew})\n${vals.name ? "Name: " + vals.name + "\n" : ""}${vals.mobile ? "Mobile: " + vals.mobile + "\n" : ""}${vals.utr ? "UTR: " + vals.utr : ""}`;
     }
@@ -1562,7 +1468,7 @@
       const base64 = await new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => { const res = String(reader.result || ""); resolve(res.includes(",") ? res.split(",")[1] : res); };
-        reader.onerror = () => reject(new Error("File read error"));
+        reader.onerror = () => reject(new Error("Read error"));
         reader.readAsDataURL(file);
       });
       out.push({ name: file.name, mimeType: file.type || "application/octet-stream", base64 });
@@ -1581,16 +1487,8 @@
     const orderId = "RDSK-" + createdMs.toString().slice(-6);
     const timeNow = new Date(createdMs).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
     const paySsInput = document.getElementById("f_payss");
-
-    if (!paySsInput || !paySsInput.files.length) { statusEl.style.color = "#DC2626"; statusEl.innerText = "Please select payment screenshot (JPEG/PNG) or PDF."; return; }
-    for (let i = 0; i < (schema.uploads || []).length; i++) {
-      const u = schema.uploads[i];
-      const inp = document.getElementById(`f_up_${u.section}`);
-      if (inp && inp.required && (!inp.files || !inp.files.length)) { statusEl.style.color = "#DC2626"; statusEl.innerText = `Please upload ${u.label}.`; return; }
-    }
-
     const vals = readFormInputs();
-    if (!vals.name || !vals.utr) { statusEl.style.color = "#DC2626"; statusEl.innerText = "Please fill in all required fields."; return; }
+
     const mobDigits = String(vals.mobile || "").replace(/\D/g, "").replace(/^91/, "");
     if (mobDigits.length !== 10) { statusEl.style.color = "#DC2626"; statusEl.innerText = "Please enter a valid 10-digit mobile number."; return; }
 
@@ -1601,13 +1499,11 @@
     try {
       const paymentProof = await filesToBase64List(paySsInput.files);
       const dynamicUploads = {}, uploadLabels = {};
-      for (let i = 0; i < (schema.uploads || []).length; i++) {
-        const u = schema.uploads[i];
+      for (const u of (schema.uploads || [])) {
         uploadLabels[u.section] = u.label;
         const inp = document.getElementById(`f_up_${u.section}`);
         dynamicUploads[u.section] = inp && inp.files.length ? await filesToBase64List(inp.files) : [];
       }
-
       const baseServiceTitle = srv.name.replace(/\s*\([^)]*\)\s*$/, "").trim();
       const serviceLabel = vals.dynamicData.application_level ? `${baseServiceTitle} (${vals.dynamicData.application_level})` : srv.name;
 
@@ -1616,13 +1512,13 @@
         body: JSON.stringify({
           action: "create_order", sendEmail: Boolean(vals.email), orderId, timeNow, createdMs,
           service: serviceLabel, charge: srv.priceNew, name: vals.name, mobile: vals.mobile, email: vals.email, utr: vals.utr,
-          dynamicData: vals.dynamicData, fieldLabels: vals.fieldLabels, paymentProof, dynamicUploads, uploadLabels, policyNote: RECEIPT_POLICY_NOTE_EN
+          dynamicData: vals.dynamicData, fieldLabels: vals.fieldLabels, paymentProof, dynamicUploads, uploadLabels
         })
       });
 
       const recObj = { OrderID: orderId, Timestamp: timeNow, CreatedMs: createdMs, Service: serviceLabel, Charge: srv.priceNew, Status: "Pending", AdminNote: "", FinalFileLink: "", Name: vals.name, Mobile: vals.mobile, Email: vals.email, UTR: vals.utr };
       trackedRecordsCache = [recObj];
-      lastReceiptData = { orderId, timeNow, createdMs, service: serviceLabel, charge: srv.priceNew, status: "Pending", adminNote: "", finalFileLink: "", name: vals.name, mobile: vals.mobile, email: vals.email, utr: vals.utr, policyNote: RECEIPT_POLICY_NOTE_EN, cacheIdx: 0 };
+      lastReceiptData = { orderId, timeNow, createdMs, service: serviceLabel, charge: srv.priceNew, status: "Pending", adminNote: "", finalFileLink: "", name: vals.name, mobile: vals.mobile, email: vals.email, utr: vals.utr, cacheIdx: 0 };
       receiptFromTrack = false;
 
       playLoudConfirmSound();
@@ -1646,7 +1542,7 @@
     const rec = trackedRecordsCache[idx];
     if (!rec) return;
     lastReceiptData = {
-      orderId: rec.OrderID || rec.TicketID || "RDSK",
+      orderId: rec.OrderID || "RDSK",
       timeNow: rec.UpdatedAt || rec.Timestamp || "",
       createdMs: Number(rec.CreatedMs || 0),
       service: rec.Service || "",
@@ -1657,8 +1553,7 @@
       name: rec.Name || "",
       mobile: rec.Mobile || "",
       email: rec.Email || "",
-      utr: rec.UTR || rec.utr || "",
-      policyNote: RECEIPT_POLICY_NOTE_EN,
+      utr: rec.UTR || "",
       cacheIdx: idx
     };
     receiptFromTrack = true;
@@ -1668,35 +1563,51 @@
   function openReceiptScreen() {
     if (!lastReceiptData) return;
     const d = lastReceiptData;
-    document.getElementById("receiptScreenBody").innerHTML = buildReceiptMarkup(d);
-    const btnWrap = document.getElementById("receiptActionBtns");
+    const isDone = isWorkDoneStatus(d.status);
+    const leftMs = (30 * 60 * 1000) - (Date.now() - Number(d.createdMs || 0));
+    const canEdit = !isDone && leftMs > 0;
+    const wmStyle = SHOP_LOGO_IMG ? `style="background-image: url('${SHOP_LOGO_IMG}');"` : ``;
+    const headLogoHtml = SHOP_LOGO_IMG ? `<img src="${escHtml(SHOP_LOGO_IMG)}" alt="Logo" class="receipt-head-logo">` : ``;
+    const finalFileBtnHtml = d.finalFileLink ? `<div style="margin-top:10px;"><a href="${escHtml(d.finalFileLink)}" target="_blank" rel="noopener noreferrer" class="btn-green">View / Download Service Receipt</a></div>` : ``;
+    const adminNoteHtml = d.adminNote ? `<div class="note-line-service" style="margin-top:10px;"><strong>Note:</strong> ${escHtml(d.adminNote)}</div>` : ``;
+    const policyNoteHtml = isDone ? "" : `<div class="note-line-service" style="margin-top:10px;margin-bottom:0;">${escHtml(RECEIPT_POLICY_NOTE_EN)}</div>`;
 
-    // Show Track Order & Edit Details below receipt ONLY when opened after order confirmation (not from Track Order)
-    if (!receiptFromTrack) {
-      const isDone = isWorkDoneStatus(d.status);
-      const leftMs = (30 * 60 * 1000) - (Date.now() - Number(d.createdMs || 0));
-      const canEdit = !isDone && leftMs > 0;
-      btnWrap.innerHTML = canEdit
-        ? `<button type="button" class="btn-primary" onclick="openTrackPage()">Track Order</button><button type="button" class="btn-amber" onclick="openEditPage(${d.cacheIdx || 0})">Edit Details</button>`
-        : `<button type="button" class="btn-primary" style="grid-column:span 2;" onclick="openTrackPage()">Track Order</button>`;
+    document.getElementById("receiptScreenBody").innerHTML = `
+      <div class="receipt-card">
+        <div class="receipt-watermark" ${wmStyle}></div>
+        <div class="receipt-content">
+          <div class="receipt-head">
+            <div class="receipt-head-left">${headLogoHtml}<div style="min-width:0;"><div class="receipt-shop-big">${escHtml(SHOP_NAME)}</div><div class="receipt-sub-med">Receipt • ${escHtml(d.timeNow)}</div></div></div>
+            <span class="receipt-badge">✔ ${escHtml(d.status || "Pending")}</span>
+          </div>
+          <div class="receipt-meta-big">Order ID: ${escHtml(d.orderId)} | Charge: ${escHtml(d.charge)}</div>
+          <div class="receipt-title-big">${escHtml(d.service)}</div>
+          <div class="receipt-row-med"><strong>Name:</strong> ${escHtml(d.name)}</div>
+          ${d.mobile ? `<div class="receipt-row-med"><strong>Mobile Number:</strong> ${escHtml(d.mobile)}</div>` : ``}
+          ${d.email ? `<div class="receipt-row-med"><strong>Email ID:</strong> ${escHtml(d.email)}</div>` : ``}
+          <div class="receipt-row-med"><strong>UTR Number:</strong> ${escHtml(d.utr)}</div>
+          ${adminNoteHtml}
+          ${policyNoteHtml}
+          ${finalFileBtnHtml}
+        </div>
+      </div>
+    `;
+
+    const actionWrap = document.getElementById("receiptActionBtns");
+    if (receiptFromTrack) {
+      actionWrap.innerHTML = "";
+    } else if (canEdit) {
+      actionWrap.className = "btns-2";
+      actionWrap.innerHTML = `<button type="button" class="btn-primary" onclick="openTrackPage()">Track Order</button><button type="button" class="btn-amber" onclick="openEditPage(${d.cacheIdx || 0})">Edit Details</button>`;
+    } else if (!isDone) {
+      actionWrap.className = "btns-2";
+      actionWrap.innerHTML = `<button type="button" class="btn-primary" onclick="openTrackPage()">Track Order</button><a href="https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent('Hello, Order ID: ' + d.orderId)}" target="_blank" rel="noopener noreferrer" class="btn-green">WhatsApp</a>`;
     } else {
-      btnWrap.innerHTML = "";
+      actionWrap.className = "";
+      actionWrap.innerHTML = `<button type="button" class="btn-primary" onclick="openTrackPage()">Track Order</button>`;
     }
 
     showScreen("screen-receipt", "Order Receipt", `Order ID: ${d.orderId}`, true);
-  }
-
-  function formatRemainingEditTime(createdMs) {
-    const ms = Number(createdMs || 0);
-    if (!ms) return "";
-    const leftMs = (30 * 60 * 1000) - (Date.now() - ms);
-    if (leftMs <= 0) return "";
-    const totalSec = Math.floor(leftMs / 1000);
-    return `${Math.floor(totalSec / 60)}m ${String(totalSec % 60).padStart(2, "0")}s remaining to edit`;
-  }
-
-  function sortNewestFirst(items) {
-    return [...items].sort((a, b) => Number(b.CreatedMs || 0) - Number(a.CreatedMs || 0));
   }
 
   function openTrackPage() {
@@ -1717,61 +1628,44 @@
 
   function runOrderLookup(q, actionName) {
     const out = document.getElementById("trackResultArea");
-    const btn = document.getElementById("trackSearchBtn");
-    if (!q) { out.innerHTML = `<div class="order-separate-box" style="color:#DC2626;font-weight:800;">Please enter your Email ID or Order ID.</div>`; return; }
-    if (btn) { btn.disabled = true; btn.innerText = "Checking..."; }
+    if (!q) { out.innerHTML = `<div class="order-separate-box" style="color:#DC2626;font-weight:800;">Please enter Email ID or Order ID.</div>`; return; }
     out.innerHTML = `<div class="order-separate-box">Checking order status...</div>`;
+    const cb = "trkCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    const sc = document.createElement("script");
+    const timer = setTimeout(() => { cleanup(); out.innerHTML = `<div class="order-separate-box" style="color:#DC2626;font-weight:800;">Could not load orders due to a network or server issue; please try again.</div>`; }, 7000);
+    function cleanup() { clearTimeout(timer); try { delete window[cb]; } catch (e) {} if (sc.parentNode) sc.parentNode.removeChild(sc); }
 
-    const cbName = "rdskTrackCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-    const script = document.createElement("script");
-    const timer = setTimeout(() => { cleanup(); if (btn) { btn.disabled = false; btn.innerText = "Track Order"; } out.innerHTML = `<div class="order-separate-box" style="color:#DC2626;font-weight:800;">Could not load orders due to a network issue; please try again.</div>`; }, 7000);
-    function cleanup() { clearTimeout(timer); try { delete window[cbName]; } catch (e) {} if (script.parentNode) script.parentNode.removeChild(script); }
-
-    window[cbName] = function (res) {
+    window[cb] = (res) => {
       cleanup();
-      if (btn) { btn.disabled = false; btn.innerText = "Track Order"; }
-      const rawItems = (res && (res.records || res.tickets)) || [];
-      if (!res || !res.ok || !rawItems.length) { out.innerHTML = `<div class="order-separate-box">No order account found.</div>`; return; }
-
-      const items = sortNewestFirst(rawItems);
+      const items = (res && res.records) || [];
+      if (!res || !res.ok || !items.length) { out.innerHTML = `<div class="order-separate-box">No order account found.</div>`; return; }
       trackedRecordsCache = items;
       out.innerHTML = items.map((rec, idx) => {
-        const oid = rec.OrderID || rec.TicketID || "RDSK";
-        const status = rec.Status || "Pending";
-        const doneState = isWorkDoneStatus(status);
-        const remainingEdit = formatRemainingEditTime(rec.CreatedMs);
-        const canEditNow = !doneState && Boolean(remainingEdit);
+        const done = isWorkDoneStatus(rec.Status);
+        const leftMs = (30 * 60 * 1000) - (Date.now() - Number(rec.CreatedMs || 0));
+        const canEdit = !done && leftMs > 0;
         const finalLink = String(rec.FinalFileLink || "").trim();
-
-        let actionControlsHtml = `<div style="margin-top:8px;"><button type="button" class="btn-primary" onclick="viewReceiptByIndex(${idx})">View Order Receipt</button></div>`;
-        if (!doneState && canEditNow) {
-          actionControlsHtml += `<div style="margin-top:8px;"><button type="button" class="btn-amber" onclick="openEditPage(${idx})">Edit Details</button></div>`;
-        } else if (!doneState) {
-          actionControlsHtml += `<div style="margin-top:8px;"><a href="https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent('Hello, Order ID: ' + oid)}" target="_blank" rel="noopener noreferrer" class="btn-green">WhatsApp</a></div>`;
-        }
-
         return `
           <div class="order-separate-box">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-              <strong>Order ID: ${escHtml(oid)}</strong>
-              <span class="status-pill" style="background:${doneState ? '#dcfce7' : '#fef9c3'};color:${doneState ? '#15803D' : '#92400e'};">${escHtml(status)}</span>
+              <strong>Order ID: ${escHtml(rec.OrderID)}</strong>
+              <span class="status-pill" style="background:${done ? '#dcfce7' : '#fef9c3'};">${escHtml(rec.Status || 'Pending')}</span>
             </div>
-            <div class="receipt-row-med"><strong>Service:</strong> ${escHtml(rec.Service || "-")}</div>
+            <div class="receipt-row-med"><strong>Service:</strong> ${escHtml(rec.Service)}</div>
             <div class="receipt-row-med"><strong>Charge:</strong> ${escHtml(rec.Charge || "-")}</div>
             <div class="receipt-row-med"><strong>UTR Number:</strong> ${escHtml(rec.UTR || "-")}</div>
             ${finalLink ? `<div style="margin-top:8px;"><a href="${escHtml(finalLink)}" target="_blank" rel="noopener noreferrer" class="btn-green">View / Download Service Receipt</a></div>` : ``}
-            ${actionControlsHtml}
+            <div style="margin-top:8px;"><button type="button" class="btn-primary" onclick="viewReceiptByIndex(${idx})">View Order Receipt</button></div>
+            ${canEdit ? `<div style="margin-top:8px;"><button type="button" class="btn-amber" onclick="openEditPage(${idx})">Edit Details</button></div>` : (!done ? `<div style="margin-top:8px;"><a href="https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent('Hello, Order ID: ' + rec.OrderID)}" target="_blank" rel="noopener noreferrer" class="btn-green">WhatsApp</a></div>` : ``)}
           </div>
         `;
       }).join("");
     };
-
-    script.src = `${SHEET_WEB_APP_URL}?action=${encodeURIComponent(actionName)}&query=${encodeURIComponent(q)}&email=${encodeURIComponent(q)}&callback=${encodeURIComponent(cbName)}`;
-    document.body.appendChild(script);
+    sc.src = `${SHEET_WEB_APP_URL}?action=${actionName}&query=${encodeURIComponent(q)}&email=${encodeURIComponent(q)}&callback=${cb}`;
+    document.body.appendChild(sc);
   }
 
   function findServiceForRecord(rec) {
-    if (!rec) return services[currentServiceIndex] || services[0];
     const baseName = String(rec.Service || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
     return services.find(s => s.name === rec.Service || s.name.replace(/\s*\([^)]*\)\s*$/, "").trim() === baseName) || services[0];
   }
@@ -1779,43 +1673,47 @@
   function openEditPage(idx) {
     const rec = trackedRecordsCache[idx];
     if (!rec || isWorkDoneStatus(rec.Status)) return;
-    const oid = rec.OrderID || rec.TicketID || "";
     const srv = findServiceForRecord(rec);
     const idPrefix = `ed_${idx}_`;
     document.getElementById("editPageBody").innerHTML = `
-      <div class="sec-label">Edit Order Details (${escHtml(oid)})</div>
+      <div class="sec-label">Edit Order (${escHtml(rec.OrderID)})</div>
       <div class="note-line-edit">${escHtml(EDIT_POLICY_NOTE_EN)}</div>
       ${buildDynamicFormBodyHtml(srv, idPrefix, true)}
-      <label class="field-lbl" for="${idPrefix}utr">Payment UTR Number (New UTR)</label>
-      <input type="text" id="${idPrefix}utr" class="inapp-input" placeholder="Enter new UTR if changing">
-      <div id="ed_status_${idx}" class="status-msg"></div>
-      <button type="button" id="ed_save_btn_${idx}" class="btn-green" onclick="saveEditedOrder(${idx})">Save Changes</button>
+      <label class="field-lbl">New UTR Number</label>
+      <input id="${idPrefix}utr" class="inapp-input" placeholder="Enter new UTR if changing">
+      <div id="ed_st_${idx}" class="status-msg"></div>
+      <button type="button" class="btn-green" onclick="saveEditedOrder(${idx})">Save Changes</button>
     `;
-    showScreen("screen-edit", "Edit Order", `Order ID: ${oid}`, true);
+    showScreen("screen-edit", "Edit Order", rec.OrderID, true);
     syncSchemaConditions(idPrefix);
   }
 
   async function saveEditedOrder(idx) {
     const rec = trackedRecordsCache[idx];
-    if (!rec) return;
-    const oid = rec.OrderID || rec.TicketID || "";
     const srv = findServiceForRecord(rec);
+    const schema = getSchemaForService(srv);
     const idPrefix = `ed_${idx}_`;
-    const statusEl = document.getElementById(`ed_status_${idx}`);
-    const { dynamicData, fieldLabels } = collectAllDynamicFields(srv, idPrefix);
-    const utrVal = (document.getElementById(`${idPrefix}utr`)?.value || "").trim();
+    const st = document.getElementById(`ed_st_${idx}`);
+    const dynamicData = {}, fieldLabels = {};
+    (schema.fields || []).forEach(f => {
+      const el = document.getElementById(`${idPrefix}${f.key}`);
+      if (el && el.value.trim()) {
+        dynamicData[f.key] = f.isCoreMobile ? formatFullMobile(el.value) : el.value.trim();
+        fieldLabels[f.key] = f.label;
+      }
+    });
+    const utr = (document.getElementById(`${idPrefix}utr`)?.value || "").trim();
     try {
       await fetch(SHEET_WEB_APP_URL, {
         method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "update_order", orderId: oid, name: dynamicData.applicant_name || "", mobile: dynamicData.mobile_number || "", email: dynamicData.email_id || "", utr: utrVal, dynamicData, fieldLabels })
+        body: JSON.stringify({ action: "update_order", orderId: rec.OrderID, name: dynamicData.applicant_name || "", mobile: dynamicData.mobile_number || "", email: dynamicData.email_id || "", utr, dynamicData, fieldLabels })
       });
-      statusEl.style.color = "#15803D"; statusEl.innerText = "Changes saved successfully.";
+      st.style.color = "#15803D"; st.innerText = "Changes saved successfully.";
     } catch (e) {
-      statusEl.style.color = "#DC2626"; statusEl.innerText = "Could not save changes due to a network or server issue; please try again.";
+      st.style.color = "#DC2626"; st.innerText = "Could not save changes due to a network or server issue; please try again.";
     }
   }
 
-  /* Admin Dashboard */
   function openAdminDashboard() {
     showScreen("screen-admin-dash", "Admin Panel", SHOP_NAME, true);
     loadAdminDashboardData();
@@ -1826,7 +1724,7 @@
     st.style.color = "#1E40AF"; st.innerText = "Loading live orders...";
     const cb = "admCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
     const sc = document.createElement("script");
-    const timer = setTimeout(() => { cleanup(); st.style.color = "#DC2626"; st.innerText = "Could not load orders due to a network issue; please try again."; }, 8000);
+    const timer = setTimeout(() => { cleanup(); st.style.color = "#DC2626"; st.innerText = "Could not load orders due to a network or server issue; please try again."; }, 8000);
     function cleanup() { clearTimeout(timer); try { delete window[cb]; } catch (e) {} if (sc.parentNode) sc.parentNode.removeChild(sc); }
 
     window[cb] = (res) => {
@@ -1856,10 +1754,7 @@
 
     area.innerHTML = list.map(o => `
       <div class="order-separate-box">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-          <strong>${escHtml(o.OrderID)}</strong>
-          <span class="status-pill" style="background:${isWorkDoneStatus(o.Status) ? '#dcfce7' : '#fef9c3'};">${escHtml(o.Status || 'Pending')}</span>
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;"><strong>${escHtml(o.OrderID)}</strong><span class="status-pill" style="background:${isWorkDoneStatus(o.Status) ? '#dcfce7' : '#fef9c3'};">${escHtml(o.Status || 'Pending')}</span></div>
         <div><strong>Service:</strong> ${escHtml(o.Service)} (${escHtml(o.Charge)})</div>
         <div><strong>Name:</strong> ${escHtml(o.Name)} | <strong>Mobile:</strong> ${escHtml(o.Mobile)}</div>
         <div><strong>Email:</strong> ${escHtml(o.Email || "-")}</div>
@@ -1902,152 +1797,6 @@
       body: JSON.stringify({ action: "admin_update_order", adminEmail: ADMIN_EMAIL, orderId: oid, status, adminNote, finalFileLink })
     });
     openAdminDashboard();
-  }
-
-  function saveConfigLocal() {
-    try { localStorage.setItem(LOCAL_CFG_KEY, JSON.stringify({ filters, services, formSchemas: FORM_SCHEMAS })); } catch (e) {}
-  }
-
-  async function persistConfigToServer() {
-    saveConfigLocal();
-    try {
-      await fetch(SHEET_WEB_APP_URL, {
-        method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "save_config", adminEmail: ADMIN_EMAIL, config: { filters, services, formSchemas: FORM_SCHEMAS } })
-      });
-    } catch (e) {}
-  }
-
-  function openFilterManager() {
-    const rows = filters.filter(f => f.key !== "all").map((f, i) => `
-      <div class="builder-row">
-        <input id="flt_edit_${i + 1}" class="inapp-input" style="margin:0;flex:1;" value="${escHtml(f.label)}">
-        <button type="button" class="mini-edit-btn" style="flex:0 0 auto;" onclick="renameFilter(${i + 1})">Save</button>
-        <button type="button" class="mini-del-btn" style="flex:0 0 auto;" onclick="removeFilter(${i + 1})">Delete</button>
-      </div>
-    `).join("");
-    document.getElementById("serviceAdminBody").innerHTML = `
-      <div class="sec-label">Manage Filter Boxes</div>
-      <label class="field-lbl">New Filter Name</label>
-      <input id="new_flt_name" class="inapp-input" placeholder="e.g. Scholarships">
-      <button type="button" class="btn-green" onclick="addFilter()">+ Add Filter</button>
-      <div style="margin-top:12px;">${rows}</div>
-    `;
-    showScreen("screen-service-admin", "Manage Filters", SHOP_NAME, true);
-  }
-  async function addFilter() {
-    const label = document.getElementById("new_flt_name").value.trim();
-    if (!label) return;
-    const key = label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || ("f_" + Date.now());
-    filters.push({ key, label });
-    renderFilters(); await persistConfigToServer(); openFilterManager();
-  }
-  async function renameFilter(idx) {
-    const v = (document.getElementById("flt_edit_" + idx)?.value || "").trim();
-    if (!v || !filters[idx]) return;
-    filters[idx].label = v;
-    renderFilters(); await persistConfigToServer(); openFilterManager();
-  }
-  async function removeFilter(idx) {
-    if (idx <= 0 || idx >= filters.length) return;
-    if (activeFilter === filters[idx].key) activeFilter = "all";
-    filters.splice(idx, 1);
-    renderFilters(); renderCards(); await persistConfigToServer(); openFilterManager();
-  }
-
-  async function deleteServiceItem(idx) {
-    services.splice(idx, 1);
-    renderCards(); await persistConfigToServer();
-  }
-
-  function openServiceEditor(idx) {
-    const isNew = idx < 0;
-    const defaultNewSchema = {
-      banners: { applicant: { text: "Applicant Details", cls: "banner-teal" }, uploads: { text: "Upload Documents", cls: "banner-amber" } },
-      fields: [
-        { key: "applicant_name", label: "Full Name", type: "text", required: true, banner: "applicant", isCoreName: true },
-        { key: "mobile_number", label: "Mobile Number", type: "tel", required: true, banner: "applicant", isCoreMobile: true, maxDigits: 10 },
-        { key: "email_id", label: "Email ID", type: "email", required: true, banner: "applicant", isCoreEmail: true }
-      ],
-      uploads: []
-    };
-
-    const s = isNew
-      ? { name: "", formType: "srv_" + Date.now(), cat: (filters[1] || filters[0]).key, icon: "📄", bg: "p-pal-0", posterImg: "", posterText: "", priceNew: "₹35", priceOld: "", btnText: "Order Now", btnActive: true, docs: [], note: "" }
-      : services[idx];
-
-    const schemaJson = isNew ? JSON.stringify(defaultNewSchema, null, 2) : JSON.stringify(getSchemaForService(s), null, 2);
-    const isActive = s.btnActive !== undefined ? Boolean(s.btnActive) : !s.comingSoon;
-    const catOpts = filters.filter(f => f.key !== "all").map(f => `<option value="${escHtml(f.key)}" ${s.cat === f.key ? "selected" : ""}>${escHtml(f.label)}</option>`).join("");
-
-    document.getElementById("serviceAdminBody").innerHTML = `
-      <div class="sec-label">${isNew ? "Add New Service" : "Edit Service"}</div>
-      <label class="field-lbl">Service Title *</label>
-      <input id="ed_s_name" class="inapp-input" value="${escHtml(s.name)}" placeholder="Enter service title">
-      <label class="field-lbl">Filter Box</label>
-      <select id="ed_s_cat" class="inapp-input">${catOpts}</select>
-      <div class="btns-2">
-        <div>
-          <label class="field-lbl">Button Text</label>
-          <input id="ed_s_btntxt" class="inapp-input" value="${escHtml(s.btnText || (isActive ? 'Order Now' : 'Coming Soon'))}" placeholder="Order Now / Closed">
-        </div>
-        <div>
-          <label class="field-lbl">Button State</label>
-          <select id="ed_s_btnact" class="inapp-input">
-            <option value="1" ${isActive ? "selected" : ""}>Active (Clickable)</option>
-            <option value="0" ${!isActive ? "selected" : ""}>Deactivate (Locked)</option>
-          </select>
-        </div>
-      </div>
-      <label class="field-lbl">Poster Image URL (Drive or Direct Link, Optional)</label>
-      <input id="ed_s_img" class="inapp-input" value="${escHtml(s.posterImg || "")}" placeholder="https://...">
-      <label class="field-lbl">Poster Text (If no poster image)</label>
-      <input id="ed_s_ptext" class="inapp-input" value="${escHtml(s.posterText || "")}">
-      <label class="field-lbl">Icon Emoji (If no poster image)</label>
-      <input id="ed_s_icon" class="inapp-input" value="${escHtml(s.icon || "📄")}">
-      <div class="btns-2">
-        <div><label class="field-lbl">New Price</label><input id="ed_s_pnew" class="inapp-input" value="${escHtml(s.priceNew)}"></div>
-        <div><label class="field-lbl">Old Price</label><input id="ed_s_pold" class="inapp-input" value="${escHtml(s.priceOld || "")}"></div>
-      </div>
-      <label class="field-lbl">Required Documents (One per line)</label>
-      <textarea id="ed_s_docs" rows="3" class="inapp-textarea">${escHtml((s.docs || []).join("\n"))}</textarea>
-      <label class="field-lbl">Important Note</label>
-      <input id="ed_s_note" class="inapp-input" value="${escHtml(s.note || "")}">
-      <label class="field-lbl">Form Fields &amp; Rules Code (JSON — Name, Mobile &amp; Email auto-included)</label>
-      <textarea id="ed_s_json" rows="9" class="inapp-textarea" style="font-size:11.5px;font-family:monospace;">${escHtml(schemaJson)}</textarea>
-      <div id="ed_s_status" class="status-msg"></div>
-      <button type="button" class="btn-green" onclick="saveServiceEditor(${idx}, '${escHtml(s.formType || 'generic_form')}')">Save Service</button>
-    `;
-    showScreen("screen-service-admin", isNew ? "Add Service" : "Edit Service", SHOP_NAME, true);
-  }
-
-  async function saveServiceEditor(idx, formTypeKey) {
-    const name = document.getElementById("ed_s_name").value.trim();
-    const st = document.getElementById("ed_s_status");
-    if (!name) { st.style.color = "#DC2626"; st.innerText = "Please enter service title."; return; }
-    try { FORM_SCHEMAS[formTypeKey] = JSON.parse(document.getElementById("ed_s_json").value); } catch (e) { st.style.color = "#DC2626"; st.innerText = "Invalid JSON code format."; return; }
-
-    const isActive = document.getElementById("ed_s_btnact").value === "1";
-    const item = {
-      name,
-      formType: formTypeKey,
-      cat: document.getElementById("ed_s_cat").value,
-      btnText: document.getElementById("ed_s_btntxt").value.trim() || (isActive ? "Order Now" : "Closed"),
-      btnActive: isActive,
-      comingSoon: !isActive,
-      posterImg: document.getElementById("ed_s_img").value.trim(),
-      posterText: document.getElementById("ed_s_ptext").value.trim() || name,
-      icon: document.getElementById("ed_s_icon").value.trim() || "📄",
-      bg: (services[idx] && services[idx].bg) || `p-pal-${services.length % 10}`,
-      priceNew: document.getElementById("ed_s_pnew").value.trim(),
-      priceOld: document.getElementById("ed_s_pold").value.trim(),
-      docs: document.getElementById("ed_s_docs").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean),
-      note: document.getElementById("ed_s_note").value.trim()
-    };
-    if (idx >= 0) services[idx] = item; else services.push(item);
-    renderCards();
-    await persistConfigToServer();
-    showScreen("screen-main", SHOP_NAME, SHOP_SUB, false);
   }
 
   function loadLocalConfigFirst() {
